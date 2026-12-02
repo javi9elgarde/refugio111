@@ -66,12 +66,10 @@
 
   <!-- CABECERA VAULTY: escenario con el podio de protagonista, el trofeo pequeño a un lado y el menú al otro -->
   <header class="olimpo stage">
-    <div class="st-banner st-banner--l" aria-hidden="true"><span class="st-gear"><img src="logonuevorotar.png" alt=""><img src="logonuevosinrotar.png" alt=""></span></div>
-    <div class="st-banner st-banner--r" aria-hidden="true"><span class="st-gear"><img src="logonuevorotar.png" alt=""><img src="logonuevosinrotar.png" alt=""></span></div>
     <div class="st-head">
       <svg class="st-laurel" viewBox="0 0 40 60" aria-hidden="true"><path d="M30 56C12 50 4 32 10 6" fill="none" stroke="currentColor" stroke-width="2.4"/><g fill="currentColor"><ellipse cx="11" cy="12" rx="3" ry="6.5" transform="rotate(-20 11 12)"/><ellipse cx="17" cy="15" rx="2.7" ry="6" transform="rotate(40 17 15)"/><ellipse cx="9" cy="24" rx="3" ry="6.5" transform="rotate(-35 9 24)"/><ellipse cx="17" cy="27" rx="2.7" ry="6" transform="rotate(30 17 27)"/><ellipse cx="11" cy="37" rx="3" ry="6.5" transform="rotate(-50 11 37)"/><ellipse cx="20" cy="38" rx="2.7" ry="6" transform="rotate(20 20 38)"/><ellipse cx="18" cy="48" rx="3" ry="6.5" transform="rotate(-65 18 48)"/></g></svg>
       <div class="st-head__c">
-        <h1 class="st-title">VAULTY</h1>
+        <h1 class="sr-only">VAULTY</h1>
         <div class="st-ribbon">JUEGOS DEL AÑO</div>
         <div class="st-year"><label for="rankingYear" class="sr-only">Año</label>★ <select class="st-year__sel" id="rankingYear"></select> ★</div>
       </div>
@@ -81,16 +79,15 @@
       <!-- el trofeo, en su campana de cristal: 3D si carga vaulty-trofeo.glb -->
       <div class="st-trophy" aria-label="Trofeo VAULTY">
         <div class="st-dome"><div class="vitrina" id="vitrina"><img src="vaulty.webp" alt="Trofeo VAULTY de Javi, Mery y David"></div></div>
-        <div class="st-pedestal" aria-hidden="true"><span class="st-gear"><img src="logonuevorotar.png" alt=""><img src="logonuevosinrotar.png" alt=""></span></div>
+        <div class="st-pedestal" aria-hidden="true"></div>
       </div>
       <!-- PODIO -->
       <div class="hof-podium" id="hofPodium"></div>
       <!-- accesos -->
       <nav class="st-menu" aria-label="Secciones VAULTY">
-        <a href="#rankingBody" class="st-menu__b is-on"><span>🎮</span>Top 20</a>
-        <button type="button" class="st-menu__b" data-open="awardsOpen"><span>🗳️</span>Todos los nominados</button>
-        <button type="button" class="st-menu__b" data-open="campeonesOpen"><span>🏆</span>Salón de Campeones</button>
-        <button type="button" class="st-menu__b" data-open="salaHonorOpen"><span>⭐</span>Sala de Honor</button>
+        <button type="button" class="st-menu__b is-on" id="awardsOpen"><span>🗳️</span>Todos los nominados</button>
+        <button type="button" class="st-menu__b" id="campeonesOpen"><span>🏆</span>Salón de Campeones</button>
+        <button type="button" class="st-menu__b" id="salaHonorOpen"><span>⭐</span>Sala de Honor</button>
       </nav>
     </div>
     <div class="olimpo__frieze" aria-hidden="true"></div>
@@ -104,35 +101,6 @@
     <div class="rank-list rank-list--top" id="rankingBody"></div>
   </div>
 
-  <!-- DOS PUERTAS: los campeones de cada año y los favoritos de siempre -->
-  <section class="section">
-    <div class="honor-gates">
-      <div class="honor-gate honor-gate--awards">
-        <div class="honor-gate__c">
-          <div class="olimpo__eyebrow">🗳️ Como The Game Awards, pero del Refugio</div>
-          <h2 class="honor-gate__title">VAULTY AWARDS</h2>
-          <p class="olimpo__sub">Todas las categorías y nominados del año: vota los tuyos y mira quién gana</p>
-          <button type="button" class="honor-gate__btn" id="awardsOpen">🏆 Votar los premios</button>
-        </div>
-      </div>
-      <div class="honor-gate honor-gate--champ">
-        <div class="honor-gate__c">
-          <div class="olimpo__eyebrow">🏆 Año a año</div>
-          <h2 class="honor-gate__title">SALÓN DE CAMPEONES</h2>
-          <p class="olimpo__sub">Todos los VAULTY: el mejor juego de cada año</p>
-          <button type="button" class="honor-gate__btn" id="campeonesOpen">Ver los campeones</button>
-        </div>
-      </div>
-      <div class="honor-gate">
-        <div class="honor-gate__c">
-          <div class="olimpo__eyebrow">🏛️ Hall of Fame</div>
-          <h2 class="honor-gate__title">SALA DE HONOR</h2>
-          <p class="olimpo__sub">Vuestros favoritos de siempre, hayan ganado o no</p>
-          <button type="button" class="honor-gate__btn" id="salaHonorOpen">Entrar en la Sala de Honor</button>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- VAULTY AWARDS (ventana): papeleta del año y votos de los tres -->
   <div class="honor-modal" id="awardsModal" role="dialog" aria-modal="true" aria-label="VAULTY Awards" hidden>
@@ -259,29 +227,23 @@
 .st-year__sel option { background: #120d02; font-size: 1rem; }
 .st-laurel { width: clamp(34px, 5vw, 60px); height: clamp(52px, 7.5vw, 90px); color: #e8b52f; filter: drop-shadow(0 0 8px rgba(245,200,66,0.45)); }
 .st-laurel--r { transform: scaleX(-1); }
-/* estandartes */
-.st-banner { position: absolute; z-index: 1; top: 0; width: 104px; height: 230px; display: flex; justify-content: center; padding-top: 40px;
-  background: linear-gradient(180deg, #1d2a44, #111a2c); border: 2px solid #b8861a; border-top: 0;
-  clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%); }
-.st-banner--l { left: max(2%, calc(50% - 600px)); }
-.st-banner--r { right: max(2%, calc(50% - 600px)); }
-.st-gear { position: relative; display: block; width: 76px; height: 76px; filter: drop-shadow(0 0 8px rgba(245,200,66,0.45)); }
-.olimpo .st-gear img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: none; max-width: none; }
 /* rejilla: trofeo | podio | menú */
 .st-grid { position: relative; z-index: 2; max-width: 1240px; margin: 1.2rem auto 0; display: grid; grid-template-columns: 200px minmax(0, 1fr) 220px; gap: 1.6rem; align-items: end; padding-bottom: 1.4rem; }
 /* trofeo pequeño en campana de cristal */
 .st-trophy { display: flex; flex-direction: column; align-items: center; }
-.st-dome { position: relative; width: 170px; height: 230px; display: flex; align-items: flex-end; justify-content: center;
+.st-dome { position: relative; width: 172px; height: 230px; display: flex; align-items: flex-end; justify-content: center;
   border: 2px solid rgba(255,230,160,0.5); border-bottom: 0; border-radius: 85px 85px 6px 6px;
   background: linear-gradient(105deg, transparent 12%, rgba(255,255,255,0.14) 18%, transparent 26%), radial-gradient(ellipse at 50% 30%, rgba(255,230,150,0.16), rgba(255,215,110,0.04) 70%);
   box-shadow: inset 0 0 30px rgba(245,200,66,0.15), 0 0 30px rgba(245,200,66,0.12); }
 .st-dome .vitrina { width: 100%; margin: 0; display: flex; justify-content: center; align-items: flex-end; }
 .olimpo .st-dome .vitrina img { position: relative; height: 190px; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 0 12px rgba(255,210,80,0.5)); }
 .st-dome .vitrina model-viewer { width: 100%; height: 220px; background: transparent; --poster-color: transparent; --progress-bar-color: #f5c842; }
-.st-pedestal { width: 196px; height: 70px; display: flex; align-items: center; justify-content: center; border-top: 4px solid #e0ad2a;
-  background: linear-gradient(90deg, #0b0906, #2b2416 30%, #3a3020 50%, #2b2416 70%, #0b0906); clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
-  box-shadow: inset 0 -4px 0 #c9961e; }
-.st-pedestal .st-gear { width: 50px; height: 50px; }
+/* base de la vitrina: un bloque rectangular con canto dorado arriba y abajo, donde encaja la campana */
+.st-pedestal { position: relative; width: 190px; height: 46px; border-radius: 3px;
+  border-top: 3px solid #e0ad2a; border-bottom: 3px solid #c9961e;
+  background: linear-gradient(180deg, #3a3020, #1d1810 45%, #0d0b07);
+  box-shadow: inset 0 1px 0 rgba(255,230,150,0.35), 0 0 22px rgba(245,200,66,0.18), 0 10px 18px rgba(0,0,0,0.6); }
+.st-pedestal::before { content: ""; position: absolute; left: 10px; right: 10px; top: 50%; height: 1px; background: linear-gradient(90deg, transparent, rgba(245,200,66,0.45), transparent); }
 /* PODIO dentro del escenario: tarjetas grandes y escalones con el puesto y laureles */
 .stage .hof-podium { display: grid !important; flex-direction: unset !important; grid-template-columns: 1fr 1.3fr 1fr; gap: 0.9rem; margin: 0 !important; max-width: none; align-items: end; }
 .stage .hof-place .hof-card { margin: 0; width: auto !important; max-width: none !important; order: 0 !important; margin-top: 0 !important; }
@@ -310,7 +272,6 @@
 .st-menu__b:hover, .st-menu__b:focus-visible { border-color: #f5c842; color: #fff; outline: none; box-shadow: 0 0 12px rgba(245,200,66,0.3); }
 .st-menu__b.is-on { background: linear-gradient(180deg, #e8b52f, #a87a12); color: #1a1204; border-color: #ffe08a; font-weight: 900; }
 @media (max-width: 1100px) {
-  .st-banner { display: none; }
   .st-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .stage .hof-podium { grid-column: 1 / -1; order: -1; }
 }
@@ -325,8 +286,7 @@
   .st-dome { width: 128px; height: 172px; border-radius: 64px 64px 6px 6px; }
   .olimpo .st-dome .vitrina img { height: 140px; }
   .st-dome .vitrina model-viewer { height: 165px; }
-  .st-pedestal { width: 150px; height: 50px; }
-  .st-pedestal .st-gear { width: 36px; height: 36px; }
+  .st-pedestal { width: 146px; height: 36px; }
   .st-menu { padding: 0.5rem; gap: 0.4rem; }
   .st-menu__b { padding: 0.55rem 0.55rem; font-size: 0.76rem; gap: 0.4rem; }
 }
@@ -853,11 +813,6 @@ body.honor-open { overflow: hidden; }
 <script src="js/mobile-ui.js?v=20261030m" defer></script>
 <script src="js/push-manager.js?v=20261030n" defer></script>
 <script src="app.js?v=20261023a" defer></script>
-<script>
-document.querySelectorAll('.st-menu [data-open]').forEach(function (b) {
-  b.addEventListener('click', function () { var o = document.getElementById(b.getAttribute('data-open')); if (o) o.click(); });
-});
-</script>
 <script>
 /* Expositor 3D: si está subido vaulty-trofeo.glb, se cambia la imagen por el modelo girando (arrástralo para verlo).
    Sin el archivo, sin conexión o con «reducir movimiento» sin 3D compatible, se queda la imagen de siempre. */
