@@ -787,6 +787,10 @@ body.honor-open { overflow: hidden; }
       mv.setAttribute('exposure', '1.1');
       mv.setAttribute('environment-image', 'neutral');
       mv.setAttribute('camera-orbit', '0deg 80deg auto');
+      // realidad aumentada: Android con WebXR y iPhone con Quick Look (el .usdz lo genera el visor desde el .glb)
+      mv.setAttribute('ar', '');
+      mv.setAttribute('ar-modes', 'webxr quick-look');
+      mv.setAttribute('ar-placement', 'floor');
       mv.setAttribute('min-camera-orbit', 'auto 55deg auto');
       mv.setAttribute('max-camera-orbit', 'auto 95deg auto');
       if (!still) { mv.setAttribute('auto-rotate', ''); mv.setAttribute('auto-rotate-delay', '0'); mv.setAttribute('rotation-per-second', '18deg'); }
