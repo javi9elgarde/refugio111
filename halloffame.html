@@ -67,15 +67,11 @@
   <!-- CABECERA VAULTY: el Olimpo del Refugio -->
   <header class="olimpo">
     <div class="olimpo__in">
-      <div class="olimpo__col" aria-hidden="true"><i></i></div>
       <!-- el nombre ya va en el trofeo: el título queda solo para lectores de pantalla -->
       <div class="olimpo__c">
         <h1 class="olimpo__title">VAULTY</h1>
-        <div class="olimpo__eyebrow">✦ Refugio 111 · El Olimpo Videojueguil ✦</div>
-        <div class="olimpo__trophy"><img src="vaulty.webp" alt="Trofeo VAULTY de Javi, Mery y David"></div>
-        <p class="olimpo__sub">Los mejores juegos del año, elegidos por el Refugio</p>
+        <div class="olimpo__trophy vitrina" id="vitrina"><img src="vaulty.webp" alt="Trofeo VAULTY de Javi, Mery y David"></div>
       </div>
-      <div class="olimpo__col" aria-hidden="true"><i></i></div>
     </div>
     <div class="olimpo__frieze" aria-hidden="true"></div>
   </header>
@@ -224,8 +220,22 @@
   position: relative; z-index: 1; max-width: 1150px; margin: 0 auto;
   display: grid; grid-template-columns: 54px minmax(0, 1fr) 54px; align-items: stretch; gap: 2rem;
 }
-/* el trofeo en el centro, entre las dos columnas: frase arriba, trofeo y lema debajo */
-.olimpo__in { max-width: 980px; }
+/* cabecera: solo el trofeo, en su expositor (sin columnas ni textos) */
+.olimpo .olimpo__in { max-width: 980px; grid-template-columns: minmax(0, 1fr); }
+/* EXPOSITOR: foco desde arriba, peana de cristal y el trofeo (3D si existe vaulty-trofeo.glb; si no, la imagen) */
+.vitrina { position: relative; width: min(440px, 92vw); margin: 0 auto; display: grid; place-items: center; isolation: isolate; }
+.vitrina::before { /* haz de luz */
+  content: ""; position: absolute; z-index: -1; top: -1.4rem; left: 50%; width: 78%; height: 92%; transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(255,236,170,0.30), rgba(255,236,170,0.06) 70%, transparent);
+  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); filter: blur(6px); pointer-events: none;
+}
+.vitrina::after { /* peana: disco de luz bajo el trofeo */
+  content: ""; position: absolute; z-index: -1; bottom: 0.2rem; left: 50%; width: 70%; height: 34px; transform: translateX(-50%);
+  border-radius: 50%; background: radial-gradient(ellipse at center, rgba(245,200,66,0.55), rgba(245,200,66,0.12) 55%, transparent 72%);
+  box-shadow: 0 0 40px rgba(245,200,66,0.25); pointer-events: none;
+}
+.vitrina model-viewer { width: 100%; height: clamp(300px, 52vh, 440px); background: transparent; --poster-color: transparent; --progress-bar-color: #f5c842; }
+.vitrina model-viewer:focus-visible { outline: 2px solid #fff1b0; outline-offset: 4px; border-radius: 12px; }
 .olimpo .olimpo__c { gap: 0.9rem; padding: 0.4rem 0 1.4rem; }
 .olimpo .olimpo__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
 .olimpo .olimpo__trophy { padding-bottom: 0; }
@@ -750,5 +760,45 @@ body.honor-open { overflow: hidden; }
 <script src="js/mobile-ui.js?v=20261030m" defer></script>
 <script src="js/push-manager.js?v=20261030n" defer></script>
 <script src="app.js?v=20261023a" defer></script>
+<script>
+/* Expositor 3D: si está subido vaulty-trofeo.glb, se cambia la imagen por el modelo girando (arrástralo para verlo).
+   Sin el archivo, sin conexión o con «reducir movimiento» sin 3D compatible, se queda la imagen de siempre. */
+(function () {
+  var box = document.getElementById('vitrina');
+  if (!box || !window.fetch) return;
+  fetch('vaulty-trofeo.glb', { method: 'HEAD' }).then(function (r) {
+    if (!r.ok) return;
+    var s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
+    s.onload = function () {
+      var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var mv = document.createElement('model-viewer');
+      mv.setAttribute('src', 'vaulty-trofeo.glb');
+      mv.setAttribute('poster', 'vaulty.webp');
+      mv.setAttribute('alt', 'Trofeo VAULTY de Javi, Mery y David en 3D');
+      mv.setAttribute('camera-controls', '');
+      mv.setAttribute('disable-zoom', '');
+      mv.setAttribute('disable-pan', '');
+      mv.setAttribute('touch-action', 'pan-y');
+      mv.setAttribute('interaction-prompt', 'none');
+      mv.setAttribute('shadow-intensity', '1');
+      mv.setAttribute('shadow-softness', '0.8');
+      mv.setAttribute('exposure', '1.1');
+      mv.setAttribute('environment-image', 'neutral');
+      mv.setAttribute('camera-orbit', '0deg 80deg auto');
+      mv.setAttribute('min-camera-orbit', 'auto 55deg auto');
+      mv.setAttribute('max-camera-orbit', 'auto 95deg auto');
+      if (!still) { mv.setAttribute('auto-rotate', ''); mv.setAttribute('auto-rotate-delay', '0'); mv.setAttribute('rotation-per-second', '18deg'); }
+      mv.addEventListener('load', function () { var img = box.querySelector('img'); if (img) img.remove(); });
+      mv.addEventListener('error', function () { mv.remove(); });
+      mv.style.position = 'absolute'; mv.style.opacity = '0';
+      mv.addEventListener('load', function () { mv.style.position = ''; mv.style.opacity = ''; });
+      box.appendChild(mv);
+    };
+    document.head.appendChild(s);
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>
