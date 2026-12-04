@@ -163,9 +163,9 @@
     note.innerHTML = otros.length ? '📅 Hoy también sale: ' + otros.map(function (g) { return '<a href="biblioteca.html?open=' + esc(g.id) + '" style="color:inherit">' + esc(g.titulo) + '</a>' + (g.fechaEarlyAccess ? ' (1.0)' : ''); }).join(' · ') : '';
   }
 
-  // decorado del día: colores, fondos laterales y confeti (una vez por juego)
+  // decorado del día: colores y confeti (una vez por juego)
   function decorate(star, t) {
-    var id = star.id, sides = document.querySelectorAll('.r1-side');
+    var id = star.id;
     var paint = function (cols) {
       if (partyId !== id || !cols) return false;
       var r = document.documentElement.style;
@@ -181,14 +181,7 @@
     } else palette(star.portadaUrl, function (cols) {
       if (!paint(cols)) shots(star, function (list) { palette(list[0], function (c) { if (!paint(c)) palette(list[1], paint); }); });
     });
-    sides.forEach(function (s, i) {
-      s.classList.add('is-party');
-      s.style.setProperty('--side-img', cssUrl(star.fiestaFondo || U.thumb(star.portadaUrl, 1280)));
-    });
-    if (!star.fiestaFondo) shots(star, function (list) { // capturas distintas para cada lateral
-      if (partyId !== id) return;
-      sides.forEach(function (s, i) { if (list[i + 1]) s.style.setProperty('--side-img', cssUrl(U.thumb(list[i + 1], 1280))); });
-    });
+    // los laterales ya no se decoran el día del estreno: solo los pone un tema programado (temas.js)
     var key = 'GT_fiesta_' + id + '_' + t, seen = false;
     try { seen = sessionStorage.getItem(key) === '1'; sessionStorage.setItem(key, '1'); } catch (e) {}
     if (!seen) setTimeout(confetti, 600); // una vez por sesión, no en cada recarga
