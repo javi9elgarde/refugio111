@@ -2,17 +2,101 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <link rel="icon" type="image/png" sizes="64x64" href="logonavegador.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261103">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Refugio 111 — Chollos</title>
-  <link rel="icon" type="image/png" sizes="64x64" href="logonavegador.png">
-  <!-- Los chollos ahora están en PAL España: esta página solo queda para enlaces antiguos -->
-  <meta http-equiv="refresh" content="0; url=https://palespana.com/">
+  <link rel="stylesheet" href="styles.css?v=20261204a">
   <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #07070f; color: #e5e7eb; font-family: system-ui, sans-serif; text-align: center; padding: 16px; }
-    a { color: #f5c842; font-weight: 700; }
+    /* ══ CHOLLOS: PAL España incrustada dentro del Refugio ══ */
+    .pal { display: flex; flex-direction: column; height: calc(100dvh - var(--pal-top, 64px)); }
+    .pal__bar { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; padding: 0.55rem 1rem; border-bottom: 1px solid var(--border); background: rgba(10,12,22,0.95); font-size: 0.82rem; color: var(--txt2); }
+    .pal__bar b { color: #fff; font-family: 'Orbitron', sans-serif; font-size: 0.8rem; letter-spacing: 0.08em; }
+    .pal__bar a { margin-left: auto; padding: 0.4rem 0.8rem; border-radius: 999px; border: 1px solid rgba(245,200,66,0.5); color: #f5c842; text-decoration: none; font-weight: 700; white-space: nowrap; }
+    .pal__bar a:hover, .pal__bar a:focus-visible { background: rgba(245,200,66,0.12); outline: none; }
+    .pal__frame { flex: 1; width: 100%; border: 0; background: #0b0b12; }
+    @media (max-width: 768px) {
+      /* en el móvil, por encima de la barra de pestañas de abajo */
+      .pal { height: calc(100dvh - var(--pal-top, 56px) - 64px - env(safe-area-inset-bottom)); }
+      .pal__bar { padding: 0.45rem 0.75rem; font-size: 0.75rem; }
+      .pal__bar span { display: none; }
+    }
   </style>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#07070f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="css/mobile-native.css?v=20261101c">
 </head>
 <body>
-  <p>Los chollos están ahora en <a href="https://palespana.com/">palespana.com</a>.<br><a href="hub.html">Volver al Refugio</a></p>
+
+<div id="gtLoading" style="position:fixed;inset:0;background:#07070f;display:flex;align-items:center;justify-content:center;z-index:9999;color:rgba(232,232,248,.5);font-size:.8rem">Cargando chollos...</div>
+
+<nav class="nav">
+  <a href="hub.html"          class="nav__link nav__link--hub nav__hub-solo">Hub</a>
+  <div class="nav__links nav__links--left">
+    <a href="biblioteca.html" class="nav__link">Biblioteca</a>
+    <a href="registro.html" class="nav__link">Registro</a>
+    <a href="backlog.html" class="nav__link">Pendientes</a>
+    <a href="halloffame.html" class="nav__link nav__link--hof">VAULTY</a>
+  </div>
+  <a href="index.html" class="nav__logo">
+    <div class="nav__logo-wrap"><img src="logonuevorotar.png" alt="" class="nav__logo-gear"><img src="logonuevosinrotar.png" alt="Refugio 111" class="nav__logo-inner"></div>
+  </a>
+  <div class="nav__links nav__links--right">
+    <a href="eventos.html" class="nav__link">Eventos</a>
+    <a href="jugadores.html" class="nav__link">Jugadores</a>
+    <a href="tombola.html" class="nav__link">Tómbola</a>
+    <a href="chollos.html" class="nav__link nav__link--active">Chollos</a>
+  </div>
+  <button class="nav__hamburger" id="navHamburger" aria-label="Menú">☰</button>
+</nav>
+<div class="nav__mobile" id="navMobile">
+  <a href="hub.html"          class="nav__link nav__link--hub">&#127968; Hub</a>
+  <a href="index.html"        class="nav__link" data-intab>Inicio</a>
+  <a href="halloffame.html"   class="nav__link nav__link--hof">&#127942; VAULTY</a>
+  <a href="biblioteca.html"   class="nav__link" data-intab>Biblioteca</a>
+  <a href="registro.html"     class="nav__link" data-intab>Registro</a>
+  <a href="backlog.html"      class="nav__link" data-intab>&#9203; Pendientes</a>
+  <a href="eventos.html"      class="nav__link">&#128197; Eventos</a>
+  <a href="tombola.html"      class="nav__link">&#127920; Tómbola</a>
+  <a href="chollos.html" class="nav__link">&#127991; Chollos</a>
+  <a href="jugadores.html"    class="nav__link">&#127918; Jugadores</a>
+</div>
+<nav class="tabbar" aria-label="Navegación principal">
+  <a href="biblioteca.html" class="tabbar__item"><span>&#128218;</span><span>Biblioteca</span></a>
+  <a href="registro.html" class="tabbar__item"><span>&#128203;</span><span>Registro</span></a>
+  <a href="index.html" class="tabbar__home" aria-label="Inicio"><span class="tabbar__gear"><img src="logonuevorotar.png" alt="" class="tabbar__gear-spin"><img src="logonuevosinrotar.png" alt="" class="tabbar__gear-in"></span></a>
+  <a href="backlog.html" class="tabbar__item"><span>&#9203;</span><span>Pendientes</span></a>
+  <button type="button" id="tabMore" class="tabbar__item tabbar__item--active" aria-expanded="false"><span>&#9776;</span><span>Más</span></button>
+</nav>
+<div class="page">
+  <main class="pal" id="pal">
+    <div class="pal__bar">
+      <b>🏷️ CHOLLOS · PAL ESPAÑA</b>
+      <span>Comparador de precios de juegos en tiendas de España</span>
+      <a href="https://palespana.com/" target="_blank" rel="noopener">Abrir aparte ↗</a>
+    </div>
+    <iframe class="pal__frame" src="https://palespana.com/" title="PAL España, comparador de precios" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-write; web-share"></iframe>
+  </main>
+</div>
+
+<script>
+/* el marco ocupa lo que queda de pantalla bajo la barra de arriba */
+(function () {
+  function fit() { var p = document.getElementById('pal'); if (p) document.documentElement.style.setProperty('--pal-top', Math.max(0, p.getBoundingClientRect().top + window.scrollY) + 'px'); }
+  window.addEventListener('load', fit); window.addEventListener('resize', fit); fit();
+})();
+</script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"       defer></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"      defer></script>
+<script src="firebase-config.js?v=20261030b" defer></script>
+<script src="js/sync-manager.js?v=20261101a" defer></script>
+<script src="main.js?v=20261120a"            defer></script>
+<script src="js/mobile-ui.js?v=20261030m" defer></script>
+<script src="js/push-manager.js?v=20261030n" defer></script>
+<script src="app.js?v=20261023a" defer></script>
 </body>
 </html>
