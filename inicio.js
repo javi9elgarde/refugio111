@@ -435,6 +435,16 @@
   }
   function renderRecords() { if (GT.Records) GT.Records.render($('r1Records'), parseInt($('r1RecYear').value, 10)); }
 
+  // el primero de tu cola de Pendientes; sin jugador elegido o con la cola vacía no sale
+  function renderNext() {
+    var box = $('r1Next'), ap = GT.getActivePlayer(), g = ap && B.getById(GT.Cola.get(ap)[0]);
+    box.hidden = !g;
+    if (!g) return;
+    var d = g.duracion !== 999 && parseFloat(g.duracion);
+    box.innerHTML = (g.portadaUrl ? '<img src="' + esc(U.thumb(g.portadaUrl)) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center') + '" onerror="this.remove()">' : '') +
+      '<div><small>' + esc(ap) + ', tu siguiente juego</small><b>' + esc(g.titulo) + '</b>' + (d ? '<small>~' + d + ' h</small>' : '') + '</div><span>Ver mi cola →</span>';
+  }
+
   function renderAll() { renderParty(); renderHero(); renderCal(); renderEvents(); renderRecords(); }
 
   function init() {
@@ -448,13 +458,14 @@
       GT.GameDetailModal.open(decodeURIComponent(a.getAttribute('href').split('open=')[1]));
     });
     renderAll();
+    GT.Cola.onChange(renderNext);
     GT.db.collection('settings').doc('featuredGame').get()
       .then(function (doc) { featuredId = doc.exists ? doc.data().juegoId || null : null; renderAll(); })
       .catch(function () {});
     GT.db.collection('events').get()
       .then(function (snap) { events = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }).filter(function (ev) { return ev.isoDate; }); renderCal(); renderEvents(); })
       .catch(function () { $('r1Evt').innerHTML = '<div class="r1-none">No se pudieron cargar los eventos</div>'; });
-    GT.onDataChange(function () { renderParty(); renderHero(); renderCal(); renderRecords(); });
+    GT.onDataChange(function () { renderParty(); renderHero(); renderCal(); renderRecords(); renderNext(); });
   }
 
   document.addEventListener('DOMContentLoaded', function () { GT.onDataReady(init); });
