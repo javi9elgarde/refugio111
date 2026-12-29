@@ -972,7 +972,7 @@
     var cells   = card.cells || [];
     var marked  = cells.filter(function (c) { return c.marcada && !c.libre; }).length;
     var total   = cells.filter(function (c) { return !c.libre; }).length;
-    var lines   = getWinLines(cells).length;
+    var lines   = getWinLines(cells, card.cols || 4, card.rows || 3).length;
     var isFull  = total > 0 && marked === total;
     return { score: calcScore(marked, lines, isFull), marked: marked, total: total, lines: lines, isFull: isFull };
   }
