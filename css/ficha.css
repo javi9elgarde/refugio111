@@ -34,7 +34,7 @@
 .fx-est:hover, .fx-pla:hover, .fx-per:hover { border-color: var(--am); background: linear-gradient(#22332f, #192523); }
 .fx-est { display: flex; align-items: center; gap: 0.85rem; min-height: 74px; padding: 0.6rem 0.8rem; }
 .fx-est::after { content: '→'; margin-left: auto; color: var(--am); }
-.fx-est__n { min-width: 0; }
+.fx-est__n { flex: 1; min-width: 0; } .fx-est__n .is-largo { font-size: 0.84rem !important; }
 .fx-est small { display: block; font-size: 0.76rem; color: #a5b0c8; }
 .fx-est b { font-size: 1rem; line-height: 1.25; color: #fff; overflow-wrap: anywhere; }
 .fx-logo { display: grid; place-items: center; flex: none; color: #eef2fa; }
@@ -141,3 +141,4 @@ a.fx-chip:hover { border-color: var(--am); color: var(--am); }
 .modal-overlay:not(.open) .fx-paso { display: none; } .fx-pasos { display: none; }
 @media (max-width: 1230px) { .modal-overlay .fx-paso { display: none; } .fx-pasos { display: contents; } .fx .modal__footer .btn { order: 1; } .fx .modal__footer .fx-pasos .btn { flex: 0 0 46px; padding: 0 0 3px; font-size: 1.7rem; line-height: 1; color: #d9f5e2; } .fx .modal__footer .fx-pasos [data-paso="-1"] { order: 0; } .fx .modal__footer .fx-pasos [data-paso="1"] { order: 2; } .fx .modal__footer .btn-primary { order: 3; } }
 @media (max-width: 640px) { .fx .modal__footer:has(.fx-pasos) .btn:not(.btn-primary) { flex-basis: 20%; } .fx .modal__footer .fx-pasos .btn { flex-basis: 46px !important; } }
+@media (min-width: 961px) { .fx-est { gap: 0.6rem; } .fx-est .fx-logo:has(img) { width: 96px; } .fx-est__n b { font-size: 0.95rem; letter-spacing: -0.015em; } }
