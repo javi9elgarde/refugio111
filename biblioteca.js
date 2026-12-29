@@ -216,7 +216,7 @@
       var tit = document.getElementById('fTitulo').value, abierto = state.editId;
       if (!Object.keys(_cred).length) Creditos.lookup(d.titulo || tit, d.fechaLanzamiento, d.desarrollador).then(function (c) {
         if (!c || document.getElementById('fTitulo').value !== tit || state.editId !== abierto || document.getElementById('fDireccion').value) return;
-        ponCreditos(c); _cred._nuevo = 1;
+        ponCreditos(c, c); _credNuevo = true;
       }).catch(function () { /* sin Wikipedia se rellena a mano */ });
       Toast.show('Datos rellenados desde ' + h.source + ' ✓');
     });
@@ -900,14 +900,14 @@
   }
 
   /* ── CREADORES en el formulario ─────────────────────────── */
-  var _cred = {}, _credAntes = '';
-  function ponCreditos(c) { _cred = c || {}; _credAntes = (_cred.d || []).join(', '); document.getElementById('fDireccion').value = _credAntes; }
+  var _cred = {}, _credAntes = '', _credNuevo = false; // lo guardado en la ficha, lo que se veía al abrir
+  function ponCreditos(guardado, visto) { _cred = guardado || {}; _credAntes = (visto.d || []).join(', '); _credNuevo = false; document.getElementById('fDireccion').value = _credAntes; }
   // solo se guarda si se ha cambiado algo (o lo ha encontrado el autorrelleno)
   function creditosDelForm() {
     var v = document.getElementById('fDireccion').value.trim();
-    if (v === _credAntes && !_cred._nuevo) return null;
-    var c = {}; ['s', 'w', 'm'].forEach(function (k) { if (_cred[k]) c[k] = _cred[k]; });
-    c.d = v.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+    if (v === _credAntes && !_credNuevo) return null;
+    var c = Object.assign({}, _cred);
+    if (v !== _credAntes) c.d = v.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
     return c;
   }
 
@@ -922,7 +922,7 @@
     document.getElementById('fPortada').value = '';
     fillExtras({});
     document.getElementById('fDesarrollador').value = '';
-    ponCreditos({});
+    ponCreditos({}, {});
     setDateSelects('');
     document.getElementById('fDuracion').value = '';
     document.getElementById('fPendDavid').checked = false;
@@ -964,7 +964,7 @@
     document.getElementById('fPortada').value = game.portadaUrl || '';
     fillExtras(game);
     document.getElementById('fDesarrollador').value = game.desarrollador || '';
-    ponCreditos(Creditos.de(game));
+    ponCreditos(game.creditos, Creditos.de(game));
     if (coverPreview) coverPreview.update(game.portadaUrl || '', game.portadaPos || '');
     setDateSelects(game.fechaLanzamiento || '');
     document.getElementById('fDuracion').value = game.duracion || '';

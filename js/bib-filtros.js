@@ -25,7 +25,7 @@ window.GT.Filtros = (function () {
   // lo que se ve en el menú de la izquierda (algunos apartados llevan varios grupos)
   var MENU = [['est', 'Estudios'], ['per', 'Creadores'], ['ano', 'Años'], ['gen', 'Géneros'], ['pla', 'Plataformas'], ['sag', 'Sagas'], ['ver', 'Versión y salida', ['edi', 'sal']], ['ref', 'En el Refugio', ['jug', 'not', 'dur']]];
 
-  var sel = {}, opt = {}, F = null, box = null, tab = 'est', q = '', rol = '', todo = false, buscando = null, antes = null;
+  var sel = {}, opt = {}, F = null, box = null, tab = 'est', q = '', rol = '', todo = false, antes = null;
   Object.keys(CATS).forEach(function (k) { sel[k] = []; });
 
   /* ── QUÉ TIENE CADA JUEGO ───────────────────────────────── */
@@ -121,7 +121,6 @@ window.GT.Filtros = (function () {
       else if (d.decada) decada(d.decada);
       else if (d.bf === 'todo') { todo = true; pinta(); }
       else if (d.bf === 'limpiar') clear();
-      else if (d.bf === 'completar') completar();
       else if (d.cat) toggle(d.cat, d.v);
     });
     document.getElementById('bfQ').addEventListener('input', function () { q = this.value; pinta(true); });
@@ -170,9 +169,9 @@ window.GT.Filtros = (function () {
     est: function () { var m = cuenta('est'), ks = orden(m); return '<div class="bf-tjs">' + corta(ks, 24).map(function (v) { return tarjeta('est', v, m[v]); }).join('') + '</div>' + mas(ks, 24, 'todos los estudios'); },
     sag: function () { var m = cuenta('sag'), ks = orden(m); return '<div class="bf-tjs">' + corta(ks, 24).map(function (v) { return tarjeta('sag', v, m[v]); }).join('') + '</div>' + mas(ks, 24, 'todas las sagas'); },
     per: function () {
-      var m = cuenta('per'), ks = orden(m).filter(function (v) { return !rol || on('per', v) || rolesDe(v, m[v]).indexOf(rol) >= 0; });
-      return '<div class="bf-roles" role="group" aria-label="Trabajo">' + [''].concat(Object.keys(C.ROLES)).map(function (r) { return '<button type="button" data-rol="' + r + '" aria-pressed="' + (r === rol) + '">' + (r ? C.ROLES[r] : 'Todos') + '</button>'; }).join('') + '</div>' +
-        '<div class="bf-pes">' + corta(ks, 24).map(function (v) { return persona(v, m[v]); }).join('') + '</div>' + mas(ks, 24, 'todos los creadores') + avisoFaltan();
+      var m = cuenta('per'), ks = orden(m).sort(function (a, b) { return C.puesto(a) - C.puesto(b); }).filter(function (v) { return !rol || on('per', v) || rolesDe(v, m[v]).indexOf(rol) >= 0; });
+      return '<div class="bf-roles" role="group" aria-label="Trabajo">' + ['', 'd', 's', 'w', 'm'].map(function (r) { return '<button type="button" data-rol="' + r + '" aria-pressed="' + (r === rol) + '">' + (r ? C.ROLES[r] : 'Todos') + '</button>'; }).join('') + '</div>' +
+        '<div class="bf-pes">' + corta(ks, 24).map(function (v) { return persona(v, m[v]); }).join('') + '</div>' + mas(ks, 24, 'todos los creadores');
     },
     gen: function () { var m = cuenta('gen'); GT.Biblioteca.getAllGenres().concat('Cooperativo').forEach(function (g) { m[g] = m[g] || []; }); return '<div class="bf-chs">' + orden(m).map(function (v) { return chip('gen', v, m[v].length); }).join('') + '</div>'; },
     pla: function () {
@@ -219,39 +218,13 @@ window.GT.Filtros = (function () {
     if (arriba) { var a = box.querySelector('.bf__n [aria-current="true"]'); if (a) { var nv = a.parentNode; nv.scrollLeft = a.offsetLeft - nv.clientWidth / 2 + a.offsetWidth / 2; } }
   }
 
-  /* ── JUEGOS SIN CREADORES: se buscan en Wikipedia ───────── */
-  function sinDatos() { var no = {}; try { no = JSON.parse(localStorage.getItem('bf_sin') || '{}'); } catch (e) { /* vacío */ } return GT.Biblioteca.getAll().filter(function (g) { return !g.creditos && !personas(g).length && !no[g.id]; }); }
-  function avisoFaltan() {
-    if (buscando) return '<p class="bf-falta" role="status">Buscando creadores: ' + buscando.i + ' de ' + buscando.t + '. Encontrados: ' + buscando.ok + '.</p>';
-    var f = sinDatos().length;
-    return f ? '<p class="bf-falta">Hay ' + js(f) + ' sin creadores. <button type="button" data-bf="completar">Buscarlos en Wikipedia</button></p>' : '';
-  }
-  function completar() {
-    if (buscando) return;
-    var l = sinDatos(), no = {}, fallos = 0; try { no = JSON.parse(localStorage.getItem('bf_sin') || '{}'); } catch (e) { /* vacío */ }
-    buscando = { i: 0, t: l.length, ok: 0 }; pinta();
-    (function sig() {
-      var g = l[buscando.i];
-      if (!g || fallos > 3) {
-        var ok = buscando.ok; buscando = null; F = null; if (tab === 'per') pinta();
-        GT.Toast.show(fallos > 3 ? 'Wikipedia no responde. Prueba dentro de un rato.' : 'Creadores añadidos a ' + js(ok), fallos > 3 ? 'error' : undefined); return;
-      }
-      C.lookup(g.titulo, g.fechaLanzamiento, g.desarrollador).then(function (c) {
-        fallos = 0; buscando.i++;
-        if (c) { buscando.ok++; GT.Biblioteca.update(g.id, { creditos: c }); } else { no[g.id] = 1; try { localStorage.setItem('bf_sin', JSON.stringify(no)); } catch (e) { /* lleno */ } }
-        setTimeout(sig, 900);
-      }, function () { fallos++; setTimeout(sig, 5000); });
-      var av = box.querySelector('.bf-falta'); if (av) av.outerHTML = avisoFaltan();
-    })();
-  }
-
   function init(o) {
     opt = o;
     document.getElementById('btnFiltros').addEventListener('click', function () { open(); });
     document.getElementById('bibPuestos').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.cat) toggle(b.dataset.cat, b.dataset.v); else clear(); });
     lee(new URLSearchParams(location.search).get('f')); pintaBarra();
   }
-  function datos() { F = null; pintaBarra(); if (box && box.classList.contains('open') && !buscando) pinta(); }
+  function datos() { F = null; pintaBarra(); if (box && box.classList.contains('open')) pinta(); }
 
   return { init: init, apply: apply, count: n, clear: clear, solo: solo, leer: function (t) { lee(t); cambio(); }, open: open, close: close, datos: datos, estudios: estudios };
 })();

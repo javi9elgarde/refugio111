@@ -1,11 +1,11 @@
 /* ============================================================
    REFUGIO 111 — Quién está detrás de cada juego (dirección, diseño, guion y música)
-   · Lo escrito en la ficha (game.creditos) manda; si no hay nada, se usa js/creditos-data.js, sacado de Wikipedia.
-   · lookup(título, año, estudio) pregunta a Wikipedia en inglés: rellena los juegos nuevos.
+   · Solo salen los grandes nombres: la lista y sus obras están en js/creditos-data.js. Lo escrito a mano en una ficha manda y sale siempre.
+   · lookup(título, año, estudio) pregunta a Wikipedia en inglés al añadir un juego, por si es de alguno de ellos.
    ============================================================ */
 (function (root) {
   'use strict';
-  var ROLES = { d: 'Dirección', s: 'Diseño', w: 'Guion', m: 'Música' };
+  var ROLES = { c: 'Creador de la saga', d: 'Dirección', s: 'Diseño', w: 'Guion', m: 'Música' };
   var CAMPO = { d: 'director', s: 'designer', w: 'writer', m: 'composer' };
   function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim(); }
 
@@ -63,8 +63,12 @@
   function paginas(j) { return ((j.query || {}).pages || []).filter(function (p) { return p.revisions; }).map(function (p) { return { t: p.title, r: parse(p.revisions[0].slots.main.content) }; }); }
   function pide(q) { return fetch(API + '&prop=revisions&rvprop=content&rvslots=main&rvsection=0&redirects=1&' + q).then(function (r) { if (!r.ok) throw new Error('Wikipedia ' + r.status); return r.json(); }).then(paginas); }
   function parecido(a, b) { a = norm(a.replace(/\([^)]*video game\)/, '')); b = norm(b); return a === b || (a.length > 5 && b.length > 5 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)); }
+  function conocidos(c) {
+    var o = {}; Object.keys(c).forEach(function (r) { var l = (root.GT_CREADORES || []).filter(function (n) { return c[r].some(function (x) { return norm(x) === norm(n); }); }); if (l.length) o[r] = l; });
+    return Object.keys(o).length ? o : null;
+  }
   function lookup(t, year, dev) {
-    var ok = function (l) { var h = l.filter(function (p) { return encaja(p.r, year, dev); })[0]; return h && Object.keys(h.r.c).length ? h.r.c : null; };
+    var ok = function (l) { var h = l.filter(function (p) { return encaja(p.r, year, dev); })[0]; return h ? conocidos(h.r.c) : null; };
     var cs = candidatos(t, year);
     return pide('titles=' + encodeURIComponent(cs.join('|'))).then(function (l) {
       return ok(cs.map(function (c) { return l.filter(function (p) { return norm(p.t) === norm(c); })[0]; }).filter(Boolean).concat(l)) ||
@@ -73,11 +77,16 @@
   }
 
   var api = { ROLES: ROLES, norm: norm, parse: parse, encaja: encaja, candidatos: candidatos, parecido: parecido, lookup: lookup };
-  // { d:[…], s:[…], w:[…], m:[…] } del juego; vacío si no se sabe
+  // { c, d, s, w, m } del juego, con listas de nombres; en cada papel gana lo guardado en la ficha
   api.de = function (g) {
-    if (g.creditos) return g.creditos;
-    var c = (root.GT_CREDITOS || {})[norm(g.titulo)];
-    return c || {};
+    var k = norm(g.titulo), y = parseInt(g.fechaLanzamiento, 10), o = {}, fijo = (root.GT_CREDITOS || {})[k] || {}, mio = g.creditos || {};
+    Object.keys(ROLES).forEach(function (r) {
+      var l = (mio[r] || fijo[r] || []).slice();
+      if (!mio[r]) (root.GT_OBRAS || []).forEach(function (x) { if (x[1] === r && x[0].test(k) && (!x[3] || (y >= x[3] && y <= x[4])) && l.indexOf(x[2]) < 0) l.push(x[2]); });
+      if (l.length) o[r] = l;
+    });
+    return o;
   };
+  api.puesto = function (n) { var i = (root.GT_CREADORES || []).indexOf(n); return i < 0 ? 999 : i; }; // su sitio en la lista
   if (typeof module !== 'undefined') module.exports = api; else { root.GT = root.GT || {}; root.GT.Creditos = api; }
 })(typeof window !== 'undefined' ? window : global);
