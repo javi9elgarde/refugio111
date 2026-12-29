@@ -28,7 +28,7 @@ window.GT.Estudios = (function () {
 })();
 
 window.GT.Ficha = (function () {
-  var V = '20261229z', PLAYERS = ['David', 'Javi', 'Mery'];
+  var V = '20261230a', PLAYERS = ['David', 'Javi', 'Mery'];
   var E = window.GT.Estudios;
   function U() { return window.GT.Utils; }
   function esc(t) { return U().escapeHtml(t == null ? '' : String(t)); }
@@ -104,13 +104,14 @@ window.GT.Ficha = (function () {
     if (hype && salir) h += '<p class="fx-hype"><b>Hype</b>' + [1, 2, 3, 4, 5].map(function (i) { return '<span class="hype-fire' + (i > hype ? ' dim' : '') + '">🔥</span>'; }).join('') + '</p>';
     h += '</div>' + lado + '</div><div class="fx-gente"></div>';
     if (g.descripcion) h += '<section class="fx-panel"><h3>Sinopsis</h3><p class="detail-desc">' + esc(g.descripcion) + '</p></section>';
-    if (entries.length) h += '<section class="fx-panel fx-panel--reg"><h3>Vuestra historia en el Refugio</h3>' + entries.map(function (r) {
-      return '<div class="detail-entry" data-rid="' + esc(r.id) + '"><span class="badge ' + ut.playerBadge(r.jugador) + '">' + esc(r.jugador) + '</span>' +
-        '<span class="fx-cuando">' + ut.monthName(r.mes) + ' ' + r.año + '</span><span class="badge ' + ut.statusBadge(r.estado) + '">' + esc(r.estado) + '</span>' +
-        (ut.playedInEarlyAccess(r, g) ? '<span class="badge badge-ea">⚡ Jugado en Early Access</span>' : '') +
-        (r.nota !== null && r.nota !== '' && r.nota !== undefined ? '<span class="detail-entry__score" style="color:' + ut.scoreColor(r.nota) + '">' + ut.formatScore(r.nota) + '</span>' : '') +
-        (r.horas ? '<span class="detail-entry__hours">' + r.horas + 'h</span>' : '') + window.GT.EntryEditor.button() + '</div>';
-    }).join('') + '</section>';
+    if (entries.length) h += '<section class="fx-hist"><div class="fx-hist__s"><h3>Vuestra historia en el Refugio</h3>' + entries.map(function (r) {
+      var con = r.nota !== null && r.nota !== '' && r.nota !== undefined, cara = PLAYERS.indexOf(r.jugador) >= 0;
+      return '<div class="detail-entry" data-rid="' + esc(r.id) + '">' + (cara ? '<img src="cara_' + r.jugador.toLowerCase() + '.png" alt="">' : '<i></i>') +
+        '<span class="fx-quien"><b>' + esc(r.jugador) + '</b><small>' + fecha(r.año + '-' + r.mes) + (r.horas ? ', ' + U().formatScore(r.horas).replace(/,00$/, '').replace(/(,\d)0$/, '$1') + '&nbsp;h' : '') + '</small></span>' +
+        '<span class="fx-estado' + (r.estado === 'Platinado' ? ' is-pla' : r.estado === 'Abandonado' ? ' is-no' : '') + '">' + esc(r.estado) + '</span>' +
+        (ut.playedInEarlyAccess(r, g) ? '<span class="fx-estado is-ea">Early Access</span>' : '') +
+        '<span class="fx-puntos"></span><span class="fx-nota">' + (con ? ut.formatScore(r.nota) : '<small>Sin nota</small>') + '</span>' + window.GT.EntryEditor.button() + '</div>';
+    }).join('') + '</div></section>';
     return h + ut.eaTimeline(g, fecha);
   }
 
@@ -140,7 +141,8 @@ window.GT.Ficha = (function () {
       caja.querySelectorAll('[data-est]').forEach(function (x) { var l = E.logo(x.dataset.est); x.innerHTML = l || '<i>' + esc(iniciales(x.dataset.est)) + '</i>'; x.classList.toggle('is-ini', !l); });
       caja.querySelectorAll('[data-pla]').forEach(function (x) { x.innerHTML = E.plataforma(x.dataset.pla); });
       caja.querySelector('.fx-gente').innerHTML = gente(g).map(function (p) {
-        return '<a class="fx-per" href="wiki.html#/creador/' + E.slug(p.n) + '" title="Su sala en el Archivo"><i>' + esc(iniciales(p.n)) + '</i><span><b>' + esc(p.n) + '</b><small>' + p.r + '</small></span></a>';
+        var f = (window.GT_CARAS || {})[p.n];
+        return '<a class="fx-per" href="wiki.html#/creador/' + E.slug(p.n) + '" title="Su sala en el Archivo"><i>' + esc(iniciales(p.n)) + (f ? '<img src="creadores/' + f + '.webp" alt="" onerror="this.remove()">' : '') + '</i><span><b>' + esc(p.n) + '</b><small>' + p.r + '</small></span></a>';
       }).join('');
     }).catch(function () { /* la ficha vale igual sin logos ni creadores */ });
     // Pendientes: del jugador que esté puesto, si aún no lo ha jugado

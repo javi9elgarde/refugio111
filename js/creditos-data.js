@@ -151,3 +151,6 @@ window.GT_CREDITOS = {
 "wolfenstein the new order":{"m":["Mick Gordon"]},
 "wolfenstein the old blood":{"m":["Mick Gordon"]}
 };
+
+/* Quién tiene foto: nombre → creadores/{id}.webp. El autor de cada foto está en wiki-fotos.js y se cita en su sala. */
+window.GT_CARAS = {'Eiji Aonuma':'aonuma','Cory Barlog':'barlog','Eric Barone':'barone','Jonathan Blow':'blow','Guillaume Broche':'broche','John Carmack':'carmack','Jenova Chen':'chen','Neil Druckmann':'druckmann','Josef Fares':'fares','Toby Fox':'fox','Ron Gilbert':'gilbert','Amy Hennig':'hennig','Yuji Horii':'horii','Todd Howard':'howard','Koji Igarashi':'igarashi','David Jaffe':'jaffe','Hideo Kojima':'kojima','Sam Lake':'lake','Ken Levine':'levine','Jordan Mechner':'mechner','Sid Meier':'meier','Shinji Mikami':'mikami','Shigeru Miyamoto':'miyamoto','Peter Molyneux':'molyneux','Yuji Naka':'naka','Markus Persson':'notch','Lucas Pope':'pope','John Romero':'romero','Hironobu Sakaguchi':'sakaguchi','Masahiro Sakurai':'sakurai','Tim Schafer':'schafer','Warren Spector':'spector','Yu Suzuki':'suzuki','Fumito Ueda':'ueda','Swen Vincke':'vincke','Will Wright':'wright','Akira Yamaoka':'yamaoka','Yoko Taro':'yoko-taro'};
