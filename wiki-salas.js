@@ -111,18 +111,52 @@ window.GT.WikiSalas = (function () {
       v = m >= 9 ? ['Legendario', '#ffc93c'] : m >= 8.5 ? ['Excelente', '#5fe08a'] : m >= 8 ? ['Muy bueno', '#8fdc6a'] : m >= 7 ? ['Bueno', '#6fc3ff'] : m >= 6 ? ['Irregular', '#ffa04a'] : m >= 5 ? ['Flojo', '#ff7d4f'] : ['Malo', '#ff5a5a'];
     return '<div class="wm-sello" style="--t:' + v[1] + '"><span class="wm-sello__n">' + U.formatScore(m) + '</span><span class="wm-sello__t"><small>Nota media</small><b>' + v[0] + '</b><small>' + (n === 1 ? 'Un juego puntuado' : n + ' juegos puntuados') + '</small></span></div>';
   }
+  /* Carátulas verticales de los cuadros: las de wiki-caratulas.js y, para lo que se añada después, se preguntan a IGDB y se recuerdan */
+  var recordadas = {}; try { recordadas = JSON.parse(localStorage.getItem('ws_caratulas')) || {}; } catch (e) { /* sin memoria */ }
+  function llana(t) { // el título sin acentos, artículos ni números romanos, para comparar
+    var R = { parte: 'part', i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9 };
+    return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’™®]/g, '').replace(/&/g, ' and ').replace(/\(\d{4}\)| remake$/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(function (w) { return w !== 'the'; }).map(function (w) { return R[w] || w; }).join(' ');
+  }
+  function comoBuscar(t) { return t.replace(/\s*\(\d{4}\)|\s+remake$/gi, '').replace(/ parte (?=\d)/i, ' part '); }
+  function elige(g, l) { // l: [nombre, año, código de la carátula]
+    var t = llana(g.titulo), y = +String(g.fechaLanzamiento || '').slice(0, 4);
+    function lejos(h) { return y && h[1] ? Math.abs(y - h[1]) : 2; }
+    function mejor(f) { return l.filter(function (h) { return h[2] && f(llana(h[0]), h); }).sort(function (a, b) { return lejos(a) - lejos(b); })[0]; }
+    var h = mejor(function (n) { return n === t; }) || mejor(function (n, h) { return y && lejos(h) <= 1 && (n + ' ').indexOf(t + ' ') === 0 && n.length < t.length + 28; });
+    return h ? h[2] : '';
+  }
+  function caratula(g) { var k = E.slug(g.titulo), c = (window.WIKI_CARATULAS || {})[k] || recordadas[k]; return c ? 'https://images.igdb.com/igdb/image/upload/t_cover_big_2x/' + c + '.jpg' : ''; }
+  function pregunta(g, img) {
+    var k = E.slug(g.titulo); if (recordadas[k] === '') return; // ya se buscó y no está
+    fetch('https://refugio111-igdb.javi9play3.workers.dev/search?limit=12&q=' + encodeURIComponent(comoBuscar(g.titulo))).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (l) {
+      recordadas[k] = elige(g, l.map(function (h) { return [h.name, (h.released || '').slice(0, 4), (h.cover || '').split('/').pop().replace('.jpg', '')]; }));
+      try { localStorage.setItem('ws_caratulas', JSON.stringify(recordadas)); } catch (e) { /* sin memoria */ }
+      if (recordadas[k]) { img.style.objectPosition = ''; img.src = caratula(g); }
+    }).catch(function () { /* se queda la imagen ancha */ });
+  }
+  function ancha(img) { // no hay carátula o no carga: la imagen de siempre y, si hace falta, se pregunta
+    var g = (lista('est').reduce(function (a, o) { return a || o.js.filter(function (x) { return x.g.id === img.dataset.g; })[0]; }, null) || {}).g;
+    if (!g || img.dataset.ya) { img.parentNode.remove(); return; }
+    img.dataset.ya = 1; img.src = U.thumb(g.portadaUrl, 640); if (!caratula(g)) pregunta(g, img);
+  }
+  // el logo en la pared, con su halo y un reflejo que lo cruza de vez en cuando (recortado con la forma del propio logo)
+  function letrero(o, logo) {
+    if (!logo) return '<span class="wm-halo"></span><span class="wm-logo wm-logo--t" aria-hidden="true"><b>' + esc(o.n) + '</b></span>';
+    var src = /^<img/.test(logo) ? logo.match(/src="([^"]+)"/)[1] : 'data:image/svg+xml,' + encodeURIComponent(logo.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')).replace(/'/g, '%27');
+    return '<span class="wm-halo"></span><span class="wm-logo ws-logo" aria-hidden="true">' + logo + '<i style="-webkit-mask-image:url(\'' + src + '\');mask-image:url(\'' + src + '\')"></i></span>';
+  }
   function cabeza(o, m) {
     var d = o.d || {}, logo = E.logo(o.n), con = o.js.filter(function (x) { return x.g.portadaUrl; });
-    // los dos mejores que no sean de la misma saga
-    var cu = []; con.filter(function (x) { return x.nota !== null; }).sort(function (a, b) { return b.nota - a.nota; }).forEach(function (x) {
-      if (cu.length < 2 && !cu.some(function (y) { return clave(y.g.titulo).split(' ')[1] === clave(x.g.titulo).split(' ')[1]; })) cu.push(x);
-    });
-    function cuelga(x, i) { return '<button type="button" class="wm-cu wm-cu--' + i + '" data-act="ficha" data-g="' + esc(x.g.id) + '" aria-label="' + esc(x.g.titulo) + ', abrir ficha"><img src="' + esc(U.thumb(x.g.portadaUrl, 640)) + '" alt="" style="object-position:' + esc(x.g.portadaPos || 'center top') + '" onerror="this.parentNode.remove()"></button>'; }
+    // los dos mejores, si puede ser de sagas distintas; si no hay dos con nota, cualquiera suyo
+    var orden = con.slice().sort(function (a, b) { return (b.nota === null ? -1 : b.nota) - (a.nota === null ? -1 : a.nota); }), cu = orden.slice(0, 1);
+    function saga(x) { return clave(x.g.titulo).split(' ')[1]; }
+    var dos = orden.slice(1).filter(function (x) { return x.nota !== null && saga(x) !== saga(cu[0]); })[0] || orden[1]; if (dos) cu.push(dos);
+    function cuelga(x, i) { return '<button type="button" class="wm-cu wm-cu--' + i + '" data-act="ficha" data-g="' + esc(x.g.id) + '" aria-label="' + esc(x.g.titulo) + ', abrir ficha"><img data-g="' + esc(x.g.id) + '" src="' + esc(caratula(x.g) || 'data:,') + '" alt="" onerror="GT.WikiSalas.ancha(this)"></button>'; }
     function hito(h) { // si el juego del que habla está en la Biblioteca, su portada
       var t = clave(h[1]), g = con.filter(function (x) { return t.indexOf(clave(x.g.titulo)) >= 0; }).sort(function (a, b) { return b.g.titulo.length - a.g.titulo.length; })[0];
       return '<li><b>[' + h[0] + ']</b><span>' + esc(h[1]) + '</span>' + (g ? '<button type="button" data-act="ficha" data-g="' + esc(g.g.id) + '" aria-label="' + esc(g.g.titulo) + ', abrir ficha"><img loading="lazy" src="' + esc(U.thumb(g.g.portadaUrl, 420)) + '" alt="" onerror="this.parentNode.remove()"></button>' : '') + '</li>';
     }
-    return '<header class="wm-h"><div class="wm-sala"><span class="wm-luz"></span>' + cu.map(cuelga).join('') + (logo ? '<span class="wm-logo ws-logo" aria-hidden="true">' + logo + '</span>' : '<span class="wm-logo wm-logo--t" aria-hidden="true">' + esc(o.n) + '</span>') + '</div>' +
+    return '<header class="wm-h"><div class="wm-sala"><span class="wm-luz"></span>' + cu.map(cuelga).join('') + letrero(o, logo) + '</div>' +
       '<div class="wm-sign"><p class="wm-sala__n">Sala de estudio</p><h1 tabindex="-1" style="--let:' + Math.max.apply(null, o.n.split(/[\s-]/).map(function (w) { return w.length; })) + '">' + esc(o.n) + '</h1>' + (d.f ? '<p>Desde ' + d.f + ', ' + esc(d.l) + '</p>' : '<p>' + cuantos(o.js.length) + ' en la Biblioteca</p>') +
         '<ul>' + (d.e ? '<li class="is-e">' + esc(d.e) + '</li>' : '') + (d.q ? '<li>' + (/ y |^Los |^Las |,/.test(d.q) ? 'Fundadores: ' : 'Fundador: ') + esc(d.q) + '</li>' : '') + '</ul>' + sello(o.js, m) + '</div>' +
       (!d.x ? '' : '<section class="wm-cro" aria-labelledby="wmCro"><h2 id="wmCro">Crónica de la sala</h2><ol>' + [[d.f, 'Se funda en ' + d.l]].concat(d.h || []).map(hito).join('') + '</ol><p>' + esc(d.x) + '</p></section>') + '</header>';
@@ -207,5 +241,5 @@ window.GT.WikiSalas = (function () {
     var r = []; ['est', 'per'].forEach(function (t) { lista(t).forEach(function (o) { if (norm(o.n).indexOf(q) >= 0) r.push(placa(o, t, t === 'est' ? 'Estudio, ' + cuantos(o.js.length) : 'Creador, ' + cuantos(o.js.length))); }); });
     return r.length ? '<div class="ws-placas ws-placas--fo">' + r.slice(0, 12).join('') + '</div>' : '';
   }
-  return { credito: credito, agrupa: agrupa, sala: sala, indice: indice, indiceLista: indiceLista, puertas: puertas, de: de, busca: busca, cambia: function () { M = null; } };
+  return { ancha: ancha, credito: credito, agrupa: agrupa, sala: sala, indice: indice, indiceLista: indiceLista, puertas: puertas, de: de, busca: busca, cambia: function () { M = null; } };
 })();
