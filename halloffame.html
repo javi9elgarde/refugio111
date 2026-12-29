@@ -7,24 +7,22 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261103">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Refugio 111 — VAULTY</title>
-  <link rel="stylesheet" href="styles.css?v=20261229l">
+  <link rel="stylesheet" href="styles.css?v=20261229m">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap">
-  <link rel="stylesheet" href="css/ficha.css?v=20261229l">
+  <link rel="stylesheet" href="css/ficha.css?v=20261229m">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#07070f">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="stylesheet" href="css/mobile-native.css?v=20261229l">
+  <link rel="stylesheet" href="css/mobile-native.css?v=20261229m">
 </head>
 <body>
 
-<div id="gtLoading" style="position:fixed;inset:0;background:#07070f;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;gap:1rem">
-  <div style="font-family:'Orbitron',sans-serif;font-size:1.8rem;font-weight:900;background:linear-gradient(135deg,#f5c842,#fff,#f5c842);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:.1em">REFUGIO 111</div>
-  <div style="display:flex;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:#f5c842;animation:dotPulse 1.2s ease-in-out infinite"></span><span style="width:8px;height:8px;border-radius:50%;background:#f5c842;animation:dotPulse 1.2s ease-in-out .2s infinite"></span><span style="width:8px;height:8px;border-radius:50%;background:#f5c842;animation:dotPulse 1.2s ease-in-out .4s infinite"></span></div>
-  <div style="font-size:.8rem;color:rgba(245,200,66,.5);letter-spacing:.05em">Cargando VAULTY...</div>
+<div id="gtLoading" class="gt-carga" role="status">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M42.2 14.9L43.1 3.5L56.9 3.5L57.8 14.9L69.3 19.6L78.0 12.2L87.8 22.0L80.4 30.7L85.1 42.2L96.5 43.1L96.5 56.9L85.1 57.8L80.4 69.3L87.8 78.0L78.0 87.8L69.3 80.4L57.8 85.1L56.9 96.5L43.1 96.5L42.2 85.1L30.7 80.4L22.0 87.8L12.2 78.0L19.6 69.3L14.9 57.8L3.5 56.9L3.5 43.1L14.9 42.2L19.6 30.7L12.2 22.0L22.0 12.2L30.7 19.6z"/><circle cx="50" cy="50" r="21"/></svg>
+  <b>Cargando<i>.</i><i>.</i><i>.</i><u></u></b>
 </div>
-<style>@keyframes dotPulse{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}</style>
 
 <nav class="nav">
   <a href="hub.html"          class="nav__link nav__link--hub nav__hub-solo">Hub</a>
@@ -807,10 +805,10 @@ body.honor-open { overflow: hidden; }
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"      defer></script>
 <script src="firebase-config.js?v=20261229e" defer></script>
 <script src="js/obras.js?v=20261229e" defer></script>
-<script src="js/sync-manager.js?v=20261229l" defer></script>
-<script src="main.js?v=20261229l"            defer></script>
-<script src="js/ficha.js?v=20261229l" defer></script>
-<script src="js/coop-match.js?v=20261229l"     defer></script>
+<script src="js/sync-manager.js?v=20261229m" defer></script>
+<script src="main.js?v=20261229m"            defer></script>
+<script src="js/ficha.js?v=20261229m" defer></script>
+<script src="js/coop-match.js?v=20261229m"     defer></script>
 <script src="vaulty-awards.js?v=20261120a"     defer></script>
 <script src="awards.js?v=20261120a"            defer></script>
 <script src="index.js?v=20261101d"           defer></script>

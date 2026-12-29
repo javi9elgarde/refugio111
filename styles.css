@@ -5949,3 +5949,12 @@ html.gt-embed #impBulkGames { display: none !important; }
 .entry-ed__wide { grid-column: 1 / -1; }
 .entry-ed__btns { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 0.7rem; }
 @media (max-width: 520px) { .entry-ed__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ══ PANTALLA DE CARGA ══ engranaje que gira y «CARGANDO..._» de terminal */
+.gt-carga { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; gap: clamp(0.8rem, 2vw, 1.5rem); background: #07070f; color: #fdb813; }
+.gt-carga svg { flex: none; width: clamp(50px, 9vw, 92px); overflow: visible; fill: none; stroke: currentColor; stroke-width: 5; stroke-linejoin: round; filter: drop-shadow(0 0 9px rgba(253,170,19,0.5)); animation: gtGira 5s linear infinite; }
+.gt-carga b { display: flex; align-items: baseline; scale: 0.86 1; margin-right: -1.02em; transform-origin: 0 50%; font: 800 clamp(1.9rem, 6.6vw, 4rem)/1 'JetBrains Mono', ui-monospace, monospace; text-transform: uppercase; text-shadow: 0 0 6px rgba(253,184,19,0.35), 0 0 24px rgba(253,160,19,0.5); }
+.gt-carga i { font-style: normal; animation: gtPunto 1.6s infinite; } .gt-carga i:nth-of-type(2) { animation-delay: 0.25s; } .gt-carga i:nth-of-type(3) { animation-delay: 0.5s; }
+.gt-carga u { width: 0.62em; height: 0.11em; margin-left: 0.1em; translate: 0 0.12em; background: currentColor; box-shadow: 0 0 10px rgba(253,170,19,0.6); animation: gtCursor 0.9s steps(1) infinite; }
+@keyframes gtGira { to { rotate: 360deg; } } @keyframes gtPunto { 0%, 12% { opacity: 0.15; } 30%, 80% { opacity: 1; } 100% { opacity: 0.15; } } @keyframes gtCursor { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .gt-carga :is(svg, i, u) { animation: none; } }
