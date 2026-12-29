@@ -449,6 +449,14 @@
 
   function init() {
     initHero(); initCal(); initEvtEdit(); initRecords();
+    // pulsar la imagen del carrusel es lo mismo que «Más info» (salvo los botones y al arrastrar)
+    var x0 = 0, y0 = 0;
+    $('r1Hero').addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; });
+    $('r1Hero').addEventListener('click', function (e) {
+      var s = e.target.closest('.r1-slide');
+      if (!s || e.target.closest('a, button') || Math.hypot(e.clientX - x0, e.clientY - y0) > 10) return;
+      GT.GameDetailModal.open(s.dataset.id);
+    });
     // «Más info» y los juegos del calendario abren la ficha aquí mismo (Ctrl/clic central siguen yendo a la Biblioteca)
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[href^="biblioteca.html?open="]');

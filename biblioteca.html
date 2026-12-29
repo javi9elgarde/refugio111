@@ -9,13 +9,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Refugio 111 — Biblioteca</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@800&text=BIBLIOTECA&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261229c">
+  <link rel="stylesheet" href="styles.css?v=20261229g">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#07070f">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="stylesheet" href="css/mobile-native.css?v=20261101c">
+  <link rel="stylesheet" href="css/mobile-native.css?v=20261229g">
+  <link rel="stylesheet" href="css/bib-filtros.css?v=20261229g">
 </head>
 <body>
 
@@ -114,12 +115,7 @@
         <button class="btn--esperados" id="btnEsperados">⭐ JUEGOS ESPERADOS</button>
       </div>
 
-      <div class="bib-filter-selects">
-        <select class="form-select form-select--sm" id="genreFilter"><option value="">🎮 Géneros</option></select>
-        <select class="form-select form-select--sm" id="platFilter"><option value="">🖥 Plataformas</option></select>
-        <select class="form-select form-select--sm" id="yearFilter"><option value="">📅 Año</option></select>
-        <button class="btn btn-ghost btn-sm btn--compact" id="clearFilters" title="Limpiar filtros">✕</button>
-      </div>
+      <button type="button" class="bf-btn" id="btnFiltros" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg>Filtros <b hidden></b></button>
     </div>
     <!-- Fila 2: buscador -->
     <div class="bib-search-row">
@@ -128,6 +124,7 @@
         <input type="text" class="search-input" id="searchInput" placeholder="Buscar juego, desarrolladora, género...">
       </div>
     </div>
+    <div class="bf-puestos" id="bibPuestos" aria-label="Filtros puestos" hidden></div>
   </div>
 
   <div class="alpha-bar-wrap">
@@ -227,6 +224,10 @@
           <label class="form-label">Desarrolladora</label>
           <input type="text" class="form-input" id="fDesarrollador" placeholder="Ej: From Software" autocomplete="off" list="devSuggestions">
           <datalist id="devSuggestions"></datalist>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="fDireccion">Dirección</label>
+          <input type="text" class="form-input" id="fDireccion" placeholder="Ej: Hidetaka Miyazaki (varios, separados por comas)" autocomplete="off">
         </div>
         <div class="form-group">
           <label class="form-label">Fecha de Lanzamiento (oficial / 1.0)</label>
@@ -426,11 +427,14 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"      defer></script>
 <script src="firebase-config.js?v=20261229e" defer></script>
 <script src="js/obras.js?v=20261229e" defer></script>
-<script src="js/sync-manager.js?v=20261101a" defer></script>
-<script src="main.js?v=20261229e"            defer></script>
+<script src="js/sync-manager.js?v=20261229g" defer></script>
+<script src="main.js?v=20261229g"            defer></script>
 <script src="rawg.js?v=20261022a"            defer></script>
 <script src="igdb.js?v=20261022a"            defer></script>
-<script src="biblioteca.js?v=20261120a"      defer></script>
+<script src="js/creditos.js?v=20261229g" defer></script>
+<script src="js/creditos-data.js?v=20261229g" defer></script>
+<script src="js/bib-filtros.js?v=20261229g" defer></script>
+<script src="biblioteca.js?v=20261229g" defer></script>
 <script src="js/mobile-ui.js?v=20261030m" defer></script>
 <script src="js/push-manager.js?v=20261030n" defer></script>
 <script src="app.js?v=20261023a" defer></script>

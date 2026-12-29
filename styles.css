@@ -752,6 +752,15 @@ body:has(.modal-overlay.open) *:not(.modal-overlay, .modal-overlay *) { animatio
 }
 .detail-stat:hover { background: rgba(255,255,255,0.05); border-color: rgba(79,172,254,0.2); }
 .detail-stat__icon { font-size: 1rem; flex-shrink: 0; }
+/* quién está detrás, y lo que se puede pulsar en una ficha */
+.detail-gente { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 0.55rem 1.4rem; margin: 0 0 0.85rem; }
+.detail-gente:empty { display: none; }
+.detail-gente dt { font-size: 0.76rem; color: #9aa0bd; }
+.detail-gente dd { margin: 0; font-size: 0.92rem; line-height: 1.5; color: #9aa0bd; }
+.detail-gente a { color: #e8e8f8; text-decoration: underline; text-decoration-color: rgba(253,184,19,0.55); text-underline-offset: 3px; }
+a.ficha-f { cursor: pointer; }
+.detail-gente a:hover, a.detail-stat:hover { color: #fdb813; }
+a.badge.ficha-f:hover { filter: brightness(1.25); }
 .detail-tipo {
   display: inline-flex;
   gap: 0.4rem;
@@ -1088,21 +1097,6 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; }
   gap: 0.55rem;
   flex-wrap: wrap;
   margin-bottom: 0.75rem;
-}
-.bib-filter-selects {
-  display: flex;
-  gap: 0.4rem;
-  align-items: center;
-  flex-shrink: 0;
-  flex-wrap: wrap;
-  margin-left: auto;     /* empuja los filtros al extremo derecho */
-}
-/* Selects auto-ajustados al texto — sin ancho mínimo fijo */
-.bib-filter-selects .form-select--sm {
-  width: auto;
-  min-width: 0;
-  padding-left: 0.5rem;
-  padding-right: 1.9rem;   /* sitio para la flechita */
 }
 .bib-search-row .search-wrap { max-width: 100%; }
 
@@ -5367,18 +5361,6 @@ html {
     align-items: stretch;
     gap: 0.5rem;
   }
-  .bib-filter-selects {
-    margin-left: 0 !important;
-    display: grid;
-    grid-template-columns: 1fr 1fr auto;
-    gap: 0.4rem;
-    width: 100%;
-  }
-  .bib-filter-selects .form-select--sm {
-    width: 100% !important;
-    min-width: 0 !important;
-    font-size: 0.78rem;
-  }
   /* Botón Juegos Esperados full-width */
   .bib-esperados-wrap { display: block; }
   .btn--esperados { width: 100%; text-align: center; }
@@ -5464,8 +5446,6 @@ html {
   .reg-pcard__inner { padding: 0.28rem 0.6rem 0.28rem 0.32rem; }
   .section { padding: 1rem 0.65rem; }
   .alpha-bar__letter { font-size: 0.44rem; letter-spacing: 0; }
-  .bib-filter-selects { grid-template-columns: 1fr auto; }
-  .bib-filter-selects .form-select--sm:last-of-type { display: none; } /* ocultar Año en pantallas muy pequeñas */
 }
 
 /* ══ SALA NUKA TOP ══════════════════════════════════════════════════ */

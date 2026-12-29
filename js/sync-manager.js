@@ -16,7 +16,7 @@
   var META = { version: 1, actualizadoEn: 1, id: 1, notaRepetida: 1 };
   var LABELS = {
     titulo: 'Título', portadaUrl: 'Portada', descripcion: 'Descripción', duracion: 'Duración', fechaLanzamiento: 'Lanzamiento',
-    desarrollador: 'Desarrollador', generos: 'Géneros', plataformas: 'Plataformas', pendiente: 'Pendiente', pendientePor: 'Pendiente de',
+    desarrollador: 'Desarrollador', creditos: 'Creadores', generos: 'Géneros', plataformas: 'Plataformas', pendiente: 'Pendiente', pendientePor: 'Pendiente de',
     tipoLanzamiento: 'Tipo', earlyAccess: 'Early Access', saga: 'Saga', hype: 'Hype', trailer: 'Tráiler',
     jugador: 'Jugador', estado: 'Estado', nota: 'Nota', horas: 'Horas', mes: 'Mes', 'año': 'Año',
     plataformaJugada: 'Plataforma', comentario: 'Comentario', juegoId: 'Juego'

@@ -209,10 +209,6 @@
 /* ── Biblioteca en el móvil: filtros en rejilla y selector de letra ── */
 .alpha-pick { display: none; }
 @media (max-width: 768px) {
-  .bib-filter-selects { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0.45rem; }
-  .bib-filter-selects .form-select--sm { display: block !important; width: 100% !important; height: 42px; text-overflow: ellipsis; }
-  .bib-filter-selects .btn--compact { height: 42px; width: 100%; font-size: 0.85rem; }
-  .bib-filter-selects .btn--compact::after { content: ' Limpiar filtros'; }
   .bib-search-row .search-input { height: 46px; }
   .alpha-bar { display: none; }
   .alpha-bar-wrap { padding: 0.35rem 1rem; }

@@ -8,6 +8,8 @@
   var Biblioteca = window.GT.Biblioteca;
   var Registro   = window.GT.Registro;
   var Toast      = window.GT.Toast;
+  var Filtros    = window.GT.Filtros;
+  var Creditos   = window.GT.Creditos;
   var EMBED      = document.documentElement.classList.contains('gt-embed'); // formulario de edición dentro de otra página
 
   var GENRES_PRESET = ['Acción','Acción Aventura','Aventura','Aventura Gráfica','Carreras',
@@ -34,7 +36,7 @@
     return SAGA_LOGOS_RAW[normSaga(saga)] || '';
   }
 
-  var state = { search:'', genero:'', plataforma:'', año:'', jugador:'All', editId: null, detailId: null, detailFace: 'front', esperados: false };
+  var state = { search:'', jugador:'All', editId: null, detailId: null, detailFace: 'front', esperados: false };
   var selectedGeneros    = [];
   var selectedPlataformas = [];
   var coverPreview = null;
@@ -211,6 +213,11 @@
     document.getElementById('rawgResults').style.display = 'none';
     h.load().then(function(d) {
       fillForm(d);
+      var tit = document.getElementById('fTitulo').value, abierto = state.editId;
+      if (!Object.keys(_cred).length) Creditos.lookup(d.titulo || tit, d.fechaLanzamiento, d.desarrollador).then(function (c) {
+        if (!c || document.getElementById('fTitulo').value !== tit || state.editId !== abierto || document.getElementById('fDireccion').value) return;
+        ponCreditos(c); _cred._nuevo = 1;
+      }).catch(function () { /* sin Wikipedia se rellena a mano */ });
       Toast.show('Datos rellenados desde ' + h.source + ' ✓');
     });
   }
@@ -373,17 +380,20 @@
     _coverTimer = setTimeout(renderNoduNotice, 300); // agrupa los fallos que llegan seguidos
   }
 
+  // buscador, jugador, esperados y filtros, todo a cero
+  function quitarTodo() {
+    state.search = ''; state.jugador = 'All'; state.esperados = false;
+    document.getElementById('searchInput').value = '';
+    var ar = document.querySelector('#bibPlayerCards input[value="All"]'); if (ar) ar.checked = true;
+    document.getElementById('btnEsperados').classList.remove('active');
+    Filtros.clear(true);
+  }
+
   function goToGame(id) {
     // Reset all filters so the card is guaranteed to be in the DOM
-    var needsRerender = state.search || state.genero || state.plataforma || state.año || state.jugador !== 'All';
+    var needsRerender = state.search || Filtros.count() || state.jugador !== 'All' || state.esperados;
     if (needsRerender) {
-      state.search = ''; state.genero = ''; state.plataforma = ''; state.año = ''; state.jugador = 'All';
-      var si = document.getElementById('searchInput');   if (si) si.value = '';
-      var gf = document.getElementById('genreFilter');   if (gf) gf.value = '';
-      var pf = document.getElementById('platFilter');    if (pf) pf.value = '';
-      var yf = document.getElementById('yearFilter');    if (yf) yf.value = '';
-      var ar = document.querySelector('#bibPlayerCards input[value="All"]');
-      if (ar) ar.checked = true;
+      quitarTodo();
       renderGrid();
     }
     // Wait one frame for the DOM to update before scrolling
@@ -398,25 +408,28 @@
     });
   }
 
+  // lo que hay antes de los filtros: buscador, jugador y «Juegos esperados»
+  function baseGames() {
+    var games = Biblioteca.search(state.search);
+    if (state.jugador !== 'All') {
+      var pk = state.jugador, playedSet = {};
+      Registro.filter({ jugador: pk }).forEach(function(r) { playedSet[r.juegoId] = true; });
+      games = games.filter(function(g) { return playedSet[g.id] || (g.pendientePor || []).indexOf(pk) !== -1; });
+    }
+    if (state.esperados) {
+      var hoy = new Date().toISOString().slice(0, 10);
+      games = games.filter(function(g) {
+        var hasDur = g.duracion !== null && g.duracion !== undefined && g.duracion !== '' && parseFloat(g.duracion) > 0;
+        return !hasDur && (!g.fechaLanzamiento || g.fechaLanzamiento > hoy);
+      });
+    }
+    return games;
+  }
+
   /* ── RENDER GRID ────────────────────────────────────────── */
   function renderGrid() {
     var animate = !_skipAnim;
-    var filters = {};
-    if (state.genero)     filters.genero     = state.genero;
-    if (state.plataforma) filters.plataforma = state.plataforma;
-    if (state.año)        filters.año        = state.año;
-    var games = Biblioteca.search(state.search, filters);
-
-    // Post-filter by player
-    if (state.jugador && state.jugador !== 'All') {
-      var pk = state.jugador;
-      var playerEntries = Registro.filter({ jugador: pk });
-      var playedSet = {};
-      playerEntries.forEach(function(r) { playedSet[r.juegoId] = true; });
-      games = games.filter(function(g) {
-        return playedSet[g.id] || (g.pendientePor || []).indexOf(pk) !== -1;
-      });
-    }
+    var games = Filtros.apply(baseGames());
 
     var grid    = document.getElementById('gameGrid');
     var empty   = document.getElementById('emptyState');
@@ -425,11 +438,7 @@
 
     /* ── MODO JUEGOS ESPERADOS ─────────────────────────────── */
     if (state.esperados) {
-      var todayE = new Date().toISOString().slice(0, 10);
-      var esperadosList = Biblioteca.getAll().filter(function(g) {
-        var hasDur = g.duracion !== null && g.duracion !== undefined && g.duracion !== '' && parseFloat(g.duracion) > 0;
-        return !hasDur && (!g.fechaLanzamiento || g.fechaLanzamiento > todayE);
-      });
+      var esperadosList = games;
       // Sort: hype desc, luego fecha asc (próximos primero, sin fecha al final)
       esperadosList.sort(function(a, b) {
         var ha = parseInt(a.hype) || 0;
@@ -492,7 +501,7 @@
     }
     /* ─────────────────────────────────────────────────────── */
 
-    var countTxt = games.length + ' juego' + (games.length !== 1 ? 's' : '') + ' en la biblioteca';
+    var countTxt = games.length + ' juego' + (games.length !== 1 ? 's' : '') + (Filtros.count() || state.search ? ' con lo que has elegido' : ' en la biblioteca');
     countEl.textContent = countTxt;
     if (heroSub) heroSub.textContent = countTxt;
 
@@ -573,45 +582,6 @@
     });
 
     renderNoduNotice();
-  }
-
-  /* ── FILTER DROPDOWNS ───────────────────────────────────── */
-  function getAllYears() {
-    var set = {};
-    Biblioteca.getAll().forEach(function(g) {
-      if (g.fechaLanzamiento) {
-        var y = g.fechaLanzamiento.slice(0, 4);
-        if (/^\d{4}$/.test(y)) set[y] = true;
-      }
-    });
-    return Object.keys(set).sort(function(a, b) { return parseInt(b) - parseInt(a); });
-  }
-
-  function renderFilterDropdowns() {
-    // «Cooperativo» sale siempre en el filtro, aunque aún no haya ningún juego con esa etiqueta
-    var genres = Biblioteca.getAllGenres();
-    if (genres.indexOf('Cooperativo') === -1) genres = genres.concat('Cooperativo').sort(function (a, b) { return a.localeCompare(b, 'es'); });
-    var genreSel = document.getElementById('genreFilter');
-    var prevG = genreSel.value;
-    genreSel.innerHTML = '<option value="">🎮 Géneros</option>' +
-      genres.map(function(g) {
-        return '<option value="' + Utils.escapeHtml(g) + '"' + (g === state.genero ? ' selected' : '') + '>' + Utils.escapeHtml(g) + '</option>';
-      }).join('');
-    if (!genres.includes(state.genero)) state.genero = '';
-
-    var plats = Biblioteca.getAllPlatforms();
-    var platSel = document.getElementById('platFilter');
-    platSel.innerHTML = '<option value="">🖥 Plataformas</option>' +
-      plats.map(function(p) {
-        return '<option value="' + Utils.escapeHtml(p) + '"' + (p === state.plataforma ? ' selected' : '') + '>' + Utils.escapeHtml(p) + '</option>';
-      }).join('');
-
-    var years = getAllYears();
-    var yearSel = document.getElementById('yearFilter');
-    yearSel.innerHTML = '<option value="">📅 Año</option>' +
-      years.map(function(y) {
-        return '<option value="' + y + '"' + (y === state.año ? ' selected' : '') + '>' + y + '</option>';
-      }).join('');
   }
 
   /* ── MODAL FORM CHIPS ────────────────────────────────────── */
@@ -929,6 +899,18 @@
     }).join('');
   }
 
+  /* ── CREADORES en el formulario ─────────────────────────── */
+  var _cred = {}, _credAntes = '';
+  function ponCreditos(c) { _cred = c || {}; _credAntes = (_cred.d || []).join(', '); document.getElementById('fDireccion').value = _credAntes; }
+  // solo se guarda si se ha cambiado algo (o lo ha encontrado el autorrelleno)
+  function creditosDelForm() {
+    var v = document.getElementById('fDireccion').value.trim();
+    if (v === _credAntes && !_cred._nuevo) return null;
+    var c = {}; ['s', 'w', 'm'].forEach(function (k) { if (_cred[k]) c[k] = _cred[k]; });
+    c.d = v.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+    return c;
+  }
+
   /* ── MODAL OPEN ─────────────────────────────────────────── */
   function openAdd() {
     state.editId = null;
@@ -940,6 +922,7 @@
     document.getElementById('fPortada').value = '';
     fillExtras({});
     document.getElementById('fDesarrollador').value = '';
+    ponCreditos({});
     setDateSelects('');
     document.getElementById('fDuracion').value = '';
     document.getElementById('fPendDavid').checked = false;
@@ -981,6 +964,7 @@
     document.getElementById('fPortada').value = game.portadaUrl || '';
     fillExtras(game);
     document.getElementById('fDesarrollador').value = game.desarrollador || '';
+    ponCreditos(Creditos.de(game));
     if (coverPreview) coverPreview.update(game.portadaUrl || '', game.portadaPos || '');
     setDateSelects(game.fechaLanzamiento || '');
     document.getElementById('fDuracion').value = game.duracion || '';
@@ -1101,8 +1085,8 @@
 
     /* ── Stats ─────────────────────────────────────────────── */
     var stats = '';
-    if (game.desarrollador)    stats += '<div class="detail-stat"><span class="detail-stat__icon">🏢</span><span>' + Utils.escapeHtml(game.desarrollador) + '</span></div>';
-    if (game.fechaLanzamiento) stats += '<div class="detail-stat"><span class="detail-stat__icon">' + (game.fechaEarlyAccess ? '🚀' : '📅') + '</span><span>' + (game.fechaEarlyAccess ? '1.0 · ' : '') + fmtDate(game.fechaLanzamiento) + '</span></div>';
+    if (game.desarrollador)    stats += '<div class="detail-stat" data-f="est"><span class="detail-stat__icon">🏢</span><span>' + Utils.escapeHtml(game.desarrollador) + '</span></div>';
+    if (game.fechaLanzamiento) stats += '<div class="detail-stat" data-f="ano"><span class="detail-stat__icon">' + (game.fechaEarlyAccess ? '🚀' : '📅') + '</span><span>' + (game.fechaEarlyAccess ? '1.0 · ' : '') + fmtDate(game.fechaLanzamiento) + '</span></div>';
     if (game.duracion)         stats += '<div class="detail-stat"><span class="detail-stat__icon">⏱</span><span>' + Utils.formatDuracion(game.duracion, false) + '</span></div>';
 
     /* ── Tipo lanzamiento ──────────────────────────────────── */
@@ -1179,6 +1163,7 @@
     document.getElementById('detailBody').scrollTop = 0; // cada ficha empieza arriba, aunque la anterior se quedara bajada
     document.getElementById('detailModal').classList.add('open');
     document.getElementById('detailEdit').onclick = function () { openEdit(id); };
+    window.GT.fichaEnlaces(document.getElementById('detailBody'), game);
     // Hype en el modal de detalle — solo para juegos no lanzados
     var _isUnreleased = !_hasDur2 && (_isFut2 || !game.fechaLanzamiento);
     var hypeVal = parseInt(game.hype) || 0;
@@ -1193,8 +1178,9 @@
     }
     // Saga in detail modal
     if (game.saga) {
-      var sagaSpan = document.createElement('span');
-      sagaSpan.className = 'badge badge-saga';
+      var sagaSpan = document.createElement('a');
+      sagaSpan.className = 'badge badge-saga ficha-f';
+      sagaSpan.href = 'biblioteca.html?f=' + encodeURIComponent('sag:' + game.saga.trim());
       sagaSpan.textContent = '◈ ' + game.saga;
       var infoEl2 = document.getElementById('detailBody').querySelector('.detail-badges-row');
       if (infoEl2) infoEl2.insertBefore(sagaSpan, infoEl2.firstChild);
@@ -1289,6 +1275,7 @@
       plataformas:      selectedPlataformas.slice()
     };
 
+    var _cr = creditosDelForm(); if (_cr) data.creditos = _cr;
     if (state.editId) {
       Biblioteca.update(state.editId, data, state.editVersion);
       Toast.show('Juego actualizado ✓');
@@ -1298,7 +1285,7 @@
     }
 
     closeModal();
-    if (state.editId) { renderGrid(); renderFilterDropdowns(); }
+    if (state.editId) { Filtros.datos(); renderGrid(); }
   }
 
   function deleteGame() {
@@ -1309,8 +1296,8 @@
     Biblioteca.remove(state.editId);
     Toast.show('Juego eliminado');
     closeModal();
+    Filtros.datos();
     renderGrid();
-    renderFilterDropdowns();
   }
 
   /* ── INIT ───────────────────────────────────────────────── */
@@ -1326,32 +1313,6 @@
     // Search
     document.getElementById('searchInput').addEventListener('input', function(){
       state.search = this.value;
-      renderGrid();
-    });
-
-    // Filter dropdowns
-    document.getElementById('genreFilter').addEventListener('change', function() {
-      state.genero = this.value; renderGrid();
-    });
-    document.getElementById('platFilter').addEventListener('change', function() {
-      state.plataforma = this.value; renderGrid();
-    });
-    document.getElementById('yearFilter').addEventListener('change', function() {
-      state.año = this.value; renderGrid();
-    });
-
-    // Clear filters
-    document.getElementById('clearFilters').addEventListener('click', function(){
-      state.search = ''; state.genero = ''; state.plataforma = ''; state.año = ''; state.jugador = 'All';
-      state.esperados = false;
-      document.getElementById('searchInput').value = '';
-      document.getElementById('genreFilter').value = '';
-      document.getElementById('platFilter').value = '';
-      document.getElementById('yearFilter').value = '';
-      var allRadio = document.querySelector('#bibPlayerCards input[value="All"]');
-      if (allRadio) allRadio.checked = true;
-      var be = document.getElementById('btnEsperados');
-      if (be) be.classList.remove('active');
       renderGrid();
     });
 
@@ -1416,8 +1377,17 @@
     }
 
     // Biblioteca always defaults to "Todos" regardless of active player
-    renderFilterDropdowns();
+    Filtros.init({ base: baseGames, onChange: function () { closeDetail(); renderGrid(); } });
     renderGrid();
+    // estudio, género, creador… de una ficha: la Biblioteca se queda solo con eso
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a.ficha-f');
+      if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      quitarTodo();
+      Filtros.leer(new URLSearchParams(a.search).get('f'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 
     // Handle ?open=gameId and ?edit=gameId (cross-page navigation)
     try {
@@ -1453,9 +1423,9 @@
       safe(init, 'init');
       window.GT.onDataChange(function () {
         _skipAnim = true;
-        safe(renderGrid,             'renderGrid');
+        safe(Filtros.datos, 'Filtros.datos');
+        safe(renderGrid, 'renderGrid');
         _skipAnim = false;
-        safe(renderFilterDropdowns, 'renderFilterDropdowns');
       });
     });
   });

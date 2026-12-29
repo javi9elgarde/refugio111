@@ -581,6 +581,35 @@ window.GT.EntryEditor = (function () {
 })();
 
 /* ── GAME DETAIL MODAL (universal, any page) ───────────────── */
+/* Lo que pone en una ficha se puede pulsar: lleva a la Biblioteca filtrada por ese estudio, creador, género… */
+window.GT.fichaEnlaces = (function () {
+  var V = '20261229g', esc = function (t) { return window.GT.Utils.escapeHtml(t); };
+  function href(cat, v) { return 'biblioteca.html?f=' + encodeURIComponent(cat + ':' + v); }
+  function enlaza(el, cat, v) { var a = document.createElement('a'); a.className = el.className + ' ficha-f'; a.href = href(cat, v); a.innerHTML = el.innerHTML; el.replaceWith(a); }
+  var carga = null;
+  function creditos() { // solo se descargan al abrir la primera ficha
+    if (window.GT.Creditos && window.GT_CREDITOS) return Promise.resolve();
+    return carga || (carga = Promise.all(['js/creditos.js', 'js/creditos-data.js'].map(function (u) {
+      return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = u + '?v=' + V; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    })).catch(function (e) { carga = null; throw e; }));
+  }
+  return function (body, game) {
+    body.querySelectorAll('.detail-badges-row .badge-genre').forEach(function (b) { enlaza(b, 'gen', b.textContent); });
+    body.querySelectorAll('.detail-badges-row .badge-plat').forEach(function (b) { enlaza(b, 'pla', b.textContent); });
+    var est = body.querySelector('[data-f="est"]'), ano = body.querySelector('[data-f="ano"]');
+    if (est) enlaza(est, 'est', game.desarrollador.split(/,(?!\s*(?:inc|ltd|llc|co)\b)/i)[0].trim());
+    if (ano) enlaza(ano, 'ano', game.fechaLanzamiento.slice(0, 4));
+    var info = body.querySelector('.detail-info'), hueco = document.createElement('dl');
+    hueco.className = 'detail-gente'; info.appendChild(hueco);
+    creditos().then(function () {
+      var C = window.GT.Creditos, c = C.de(game);
+      hueco.innerHTML = Object.keys(C.ROLES).filter(function (r) { return (c[r] || []).length; }).map(function (r) {
+        return '<div><dt>' + C.ROLES[r] + '</dt><dd>' + c[r].map(function (p) { return '<a class="ficha-f" href="' + href('per', p) + '">' + esc(p) + '</a>'; }).join(', ') + '</dd></div>';
+      }).join('');
+    }).catch(function () { /* la ficha vale igual sin creadores */ });
+  };
+})();
+
 window.GT.GameDetailModal = (function () {
   var overlay;
 
@@ -686,8 +715,8 @@ window.GT.GameDetailModal = (function () {
 
     /* Stats */
     var stats = '';
-    if (game.desarrollador)    stats += '<div class="detail-stat"><span class="detail-stat__icon">🏢</span><span>' + Utils.escapeHtml(game.desarrollador) + '</span></div>';
-    if (game.fechaLanzamiento) stats += '<div class="detail-stat"><span class="detail-stat__icon">' + (game.fechaEarlyAccess ? '🚀' : '📅') + '</span><span>' + (game.fechaEarlyAccess ? '1.0 · ' : '') + fmtDate(game.fechaLanzamiento) + '</span></div>';
+    if (game.desarrollador)    stats += '<div class="detail-stat" data-f="est"><span class="detail-stat__icon">🏢</span><span>' + Utils.escapeHtml(game.desarrollador) + '</span></div>';
+    if (game.fechaLanzamiento) stats += '<div class="detail-stat" data-f="ano"><span class="detail-stat__icon">' + (game.fechaEarlyAccess ? '🚀' : '📅') + '</span><span>' + (game.fechaEarlyAccess ? '1.0 · ' : '') + fmtDate(game.fechaLanzamiento) + '</span></div>';
     if (game.duracion)         stats += '<div class="detail-stat"><span class="detail-stat__icon">⏱</span><span>' + Utils.formatDuracion(game.duracion, false) + '</span></div>';
 
     var tipoMap  = { remake:'🔄 Remake', remaster:'✨ Remaster', relanzamiento:'📦 Relanzamiento / Port' };
@@ -766,6 +795,7 @@ window.GT.GameDetailModal = (function () {
 
     document.getElementById('gdBody').innerHTML = html;
     window.GT.EntryEditor.attach(document.getElementById('gdBody'), function () { open(_gdGameId); }); // la ficha que esté abierta
+    window.GT.fichaEnlaces(document.getElementById('gdBody'), game);
     document.getElementById('gdBody').scrollTop = 0; // cada ficha empieza arriba, aunque la anterior se quedara bajada
     overlay.classList.add('open');
   }
