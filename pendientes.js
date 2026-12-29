@@ -450,8 +450,16 @@
     }
     if (free >= 0) cells.push('<button type="button" class="jp-fav jp-fav--add" onclick="window.GT_Pend.openFavPicker(\'' + safeKey + '\',' + free + ')"><span>＋</span>Añadir favorito</button>');
 
+    // en Jugadores se ven en la sala de vitrinas (js/vitrinas.js); la cuadrícula sigue ahí para ordenar y quitar
+    var expuestos = favIds.slice(0, 12).filter(Boolean).map(function (id) {
+      var g = Biblioteca.getById(id); if (!g) return null;
+      var rs = entries.filter(function (r) { return r.juegoId === id; }), con = rs.filter(function (r) { return r.plataformaJugada; }).pop(), ns = rs.filter(function (r) { return r.nota != null && r.nota !== ''; });
+      return { g: g, plat: con ? con.plataformaJugada : (g.plataformas || [])[0] || 'PC', est: window.GT.Estudios.de(g)[0] || '', platino: rs.some(function (r) { return r.estado === 'Platinado'; }),
+        horas: Math.round(rs.reduce(function (a, r) { return a + (parseFloat(r.horas) || 0); }, 0)), nota: ns.length ? parseFloat(ns[ns.length - 1].nota) : null };
+    }).filter(Boolean);
+    var rejilla = '<div class="jp-gallery">' + cells.join('') + '</div>';
     return { cab: '<div class="jp" id="player-' + key.toLowerCase() + '" style="--pc:' + color + '">' + headHtml,
-      favs: '<section class="jp-favs"><h3 class="jp-favs__h">MIS FAVORITOS</h3><div class="jp-gallery">' + cells.join('') + '</div></section>' };
+      favs: window.GT.Vitrinas ? window.GT.Vitrinas.html(key, expuestos, free >= 0, rejilla) : '<section class="jp-favs"><h3 class="jp-favs__h">MIS FAVORITOS</h3>' + rejilla + '</section>' };
   }
 
   // cambia de sitio un favorito con el siguiente (o anterior) que haya
