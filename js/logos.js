@@ -210,7 +210,7 @@ window.GT_LOGOS = {
     'respawn-entertainment': 'logos/respawn-entertainment.webp',
     'retro-studios': 'logos/retro-studios.webp',
     'river-end-games': 'logos/river-end-games.webp',
-    'rockstar-games': 'logos/rockstar-games.webp',
+    'rockstar-games': 'logos/rockstar.webp',
     'rocksteady-studios': 'logos/rocksteady-studios.webp',
     'rogue-factor': 'logos/rogue-factor.webp',
     'round8-studio': 'logos/round8-studio.webp',
