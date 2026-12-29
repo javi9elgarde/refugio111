@@ -91,12 +91,13 @@
   });
 
   /* ── PIEZAS ─────────────────────────────────────────────── */
+  var POSTER = window.WIKI_POSTERS;
   var ART = { // lo que se ve de cada pieza (sin enlace)
     juego: function (id) {
       var o = P[id], con = (o.c || [])[0] || 'pc';
       return '<span class="wk-box" data-con="' + con + '" style="--h:' + hue(id) + '"><span class="wk-box__f"><span class="wk-box__t">' + esc(o.t) + '</span><img data-cover="' + id + '" alt=""></span></span>';
     },
-    consola: function (id) { return '<span class="wk-con">' + DIBUJO[id] + '</span>'; },
+    consola: function (id) { return '<span class="wk-con">' + (POSTER[id] ? '<img src="' + POSTER[id].sola + '" alt="" draggable="false">' : DIBUJO[id]) + '</span>'; },
     estudio: function (id) { return '<span class="wk-plaque"><small>Estudio</small><b>' + esc(P[id].t) + '</b></span>'; },
     persona: function (id) {
       return '<span class="wk-head"><span class="wk-head__i">' + esc(P[id].t.replace(/ y .*? /, ' ').split(' ').map(function (w) { return w[0]; }).slice(0, 2).join('')) + '</span><b>' + esc(P[id].t) + '</b></span>';
@@ -236,6 +237,15 @@
       (o.tipo === 'anio' ? '<span class="wk-yr">' + o.t + '</span>' : o.tipo === 'persona' || o.tipo === 'estudio' ? '<span class="wk-mono wk-mono--' + o.tipo + '">' + esc(o.t.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2)) + '</span>' : art(l.id)) +
       '</span><span class="wk-link__t"><b>' + esc(o.t) + '</b><small>' + esc(l.why) + '</small></span></a>';
   }
+  // consola con ilustración: en vez de la cabecera normal, un póster con los colores de su sala
+  function poster(id) {
+    var o = P[id], c = POSTER[id], s = salaDe(id), todas = ids('consola').sort(function (a, b) { return P[a].y - P[b].y; });
+    return '<header class="wk-post"><p class="wk-post__a">El Archivo 111 <span>Sala ' + (W.salas.indexOf(s) + 1) + ', ' + per(s) + '</span></p>' +
+      '<div class="wk-post__h"><a href="#/sala/' + s.id + '">' + esc(s.n) + '</a><h1 tabindex="-1">' + esc(o.t) + '</h1><p>' + esc(c.de) + ', ' + esc(o.f) + '. Consola ' + (todas.indexOf(id) + 1) + ' de ' + todas.length + '</p></div>' +
+      '<span class="wk-f__art"><img src="' + c.img + '" alt="' + esc(o.t) + ' con su mando y accesorios"></span>' +
+      '<p class="wk-post__l"><b>' + esc(c.lema) + '</b>' + (o.dato ? '<span>' + esc(o.dato[0]) + ' ' + esc(o.dato[1]) + '</span>' : '') + '</p>' +
+      '<ul class="wk-post__f">' + c.ficha.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></header>';
+  }
   function ficha(id) {
     var o = P[id], ls = links(id), s = salaDe(id), groups = [['persona', 'Quién está detrás'], ['juego', o.tipo === 'juego' ? 'Juegos por los que seguir' : 'Sus juegos en el Archivo'], ['estudio', 'Estudios'], ['consola', o.tipo === 'consola' ? 'Otras consolas' : 'Dónde se jugó'], ['anio', 'Su momento']];
     if (o.tipo === 'estudio') groups.unshift(groups.splice(1, 1)[0]);
@@ -249,10 +259,10 @@
         trail.slice(-6).map(function (t) { return t === id ? '<b aria-current="page">' + esc(P[t].t) + '</b>' : '<a href="' + href(t) + '">' + esc(P[t].t) + '</a>'; }).join('') + '</nav>' +
       '<div class="wk-tri">' + epocas(s, o.y) +
       '<article class="wk-f__m">' +
-        '<div class="wk-f__a">' + (o.tipo === 'juego' ? '<img class="wk-f__bg" data-cover="' + id + '" data-wide="1" alt="">' : '') + '<span class="wk-f__art">' + art(id) + '</span></div>' +
-        '<div class="wk-f__t"><h1 tabindex="-1">' + esc(o.t) + '</h1><p class="wk-f__k">' + TIPOS[o.tipo][0] + ' · ' + esc(o.f) + '</p>' +
+        (POSTER[id] ? poster(id) + '<div class="wk-f__t">' : '<div class="wk-f__a">' + (o.tipo === 'juego' ? '<img class="wk-f__bg" data-cover="' + id + '" data-wide="1" alt="">' : '') + '<span class="wk-f__art">' + art(id) + '</span></div>' +
+          '<div class="wk-f__t"><h1 tabindex="-1">' + esc(o.t) + '</h1><p class="wk-f__k">' + TIPOS[o.tipo][0] + ' · ' + esc(o.f) + '</p>') +
           '<p class="wk-f__x">' + esc(o.txt) + '</p>' +
-          (o.dato ? '<p class="wk-dato"><b>' + esc(o.dato[0]) + '</b> ' + esc(o.dato[1]) + '</p>' : '') +
+          (o.dato && !POSTER[id] ? '<p class="wk-dato"><b>' + esc(o.dato[0]) + '</b> ' + esc(o.dato[1]) + '</p>' : '') +
           '<h2>Por qué está en el Archivo</h2><p>' + esc(o.leg) + '</p>' +
           '<ul class="wk-chips">' + chips.map(function (c) { return '<li><a href="' + href(c[1]) + '">' + c[0] + ': <b>' + esc(P[c[1]].t) + '</b></a></li>'; }).join('') + '</ul>' +
           (suya ? '<a class="wk-next" href="' + suya + '"><small>' + (o.tipo === 'estudio' ? 'El estudio' : 'Esta persona') + ' tiene sala propia</small><b>Entrar en su sala</b><span>Con todos sus juegos de vuestra Biblioteca</span></a>' : '') +

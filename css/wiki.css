@@ -380,3 +380,18 @@ a.wk-link:hover { border-color: var(--ac); box-shadow: 0 8px 16px -8px rgba(20,2
   .wk-strip { cursor: grab; user-select: none; -webkit-user-select: none; scrollbar-width: none; } .wk-strip::-webkit-scrollbar { display: none; }
   .wk-strip.is-drag, .wk-strip.is-drag * { cursor: grabbing !important; }
 }
+
+/* ══ PÓSTER DE CONSOLA (wiki-posters.js) ══ noche, una franja de luz con el color del año y la consola delante */
+.wk-con img { display: block; width: 100%; } .wk-pz .wk-con:has(img) { width: clamp(118px, 19vh, 190px); } .wk-link .wk-con:has(img) { width: 58px; }
+.wk-post { --l: color-mix(in srgb, var(--ac) 45%, #8a4bff); position: relative; isolation: isolate; display: grid; justify-items: center; text-align: center; color: #fff; overflow: hidden;
+  background: radial-gradient(ellipse 34% 40% at 78% 52%, rgba(255,170,50,0.2), transparent), radial-gradient(ellipse 34% 40% at 20% 56%, rgba(255,170,50,0.13), transparent), #0b0f1a; }
+.wk-post::before { content: ''; position: absolute; z-index: -1; inset: 0; left: 50%; width: min(56%, 460px); translate: -50% 0; background: radial-gradient(ellipse 75% 42% at 50% 50%, color-mix(in srgb, var(--l) 82%, #fff 6%), color-mix(in srgb, var(--l) 34%, #0b0f1a) 78%, color-mix(in srgb, var(--l) 22%, #0b0f1a)); }
+.wk-post::after { content: ''; position: absolute; z-index: -1; inset: 0; --e: #fff 0 1px, transparent 2px;
+  background: radial-gradient(circle at 34% 27%, var(--e)), radial-gradient(circle at 63% 31%, var(--e)), radial-gradient(circle at 71% 42%, #ffd9a0 0 1.5px, transparent 2.5px), radial-gradient(circle at 57% 38%, #cfc0ff 0 2px, transparent 3px), radial-gradient(circle at 27% 45%, var(--e)), radial-gradient(circle at 76% 24%, var(--e)), radial-gradient(circle at 44% 24%, #cfc0ff 0 1.5px, transparent 2.5px), radial-gradient(circle at 82% 60%, var(--e)); }
+.wk-post__a { width: 100%; padding: 0.7rem 1rem; border-bottom: 1px solid rgba(160,180,220,0.28); background: rgba(16,23,38,0.86); font-weight: 600; font-size: 0.92rem; } .wk-post__a span { margin-left: 0.8rem; font-weight: 400; color: #b7c1d6; }
+.wk-post__h { display: grid; justify-items: center; gap: 0.75rem; padding: 1.7rem 1rem 0; }
+.wk-post__h a { padding: 0.3rem 0.8rem; border: 1px solid rgba(170,190,230,0.4); border-radius: 6px; background: rgba(12,17,30,0.6); color: #fff; font-size: 0.9rem; font-weight: 600; } .wk-post__h a:hover { border-color: #fff; }
+.wk-post__h h1 { margin: 0; font: 400 clamp(1.7rem, 4vw, 3.3rem)/1.1 var(--disp); color: #fff; overflow-wrap: anywhere; outline-offset: 6px; } .wk-post__h p { font-size: 0.95rem; color: #cbd3e4; }
+.wk-post .wk-f__art { display: block; width: min(84%, 560px); padding: 1.6rem 0 1.5rem; } .wk-post .wk-f__art img { display: block; width: 100%; filter: drop-shadow(0 20px 14px rgba(0,0,0,0.5)); }
+.wk-post .wk-post__l { display: grid; gap: 0.2rem; margin: 0 1rem 1.6rem; padding: 0.85rem 1.5rem; border: 1px solid rgba(170,190,230,0.4); border-radius: 10px; background: rgba(12,17,30,0.78); } .wk-post__l b { font-size: 1.15rem; } .wk-post__l span { color: #b7c1d6; font-size: 0.95rem; }
+.wk-post__f { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.7rem; width: 100%; padding: 0.8rem 1rem; border-top: 1px solid rgba(160,180,220,0.28); background: rgba(16,23,38,0.86); list-style: none; font-size: 0.86rem; color: #b7c1d6; }
