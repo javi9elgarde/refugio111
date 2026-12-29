@@ -167,7 +167,7 @@
       if (horiz()) st.scrollTo({ left: b.offsetLeft, behavior: beh });
       else window.scrollTo({ top: b.getBoundingClientRect().top + window.scrollY - 170, behavior: beh });
     }
-    rail.forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.year, true); }); });
+    rail.forEach(function (b) { b.addEventListener('click', function () { st.dispatchEvent(new Event('keydown')); go(b.dataset.year, true); }); });
     // la rueda del ratón avanza por la sala; en los extremos vuelve a mover la página
     st.addEventListener('wheel', function (e) {
       if (!horiz() || e.ctrlKey || e.shiftKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
@@ -175,12 +175,49 @@
       if ((d > 0 && st.scrollLeft >= max - 2) || (d < 0 && st.scrollLeft <= 1)) return;
       e.preventDefault(); st.scrollLeft += d;
     }, { passive: false });
+    arrastrar(st, horiz);
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) rail.forEach(function (b) { var on = 'wk-' + b.dataset.year === e.target.id, n = b.parentNode; b.setAttribute('aria-current', String(on)); if (on) n.scrollLeft = b.offsetLeft - n.offsetLeft - (n.clientWidth - b.offsetWidth) / 2; }); });
     }, { rootMargin: horiz() ? '0% -65% 0% -34%' : '-35% 0% -60% 0%' });
     root.querySelectorAll('.wk-bay[id]').forEach(function (b) { io.observe(b); });
     if (year) go(year);
     else if (horiz()) st.scrollLeft = lastSala[sala] || 0; else window.scrollTo({ top: lastSala[sala] || 0, behavior: 'instant' });
+  }
+  // con el ratón la sala se agarra y se arrastra, y al soltar sigue un poco. Con el dedo ya lo hace el navegador
+  function arrastrar(st, horiz) {
+    var x0 = null, left, lx, lt, v = 0, moved = false, raf = 0;
+    function para() { cancelAnimationFrame(raf); raf = 0; }
+    st.addEventListener('dragstart', function (e) { e.preventDefault(); }); // que no se lleve la carátula o el enlace
+    st.addEventListener('wheel', para, { passive: true });
+    st.addEventListener('keydown', para);
+    st.addEventListener('pointerdown', function (e) {
+      para(); moved = false;
+      if (e.pointerType !== 'mouse' || e.button || !horiz()) return;
+      x0 = lx = e.clientX; left = st.scrollLeft; lt = e.timeStamp; v = 0;
+    });
+    st.addEventListener('pointermove', function (e) {
+      if (x0 === null) return;
+      if (!(e.buttons & 1)) { x0 = null; return; } // se soltó fuera de la ventana
+      if (!moved) {
+        if (Math.abs(e.clientX - x0) < 6) return; // un clic con algo de pulso sigue siendo un clic
+        moved = true; st.setPointerCapture(e.pointerId); st.classList.add('is-drag');
+      }
+      st.scrollLeft = left - (e.clientX - x0);
+      var dt = e.timeStamp - lt; if (dt > 0) { v = v * 0.6 + (lx - e.clientX) / dt * 0.4; lx = e.clientX; lt = e.timeStamp; }
+    });
+    function suelta(e) {
+      if (x0 === null) return;
+      x0 = null; st.classList.remove('is-drag');
+      if (!moved || e.timeStamp - lt > 80 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var pos = st.scrollLeft, t = performance.now();
+      raf = requestAnimationFrame(function sigue(n) {
+        var dt = Math.min(Math.max(n - t, 0), 40); t = n;
+        pos += v * dt; v *= Math.pow(0.996, dt); st.scrollLeft = pos;
+        if (st.isConnected && Math.abs(v) > 0.03 && pos > 0 && pos < st.scrollWidth - st.clientWidth) raf = requestAnimationFrame(sigue);
+      });
+    }
+    st.addEventListener('pointerup', suelta); st.addEventListener('pointercancel', suelta);
+    st.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true); // soltar encima de una pieza no la abre
   }
   function keepSala() { var st = root.querySelector('.wk-strip'); if (st) lastSala[st.dataset.sala] = st.scrollWidth > st.clientWidth + 4 ? st.scrollLeft : window.scrollY; }
 

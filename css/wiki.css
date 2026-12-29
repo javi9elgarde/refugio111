@@ -374,3 +374,9 @@ a.wk-link:hover { border-color: var(--ac); box-shadow: 0 8px 16px -8px rgba(20,2
 }
 .wk-ep__y a { max-width: 46px; }
 #wkL .wk-link { content-visibility: auto; contain-intrinsic-size: auto 96px; } /* 500 filas: solo se dibujan las que se ven */
+
+/* la sala se mueve arrastrándola: sin barra abajo */
+@media (min-width: 901px) {
+  .wk-strip { cursor: grab; user-select: none; -webkit-user-select: none; scrollbar-width: none; } .wk-strip::-webkit-scrollbar { display: none; }
+  .wk-strip.is-drag, .wk-strip.is-drag * { cursor: grabbing !important; }
+}
