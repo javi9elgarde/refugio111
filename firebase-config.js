@@ -76,11 +76,13 @@
   }
 
   auth.onAuthStateChanged(function (user) {
-    if (!user) return loginScreen();
+    // el Hub se ve sin entrar: no tiene datos, solo mira si la web está en obras (js/obras.js)
+    if (!user) return document.documentElement.hasAttribute('data-sin-login') ? null : loginScreen();
     // una lectura cualquiera: si las reglas no dejan, la cuenta no está permitida
     db.collection('settings').doc('accesos').get().then(function () {
       // recién entrado: a elegir quién juega, con las animaciones del Hub
-      if (gateShown) location.href = 'hub.html#jugar';
+      if (!gateShown) return;
+      if (/[?&]obras\b/.test(location.search)) location.reload(); else location.href = 'hub.html#jugar';
     }).catch(function (err) {
       if (err.code === 'permission-denied') {
         var mail = user.email;
