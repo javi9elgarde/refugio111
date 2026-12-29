@@ -8,7 +8,7 @@
 .ws-nav a[aria-current] { box-shadow: inset 0 -2px #ff6a13; }
 
 /* señas */
-.ws-logo { display: grid; place-items: center; color: inherit; }
+.ws-logo { display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr); color: inherit; }
 .ws-logo svg, .ws-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .ws-med { display: grid; place-items: center; flex: none; border-radius: 50%; font: 400 1.1rem var(--disp); letter-spacing: -0.06em; text-transform: uppercase; color: #12151d;
   background: radial-gradient(circle at 34% 24%, #fff, var(--luz) 42%, color-mix(in srgb, var(--luz) 55%, #000)); }

@@ -96,3 +96,6 @@ a.fx-chip:hover { border-color: var(--am); color: var(--am); }
   .fx .modal__footer .btn { flex: 1 1 26%; font-size: 0.82rem; gap: 0.3rem; padding: 0.4rem; } .fx .modal__footer .btn-primary { flex-basis: 100%; }
   .fx-crt { order: -1; }
 }
+
+/* los logos que son una imagen suelen ser apaisados: más ancho para que se lean */
+.fx-est .fx-logo:has(img) { width: 104px; }

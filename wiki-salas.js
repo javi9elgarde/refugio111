@@ -1,5 +1,5 @@
 /* ============================================================
-   REFUGIO 111 — Wiki: una sala para cada estudio y para cada creador
+   REFUGIO 111 — El Archivo 111: una sala para cada estudio y para cada creador
    Rutas: #/estudios · #/estudio/{slug} · #/creadores · #/creador/{slug}
    Los juegos salen de la Biblioteca; los textos y los colores, de wiki-salas-data.js. wiki.js pone las rutas y el resto del museo.
    ============================================================ */
@@ -89,7 +89,7 @@ window.GT.WikiSalas = (function () {
       '<span class="ws-cu__c"><b>' + esc(g.titulo) + '</b><small>' + (x.y || 'Sin fecha') + (x.rol ? ', ' + esc(x.rol.join(', ').toLowerCase()) : '') + '</small><span class="ws-cu__q">' + (x.quien.length ? PLAYERS.filter(function (p) { return x.quien.indexOf(p) >= 0; }).map(cara).join('') : '') + '</span></span></button></li>';
   }
   function dato(n, t) { return '<li><b>' + n + '</b><span>' + t + '</span></li>'; }
-  // pieza del museo con el mismo nombre (sala 2000–2004)
+  // pieza del museo con el mismo nombre 
   function pieza(o, tipo) {
     var P = window.WIKI.piezas, t = tipo === 'est' ? 'estudio' : 'persona';
     return Object.keys(P).filter(function (k) { return P[k].tipo === t && E.slug(P[k].t) === o.id; })[0];
@@ -109,7 +109,7 @@ window.GT.WikiSalas = (function () {
     var pz = pieza(o, tipo), logo = est && E.logo(o.n);
     var titulo = '<h1 tabindex="-1"' + (logo ? ' class="is-con"' : '') + '>' + esc(o.n) + '</h1>';
     return { titulo: o.n, html: '<div class="ws ws--' + tipo + ' ws-m-' + muro(o) + '" style="' + vars(o) + '">' +
-      '<nav class="ws-nav"><a class="wk-back" href="#/' + (est ? 'estudios' : 'creadores') + '">' + (est ? 'Todos los estudios' : 'Todos los creadores') + '</a><a href="#/">Vestíbulo</a>' + (pz ? '<a href="#/pieza/' + pz + '">Su pieza en el museo</a>' : '') + '</nav>' +
+      '<nav class="ws-nav"><a class="wk-back" href="#/' + (est ? 'estudios' : 'creadores') + '">' + (est ? 'Todos los estudios' : 'Todos los creadores') + '</a><a href="#/">Vestíbulo</a>' + (pz ? '<a href="#/pieza/' + pz + '">Su pieza en el Archivo</a>' : '') + '</nav>' +
       '<header class="ws-h"><div class="ws-sign">' + (logo ? '<span class="ws-logo">' + logo + '</span>' : est ? '' : '<span class="ws-med">' + esc(GT.Ficha.iniciales(o.n)) + '</span>') + titulo +
         '<p>' + esc(est ? (d.f ? 'Desde ' + d.f + ', ' + d.l : 'Estudio') : d.o ? d.o + ', ' + d.k : 'Creador') + '</p></div>' +
         '<div class="ws-cart">' + (d.x ? '<p>' + esc(d.x) + '</p>' : '<p>Esta sala la llenan vuestros juegos: ' + cuantos(js.length) + ' de ' + esc(o.n) + ' en la Biblioteca.</p>') +

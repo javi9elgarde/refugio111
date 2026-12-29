@@ -1,25 +1,24 @@
 /* ============================================================
-   REFUGIO 111 — Wiki (museo): contenido
+   REFUGIO 111 — El Archivo 111: contenido (salas, y las piezas de 2000–2004)
    · Una sala por época; cada pieza se enlaza con las demás por su id y wiki.js saca los enlaces de vuelta.
    · tipo: juego | consola | estudio | persona | anio.  y = año en el que está colgada en la sala.
      juegos:  t título · f salida · e estudios · p personas · c consolas · r [[id, por qué lleva ahí]] · a otros nombres (para encontrarlo)
      txt = qué es · leg = por qué está en el museo
-   · futuras: piezas de salas aún sin abrir (salen como puertas cerradas)
-   · Para abrir otra sala: su entrada en salas con abierta: true, su estética en css/wiki.css (.era-…) y sus piezas.
+   · El resto de épocas: wiki-data-antes.js (1958–1999) y wiki-data-despues.js (2005–hoy); sus carátulas, wiki-portadas.js; los dibujos de consolas, wiki-consolas.js
+   · Otra sala: su entrada en salas (era = estética en css/wiki.css, i = consolas de la puerta) y sus piezas.
    ============================================================ */
 window.WIKI = {
   salas: [
-    { id: '1958', de: 1958, a: 1977, n: 'El laboratorio', s: 'Osciloscopios, dos palas y una pelota' },
-    { id: '1978', de: 1978, a: 1984, n: 'Los recreativos', s: 'Neón, monedas y puntuaciones máximas' },
-    { id: '1985', de: 1985, a: 1989, n: 'Los 8 bits', s: 'El videojuego se queda a vivir en casa' },
-    { id: '1990', de: 1990, a: 1994, n: 'Los 16 bits', s: 'La gran guerra de las mascotas' },
-    { id: '1995', de: 1995, a: 1999, n: 'El salto al 3D', s: 'Polígonos, discos y mundos con fondo' },
-    { id: '2000', de: 2000, a: 2004, n: 'Plástico y cromo', s: 'Cinco años en los que el videojuego se hizo adulto', abierta: true, era: 'y2k' },
-    { id: '2005', de: 2005, a: 2012, n: 'Alta definición', s: 'Todo conectado, todo el tiempo' },
-    { id: '2013', de: 2013, a: 2100, n: 'Sin fronteras', s: 'De los independientes al mundo abierto total' }
+    { id: '1958', de: 1958, a: 1977, n: 'El laboratorio', s: 'Osciloscopios, dos palas y una pelota', era: 'osc', i: ['oscilo', 'odyssey'] },
+    { id: '1978', de: 1978, a: 1984, n: 'Los recreativos', s: 'Neón, monedas y puntuaciones máximas', era: 'neon', i: ['recreativa', 'spectrum'] },
+    { id: '1985', de: 1985, a: 1989, n: 'Los 8 bits', s: 'El videojuego se queda a vivir en casa', era: 'ocho', i: ['nes', 'gameboy'] },
+    { id: '1990', de: 1990, a: 1994, n: 'Los 16 bits', s: 'La gran guerra de las mascotas', era: 'dieciseis', i: ['snes', 'megadrive'] },
+    { id: '1995', de: 1995, a: 1999, n: 'El salto al 3D', s: 'Polígonos, discos y mundos con fondo', era: 'poli', i: ['n64', 'psx'] },
+    { id: '2000', de: 2000, a: 2004, n: 'Plástico y cromo', s: 'Cinco años en los que el videojuego se hizo adulto', era: 'y2k', i: ['gamecube', 'ps2'] },
+    { id: '2005', de: 2005, a: 2012, n: 'Alta definición', s: 'Todo conectado, todo el tiempo', era: 'hd', i: ['x360', 'wii'] },
+    { id: '2013', de: 2013, a: 2019, n: 'Sin fronteras', s: 'De los independientes al mundo abierto total', era: 'indie', i: ['switch', 'ps4'] },
+    { id: '2020', de: 2020, a: 2100, n: 'La última planta', s: 'Lo que está pasando ahora mismo', era: 'hoy', i: ['ps5', 'deck'] }
   ],
-  futuras: { n64: ['Nintendo 64', '1995'], psx: ['PlayStation', '1995'] },
-
   // imágenes de IGDB de cada juego: [carátula, imagen ancha]
   portadas: {
     "diablo2": ["co3gfq", "ar1vsy"],
@@ -414,4 +413,21 @@ window.WIKI = {
       leg: 'Estrenó PSP y demostró que un rompecabezas podía sentirse como una sesión de discoteca con auriculares.',
       r: [['warioware', 'La otra forma de jugar a ratos'], ['dreamcast', 'La consola donde Mizuguchi hizo Rez']] }
   }
+};
+
+/* ── Forma corta para las demás épocas (wiki-data-antes.js y wiki-data-despues.js) ──
+   anio(año, lema, texto, [[mes, qué pasó, id]])
+   consola(id, año, nombre, fecha, [dato, qué es], texto, legado, 'id:por qué|id:por qué')
+   estudio(id, año, nombre, dónde y cuándo, texto, legado)
+   persona(id, año, nombre, qué hizo, texto, legado)
+   juego(id, año, título, fecha, 'estudios', 'personas', 'consolas', texto, legado, 'id:por qué|…', 'otro nombre|…') */
+WIKI.mas = function (f) {
+  var P = WIKI.piezas;
+  function l(t) { return t ? t.split(' ') : []; }
+  function r(t) { return t ? t.split('|').map(function (x) { var i = x.indexOf(':'); return [x.slice(0, i), x.slice(i + 1)]; }) : []; }
+  f(function (y, lema, txt, hitos) { P['a' + y] = { tipo: 'anio', y: y, t: String(y), lema: lema, txt: txt, hitos: hitos }; },
+    function (id, y, t, f, dato, txt, leg, rs) { P[id] = { tipo: 'consola', y: y, t: t, f: f, dato: dato, txt: txt, leg: leg, r: r(rs) }; },
+    function (id, y, t, f, txt, leg) { P[id] = { tipo: 'estudio', y: y, t: t, f: f, txt: txt, leg: leg }; },
+    function (id, y, t, f, txt, leg) { P[id] = { tipo: 'persona', y: y, t: t, f: f, txt: txt, leg: leg }; },
+    function (id, y, t, f, e, p, c, txt, leg, rs, a) { P[id] = { tipo: 'juego', y: y, t: t, f: f, e: l(e), p: l(p), c: l(c), txt: txt, leg: leg, r: r(rs), a: a ? a.split('|') : [] }; });
 };

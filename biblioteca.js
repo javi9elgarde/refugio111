@@ -19,6 +19,7 @@
 
   var PLATFORMS = ['PC','PS5','PS4','PS3','Xbox Series X','Xbox One','Xbox 360',
     'Nintendo Switch 2','Nintendo Switch','PS2'];
+  // solo salen en el formulario si el juego ya las trae (de IGDB o de antes): así la lista normal sigue corta
 
   // Logos de sagas — clave normalizada (sin distinción mayúsculas ni tipo de apóstrofe)
   var SAGA_LOGOS_RAW = {
@@ -56,7 +57,7 @@
     dSel.innerHTML = days;
     var currentYear = new Date().getFullYear();
     var years = '<option value="">Año</option>';
-    for (var y = currentYear + 3; y >= 1970; y--) years += '<option value="' + y + '">' + y + '</option>';
+    for (var y = currentYear + 3; y >= 1958; y--) years += '<option value="' + y + '">' + y + '</option>';
     ySel.innerHTML = years;
   }
 
@@ -220,6 +221,33 @@
       }).catch(function () { /* sin Wikipedia se rellena a mano */ });
       Toast.show('Datos rellenados desde ' + h.source + ' ✓');
     });
+  }
+
+  /* Desde el Archivo: se abre el formulario, se busca el juego en IGDB y se rellena solo. Guardar, lo hace quien mira. */
+  function autorrellenar(q, s, y, c) {
+    openAdd();
+    document.getElementById('fTitulo').value = q[q.length - 1];
+    if (y) setDateSelects(y);
+    var titulo = document.getElementById('fTitulo').value, i = 0, nombres = q; // en IGDB unos pocos solo salen por su nombre americano o por sus siglas (s)
+    if (s) q = [s].concat(q);
+    function mia(h) { return c ? h.cover.indexOf('/' + c + '.') >= 0 : false; }
+    function parecida(h) { return Math.abs(parseInt(h.year, 10) - y) <= 1 && suyo(h.name); }
+    function suyo(t) { return nombres.some(function (n) { return window.GT_CoopMatch.score(n, t) === 1; }); }
+    setSearchBusy('igdb');
+    (function busca(vistos) {
+      if (i >= q.length) return Promise.resolve(vistos);
+      return window.GT.Igdb.lookup(q[i++], 20).then(function (hits) {
+        vistos = vistos.concat(hits);
+        return hits.some(mia) ? vistos : busca(vistos);
+      });
+    })([]).then(function (hits) {
+      setSearchBusy(null);
+      if (state.editId || document.getElementById('fTitulo').value !== titulo) return; // ya lo están rellenando a mano
+      var h = hits.filter(mia)[0] || hits.filter(parecida)[0];
+      if (!h) { Toast.show('No lo encuentro solo en IGDB: prueba con el botón de autorrellenar', 'error'); return; }
+      searchHits = [Object.assign({}, h, { load: function () { return h.load().then(function (d) { if (!suyo(d.titulo)) d.titulo = titulo; return d; }); } })];
+      pickHit(0);
+    }).catch(function () { setSearchBusy(null); Toast.show('IGDB no responde: rellénalo a mano o prueba con RAWG', 'error'); });
   }
 
   function safe(fn, name) {
@@ -606,7 +634,7 @@
 
   function renderPlataformaChips() {
     var container = document.getElementById('plataformaChips');
-    container.innerHTML = PLATFORMS.map(function(p){
+    container.innerHTML = PLATFORMS.concat(selectedPlataformas.filter(function (p) { return PLATFORMS.indexOf(p) < 0; })).map(function(p){
       var active = selectedPlataformas.includes(p);
       return '<span class="badge badge-genre' + (active?' active':'') + '" data-p="' + Utils.escapeHtml(p) + '">' + Utils.escapeHtml(p) + '</span>';
     }).join('');
@@ -1244,7 +1272,11 @@
       var openId = params.get('open');
       var editId = params.get('edit');
       var addNew = params.get('add');
-      if (addNew) { history.replaceState(null, '', window.location.pathname); setTimeout(openAdd, 180); }
+      if (addNew) {
+        var q = params.get('q');
+        history.replaceState(null, '', window.location.pathname);
+        setTimeout(function () { if (q) autorrellenar(q.split('|'), params.get('s') || '', params.get('y') || '', params.get('c') || ''); else openAdd(); }, 180);
+      }
       if (openId || editId) {
         var targetId = openId || editId;
         history.replaceState(null, '', window.location.pathname);

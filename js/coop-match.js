@@ -5,22 +5,25 @@
   'use strict';
   var ROMAN = { ii: '2', iii: '3', iv: '4', v: '5', vi: '6' };
 
-  function norm(t) {
+  // El Archivo compara cientos de piezas con toda la Biblioteca: cada título se limpia una sola vez
+  function recuerda(f) { var m = new Map(); return function (t) { var r = m.get(t); if (r === undefined) m.set(t, r = f(t)); return r; }; }
+  var norm = recuerda(function (t) {
     return String(t || '').toLowerCase()
       .normalize('NFD').replace(/[̀-ͯ]/g, '')
       .replace(/(\d)[.,](\d{3})/g, '$1$2')     // 40.000 → 40000
       .replace(/&/g, ' and ')
       .replace(/[^a-z0-9]+/g, ' ').trim()
       .split(' ').map(function (w) { return ROMAN[w] || w; }).join(' ');
-  }
+  });
   var STOP = { the: 1, of: 1, a: 1, la: 1, el: 1, de: 1, una: 1, lo: 1, and: 1, y: 1, to: 1 };
-  function words(t) { return norm(t).split(' ').filter(function (w) { return w && !STOP[w]; }); }
+  var words = recuerda(function (t) { return norm(t).split(' ').filter(function (w) { return w && !STOP[w]; }); });
+  var junto = recuerda(function (t) { return norm(t).replace(/ /g, ''); });
 
   // 1 = igual; si no, proporción de palabras de la lista que están en el título de la biblioteca
   function score(query, title) {
     var q = norm(query), t = norm(title);
     if (!q || !t) return 0;
-    if (q === t || q.replace(/ /g, '') === t.replace(/ /g, '')) return 1; // «Plate Up!» = «PlateUp!»
+    if (q === t || junto(query) === junto(title)) return 1; // «Plate Up!» = «PlateUp!»
     if (t.indexOf(q + ' ') === 0 || q.indexOf(t + ' ') === 0) return 0.9;
     var qw = words(query), tw = words(title);
     if (!qw.length || !tw.length) return 0;

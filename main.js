@@ -622,16 +622,19 @@ window.GT.GameDetailModal = (function () {
   }
 
   // el formulario de Biblioteca dentro de una capa; al cerrarlo vuelve la ficha ya actualizada
-  function editInPlace(id) {
+  function editInPlace(id) { enCapa('edit=' + encodeURIComponent(id), 'Editar juego', function () { open(id); }); }
+  // juego nuevo ya relleno con IGDB. d: { q: [sus nombres; el último es el nuestro], s: cómo buscarlo si no es por el nombre, y: año, c: su carátula en IGDB }
+  function add(d, fin) { enCapa('add=1&q=' + encodeURIComponent(d.q.join('|')) + '&s=' + encodeURIComponent(d.s || '') + '&y=' + (d.y || '') + '&c=' + encodeURIComponent(d.c || ''), 'Añadir juego', fin); }
+  function enCapa(params, titulo, fin) {
     var box = document.createElement('div');
     box.className = 'modal-overlay open gt-editframe';
-    box.innerHTML = '<iframe src="biblioteca.html?edit=' + encodeURIComponent(id) + '&embed=1" title="Editar juego"></iframe>';
+    box.innerHTML = '<iframe src="biblioteca.html?' + params + '&embed=1" title="' + titulo + '"></iframe>';
     document.body.appendChild(box);
     window.addEventListener('message', function done(e) {
       if (e.origin !== location.origin || !e.data || e.data.gt !== 'editClosed') return;
       window.removeEventListener('message', done);
       box.remove();
-      open(id);
+      if (fin) fin();
     });
   }
 
@@ -655,7 +658,7 @@ window.GT.GameDetailModal = (function () {
   function close() {
     if (overlay) overlay.classList.remove('open', 'goty-gold', 'goty-silver', 'goty-bronze');
   }
-  return { open, close };
+  return { open, close, add };
 })();
 
 /* ── ACTIVE PLAYER ──────────────────────────────────────────── */

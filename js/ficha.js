@@ -5,7 +5,7 @@
    ============================================================ */
 window.GT = window.GT || {};
 
-/* Estudios de un juego y su dirección en la Wiki */
+/* Estudios de un juego y su dirección en el Archivo */
 window.GT.Estudios = (function () {
   // el mismo estudio escrito de varias maneras
   var ALIAS = { 'monolith': 'monolith-productions', 'fromsoftware': 'from-software', 'mojang-studios': 'mojang', 'rockstar': 'rockstar-games', 'rockstar-north': 'rockstar-games', 'creative-assembly': 'the-creative-assembly', 'remedy-entertainment': 'remedy',
@@ -28,7 +28,7 @@ window.GT.Estudios = (function () {
 })();
 
 window.GT.Ficha = (function () {
-  var V = '20261229h', PLAYERS = ['David', 'Javi', 'Mery'];
+  var V = '20261229i', PLAYERS = ['David', 'Javi', 'Mery'];
   var E = window.GT.Estudios;
   function U() { return window.GT.Utils; }
   function esc(t) { return U().escapeHtml(t == null ? '' : String(t)); }
@@ -82,7 +82,7 @@ window.GT.Ficha = (function () {
       (g.portadaUrl ? '<img src="' + esc(ut.thumb(g.portadaUrl, 1280)) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') +
       '<span class="fx-cover__t">' + esc(g.titulo.charAt(0)) + '</span>' + (ea ? '<span class="fx-banda fx-banda--ea">Early Access</span>' : salir ? '<span class="fx-banda">Próximamente</span>' : '') + '</div>' +
       '<div class="fx-side">' +
-        ests.slice(0, 2).map(function (e) { return '<a class="fx-est" href="wiki.html#/estudio/' + E.slug(e) + '" title="Todos sus juegos, en su sala de la Wiki"><span class="fx-logo" data-est="' + esc(e) + '"></span><span class="fx-est__n"><small>Estudio</small><b>' + esc(e) + '</b></span></a>'; }).join('') +
+        ests.slice(0, 2).map(function (e) { return '<a class="fx-est" href="wiki.html#/estudio/' + E.slug(e) + '" title="Todos sus juegos, en su sala del Archivo"><span class="fx-logo" data-est="' + esc(e) + '"></span><span class="fx-est__n"><small>Estudio</small><b>' + esc(e) + '</b></span></a>'; }).join('') +
         (plas.length ? '<div class="fx-plas" style="--n:' + (plas.length < 6 ? plas.length : Math.ceil(plas.length / 2)) + '">' + plas.map(function (p) { return '<a class="fx-pla" href="' + esc(filtro('pla', p)) + '" title="Ver los de ' + esc(p) + '"><span class="fx-logo" data-pla="' + esc(p) + '"></span><b>' + esc(p.replace('Nintendo Switch', 'Switch').replace('Xbox Series X', 'Series X').replace(/^Xbox (?=One|360)/, '')) + '</b></a>'; }).join('') + '</div>' : '') +
         pantalla(g) + '</div></div>';
 
@@ -135,7 +135,7 @@ window.GT.Ficha = (function () {
       caja.querySelectorAll('[data-est]').forEach(function (x) { var l = E.logo(x.dataset.est); x.innerHTML = l || '<i>' + esc(iniciales(x.dataset.est)) + '</i>'; x.classList.toggle('is-ini', !l); });
       caja.querySelectorAll('[data-pla]').forEach(function (x) { x.innerHTML = E.plataforma(x.dataset.pla); });
       caja.querySelector('.fx-gente').innerHTML = gente(g).map(function (p) {
-        return '<a class="fx-per" href="wiki.html#/creador/' + E.slug(p.n) + '" title="Su sala en la Wiki"><i>' + esc(iniciales(p.n)) + '</i><span><b>' + esc(p.n) + '</b><small>' + p.r + '</small></span></a>';
+        return '<a class="fx-per" href="wiki.html#/creador/' + E.slug(p.n) + '" title="Su sala en el Archivo"><i>' + esc(iniciales(p.n)) + '</i><span><b>' + esc(p.n) + '</b><small>' + p.r + '</small></span></a>';
       }).join('');
     }).catch(function () { /* la ficha vale igual sin logos ni creadores */ });
     // Pendientes: del jugador que esté puesto, si aún no lo ha jugado

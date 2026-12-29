@@ -14,7 +14,11 @@ window.GT.Igdb = (function () {
     'Stealth':'Sigilo', 'Action':'Acción', 'Sandbox':'Sandbox' };
   var PLATFORMS = { 'PC (Microsoft Windows)':'PC', 'PlayStation 5':'PS5', 'PlayStation 4':'PS4', 'PlayStation 3':'PS3',
     'PlayStation 2':'PS2', 'Xbox Series X|S':'Xbox Series X', 'Xbox One':'Xbox One', 'Xbox 360':'Xbox 360',
-    'Nintendo Switch':'Nintendo Switch', 'Nintendo Switch 2':'Nintendo Switch 2' };
+    'Nintendo Switch':'Nintendo Switch', 'Nintendo Switch 2':'Nintendo Switch 2',
+    'PlayStation':'PS1', 'PlayStation Portable':'PSP', 'PlayStation Vita':'PS Vita', 'Xbox':'Xbox', 'Wii U':'Wii U', 'Wii':'Wii', 'Nintendo GameCube':'GameCube', 'Nintendo 64':'Nintendo 64',
+    'Super Nintendo Entertainment System':'Super Nintendo', 'Super Famicom':'Super Nintendo', 'Nintendo Entertainment System':'NES', 'Family Computer':'NES', 'Nintendo 3DS':'Nintendo 3DS', 'Nintendo DS':'Nintendo DS',
+    'Game Boy':'Game Boy', 'Game Boy Color':'Game Boy', 'Game Boy Advance':'Game Boy Advance', 'Sega Mega Drive/Genesis':'Mega Drive', 'Dreamcast':'DreamCast', 'Sega Saturn':'Saturn',
+    'Atari 2600':'Atari 2600', 'Arcade':'Recreativa' };
 
   function uniq(list) {
     return list.filter(function (v, i) { return v && list.indexOf(v) === i; });
@@ -45,7 +49,7 @@ window.GT.Igdb = (function () {
         return list.map(function (g) {
           return {
             source: 'IGDB', name: g.name, year: (g.released || '').slice(0, 4),
-            thumb: g.image || g.cover || '', popularity: g.popularity || 0,
+            thumb: g.image || g.cover || '', cover: g.cover || '', popularity: g.popularity || 0,
             load: function () { return Promise.resolve(toGame(g)); }
           };
         });

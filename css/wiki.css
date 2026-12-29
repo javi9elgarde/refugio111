@@ -1,6 +1,6 @@
-/* ══ WIKI — museo del videojuego ══
-   El vestíbulo es oscuro, como un museo de noche; cada sala trae la luz y los materiales de su época.
-   .era-y2k (2000–2004): plata cepillada, plástico translúcido de color y letra ancha. */
+/* ══ EL ARCHIVO 111 ══
+   El vestíbulo es oscuro, como un museo de noche; cada sala trae la luz y los materiales de su época (al final, SALAS).
+   .era-luz (2000–2004): plata cepillada, plástico translúcido de color y letra ancha. */
 .wk { --ink: #141a2a; --ink2: #4a5468; --ac: #2a5cff; --disp: 'Michroma', 'Orbitron', sans-serif; font-family: Inter, system-ui, sans-serif; }
 .wk h1, .wk h2, .wk p, .wk ul { margin: 0; }
 .wk h1:focus { outline: none; }
@@ -15,9 +15,9 @@ html.wk-light .footer { display: none; }
 .wk-btn:hover { background: rgba(255,255,255,0.16); }
 .wk-btn--on { background: #e9edf4; border-color: #fff; color: #141a2a !important; }
 .wk-btn--on:hover { background: #fff; }
-.era-y2k .wk-btn { border-color: #98a3b6; color: var(--ink) !important; background: linear-gradient(#fff, #d9dfe9 50%, #c9d1de 51%, #eef1f6); box-shadow: 0 1px 2px rgba(20,26,42,0.25); }
-.era-y2k .wk-btn:hover { filter: brightness(1.05); }
-.era-y2k .wk-btn--on { color: #fff !important; border-color: var(--ac); background: linear-gradient(color-mix(in srgb, var(--ac) 72%, #fff), var(--ac) 50%, color-mix(in srgb, var(--ac) 88%, #000) 51%, var(--ac)); }
+.era-luz .wk-btn { border-color: #98a3b6; color: var(--ink) !important; background: linear-gradient(#fff, #d9dfe9 50%, #c9d1de 51%, #eef1f6); box-shadow: 0 1px 2px rgba(20,26,42,0.25); }
+.era-luz .wk-btn:hover { filter: brightness(1.05); }
+.era-luz .wk-btn--on { color: #fff !important; border-color: var(--ac); background: linear-gradient(color-mix(in srgb, var(--ac) 72%, #fff), var(--ac) 50%, color-mix(in srgb, var(--ac) 88%, #000) 51%, var(--ac)); }
 .wk a:focus-visible, .wk button:focus-visible, .wk input:focus-visible, .wk-strip:focus-visible { outline: 3px solid #ff6a13; outline-offset: 2px; }
 .wk-back::before { content: '←'; margin-right: 0.4rem; }
 .wk-back { font-size: 0.86rem; font-weight: 600; white-space: nowrap; padding: 0.6rem 0; }
@@ -31,18 +31,15 @@ html.wk-light .footer { display: none; }
 .wk-doors { flex: 1; display: flex; gap: 0.6rem; min-height: 400px; }
 .wk-door { position: relative; flex: 1; min-width: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.35rem; padding: 1rem 0.9rem; border-radius: 6px 6px 0 0; border-bottom: 5px solid rgba(255,255,255,0.12); transition: flex-grow 0.45s cubic-bezier(.2,.8,.2,1); }
 .wk-door:hover { flex-grow: 1.9; }
-.wk-door.is-open { flex-grow: 4.2; }
 .wk-door > span { position: relative; }
 .wk-door__art { position: absolute; inset: 0; }
-.wk-door:not(.is-open) .wk-door__art { opacity: 0.62; transition: opacity 0.3s; }
-.wk-door:not(.is-open)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgba(5,7,12,0.9) 80%); }
+.wk-door .wk-door__art { opacity: 0.62; transition: opacity 0.3s; }
+.wk-door::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgba(5,7,12,0.9) 80%); }
 .wk-door:hover .wk-door__art { opacity: 1; }
-.wk-door:not(.is-open) > span { z-index: 1; }
+.wk-door > span { z-index: 1; }
 .wk-door__p { font-size: 0.78rem; color: #c3cbdb; white-space: nowrap; }
 .wk-door__n { font-weight: 700; font-size: 1rem; line-height: 1.2; color: #fff; overflow-wrap: break-word; hyphens: auto; }
-.wk-door__s { font-size: 0.8rem; line-height: 1.4; color: #c3cbdb; }
-.wk-door:not(.is-open) .wk-door__s { display: none; }
-.wk-door__go { font-size: 0.76rem; color: #93a0b8; }
+.wk-door__s { font-size: 0.8rem; line-height: 1.4; min-height: 4.2em; color: #dbe2ee; }
 /* cada puerta, con el dibujo de su época */
 .wk-door--1958 .wk-door__art { background: radial-gradient(circle at 50% 34%, rgba(90,255,160,0.35), transparent 34%), repeating-linear-gradient(0deg, rgba(90,255,160,0.12) 0 1px, transparent 1px 22px), repeating-linear-gradient(90deg, rgba(90,255,160,0.12) 0 1px, transparent 1px 22px), #04140c; }
 .wk-door--1958 .wk-door__art::after { content: ''; position: absolute; left: 0; right: 0; top: 34%; height: 2px; background: #5affa0; box-shadow: 0 0 12px #5affa0; }
@@ -52,17 +49,8 @@ html.wk-light .footer { display: none; }
 .wk-door--1995 .wk-door__art { background: conic-gradient(from 20deg at 45% 40%, #8791a8 0 45deg, #5c667e 45deg 100deg, #3c4459 100deg 165deg, #a8b1c4 165deg 220deg, #6f7a93 220deg 290deg, #4b5470 290deg 335deg, #98a2b8 335deg); }
 .wk-door--2005 .wk-door__art { background: radial-gradient(circle at 60% 22%, #fff3d0, transparent 30%), linear-gradient(#a08a62, #57503d 55%, #26251f); }
 .wk-door--2013 .wk-door__art { background: linear-gradient(170deg, #ffb37a, #f2788f 32%, #6a5acd 66%, #14305c); }
-.wk-door.is-open { border-bottom-color: #ff6a13; color: var(--ink); padding: 1.4rem; background: linear-gradient(105deg, #fbfcfe, #d5dbe6 38%, #f4f6fa 52%, #c3cbd9 78%, #e9edf4); }
-.wk-door.is-open .wk-door__p { font: 400 clamp(1.3rem, 2.4vw, 2.1rem)/1 var(--disp); color: #1f52e0; }
-.wk-door.is-open .wk-door__n { font: 400 clamp(1.05rem, 1.7vw, 1.5rem)/1.2 var(--disp); color: var(--ink); }
-.wk-door.is-open .wk-door__s { font-size: 0.95rem; color: var(--ink2); max-width: 34ch; }
-.wk-door.is-open .wk-door__go { align-self: flex-start; margin-top: 0.5rem; padding: 0.65rem 1.2rem; border-radius: 999px; color: #fff; font-size: 0.9rem; font-weight: 600; background: linear-gradient(#ff9a5c, #d95200 50%, #c44a00 51%, #d95200); }
-.wk-door.is-open .wk-door__art svg { position: absolute; width: 54%; filter: drop-shadow(0 22px 16px rgba(20,26,42,0.3)); transition: transform 0.5s cubic-bezier(.2,.8,.2,1); }
-.wk-door.is-open .wk-door__art svg:nth-child(1) { left: 2%; top: 14%; } .wk-door.is-open .wk-door__art svg:nth-child(2) { left: 30%; top: 1%; } .wk-door.is-open .wk-door__art svg:nth-child(3) { left: 43%; top: 21%; }
-.wk-door.is-open:hover .wk-door__art svg { transform: translateY(-8px); }
-
 /* ── SALA 2000–2004 ── */
-.era-y2k { color: var(--ink); background: linear-gradient(180deg, #f3f5f9, #d9dfe9 60%, #c6cedb); }
+.era-luz { color: var(--ink); background: linear-gradient(180deg, #f3f5f9, #d9dfe9 60%, #c6cedb); }
 .wk-s__h { display: flex; align-items: center; gap: 0.6rem 1.4rem; min-height: 62px; padding: 0.4rem clamp(1rem, 3vw, 2.4rem); border-bottom: 1px solid #aeb8c9; background: linear-gradient(#fff, #e3e8f0 50%, #d3dae5 51%, #eef1f6); }
 .wk-s__h h1 { font: 400 1.02rem/1.2 var(--disp); white-space: nowrap; }
 .wk-s__h h1 small { font: 500 0.82rem Inter, sans-serif; color: var(--ink2); }
@@ -121,7 +109,7 @@ html.wk-light .footer { display: none; }
 /* ── FICHA ── */
 .wk--f, .wk--o { min-height: calc(100dvh - var(--wk-top, 64px)); padding: 0 clamp(1rem, 4vw, 3.5rem) 4rem; }
 /* barra: buscar, vestíbulo y Sorpréndeme */
-.era-y2k { --panel: linear-gradient(125deg, #fff, #eceff5); --line: #aeb8c9; }
+.era-luz { --panel: linear-gradient(125deg, #fff, #eceff5); --line: #aeb8c9; }
 .wk-f { max-width: 1720px; margin: 0 auto; }
 .wk-bar { display: flex; justify-content: flex-end; gap: 0.6rem; padding: 0.8rem 0 0.7rem; }
 .wk-bar__q { flex: 0 1 340px; margin-right: auto; }
@@ -187,7 +175,6 @@ a.wk-ep__e:hover b { color: var(--ac); }
 .wk-n.is-estudio .wk-n__d { border-radius: 24%; color: var(--ink); background: linear-gradient(120deg, #fbfcfe, #b7c0cf); }
 .wk-n.is-consola .wk-n__d { background: linear-gradient(#fff, #d3dae5); }
 .wk-n.is-anio .wk-n__d { color: var(--ac); background: #fff; }
-.wk-n.is-futura .wk-n__d { color: var(--ink2); background: #e3e8f0; border: 2px dashed #7d889c; box-shadow: none; }
 .wk-n.is-juego .wk-n__d { background: linear-gradient(160deg, hsl(var(--h) 46% 46%), hsl(calc(var(--h) + 40) 52% 20%)); }
 .wk-n.is-jug .wk-n__d { box-shadow: 0 0 0 3px #ff6a13, 0 6px 9px -3px rgba(20,26,42,0.5); }
 .wk-n__d img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; opacity: 0; } .wk-n__d img.is-ok { opacity: 1; }
@@ -236,7 +223,6 @@ a.wk-link:hover { border-color: var(--ac); box-shadow: 0 8px 16px -8px rgba(20,2
 .wk-link__t b { font-size: 0.93rem; line-height: 1.3; overflow-wrap: anywhere; }
 .wk-link__t small { font-size: 0.8rem; line-height: 1.35; color: var(--ink2); }
 .wk-link.is-seen .wk-link__t small::after { content: ' · Visto'; color: var(--ac); font-weight: 600; }
-.wk-link.is-shut { background: none; border-style: dashed; }
 .wk-mono { display: grid; place-items: center; width: 56px; height: 56px; color: #fff; font: 400 0.95rem var(--disp); background: linear-gradient(color-mix(in srgb, var(--ac) 74%, #fff), var(--ac)); border-radius: 50%; }
 .wk-mono--estudio { border-radius: 8px; color: var(--ink); background: linear-gradient(120deg, #fbfcfe, #b7c0cf); border: 1px solid #97a2b5; }
 .wk-yr { font: 400 1.05rem var(--disp); color: var(--ac); }
@@ -267,8 +253,7 @@ a.wk-link:hover { border-color: var(--ac); box-shadow: 0 8px 16px -8px rgba(20,2
   .wk--v { padding: 1.4rem 1rem 6.5rem; }
   .wk-doors { flex-direction: column; min-height: 0; }
   .wk-door, .wk-door:hover { flex: none; min-height: 92px; padding: 0.8rem 1rem; border-radius: 8px; border-bottom-width: 1px; gap: 0.15rem; }
-  .wk-door:not(.is-open)::after { background: linear-gradient(90deg, rgba(5,7,12,0.92), rgba(5,7,12,0.15)); }
-  .wk-door.is-open { order: -1; min-height: 390px; padding: 1.2rem; border-bottom-width: 5px; }
+  .wk-door::after { background: linear-gradient(90deg, rgba(5,7,12,0.92), rgba(5,7,12,0.15)); }
   /* la sala se recorre hacia abajo, con los años siempre a mano */
   .wk-s__h { position: sticky; z-index: 5; top: max(var(--wk-nav, 0px), env(safe-area-inset-top, 0px)); flex-wrap: wrap; gap: 0 0.9rem; padding: 0.3rem 1rem 0; }
   .wk-s__h h1 { flex: 1; font-size: 0.82rem; white-space: normal; }
@@ -312,3 +297,80 @@ a.wk-link:hover { border-color: var(--ac); box-shadow: 0 8px 16px -8px rgba(20,2
   .wk-fo__t { width: 100%; } .wk-fo__t button { flex: 1 1 auto; padding: 0 0.6rem; }
 }
 @media (prefers-reduced-motion: reduce) { .wk *, .wk *::before, .wk *::after { transition: none !important; } }
+
+/* ══ SALAS: cada época con su letra, su luz y sus materiales ══ */
+/* puertas del vestíbulo */
+.wk-door { min-height: 400px; }
+.wk-door:hover, .wk-door:focus-visible { flex-grow: 2.1; border-bottom-color: #ff6a13; }
+.wk-door--2000 .wk-door__art { background: linear-gradient(105deg, #fbfcfe, #b9c3d4 38%, #f4f6fa 52%, #8e9ab0 78%, #dfe5ee); }
+.wk-door--2013 .wk-door__art { background: linear-gradient(170deg, #ffb37a, #f2788f 40%, #6a4a8a 75%, #2a2350); }
+.wk-door--2020 .wk-door__art { background: radial-gradient(circle at 25% 20%, #5a6bff, transparent 45%), radial-gradient(circle at 80% 42%, #ff4fa3, transparent 42%), radial-gradient(circle at 40% 62%, #1fd1c4, transparent 40%), #0c0e1c; }
+.wk-door__c { position: absolute; left: 0; right: 0; top: 7%; display: grid; justify-items: center; gap: 0.8rem; }
+.wk-door__c svg { width: min(82%, 190px); filter: drop-shadow(0 12px 9px rgba(0,0,0,0.45)); transition: transform 0.5s cubic-bezier(.2,.8,.2,1); }
+.wk-door:hover .wk-door__c svg { transform: translateY(-6px) scale(1.04); }
+.wk-ep__i > svg { position: absolute; inset: 0; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.4)); }
+.wk-ep__y { flex-wrap: wrap; } .wk-ep__y a { flex: 1 0 34px; }
+
+.era-osc { --disp: 'Share Tech Mono', ui-monospace, monospace; --yz: 7.2rem; }
+.era-neon { --disp: 'Audiowide', sans-serif; --yz: 6.4rem; }
+.era-ocho { --disp: 'Press Start 2P', monospace; --yz: 4.3rem; }
+.era-dieciseis { --disp: 'Bungee', sans-serif; --yz: 6.2rem; }
+.era-poli { --disp: 'Syncopate', sans-serif; --yz: 5.4rem; }
+.era-hd { --disp: 'Exo 2', sans-serif; --yz: 7.6rem; }
+.era-indie { --disp: 'Fredoka', sans-serif; --yz: 7.6rem; }
+.era-hoy { --disp: 'Unbounded', sans-serif; --yz: 5.3rem; }
+.era-luz .wk-year h2 { font-size: var(--yz, 6.1rem); }
+.era-osc .wk-year h2, .era-neon .wk-year h2, .era-ocho .wk-year h2, .era-dieciseis .wk-year h2, .era-hd .wk-year h2, .era-indie .wk-year h2 { letter-spacing: -0.03em; }
+.era-ocho .wk-f__t h1 { font-size: clamp(1.05rem, 1.7vw, 1.5rem); line-height: 1.5; } .era-ocho .wk-s__h h1, .era-ocho .wk-rail button { font-size: 0.72rem; }
+.era-ocho .wk-plaque b, .era-ocho .wk-next b { font-size: 0.68rem; line-height: 1.6; } .era-ocho .wk-f__art .wk-plaque b { font-size: 1.05rem; } .era-ocho .wk-dato b { font-size: 1.05rem; line-height: 1.6; } .era-ocho .wk-box__t { font-size: 0.55rem; line-height: 1.6; }
+.era-hd .wk-year h2, .era-hd h1, .era-hd .wk-plaque b { font-weight: 700; } .era-indie .wk-year h2, .era-indie h1 { font-weight: 600; } .era-poli .wk-year h2, .era-poli h1 { font-weight: 700; }
+
+/* 8 bits: cielo plano, nubes de cuadraditos y baldas de ladrillo */
+.wk--s.era-ocho { background: #a9dcff; }
+.era-ocho .wk-bay { background: linear-gradient(#fff 0 0) 380px 40px / 90px 18px no-repeat, linear-gradient(#fff 0 0) 398px 26px / 54px 16px no-repeat, linear-gradient(#fff 0 0) 860px 74px / 72px 14px no-repeat, linear-gradient(#fff 0 0) 874px 62px / 40px 14px no-repeat, linear-gradient(#a9dcff, #dff3ff); }
+.era-ocho .wk-shelf::after, .era-ocho .wk-pz::after { border-radius: 0; background: repeating-linear-gradient(90deg, transparent 0 22px, #5a1e08 22px 24px), linear-gradient(#e2803c 0 3px, #b3491a 3px 9px, #5a1e08 9px) !important; box-shadow: none; }
+/* 16 bits: plástico gris de Super Nintendo y rayas de portada */
+.wk--s.era-dieciseis { background: linear-gradient(#f0eef6, #cfcbdc); }
+.era-dieciseis .wk-bay { background: linear-gradient(115deg, color-mix(in srgb, var(--ac) 26%, transparent) 0 150px, transparent 150px 172px, color-mix(in srgb, var(--ac) 16%, transparent) 172px 210px, transparent 210px 226px, color-mix(in srgb, var(--ac) 9%, transparent) 226px 250px, transparent 250px); }
+/* primer 3D: facetas grises */
+.wk--s.era-poli { background: linear-gradient(#dfe2e8, #b4bac6); }
+.era-poli .wk-bay { background: linear-gradient(62deg, rgba(255,255,255,0.5) 0 18%, transparent 18.1%), linear-gradient(118deg, transparent 0 46%, rgba(90,102,126,0.13) 46.1% 68%, transparent 68.1%), linear-gradient(28deg, transparent 0 60%, rgba(255,255,255,0.35) 60.1% 82%, transparent 82.1%), linear-gradient(100deg, color-mix(in srgb, var(--ac) 20%, transparent), transparent 520px); }
+/* alta definición: cristal, cielo y brillo */
+.wk--s.era-hd { background: linear-gradient(#d5efff, #f4fbff 46%, #dff2d6); }
+.era-hd .wk-bay { background: radial-gradient(circle at 26% 12%, rgba(255,255,255,0.95), transparent 26%), radial-gradient(circle at 74% 90%, rgba(140,210,120,0.28), transparent 34%), linear-gradient(100deg, color-mix(in srgb, var(--ac) 16%, transparent), transparent 520px); }
+/* sin fronteras: papel y manchas de color */
+.wk--s.era-indie { background: #f7efe2; }
+.era-indie .wk-bay { background: radial-gradient(ellipse 420px 300px at 90px 78%, color-mix(in srgb, var(--ac) 24%, transparent), transparent 72%), radial-gradient(ellipse 560px 240px at 72% 6%, color-mix(in srgb, var(--ac) 13%, transparent), transparent 70%); }
+.era-indie .wk-shelf::after { background: linear-gradient(#d9ab74, #a97842); }
+
+/* de noche: laboratorio, recreativos y la última planta */
+.wk-noche { --ink: #f2f5fb; --ink2: #b4bfd3; --line: rgba(255,255,255,0.18); color: var(--ink); }
+.wk--s.era-osc { background: repeating-linear-gradient(0deg, rgba(109,255,171,0.07) 0 1px, transparent 1px 44px), repeating-linear-gradient(90deg, rgba(109,255,171,0.07) 0 1px, transparent 1px 44px), radial-gradient(ellipse at 40% 40%, #0d2a1e, #050f0b); }
+.wk--s.era-neon { background: linear-gradient(transparent 72%, rgba(255,46,136,0.16)), linear-gradient(#0d0820, #1a0b33 70%, #2c0d3c); }
+.wk--s.era-hoy { background: radial-gradient(ellipse at 20% 0, rgba(90,107,255,0.3), transparent 45%), radial-gradient(ellipse at 85% 100%, rgba(255,79,163,0.2), transparent 45%), #0a0c18; }
+.wk-noche .wk-s__h { background: rgba(5,8,14,0.82); border-bottom-color: var(--line); }
+.wk-noche .wk-bay { background: linear-gradient(100deg, color-mix(in srgb, var(--ac) 15%, transparent), transparent 520px); border-left-color: var(--line); }
+.wk-noche .wk-year { color: #d3dbea; } .wk-noche .wk-year ul, .wk-noche .wk-year li a { border-color: var(--line); }
+.wk-noche .wk-year h2 { background-image: linear-gradient(180deg, #fff, var(--ac) 60%); filter: drop-shadow(0 0 16px color-mix(in srgb, var(--ac) 60%, transparent)); }
+.wk-noche .wk-pz__n, .wk-noche .wk-head b { color: #dbe2ee; }
+.wk-noche .wk-shelf::after, .wk-noche .wk-pz::after { background: linear-gradient(color-mix(in srgb, var(--ac) 85%, #fff), color-mix(in srgb, var(--ac) 45%, #0b0d16) 45%, #0b0d16); box-shadow: 0 0 18px color-mix(in srgb, var(--ac) 38%, transparent); }
+.wk-noche .wk-box__f { box-shadow: 14px 12px 18px -6px rgba(0,0,0,0.6); } .wk-noche .wk-con { filter: drop-shadow(0 0 14px color-mix(in srgb, var(--ac) 40%, transparent)); }
+.wk-noche .wk-plaque { background: linear-gradient(125deg, #232838, #131722); border-color: color-mix(in srgb, var(--ac) 55%, #333c50); } .wk-noche .wk-plaque small { color: #b4bfd3; }
+.wk-noche .wk-head__i { color: #0b0d16; border-color: #232838; box-shadow: 0 0 0 1px var(--ac), 0 10px 12px -3px rgba(0,0,0,0.5); }
+.wk-noche .wk-btn { border-color: rgba(255,255,255,0.3); color: #fff !important; background: rgba(255,255,255,0.08); box-shadow: none; }
+.wk-noche .wk-btn--on { background: #ff6a13; border-color: #ff6a13; color: #1a0a00 !important; }
+.wk-noche .wk-strip { scrollbar-color: #5a6680 transparent; }
+
+.wk-rail { max-width: 100%; overflow-x: auto; scrollbar-width: none; } .wk-rail button { flex: none; }
+.wk-bay--end { max-width: 460px; }
+@media (max-width: 1240px) { .wk-s__h .wk-count { display: none; } }
+@media (max-width: 900px) {
+  .wk-door, .wk-door:hover { min-height: 96px; padding-right: 128px; }
+  .wk-door .wk-door__s { min-height: 0; }
+  .wk-door__c { left: auto; right: 10px; top: 0; bottom: 0; width: 108px; align-content: center; } .wk-door__c svg { width: 104px; } .wk-door__c svg + svg { display: none; }
+  .era-luz .wk-year h2 { font-size: calc(var(--yz, 6.1rem) * 0.92); }
+  .wk-rail { justify-content: flex-start !important; } .wk-rail button { flex: 1 0 auto; padding: 0 0.7rem !important; }
+  .wk-noche .wk-bay { border-top-color: var(--line); box-shadow: none; background: linear-gradient(color-mix(in srgb, var(--ac) 16%, transparent), transparent 420px); }
+}
+.wk-ep__y a { max-width: 46px; }
+#wkL .wk-link { content-visibility: auto; contain-intrinsic-size: auto 96px; } /* 500 filas: solo se dibujan las que se ven */

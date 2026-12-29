@@ -1,14 +1,15 @@
 /* ============================================================
-   REFUGIO 111 — Wiki: museo del videojuego
+   REFUGIO 111 — El Archivo 111: la historia del videojuego
    Rutas (con el botón atrás de siempre): #/ vestíbulo · #/sala/2000 · #/pieza/{id} · #/fondo · salas de estudio y de creador en wiki-salas.js
-   Contenido y portadas en wiki-data.js.
+   Contenido: wiki-data.js explica dónde está cada cosa.
    ============================================================ */
 (function () {
   'use strict';
   var GT = window.GT, W = window.WIKI, P = W.piezas, U = GT.Utils;
   var TIPOS = { juego: ['Juego', 'Juegos'], consola: ['Consola', 'Consolas'], estudio: ['Estudio', 'Estudios'], persona: ['Persona', 'Personas'], anio: ['Año', 'Años'] };
   var PLAYERS = ['David', 'Javi', 'Mery'];
-  var root, lastSala = 0, trail = read(sessionStorage, 'wk_trail', []), seen = read(localStorage, 'wk_seen', []);
+  var root, lastSala = {}, // por dónde ibas en cada sala
+     trail = read(sessionStorage, 'wk_trail', []), seen = read(localStorage, 'wk_seen', []);
 
   function read(st, k, d) { try { var v = JSON.parse(st.getItem(k)); return v || d; } catch (e) { return d; } }
   function write(st, k, v) { try { st.setItem(k, JSON.stringify(v)); } catch (e) { /* sin espacio: solo se pierde la memoria del recorrido */ } }
@@ -22,7 +23,7 @@
   /* ── ENLACES: los de la pieza y los que otras hacen a ella ── */
   function links(id) {
     var o = P[id], out = [], has = {};
-    function put(to, why) { if (to !== id && !has[to] && (P[to] || W.futuras[to])) { has[to] = 1; out.push({ id: to, why: why }); } }
+    function put(to, why) { if (to !== id && !has[to] && P[to]) { has[to] = 1; out.push({ id: to, why: why }); } }
     (o.p || []).forEach(function (x) { put(x, P[x].f.split(' (')[0]); });
     (o.e || []).forEach(function (x) { put(x, 'El estudio que lo hizo'); });
     (o.c || []).forEach(function (x) { put(x, 'Donde se jugó'); });
@@ -89,7 +90,7 @@
   /* ── DIBUJOS DE LAS CONSOLAS (propios) ──────────────────── */
   function svg(body) { return '<svg viewBox="0 0 220 180" aria-hidden="true">' + body + '</svg>'; }
   function rib(n, x, y, w, gap, c) { var s = ''; for (var i = 0; i < n; i++) s += '<rect x="' + x + '" y="' + (y + i * gap) + '" width="' + w + '" height="2.5" fill="' + c + '"/>'; return s; }
-  var DIBUJO = {
+  var DIBUJO = Object.assign(window.WIKI_DIBUJOS, {
     ps2: svg('<path d="M70 166h80l8 8H62z" fill="#2b50d8"/><rect x="78" y="14" width="64" height="152" rx="3" fill="#15171d"/><rect x="78" y="14" width="24" height="152" rx="3" fill="#22252e"/>' + rib(20, 104, 24, 36, 5, '#2c303b') + '<rect x="84" y="24" width="5" height="60" rx="2" fill="#0b0c10"/><rect x="84" y="140" width="12" height="5" rx="1" fill="#ff4438"/><rect x="104" y="130" width="36" height="28" fill="#0d0e12"/><rect x="109" y="136" width="26" height="6" rx="1" fill="#3a3f4d"/><rect x="109" y="147" width="26" height="6" rx="1" fill="#3a3f4d"/>'),
     dreamcast: svg('<path d="M34 78h152l12 62q0 10-10 10H32q-10 0-10-10z" fill="#e9ebee"/><path d="M34 78h152l4 20H30z" fill="#fff"/><ellipse cx="110" cy="92" rx="56" ry="24" fill="#d5d9df"/><ellipse cx="110" cy="88" rx="56" ry="24" fill="#f6f7f9"/><path d="M110 80l8 13h-16z" fill="#ff7a1a"/><g fill="#c2c7d0"><rect x="36" y="122" width="28" height="14" rx="4"/><rect x="76" y="122" width="28" height="14" rx="4"/><rect x="116" y="122" width="28" height="14" rx="4"/><rect x="156" y="122" width="28" height="14" rx="4"/></g><g fill="#7f8794"><rect x="42" y="127" width="16" height="4"/><rect x="82" y="127" width="16" height="4"/><rect x="122" y="127" width="16" height="4"/><rect x="162" y="127" width="16" height="4"/></g>'),
     gba: svg('<path d="M40 46q70-14 140 0 24 6 26 44 0 34-22 42-74 14-148 0-22-8-22-42 2-38 26-44z" fill="#6656c8"/><path d="M42 50q68-13 136 0" stroke="#9c90ee" stroke-width="4" fill="none"/><rect x="62" y="52" width="96" height="72" rx="8" fill="#22202f"/><rect x="72" y="60" width="76" height="52" fill="#a9c7a0"/><path d="M72 96l18-14 16 10 20-20 22 18v22H72z" fill="#5f8f6b"/><g fill="#d9d6ea"><rect x="33" y="76" width="22" height="8" rx="2"/><rect x="40" y="69" width="8" height="22" rx="2"/></g><circle cx="190" cy="76" r="8" fill="#d9d6ea"/><circle cx="172" cy="88" r="8" fill="#d9d6ea"/>'),
@@ -99,7 +100,7 @@
     ngage: svg('<path d="M36 52q74-22 148 0 20 8 20 38 0 36-26 44-68 16-136 0-26-8-26-44 0-30 20-38z" fill="#8d97a5"/><path d="M42 58q68-19 136 0 16 6 16 32 0 30-20 37-64 14-128 0-20-7-20-37 0-26 16-32z" fill="#3c4450"/><rect x="82" y="58" width="56" height="66" rx="4" fill="#12151a"/><rect x="87" y="64" width="46" height="54" fill="#9fd0ee"/><path d="M87 118V96l14-12 12 10 20-18v42z" fill="#2f77a8"/><g fill="#cdd4dd"><circle cx="54" cy="88" r="15"/></g><circle cx="54" cy="88" r="7" fill="#3c4450"/><g fill="#cdd4dd"><rect x="148" y="68" width="10" height="8" rx="2"/><rect x="162" y="68" width="10" height="8" rx="2"/><rect x="176" y="70" width="8" height="8" rx="2"/><rect x="148" y="82" width="10" height="8" rx="2"/><rect x="162" y="82" width="10" height="8" rx="2"/><rect x="176" y="84" width="8" height="8" rx="2"/><rect x="148" y="96" width="10" height="8" rx="2"/><rect x="162" y="96" width="10" height="8" rx="2"/></g>'),
     nds: svg('<rect x="36" y="10" width="148" height="76" rx="9" fill="#cfd4db"/><rect x="68" y="20" width="84" height="56" rx="3" fill="#1b1e25"/><path d="M73 25h74v46H73z" fill="#7cc4f2"/><path d="M73 71V56q18-14 36 0t38-4v19z" fill="#4c9b54"/><rect x="50" y="86" width="120" height="7" fill="#8e96a3"/><rect x="30" y="93" width="160" height="78" rx="9" fill="#e4e8ed"/><rect x="68" y="102" width="84" height="58" rx="3" fill="#1b1e25"/><path d="M73 107h74v48H73z" fill="#f3efe0"/><path d="M84 146q14-34 26-14t26-18" stroke="#e0485a" stroke-width="3" fill="none"/><g fill="#6d7582"><rect x="38" y="122" width="22" height="7"/><rect x="45.500" y="114.500" width="7" height="22"/><circle cx="171" cy="116" r="5"/><circle cx="171" cy="136" r="5"/><circle cx="161" cy="126" r="5"/><circle cx="181" cy="126" r="5"/></g><path d="M196 150L140 118" stroke="#1b1e25" stroke-width="4" stroke-linecap="round"/>'),
     psp: svg('<path d="M38 48h144q30 0 30 42t-30 42H38Q8 132 8 90t30-42z" fill="#14161a"/><path d="M40 52h140q24 0 26 26" stroke="#5a606b" stroke-width="2.500" fill="none"/><rect x="50" y="56" width="120" height="68" rx="2" fill="#060709"/><path d="M53 59h114v62H53z" fill="#1d4e89"/><path d="M53 121V98q30-26 58-6t56-14v43z" fill="#ff9f43"/><circle cx="146" cy="74" r="8" fill="#ffe9b8"/><g fill="#3a3f48"><path d="M29 66l6 8h-12zM29 100l6-8h-12zM14 83l8-6v12zM44 83l-8-6v12z"/><circle cx="191" cy="70" r="5.500"/><circle cx="191" cy="96" r="5.500"/><circle cx="178" cy="83" r="5.500"/><circle cx="204" cy="83" r="5.500"/></g>')
-  };
+  });
 
   /* ── PIEZAS ─────────────────────────────────────────────── */
   var ART = { // lo que se ve de cada pieza (sin enlace)
@@ -125,27 +126,27 @@
 
   /* ── VESTÍBULO ──────────────────────────────────────────── */
   function vestibulo() {
-    return '<header class="wk-v__h"><p>Wiki del Refugio</p><h1 tabindex="-1">Museo del videojuego</h1>' +
-      '<p class="wk-v__s">Ocho salas, una por época. Y otra más para cada estudio y cada gran creador.</p>' +
+    return '<header class="wk-v__h"><p>La historia del videojuego, contada por el Refugio</p><h1 tabindex="-1">El Archivo 111</h1>' +
+      '<p class="wk-v__s">De 1958 a hoy en nueve salas, una por época. Y otra más para cada estudio y cada gran creador.</p>' +
       '<div class="wk-v__b">' + (trail.length ? '<a class="wk-btn wk-btn--on" href="#/pieza/' + trail[trail.length - 1] + '">Seguir por ' + esc(P[trail[trail.length - 1]].t) + '</a>' : '') +
-      '<button type="button" class="wk-btn" data-act="azar">Sorpréndeme</button><a class="wk-btn" href="#/fondo">Buscar en el museo</a></div></header>' +
+      '<button type="button" class="wk-btn" data-act="azar">Sorpréndeme</button><a class="wk-btn" href="#/fondo">Buscar en el Archivo</a></div></header>' +
       '<div class="wk-doors">' + W.salas.map(function (s) {
         var per = s.de + (s.a > 2090 ? '–hoy' : '–' + s.a);
         var inn = '<span class="wk-door__p">' + per + '</span><span class="wk-door__n">' + esc(s.n) + '</span><span class="wk-door__s">' + esc(s.s) + '</span>';
-        return s.abierta
-          ? '<a class="wk-door wk-door--' + s.id + ' is-open" href="#/sala/' + s.id + '"><i class="wk-door__art" aria-hidden="true">' + DIBUJO.gamecube + DIBUJO.ps2 + DIBUJO.xbox + '</i>' + inn + '<span class="wk-door__go">Entrar en la sala</span></a>'
-          : '<div class="wk-door wk-door--' + s.id + '"><i class="wk-door__art" aria-hidden="true"></i>' + inn + '<span class="wk-door__go">En obras</span></div>';
+        return '<a class="wk-door wk-door--' + s.id + '" href="#/sala/' + s.id + '"><i class="wk-door__art" aria-hidden="true"></i><i class="wk-door__c" aria-hidden="true">' + s.i.map(function (c) { return DIBUJO[c]; }).join('') + '</i>' + inn + '</a>';
       }).join('') + '</div>' + GT.WikiSalas.puertas();
   }
 
   /* ── SALA ───────────────────────────────────────────────── */
+  function per(s) { return s.de + (s.a > 2090 ? '–hoy' : '–' + s.a); }
+  function aniosDe(s) { return Object.keys(P).filter(function (k) { return P[k].tipo === 'anio' && P[k].y >= s.de && P[k].y <= s.a; }).map(function (k) { return P[k].y; }).sort(); }
   function sala(s) {
-    var years = []; for (var y = s.de; y <= s.a; y++) if (P['a' + y]) years.push(y);
-    return '<header class="wk-s__h"><a class="wk-back" href="#/">Vestíbulo</a><h1 tabindex="-1">' + esc(s.n) + ' <small>' + s.de + '–' + s.a + '</small></h1>' +
+    var years = aniosDe(s), at = W.salas.indexOf(s), sig = W.salas[at + 1], ant = W.salas[at - 1];
+    return '<header class="wk-s__h"><a class="wk-back" href="#/">Vestíbulo</a><h1 tabindex="-1">' + esc(s.n) + ' <small>' + per(s) + '</small></h1>' +
       '<nav class="wk-rail" aria-label="Años">' + years.map(function (y) { return '<button type="button" data-year="' + y + '" class="y' + y + '">' + y + '</button>'; }).join('') + '</nav>' +
       '<span class="wk-count" title="Piezas que has visitado">' + seen.length + ' / ' + VISITABLES.length + ' vistas</span>' +
       '<button type="button" class="wk-btn" data-act="azar">Sorpréndeme</button></header>' +
-      '<div class="wk-strip" tabindex="0" role="group" aria-label="Recorrido de la sala">' + years.map(function (y) {
+      '<div class="wk-strip" data-sala="' + s.id + '" tabindex="0" role="group" aria-label="Recorrido de la sala">' + years.map(function (y) {
         var a = P['a' + y];
         var of = function (t) { return VISITABLES.filter(function (id) { return P[id].y === y && P[id].tipo === t; }); };
         var top = of('consola').concat(of('juego')), rest = of('persona').concat(of('estudio'));
@@ -155,9 +156,9 @@
         return '<section class="wk-bay y' + y + '" id="wk-' + y + '" aria-labelledby="wkh-' + y + '"><div class="wk-year"><h2 id="wkh-' + y + '">' + y + '</h2><p class="wk-year__l">' + esc(a.lema) + '</p><p>' + esc(a.txt) + '</p>' +
           '<ul>' + a.hitos.map(function (h) { return '<li><a href="' + href(h[2]) + '"><b>' + h[0] + '</b> ' + esc(h[1]) + '</a></li>'; }).join('') + '</ul></div>' +
           '<div class="wk-shelves"><div class="wk-shelf">' + top.slice(0, cut).map(piece).join('') + '</div><div class="wk-shelf">' + top.slice(cut).concat(rest).map(piece).join('') + '</div></div></section>';
-      }).join('') + '<section class="wk-bay wk-bay--end"><p>La siguiente sala está en obras.</p><a class="wk-btn" href="#/">Volver al vestíbulo</a><a class="wk-btn" href="#/fondo">Ver todas las piezas</a></section></div>';
+      }).join('') + '<section class="wk-bay wk-bay--end"><p>' + (sig ? 'Aquí se acaba la sala. En la de al lado sigue la historia.' : 'Hasta aquí, por ahora. Lo siguiente todavía se está haciendo.') + '</p>' + (sig ? '<a class="wk-btn wk-btn--on" href="#/sala/' + sig.id + '">Pasar a ' + esc(sig.n) + ', ' + per(sig) + '</a>' : '') + (ant ? '<a class="wk-btn" href="#/sala/' + ant.id + '">Volver a ' + esc(ant.n) + ', ' + per(ant) + '</a>' : '') + '<a class="wk-btn" href="#/">Vestíbulo</a><a class="wk-btn" href="#/fondo">Ver todas las piezas</a></section></div>';
   }
-  function wireSala(year) {
+  function wireSala(sala, year) {
     var st = root.querySelector('.wk-strip'), rail = root.querySelectorAll('[data-year]');
     function horiz() { return st.scrollWidth > st.clientWidth + 4; }
     function go(y, smooth) {
@@ -175,13 +176,13 @@
       e.preventDefault(); st.scrollLeft += d;
     }, { passive: false });
     var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) rail.forEach(function (b) { b.setAttribute('aria-current', String('wk-' + b.dataset.year === e.target.id)); }); });
+      es.forEach(function (e) { if (e.isIntersecting) rail.forEach(function (b) { var on = 'wk-' + b.dataset.year === e.target.id, n = b.parentNode; b.setAttribute('aria-current', String(on)); if (on) n.scrollLeft = b.offsetLeft - n.offsetLeft - (n.clientWidth - b.offsetWidth) / 2; }); });
     }, { rootMargin: horiz() ? '0% -65% 0% -34%' : '-35% 0% -60% 0%' });
     root.querySelectorAll('.wk-bay[id]').forEach(function (b) { io.observe(b); });
     if (year) go(year);
-    else if (horiz()) st.scrollLeft = lastSala; else window.scrollTo({ top: lastSala, behavior: 'instant' });
+    else if (horiz()) st.scrollLeft = lastSala[sala] || 0; else window.scrollTo({ top: lastSala[sala] || 0, behavior: 'instant' });
   }
-  function keepSala() { var st = root.querySelector('.wk-strip'); if (st) lastSala = st.scrollWidth > st.clientWidth + 4 ? st.scrollLeft : window.scrollY; }
+  function keepSala() { var st = root.querySelector('.wk-strip'); if (st) lastSala[st.dataset.sala] = st.scrollWidth > st.clientWidth + 4 ? st.scrollLeft : window.scrollY; }
 
   /* ── FICHA DE UNA PIEZA ─────────────────────────────────── */
   function refugioHtml(id) {
@@ -191,8 +192,8 @@
       if (who.length) h = '<ul class="wk-who">' + who.map(function (w) { return '<li>' + face(w.p) + '<span>' + w.p + '</span><b>' + (w.nota == null ? 'Sin nota' : U.formatScore(w.nota)) + '</b></li>'; }).join('') + '</ul>';
       else h = '<p>' + (l ? 'Está en vuestra Biblioteca, pero nadie lo ha jugado todavía.' : 'Nadie del Refugio lo ha apuntado todavía.') + '</p>';
       if (l && l.otra) h += '<p class="wk-note">Lo que tenéis es otra versión: ' + esc(l.game.titulo) + '.</p>';
-      if (!l) h += '<a class="wk-btn" href="biblioteca.html?add=1">Añadir a la Biblioteca</a>';
-      else {
+      if (!l || l.otra) h += '<button type="button" class="wk-btn wk-btn--on" data-act="anadir" data-p="' + id + '">' + (l ? 'Añadir también el original' : 'Añadir a la Biblioteca') + '</button>';
+      if (l) {
         h += '<button type="button" class="wk-btn" data-act="ficha" data-g="' + esc(l.game.id) + '">Ver nuestra ficha</button>';
         var por = l.game.pendientePor || [];
         if (me && PLAYERS.indexOf(me) >= 0 && !who.some(function (w) { return w.p === me; }))
@@ -202,25 +203,24 @@
     }
     var gs = gamesOf(id); if (!gs.length) return '';
     var ok = gs.filter(function (g) { return plays(g).length; });
-    return '<p>' + (ok.length ? 'Entre los tres habéis jugado <b>' + ok.length + ' de ' + gs.length + '</b> de sus juegos en esta sala.' : 'Ninguno habéis jugado aún a sus juegos de esta sala.') + '</p>';
+    return '<p>' + (ok.length ? 'Entre los tres habéis jugado <b>' + ok.length + ' de ' + gs.length + '</b> de sus juegos del Archivo.' : 'Ninguno habéis jugado aún a sus juegos del Archivo.') + '</p>';
   }
   function door(l) {
-    if (!P[l.id]) { var f = W.futuras[l.id], s = W.salas.filter(function (x) { return x.id === f[1]; })[0]; return '<div class="wk-link is-shut"><span class="wk-link__a"><span class="wk-con wk-con--shut">?</span></span><span class="wk-link__t"><b>' + esc(f[0]) + '</b><small>Sala ' + s.de + '–' + s.a + ', en obras</small></span></div>'; }
     var o = P[l.id];
     return '<a class="wk-link wk-link--' + o.tipo + (seen.indexOf(l.id) >= 0 ? ' is-seen' : '') + '" href="' + href(l.id) + '"><span class="wk-link__a">' +
       (o.tipo === 'anio' ? '<span class="wk-yr">' + o.t + '</span>' : o.tipo === 'persona' || o.tipo === 'estudio' ? '<span class="wk-mono wk-mono--' + o.tipo + '">' + esc(o.t.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2)) + '</span>' : art(l.id)) +
       '</span><span class="wk-link__t"><b>' + esc(o.t) + '</b><small>' + esc(l.why) + '</small></span></a>';
   }
   function ficha(id) {
-    var o = P[id], ls = links(id), s = salaDe(id), groups = [['persona', 'Quién está detrás'], ['juego', o.tipo === 'juego' ? 'Juegos por los que seguir' : 'Sus juegos en el museo'], ['estudio', 'Estudios'], ['consola', o.tipo === 'consola' ? 'Otras consolas' : 'Dónde se jugó'], ['anio', 'Su momento']];
+    var o = P[id], ls = links(id), s = salaDe(id), groups = [['persona', 'Quién está detrás'], ['juego', o.tipo === 'juego' ? 'Juegos por los que seguir' : 'Sus juegos en el Archivo'], ['estudio', 'Estudios'], ['consola', o.tipo === 'consola' ? 'Otras consolas' : 'Dónde se jugó'], ['anio', 'Su momento']];
     if (o.tipo === 'estudio') groups.unshift(groups.splice(1, 1)[0]);
-    var by = function (t) { return ls.filter(function (l) { return (P[l.id] ? P[l.id].tipo : 'consola') === t; }); };
-    var next = ls.filter(function (l) { return P[l.id] && P[l.id].tipo !== 'anio' && seen.indexOf(l.id) < 0; })[0];
+    var by = function (t) { return ls.filter(function (l) { return P[l.id].tipo === t; }); };
+    var next = ls.filter(function (l) { return P[l.id].tipo !== 'anio' && seen.indexOf(l.id) < 0; })[0];
     var ref = refugioHtml(id), chips = [], suya = o.tipo === 'estudio' || o.tipo === 'persona' ? GT.WikiSalas.de(o.t, o.tipo) : '';
     [['p', 'Quién'], ['e', 'Estudio'], ['c', 'Consola']].forEach(function (k) { (o[k[0]] || []).forEach(function (x) { if (P[x]) chips.push([k[1], x]); }); });
     if (P['a' + o.y]) chips.push(['Año', 'a' + o.y]);
     return '<div class="wk-f y' + o.y + ' wk-f--' + o.tipo + '">' + barra() +
-      '<nav class="wk-trail" aria-label="Tu recorrido"><a class="wk-back" href="#/sala/' + s.id + '">Sala ' + s.de + '–' + s.a + '</a>' +
+      '<nav class="wk-trail" aria-label="Tu recorrido"><a class="wk-back" href="#/sala/' + s.id + '">Sala ' + per(s) + '</a>' +
         trail.slice(-6).map(function (t) { return t === id ? '<b aria-current="page">' + esc(P[t].t) + '</b>' : '<a href="' + href(t) + '">' + esc(P[t].t) + '</a>'; }).join('') + '</nav>' +
       '<div class="wk-tri">' + epocas(s, o.y) +
       '<article class="wk-f__m">' +
@@ -228,26 +228,26 @@
         '<div class="wk-f__t"><h1 tabindex="-1">' + esc(o.t) + '</h1><p class="wk-f__k">' + TIPOS[o.tipo][0] + ' · ' + esc(o.f) + '</p>' +
           '<p class="wk-f__x">' + esc(o.txt) + '</p>' +
           (o.dato ? '<p class="wk-dato"><b>' + esc(o.dato[0]) + '</b> ' + esc(o.dato[1]) + '</p>' : '') +
-          '<h2>Por qué está en el museo</h2><p>' + esc(o.leg) + '</p>' +
+          '<h2>Por qué está en el Archivo</h2><p>' + esc(o.leg) + '</p>' +
           '<ul class="wk-chips">' + chips.map(function (c) { return '<li><a href="' + href(c[1]) + '">' + c[0] + ': <b>' + esc(P[c[1]].t) + '</b></a></li>'; }).join('') + '</ul>' +
           (suya ? '<a class="wk-next" href="' + suya + '"><small>' + (o.tipo === 'estudio' ? 'El estudio' : 'Esta persona') + ' tiene sala propia</small><b>Entrar en su sala</b><span>Con todos sus juegos de vuestra Biblioteca</span></a>' : '') +
-          (ref ? '<section class="wk-ref"><h2>En el Refugio</h2>' + ref + '</section>' : '') +
+          (ref ? '<section class="wk-ref" id="wkRef" data-p="' + id + '"><h2>En el Refugio</h2>' + ref + '</section>' : '') +
           (next ? '<a class="wk-next" href="' + href(next.id) + '"><small>Sigue por aquí</small><b>' + esc(P[next.id].t) + '</b><span>' + esc(next.why) + '</span></a>' : '') +
         '</div></article>' +
       '<section class="wk-map" aria-labelledby="wkMapH"><h2 id="wkMapH">Mapa de conexiones</h2><div class="wk-map__b" id="wkMap" data-id="' + id + '"></div><p class="wk-map__c" id="wkMapC"></p></section>' +
       '<div class="wk-links"><h2 class="wk-links__h">Todas sus conexiones</h2>' + groups.map(function (g) { var l = by(g[0]); return l.length ? '<section><h3>' + g[1] + '</h3><div class="wk-links__g">' + l.map(door).join('') + '</div></section>' : ''; }).join('') + '</div></div></div>';
   }
   function barra() {
-    return '<div class="wk-bar"><form class="wk-bar__q" role="search"><input type="search" name="q" placeholder="Buscar en el museo…" aria-label="Buscar en el museo"></form>' +
+    return '<div class="wk-bar"><form class="wk-bar__q" role="search"><input type="search" name="q" placeholder="Buscar en el Archivo…" aria-label="Buscar en el Archivo"></form>' +
       '<a class="wk-btn" href="#/">Vestíbulo</a><button type="button" class="wk-btn" data-act="azar">Sorpréndeme</button></div>';
   }
   /* columna izquierda: las épocas en su línea del tiempo y lo que llevas visto */
   function epocas(s, anio) {
-    return '<aside class="wk-ep"><h2>Épocas del museo</h2><ol class="wk-ep__l">' + W.salas.map(function (x) {
-      var per = x.de + (x.a > 2090 ? '–hoy' : '–' + x.a), on = x === s, years = '';
-      var inn = '<i class="wk-ep__i wk-door--' + x.id + '" aria-hidden="true"><i class="wk-door__art">' + (x.abierta ? DIBUJO.gamecube : '') + '</i></i><span><small>' + per + '</small><b>' + esc(x.n) + '</b>' + (x.abierta ? '' : '<small>En obras</small>') + '</span>';
-      if (on) for (var y = x.de; y <= x.a; y++) if (P['a' + y]) years += '<a href="' + href('a' + y) + '" class="y' + y + '"' + (y === anio ? ' aria-current="true"' : '') + ' aria-label="Año ' + y + '">’' + String(y).slice(2) + '</a>';
-      return '<li class="' + (on ? 'is-on' : '') + '">' + (x.abierta ? '<a class="wk-ep__e" href="#/sala/' + x.id + '">' + inn + '</a>' : '<div class="wk-ep__e is-shut">' + inn + '</div>') + (years ? '<div class="wk-ep__y">' + years + '</div>' : '') + '</li>';
+    return '<aside class="wk-ep"><h2>Épocas del Archivo</h2><ol class="wk-ep__l">' + W.salas.map(function (x) {
+      var on = x === s, years = '';
+      var inn = '<i class="wk-ep__i wk-door--' + x.id + '" aria-hidden="true"><i class="wk-door__art">' + '</i>' + DIBUJO[x.i[0]] + '</i><span><small>' + per(x) + '</small><b>' + esc(x.n) + '</b></span>';
+      if (on) aniosDe(x).forEach(function (y) { years += '<a href="' + href('a' + y) + '" class="y' + y + '"' + (y === anio ? ' aria-current="true"' : '') + ' aria-label="Año ' + y + '">’' + String(y).slice(2) + '</a>'; });
+      return '<li class="' + (on ? 'is-on' : '') + '">' + '<a class="wk-ep__e" href="#/sala/' + x.id + '">' + inn + '</a>' + (years ? '<div class="wk-ep__y">' + years + '</div>' : '') + '</li>';
     }).join('') + '</ol><h2>Lo que llevas visto</h2><ul class="wk-ep__v">' + ['juego', 'consola', 'estudio', 'persona'].map(function (t) {
       var all = ids(t), n = all.filter(function (i) { return seen.indexOf(i) >= 0; }).length;
       return '<li><span>' + TIPOS[t][1] + '</span><b>' + n + ' de ' + all.length + '</b><i style="--p:' + (n / all.length) + '"></i></li>';
@@ -260,13 +260,13 @@
     var box = document.getElementById('wkMap'); if (!box) return;
     var id = box.dataset.id, w = box.clientWidth, h = box.clientHeight, fino = w < 400;
     if (!w || !h) return;
-    var type = function (x) { return P[x] ? P[x].tipo : 'futura'; };
+    var type = function (x) { return P[x].tipo; };
     var nodes = [{ id: id, l: 0, x: w / 2, y: h / 2 - 12 }], has = {}, edges = []; has[id] = 1;
     // anillo cercano: variado, un tipo cada vez
     var pool = links(id), near = [], order = ['persona', 'estudio', 'consola', 'anio', 'juego', 'juego'], max = 6;
     for (var pass = 0; near.length < max && pool.length && pass < 9; pass++) order.forEach(function (t) {
       if (near.length >= max) return;
-      for (var i = 0; i < pool.length; i++) if (type(pool[i].id) === t || (t === 'consola' && type(pool[i].id) === 'futura')) { near.push(pool.splice(i, 1)[0]); break; }
+      for (var i = 0; i < pool.length; i++) if (type(pool[i].id) === t) { near.push(pool.splice(i, 1)[0]); break; }
     });
     near.sort(function (a, b) { return a.id < b.id ? -1 : 1; }); // mismo sitio siempre
     near.forEach(function (l, i) {
@@ -277,8 +277,7 @@
     // anillo lejano: hasta dos por cada uno
     var far = fino ? 5 : 8, n1 = nodes.length, kids = {};
     for (var r = 0; r < 2; r++) for (var i = 1; i < n1 && far; i++) {
-      if (!P[nodes[i].id]) continue;
-      var c = links(nodes[i].id).filter(function (l) { return !has[l.id] && P[l.id] && P[l.id].tipo !== 'anio'; })
+      var c = links(nodes[i].id).filter(function (l) { return !has[l.id] && P[l.id].tipo !== 'anio'; })
         .sort(function (a, b) { return (P[a.id].tipo === 'juego' ? 0 : 1) - (P[b.id].tipo === 'juego' ? 0 : 1); })[0];
       if (!c) continue;
       var aa = nodes[i].a + (r ? 1 : -1) * Math.PI / near.length * 0.55;
@@ -336,10 +335,10 @@
       var a = nodes[e[0]], b = nodes[e[1]];
       return '<line class="l' + b.l + '" data-b="' + e[1] + '" data-a="' + e[0] + '" x1="' + a.x + '" y1="' + dot(a) + '" x2="' + b.x + '" y2="' + dot(b) + '"/>';
     }).join('') + '</svg>' + nodes.map(function (n, i) {
-      var f = !P[n.id], o = P[n.id], t = type(n.id), name = f ? W.futuras[n.id][0] : o.t, jug = t === 'juego' && plays(n.id).length;
-      var ini = f ? '?' : t === 'anio' ? '’' + o.t.slice(2) : t === 'persona' || t === 'estudio' ? esc(name.replace(/ y .*? /, ' ').split(' ').map(function (x) { return x[0]; }).join('').slice(0, 2)) : t === 'consola' ? DIBUJO[n.id] : '<img data-cover="' + n.id + '" data-mini="1" alt="">';
-      var tag = f || !n.l ? 'div' : 'a';
-      return '<' + tag + (tag === 'a' ? ' href="' + href(n.id) + '"' : '') + ' class="wk-n wk-n--' + n.l + ' is-' + t + (jug ? ' is-jug' : '') + '" data-i="' + i + '" style="left:' + (n.x - n.w / 2) + 'px;top:' + (n.y - n.h / 2) + 'px;width:' + n.w + 'px;--h:' + (t === 'juego' ? hue(n.id) : 0) + '" data-why="' + esc(f ? 'Su sala todavía está en obras.' : n.why || '') + '">' +
+      var o = P[n.id], t = type(n.id), name = o.t, jug = t === 'juego' && plays(n.id).length;
+      var ini = t === 'anio' ? '’' + o.t.slice(2) : t === 'persona' || t === 'estudio' ? esc(name.replace(/ y .*? /, ' ').split(' ').map(function (x) { return x[0]; }).join('').slice(0, 2)) : t === 'consola' ? DIBUJO[n.id] : '<img data-cover="' + n.id + '" data-mini="1" alt="">';
+      var tag = n.l ? 'a' : 'div';
+      return '<' + tag + (tag === 'a' ? ' href="' + href(n.id) + '"' : '') + ' class="wk-n wk-n--' + n.l + ' is-' + t + (jug ? ' is-jug' : '') + '" data-i="' + i + '" style="left:' + (n.x - n.w / 2) + 'px;top:' + (n.y - n.h / 2) + 'px;width:' + n.w + 'px;--h:' + (t === 'juego' ? hue(n.id) : 0) + '" data-why="' + esc(n.why || '') + '">' +
         '<span class="wk-n__d">' + ini + '</span><span class="wk-n__t">' + esc(name) + '</span></' + tag + '>';
     }).join('');
     var cap = document.getElementById('wkMapC'); cap.textContent = def;
@@ -361,7 +360,7 @@
   /* ── FONDO: todas las piezas, con buscador ──────────────── */
   var fq = '', ft = '';
   function fondo() {
-    return '<div class="wk-fo"><a class="wk-back" href="#/">Vestíbulo</a><h1 tabindex="-1">Todas las piezas</h1><div class="wk-fo__c"><input type="search" id="wkQ" placeholder="Busca un juego, un estudio, una persona…" aria-label="Buscar en el museo" value="' + esc(fq) + '">' +
+    return '<div class="wk-fo"><a class="wk-back" href="#/">Vestíbulo</a><h1 tabindex="-1">Todas las piezas</h1><div class="wk-fo__c"><input type="search" id="wkQ" placeholder="Busca un juego, un estudio, una persona…" aria-label="Buscar en el Archivo" value="' + esc(fq) + '">' +
       '<div class="wk-fo__t" role="group" aria-label="Tipo de pieza">' + [''].concat(Object.keys(TIPOS)).filter(function (t) { return t !== 'anio'; }).map(function (t) { return '<button type="button" data-tipo="' + t + '" aria-pressed="' + (t === ft) + '">' + (t ? TIPOS[t][1] : 'Todo') + '</button>'; }).join('') + '</div></div><div id="wkL"></div></div>';
   }
   function fondoList() {
@@ -370,21 +369,49 @@
       .sort(function (a, b) { var s = function (i) { return q && norm(P[i].t).indexOf(q) >= 0 ? 0 : 1; }; return s(a) - s(b) || P[a].y - P[b].y || P[a].t.localeCompare(P[b].t, 'es'); });
     var de = GT.WikiSalas.busca(fq);
     document.getElementById('wkL').innerHTML = (de ? '<h2 class="wk-links__h">Salas</h2>' + de : '') + (l.length ? '<div class="wk-links__g">' + l.map(function (id) { return door({ id: id, why: TIPOS[P[id].tipo][0] + ', ' + P[id].y }); }).join('') + '</div>'
-      : de ? '' : '<p class="wk-none">No hay ninguna pieza con ese nombre. De momento solo está abierta la sala 2000–2004.</p>');
+      : de ? '' : '<p class="wk-none">No hay ninguna pieza con ese nombre. Prueba con otra palabra.</p>');
     paint();
+  }
+
+  /* ── COLORES DE LOS AÑOS: cada sala recorre un trozo del arcoíris; de noche, más claros ── */
+  var NOCHE = ['osc', 'neon', 'hoy'], TONO = { osc: [140, 5], neon: [300, 22], ocho: [205, 38], dieciseis: [262, 26], poli: [212, 14], hd: [200, 24], indie: [14, 30], hoy: [258, 27] };
+  function colores() {
+    var css = '';
+    W.salas.forEach(function (s) {
+      var t = TONO[s.era]; if (!t) return; // 2000–2004 lleva los suyos en css/wiki.css
+      aniosDe(s).forEach(function (y, i) {
+        var h = (t[0] + i * t[1]) % 360, claro = h > 40 && h < 195;
+        css += '.y' + y + '{--ac:hsl(' + h + ' 72% ' + (claro ? 27 : 42) + '%)}.wk-noche .y' + y + '{--ac:hsl(' + h + ' 90% ' + (claro ? 66 : 74) + '%)}';
+      });
+    });
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+  }
+
+  /* ── AÑADIR A LA BIBLIOTECA: el formulario se abre encima, ya relleno ── */
+  var esperando = '';
+  function anadir(id) {
+    var o = P[id], c = W.portadas[id] || [], q = [(o.a || [])[0], o.t].filter(Boolean);
+    GT.GameDetailModal.add({ s: c[2] || '', q: q, y: o.y, c: c[0] || '' }, function () { esperando = id; llegado(); });
+  }
+  function llegado() { // en cuanto el juego nuevo aparece en la Biblioteca, la ficha lo refleja
+    if (!esperando) return;
+    _lib = {}; var l = lib(esperando), box = document.getElementById('wkRef');
+    if (!l || l.otra) return;
+    if (box && box.dataset.p === esperando) box.innerHTML = '<h2>En el Refugio</h2>' + refugioHtml(esperando);
+    GT.Toast.show('"' + l.game.titulo + '" ya está en la Biblioteca'); esperando = '';
   }
 
   /* ── RUTAS ──────────────────────────────────────────────── */
   var first = true;
   function route(e) {
-    var h = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/'), html, after, title = 'Wiki';
+    var h = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/'), html, after, title = 'Archivo';
     if (e) keepSala();
-    var s = h[0] === 'sala' && W.salas.filter(function (x) { return x.id === h[1] && x.abierta; })[0];
-    var view = 'v';
-    if (s) { view = 's'; html = sala(s); after = function () { wireSala(h[2]); }; title = s.n; }
+    var s = h[0] === 'sala' && W.salas.filter(function (x) { return x.id === h[1]; })[0];
+    var view = 'v', era = 'y2k';
+    if (s) { view = 's'; era = s.era; html = sala(s); after = function () { wireSala(s.id, h[2]); }; title = s.n; }
     else if (h[0] === 'pieza' && P[h[1]] && P[h[1]].tipo !== 'anio') {
       var id = h[1];
-      view = 'f'; title = P[id].t; after = mapa;
+      view = 'f'; era = salaDe(id).era; title = P[id].t; after = mapa;
       if (seen.indexOf(id) < 0) { seen.push(id); write(localStorage, 'wk_seen', seen); }
       // el recorrido: si vuelves a una pieza por la que ya pasaste, se recorta hasta ella
       var at = trail.indexOf(id); trail = at >= 0 ? trail.slice(0, at + 1) : trail.concat(id).slice(-30);
@@ -394,9 +421,9 @@
     else if (h[0] === 'estudios' || h[0] === 'creadores') { view = 'x'; html = GT.WikiSalas.indice(h[0] === 'estudios' ? 'est' : 'per'); title = h[0] === 'estudios' ? 'Estudios' : 'Creadores'; }
     else if ((h[0] === 'estudio' || h[0] === 'creador') && (s = GT.WikiSalas.sala(h[0] === 'estudio' ? 'est' : 'per', h[1] || ''))) { view = 'w'; html = s.html; title = s.titulo; }
     else html = vestibulo();
-    var clara = 'sfo'.indexOf(view) >= 0; // las salas de autor y el vestíbulo son oscuros
+    var noche = view === 's' && NOCHE.indexOf(era) >= 0, clara = 'sfo'.indexOf(view) >= 0 && !noche; // las salas de autor y el vestíbulo son oscuros
     function put() {
-      root.className = 'wk wk--' + view + (clara ? ' era-y2k' : '');
+      root.className = 'wk wk--' + view + ('sfo'.indexOf(view) >= 0 ? ' era-luz era-' + era + (noche ? ' wk-noche' : '') : '');
       root.innerHTML = html;
       document.documentElement.classList.toggle('wk-light', clara);
       document.title = 'Refugio 111 — ' + title;
@@ -414,7 +441,7 @@
   }
 
   function init() {
-    root = document.getElementById('wiki');
+    root = document.getElementById('wiki'); colores();
     history.scrollRestoration = 'manual'; // el sitio de la sala lo recuerda lastSala
     trail = trail.filter(function (id) { return P[id]; }); seen = seen.filter(function (id) { return P[id]; });
     root.addEventListener('submit', function (e) { e.preventDefault(); fq = e.target.elements.q.value; ft = ''; location.hash = '#/fondo'; });
@@ -426,6 +453,7 @@
       var a = b.dataset.act;
       if (b.dataset.tipo != null) { ft = b.dataset.tipo; root.querySelectorAll('[data-tipo]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); fondoList(); }
       else if (a === 'azar') { var l = VISITABLES.filter(function (id) { return seen.indexOf(id) < 0; }); if (!l.length) l = VISITABLES; location.hash = '#/pieza/' + l[Math.floor(Math.random() * l.length)]; }
+      else if (a === 'anadir') anadir(b.dataset.p);
       else if (a === 'ficha') GT.GameDetailModal.open(b.dataset.g);
       else if (a === 'pend') {
         var g = GT.Biblioteca.getById(b.dataset.g), me = GT.getActivePlayer(); if (!g || !me) return;
@@ -436,7 +464,7 @@
     });
     root.addEventListener('input', function (e) { if (e.target.id === 'wkQ') { fq = e.target.value; fondoList(); } else if (e.target.dataset.wsQ) document.getElementById('wsL').innerHTML = GT.WikiSalas.indiceLista(e.target.dataset.wsQ, e.target.value); });
     window.addEventListener('hashchange', route);
-    GT.onDataChange(function () { _lib = {}; GT.WikiSalas.cambia(); });
+    GT.onDataChange(function () { _lib = {}; GT.WikiSalas.cambia(); llegado(); });
     route();
   }
   document.addEventListener('DOMContentLoaded', function () { GT.onDataReady(init); });
