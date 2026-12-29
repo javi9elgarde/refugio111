@@ -12,7 +12,7 @@ window.GT.Filtros = (function () {
   var PLAYERS = ['David', 'Javi', 'Mery'];
 
   var EDI = { original: ['Juego original', 'La primera versión'], remake: ['Remake', 'Rehecho desde cero'], remaster: ['Remaster', 'El de siempre, mejorado'], relanzamiento: ['Relanzamiento', 'Ports y reediciones'] };
-  var SAL = { ya: ['Ya a la venta', 'Versión 1.0 en la calle'], ea: ['En Early Access', 'Se puede jugar, sin terminar'], paso: ['Pasó por Early Access', 'Ya tiene su 1.0'], prox: ['Próximamente', 'Todavía no ha salido'] };
+  var SAL = { ya: ['Ya a la venta', 'Versión 1.0 en la calle'], ea: ['En Early Access', 'Se puede jugar, sin terminar'], paso: ['Pasó por Early Access', 'Ya tiene su 1.0'], prox: ['Próximamente', 'Todavía no ha salido'], fin: ['Juego cerrado', 'Ya no se puede jugar'] };
   var EST = { jugado: ['Jugado', 'Por alguno de los tres'], todos: ['Jugado por los tres', 'David, Javi y Mery'], nadie: ['Sin jugar', 'Ninguno de los tres'], pend: ['En Pendientes', 'En la lista de alguno'] };
   var NOTA = { n9: ['9 o más', 9, 11], n8: ['De 8 a 9', 8, 9], n7: ['De 7 a 8', 7, 8], n5: ['De 5 a 7', 5, 7], n0: ['Menos de 5', -1, 5], sin: ['Sin nota'] };
   var DUR = { d5: ['Hasta 5 h', 0, 5], d12: ['De 5 a 12 h', 5, 12], d25: ['De 12 a 25 h', 12, 25], d50: ['De 25 a 50 h', 25, 50], dmas: ['Más de 50 h', 50, 998], inf: ['Sin final', 998, 1e9] };
@@ -45,7 +45,7 @@ window.GT.Filtros = (function () {
       F[g.id] = {
         est: estudios(g).map(uno), per: personas(g).map(uno), ano: /^\d{4}/.test(f) ? [f.slice(0, 4)] : [], gen: g.generos || [], pla: g.plataformas || [], sag: g.saga ? [uno(g.saga.trim())] : [],
         edi: [EDI[g.tipoLanzamiento] ? g.tipoLanzamiento : 'original'],
-        sal: inEA ? ['ea'] : fuera ? (g.fechaEarlyAccess ? ['ya', 'paso'] : ['ya']) : ['prox'],
+        sal: U.apagado(g) ? ['fin'] : inEA ? ['ea'] : fuera ? (g.fechaEarlyAccess ? ['ya', 'paso'] : ['ya']) : ['prox'],
         jug: (quien.length ? ['jugado'] : ['nadie']).concat(PLAYERS.every(function (p) { return quien.indexOf(p) >= 0; }) ? ['todos'] : [], (g.pendientePor || []).length ? ['pend'] : []),
         not: nota == null ? ['sin'] : rango(NOTA, nota), dur: dur > 0 ? rango(DUR, dur) : []
       };

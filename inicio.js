@@ -283,6 +283,12 @@
   function renderCal() {
     var y = cal.y, m = cal.m, t = todayIso();
     $('r1CalMonth').textContent = MESES[m] + ' ' + y;
+    var mio = vista === 'mio'; // «Mi calendario» (js/plan.js) o el de lanzamientos
+    $('r1Cal').hidden = mio; $('r1Plan').hidden = !mio;
+    $('r1CalT').textContent = mio ? '🎮 MI CALENDARIO' : '📅 CALENDARIO DE LANZAMIENTOS';
+    $('r1CalS').textContent = mio ? 'LO QUE VAIS A JUGAR Y CUÁNDO' : 'PASA EL RATÓN POR LOS DÍAS CON VARIOS JUEGOS';
+    $('r1CalV').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.v === 'mio') === mio)); });
+    if (mio) { GT.Plan.pinta($('r1Plan'), y, m, t); return; }
     var prefix = y + '-' + pad(m + 1) + '-';
     var byDay = {}, evByDay = {}, eaByDay = {}, items = {};
     B.getAll().forEach(function (g) {
@@ -352,7 +358,13 @@
   }
   function hidePopSoon() { clearTimeout(popTimer); popTimer = setTimeout(function () { $('r1Pop').hidden = true; }, 180); }
 
+  var vista = 'sale'; try { vista = localStorage.getItem('gt_calendario') || vista; } catch (e) { /* sin memoria */ }
   function initCal() {
+    $('r1CalV').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      vista = b.dataset.v; try { localStorage.setItem('gt_calendario', vista); } catch (er) { /* sin memoria */ }
+      $('r1Pop').hidden = true; renderCal();
+    });
     var d = new Date(nowMs());
     cal = { y: d.getFullYear(), m: d.getMonth() };
     $('r1CalPrev').addEventListener('click', function () { cal.m--; if (cal.m < 0) { cal.m = 11; cal.y--; } renderCal(); });

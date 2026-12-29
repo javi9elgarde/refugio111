@@ -118,6 +118,16 @@ window.GT.Utils = (function () {
     if (game.fechaEarlyAccess) return game.fechaEarlyAccess <= t && !(game.fechaLanzamiento && game.fechaLanzamiento <= t);
     return !!game.earlyAccess;
   }
+  /* Juegos que han cerrado. Campos: cierre ('juego' = ya no se puede jugar, 'online' = solo cerró el online, '' = sigue abierto) y fechaCierre.
+     Los que ya sabemos salen solos mientras nadie toque ese campo en la Biblioteca. */
+  var CERRADOS = { 'xdefiant': ['juego', '2025-06-03'], 'battlefield1943': ['juego', '2023-12-08'], 'battlefieldbadcompany2': ['online', '2023-12-08'] };
+  function cierre(g) { // null si sigue abierto; ya: false si está anunciado y aún no ha llegado el día
+    if (!g) return null;
+    var k = g.cierre === undefined ? CERRADOS[String(g.titulo || '').toLowerCase().replace(/[^a-z0-9]/g, '')] : g.cierre ? [g.cierre, g.fechaCierre || ''] : null;
+    return k ? { tipo: k[0], fecha: k[1], ya: !k[1] || k[1] <= new Date().toISOString().slice(0, 10) } : null;
+  }
+  function apagado(g) { var c = cierre(g); return !!c && c.ya && c.tipo === 'juego'; }
+  console.assert(apagado({ titulo: 'XDefiant' }) && !apagado({ titulo: 'XDefiant', cierre: '' }) && !apagado({ cierre: 'juego', fechaCierre: '2999-01-01' }) && !apagado({ cierre: 'online' }), 'cierre');
   // tiempo entre dos fechas AAAA-MM-DD en palabras: «1 año y 3 meses», «5 meses», «12 días»
   function spanText(a, b) {
     var d1 = new Date(a + 'T00:00:00'), d2 = new Date(b + 'T00:00:00');
@@ -170,7 +180,7 @@ window.GT.Utils = (function () {
   // 14213 → 14.213, también dentro de textos como «5957h» (no usar con años)
   function miles(v) { return String(v == null ? '' : v).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   console.assert(miles(14213) === '14.213' && miles(5957) === '5.957' && miles('5957h') === '5.957h' && miles('8,35') === '8,35', 'miles');
-  return { uuid, inEarlyAccess, playedInEarlyAccess, eaTimeline, trailerUrl, thumb, quietSide, miles, scoreColor, scoreWidth, formatScore, formatDuracion, monthName, platformClass,
+  return { uuid, cierre, apagado, spanText, inEarlyAccess, playedInEarlyAccess, eaTimeline, trailerUrl, thumb, quietSide, miles, scoreColor, scoreWidth, formatScore, formatDuracion, monthName, platformClass,
            playerBadge, statusBadge, escapeHtml, platformBadgesHtml, genreBadgesHtml, MONTHS };
 })();
 

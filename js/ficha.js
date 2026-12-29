@@ -28,7 +28,7 @@ window.GT.Estudios = (function () {
 })();
 
 window.GT.Ficha = (function () {
-  var V = '20261229r', PLAYERS = ['David', 'Javi', 'Mery'];
+  var V = '20261229s', PLAYERS = ['David', 'Javi', 'Mery'];
   var E = window.GT.Estudios;
   function U() { return window.GT.Utils; }
   function esc(t) { return U().escapeHtml(t == null ? '' : String(t)); }
@@ -43,7 +43,8 @@ window.GT.Ficha = (function () {
 
   var ICO = {
     cal: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>', reloj: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>', tag: '<path d="M3 11V4h7l11 11-7 6z"/><circle cx="7.500" cy="8" r="1"/>',
-    saga: '<path d="M5 4h9v16H5zM17 6l3 1-3 12"/>', caja: '<path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/>', rayo: '<path d="M13 2L5 14h6l-1 8 9-13h-6z"/>'
+    saga: '<path d="M5 4h9v16H5zM17 6l3 1-3 12"/>', caja: '<path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/>', rayo: '<path d="M13 2L5 14h6l-1 8 9-13h-6z"/>',
+    corte: '<path d="M2 8.5a15 15 0 0 1 20 0M5.500 12.200a10 10 0 0 1 13 0M8.800 15.700a5 5 0 0 1 6.400 0M12 19.200v.01M3 3l18 18"/>'
   };
   function ico(k) { return '<svg class="fx-i" viewBox="0 0 24 24" aria-hidden="true">' + ICO[k] + '</svg>'; }
   function chip(k, txt, href, cls) { return '<li>' + (href ? '<a href="' + esc(href) + '"' : '<span') + ' class="fx-chip' + (cls ? ' ' + cls : '') + '">' + ico(k) + esc(txt) + (href ? '</a>' : '</span>') + '</li>'; }
@@ -74,13 +75,13 @@ window.GT.Ficha = (function () {
   }
 
   function html(g) {
-    var R = window.GT.Registro, ut = U(), ea = ut.inEarlyAccess(g), dur = parseFloat(g.duracion) > 0, t = hoy(), salir = !dur && !ea && (!g.fechaLanzamiento || g.fechaLanzamiento > t);
+    var R = window.GT.Registro, ut = U(), ea = ut.inEarlyAccess(g), dur = parseFloat(g.duracion) > 0, t = hoy(), ci = ut.cierre(g), off = ut.apagado(g), salir = !off && !dur && !ea && (!g.fechaLanzamiento || g.fechaLanzamiento > t);
     var m = medalla(g.id), h = '', ests = E.de(g), plas = g.plataformas || [], entries = R.filter({ juegoId: g.id });
     if (m) h += '<div class="detail-goty-banner detail-goty-banner--' + m.tier + '"><span class="detail-goty-emoji">' + ['🥇', '🥈', '🥉'][m.pos - 1] + '</span><div><div class="detail-goty-label">' + m.pos + 'º mejor juego del año</div><div class="detail-goty-year">VAULTY ' + m.year + ' · Refugio 111</div></div></div>';
 
     h += '<div class="fx-top"><div class="fx-cover">' +
       (g.portadaUrl ? '<img src="' + esc(ut.thumb(g.portadaUrl, 1280)) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') +
-      '<span class="fx-cover__t">' + esc(g.titulo.charAt(0)) + '</span>' + (ea ? '<span class="fx-banda fx-banda--ea">Early Access</span>' : salir ? '<span class="fx-banda">Próximamente</span>' : '') + '</div>' +
+      '<span class="fx-cover__t">' + esc(g.titulo.charAt(0)) + '</span>' + (off ? '<div class="fx-corte"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO.corte + '</svg><b>SIN SEÑAL</b><small>Juego cerrado' + (ci.fecha ? ' el ' + fecha(ci.fecha) : '') + '</small></div>' : ea ? '<span class="fx-banda fx-banda--ea">Early Access</span>' : salir ? '<span class="fx-banda">Próximamente</span>' : '') + '</div>' +
       '<div class="fx-side">' +
         ests.slice(0, 2).map(function (e) { return '<a class="fx-est" href="wiki.html#/estudio/' + E.slug(e) + '" title="Todos sus juegos, en su sala del Archivo"><span class="fx-logo" data-est="' + esc(e) + '"></span><span class="fx-est__n"><small>Estudio</small><b>' + esc(e) + '</b></span></a>'; }).join('') +
         (plas.length ? '<div class="fx-plas" style="--n:' + (plas.length < 6 ? plas.length : Math.ceil(plas.length / 2)) + '">' + plas.map(function (p) { return '<a class="fx-pla" href="' + esc(filtro('pla', p)) + '" title="Ver los de ' + esc(p) + '"><span class="fx-logo" data-pla="' + esc(p) + '"></span><b>' + esc(p.replace('Nintendo Switch', 'Switch').replace('Xbox Series X', 'Series X').replace(/^Xbox (?=One|360)/, '')) + '</b></a>'; }).join('') + '</div>' : '') +
@@ -88,6 +89,10 @@ window.GT.Ficha = (function () {
 
     var ch = '';
     if (g.fechaLanzamiento) ch += chip('cal', (g.fechaEarlyAccess ? '1.0: ' : '') + fecha(g.fechaLanzamiento), filtro('ano', g.fechaLanzamiento.slice(0, 4)));
+    if (ci) { // cuánto estuvo encendido, o cuándo se apaga
+      var vivio = ci.fecha && /^\d{4}-\d\d-\d\d$/.test(g.fechaLanzamiento || '') ? ut.spanText(g.fechaLanzamiento, ci.fecha) : '';
+      ch += chip('corte', (ci.tipo === 'online' ? 'Online ' : '') + (ci.ya ? (ci.tipo === 'online' ? 'cerrado' : 'Cerrado') : (ci.tipo === 'online' ? 'cierra' : 'Cierra')) + (ci.fecha ? ' el ' + fecha(ci.fecha) : '') + (ci.ya && vivio ? ', duró ' + vivio : ''), '', 'is-cierre');
+    }
     if (dur) ch += chip('reloj', ut.formatDuracion(g.duracion, false));
     (g.generos || []).forEach(function (x) { ch += chip('tag', x, filtro('gen', x)); });
     if (g.saga) ch += chip('saga', 'Saga ' + g.saga, filtro('sag', g.saga.trim()));
@@ -141,7 +146,7 @@ window.GT.Ficha = (function () {
     // Pendientes: del jugador que esté puesto, si aún no lo ha jugado
     var b = caja.querySelector('[data-pend]'), me = window.GT.getActivePlayer(), B = window.GT.Biblioteca;
     var ya = me && window.GT.Registro.filter({ juegoId: g.id }).some(function (r) { return r.jugador === me; });
-    b.hidden = PLAYERS.indexOf(me) < 0 || ya;
+    b.hidden = PLAYERS.indexOf(me) < 0 || ya || (U().apagado(g) && (g.pendientePor || []).indexOf(me) < 0); // un juego cerrado ya no se puede apuntar
     function pinta() { var on = (B.getById(g.id).pendientePor || []).indexOf(me) >= 0; b.textContent = on ? '✓ En Pendientes' : '+ Pendientes'; b.setAttribute('aria-pressed', String(on)); }
     b.onclick = function () {
       var por = B.getById(g.id).pendientePor || [], on = por.indexOf(me) >= 0;

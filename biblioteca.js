@@ -277,15 +277,15 @@
     var hasDur = game.duracion !== null && game.duracion !== undefined && game.duracion !== '' && parseFloat(game.duracion) > 0;
     var isFuture = game.fechaLanzamiento && game.fechaLanzamiento > today;
     var isReleasedNoDur = !hasDur && game.fechaLanzamiento && game.fechaLanzamiento <= today;
-    var inEA = Utils.inEarlyAccess(game, today);
+    var off = Utils.apagado(game), inEA = !off && Utils.inEarlyAccess(game, today);
     // Próximamente automático: cualquier juego sin duración con fecha futura O sin fecha (en Early Access ya se juega)
-    var showProx = !hasDur && !inEA && (isFuture || !game.fechaLanzamiento);
+    var showProx = !off && !hasDur && !inEA && (isFuture || !game.fechaLanzamiento);
     var noDateProx = !hasDur && !game.fechaLanzamiento;
 
     var durStr = hasDur ? '⏱ ' + Utils.formatDuracion(game.duracion, true) : '';
     var proxClass = 'game-card__prox' + (noDateProx ? ' game-card__prox--nofecha' : '');
     var proxRibbon = showProx ? '<div class="' + proxClass + '">PRÓXIMAMENTE</div>' : '';
-    var eaBadge    = inEA ? '<div class="game-card__ea' + (showProx ? ' game-card__ea--above' : '') + '">⚡ EARLY ACCESS</div>' : '';
+    var eaBadge    = inEA ? '<div class="game-card__ea' + (showProx ? ' game-card__ea--above' : '') + '">⚡ EARLY ACCESS</div>' : off ? '<div class="game-card__ea game-card__off">JUEGO CERRADO</div>' : '';
 
     // Derecha del meta row: nota si está disponible, fueguitos de hype si no ha salido
     var hypeVal = showProx ? (parseInt(game.hype) || 0) : 0;
@@ -310,7 +310,7 @@
     // Saga: texto oculto que aparece en el hover de la portada
     var sagaHtml = '';
 
-    return '<div class="game-card' + (isReleasedNoDur ? ' game-card--nodur' : '') + '" data-id="' + game.id + '">' +
+    return '<div class="game-card' + (off ? ' is-off' : '') + (isReleasedNoDur ? ' game-card--nodur' : '') + '" data-id="' + game.id + '">' +
       '<div class="game-card__cover">' +
         coverContent + pendDots + proxRibbon + eaBadge +
         '<div class="game-card__overlay"></div>' +
@@ -961,6 +961,7 @@
     syncVaultyToggle();
     document.getElementById('fEarlyAccess').checked = false;
     document.getElementById('fFechaEA').value = '';
+    ponCierre({ cierre: '' });
     document.getElementById('fSaga').value = '';
     setHypeSelector(0);
     updateHypeFormVisibility();
@@ -975,6 +976,8 @@
   }
 
   // la excepción de VAULTY solo aparece si el juego es remake, remaster o relanzamiento
+  function ponCierre(g) { var c = Utils.cierre(g); document.getElementById('fCierre').value = c ? c.tipo : ''; document.getElementById('fFechaCierre').value = c ? c.fecha : ''; verCierre(); }
+  function verCierre() { document.getElementById('fCierreF').hidden = !document.getElementById('fCierre').value; }
   function syncVaultyToggle() {
     document.getElementById('fVaultyWrap').hidden = !document.getElementById('fTipoLanzamiento').value;
   }
@@ -1005,6 +1008,7 @@
     syncVaultyToggle();
     document.getElementById('fEarlyAccess').checked   = !!game.earlyAccess;
     document.getElementById('fFechaEA').value          = game.fechaEarlyAccess || '';
+    ponCierre(game);
     document.getElementById('fSaga').value = game.saga || '';
     setHypeSelector(parseInt(game.hype) || 0);
     updateHypeFormVisibility();
@@ -1051,7 +1055,8 @@
     if (!game) return;
     state.detailId = id;
 
-    playDetailSound();
+    if (!document.getElementById('detailModal').classList.contains('open')) playDetailSound(); // al pasar con las flechas, sin sonido
+    pintaPasos(id);
 
     document.getElementById('detailTitle').textContent = game.titulo;
 
@@ -1063,6 +1068,29 @@
     modal.classList.add('open');
     document.getElementById('detailEdit').onclick = function () { openEdit(id); };
     document.getElementById('detailTrailer').href = Utils.trailerUrl(game);
+  }
+
+  /* ── FLECHAS DE LA FICHA: al juego anterior y al siguiente, en el orden y con los filtros que haya en la rejilla ── */
+  function vecino(id, paso) {
+    var l = Array.from(document.querySelectorAll('#gameGrid .game-card')).map(function (c) { return c.dataset.id; }), i = l.indexOf(id);
+    return i < 0 ? null : Biblioteca.getById(l[i + paso]);
+  }
+  function pintaPasos(id) {
+    document.querySelectorAll('#detailModal [data-paso]').forEach(function (b) {
+      var g = vecino(id, +b.dataset.paso), t = +b.dataset.paso < 0 ? 'Anterior' : 'Siguiente';
+      b.disabled = !g; b.title = g ? t + ': ' + g.titulo : ''; b.setAttribute('aria-label', g ? b.title : t);
+      if (g && g.portadaUrl) new Image().src = Utils.thumb(g.portadaUrl, 1280); // para que al pasar ya esté cargada
+    });
+  }
+  function pasa(paso) { var g = vecino(state.detailId, paso); if (g) openDetail(g.id); }
+  function initPasos() {
+    document.getElementById('detailModal').addEventListener('click', function (e) { var b = e.target.closest('[data-paso]'); if (b) pasa(+b.dataset.paso); });
+    document.addEventListener('keydown', function (e) {
+      if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+      var abiertos = document.querySelectorAll('.modal-overlay.open'); // con otra ventana encima, las flechas no son para la ficha
+      if (abiertos.length !== 1 || abiertos[0].id !== 'detailModal' || document.querySelector('dialog[open], .m-sheet-overlay')) return;
+      e.preventDefault(); pasa(e.key === 'ArrowLeft' ? -1 : 1);
+    });
   }
 
   function closeDetail() {
@@ -1146,6 +1174,8 @@
       cuentaVaulty:     !!document.getElementById('fTipoLanzamiento').value && document.getElementById('fCuentaVaulty').checked,
       earlyAccess:      !!document.getElementById('fEarlyAccess').checked,
       fechaEarlyAccess: document.getElementById('fFechaEA').value || '',
+      cierre:           document.getElementById('fCierre').value,
+      fechaCierre:      document.getElementById('fCierre').value ? document.getElementById('fFechaCierre').value || '' : '',
       saga:             document.getElementById('fSaga').value.trim(),
       hype:             getHypeValue(),
       generos:          selectedGeneros.slice(),
@@ -1204,6 +1234,7 @@
 
     // Actualizar visibilidad del Hype al cambiar la fecha
     document.getElementById('fTipoLanzamiento').addEventListener('change', syncVaultyToggle);
+    document.getElementById('fCierre').addEventListener('change', verCierre);
     ['fFechaDia','fFechaMes','fFechaAno'].forEach(function(id) {
       var el = document.getElementById(id);
       if (el) el.addEventListener('change', updateHypeFormVisibility);
@@ -1215,6 +1246,7 @@
     document.getElementById('btnSave').addEventListener('click', saveGame);
     document.getElementById('btnDelete').addEventListener('click', deleteGame);
     document.getElementById('detailClose').addEventListener('click', closeDetail);
+    initPasos();
 
     // Close on backdrop
     document.getElementById('gameModal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });

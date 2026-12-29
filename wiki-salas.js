@@ -180,7 +180,7 @@ window.GT.WikiSalas = (function () {
     });
     function carta(x, tag, gordo) {
       var g = x.g, pl = [].concat(g.plataformas || g.plataforma || []), vistos = [], ic = pl.map(E.plataforma).filter(function (s) { return s && vistos.indexOf(s) < 0 && vistos.push(s); });
-      return '<li class="wm-c' + (gordo ? ' is-top' : '') + (x.quien.length ? '' : ' is-no') + '">' + (tag !== null ? '<h3' + (tag ? '' : ' aria-hidden="true"') + '>' + tag + '</h3>' : '') +
+      return '<li class="wm-c' + (gordo ? ' is-top' : '') + (x.quien.length ? '' : ' is-no') + (U.apagado(g) ? ' is-off' : '') + '">' + (tag !== null ? '<h3' + (tag ? '' : ' aria-hidden="true"') + '>' + tag + '</h3>' : '') +
         '<button type="button" data-act="ficha" data-g="' + esc(g.id) + '" aria-label="' + esc(g.titulo) + ', abrir ficha"><span class="wm-c__m"><i>' + esc(g.titulo) + '</i>' + (g.portadaUrl ? '<img loading="lazy" src="' + esc(U.thumb(g.portadaUrl, gordo ? 1280 : 640)) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') +
         (x.quien.length ? '<span class="wm-c__q">' + PLAYERS.filter(function (p) { return x.quien.indexOf(p) >= 0; }).map(cara).join('') + '</span>' : '') + (x.nota !== null ? '<b>' + U.formatScore(x.nota) + '</b>' : '') + '</span>' +
         '<span class="wm-c__t"><b>' + esc(g.titulo) + '</b><small>' + (x.y || 'Sin fecha') + '</small><span class="wm-c__p" title="' + esc(pl.join(', ')) + '">' + ic.join('') + '</span></span></button></li>';

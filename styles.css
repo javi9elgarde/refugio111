@@ -2396,6 +2396,9 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; }
   border-bottom: 1px solid rgba(56,189,248,0.5);
 }
 
+/* juego cerrado: portada apagada y rótulo de «sin señal» */
+.game-card__off { background: repeating-linear-gradient(#06180e 0 2px, #0a2416 2px 4px); color: #a9f5c0; border-bottom: 0; box-shadow: none; text-shadow: 0 0 8px rgba(109,255,156,0.7); }
+.game-card.is-off .game-card__cover img { filter: grayscale(1) brightness(0.6) contrast(1.15); }
 /* Badge EA en ficha de detalle */
 .badge-ea {
   background: rgba(3,105,161,0.2);

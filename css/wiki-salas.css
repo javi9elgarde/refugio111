@@ -179,3 +179,5 @@
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='140'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -5 0 0 0 4.15'/%3E%3C/filter%3E%3Crect width='260' height='140' filter='url(%23t)'/%3E%3C/svg%3E") -6px -6px; mask-clip: no-clip; -webkit-mask-clip: no-clip; }
 .wm-sello__n { display: grid; place-items: center; padding: 0.35rem 0.85rem; background: var(--t); color: #0b111c; font: 800 2rem/1 'JetBrains Mono', monospace; }
 .wm-sello__t { display: grid; align-content: center; gap: 0.1rem; padding: 0.45rem 0.95rem; } .wm-sello__t b { font: 400 1.12rem/1.15 var(--disp); } .wm-sello__t small { font: 600 0.8rem/1.2 Inter, sans-serif; }
+
+.wm-c.is-off .wm-c__m > img { filter: grayscale(1) brightness(0.6); } .wm-c.is-off .wm-c__m::after { content: 'Cerrado'; position: absolute; left: 5px; top: 5px; padding: 0.12rem 0.5rem; border-radius: 5px; background: #06180e; color: #a9f5c0; font: 700 0.8rem 'JetBrains Mono', monospace; }

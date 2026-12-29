@@ -100,3 +100,24 @@ a.fx-chip:hover { border-color: var(--am); color: var(--am); }
 /* los logos que son una imagen suelen ser apaisados: más ancho para que se lean */
 .fx-est .fx-logo:has(img) { width: 104px; }
 .fx-logo { grid-template: minmax(0, 1fr) / minmax(0, 1fr); } /* que el logo nunca se salga de su casilla */
+
+/* juego cerrado: la portada pierde la señal cada 3 segundos y vuelve, con un par de fogonazos al cambiar */
+.fx-corte { position: absolute; z-index: 3; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; color: #c9ffe0; font-family: var(--mono); text-shadow: 0 0 12px rgba(109,255,156,0.8), 2px 0 rgba(255,60,80,0.55), -2px 0 rgba(60,200,255,0.55); animation: fx-corte 6s linear infinite;
+  background: repeating-linear-gradient(rgba(0,0,0,0.42) 0 2px, transparent 2px 4px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .55' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .75 0 0 0 0 .9 0 0 0 0 .8 0 0 0 1.5 -.8'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(rgba(6,30,18,0.45), rgba(2,8,5,0.85)); }
+.fx-corte::before { content: ''; position: absolute; inset: 0 0 auto; height: 16%; background: linear-gradient(transparent, rgba(190,255,220,0.2), transparent); animation: fx-barrido 2.2s linear infinite; }
+.fx-corte svg { width: 70px; height: 70px; margin-bottom: 0.4rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; filter: drop-shadow(0 0 8px rgba(109,255,156,0.8)); }
+.fx-corte b { font-size: clamp(1.6rem, 5vw, 2.15rem); font-weight: 800; line-height: 1.15; } .fx-corte small { margin-top: 0.45rem; font-size: 0.95rem; font-weight: 700; }
+.fx-cover:has(.fx-corte) img { animation: fx-tembla 6s linear infinite; }
+@keyframes fx-corte { 0%, 46% { opacity: 1; } 47% { opacity: 0.35; } 48.500% { opacity: 0.9; } 50%, 96% { opacity: 0; } 97.500% { opacity: 0.6; } 98.500% { opacity: 0.25; } 100% { opacity: 1; } }
+@keyframes fx-tembla { 0%, 46%, 100% { transform: none; filter: grayscale(1) contrast(1.4) brightness(0.45); } 51%, 95% { transform: none; filter: none; } 48% { transform: translateX(7px) skewX(2deg); filter: contrast(1.6) saturate(0.3); } 49.500% { transform: translateX(-5px); } 97% { transform: translateX(-8px) skewX(-2deg); filter: contrast(1.6) saturate(0.3); } }
+@keyframes fx-barrido { from { top: -16%; } to { top: 100%; } }
+.fx-chip.is-cierre { border-color: #8a3b46; color: #ffb3b8; } .fx-chip.is-cierre .fx-i { stroke: #ff8088; }
+@media (prefers-reduced-motion: reduce) { .fx-corte { inset: auto 0 0; padding: 0.6rem; animation: none; } .fx-corte::before, .fx-corte svg { display: none; } .fx-corte b { font-size: 1.1rem; } .fx-corte small { margin: 0; } .fx-cover:has(.fx-corte) img { animation: none; } }
+
+/* pasar al juego anterior o al siguiente (Biblioteca): flechas a los lados; en pantallas estrechas, botones abajo */
+.fx-paso { position: fixed; z-index: 5; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 60px; height: 96px; padding: 0 0 8px; border: 1px solid #4a5670; border-radius: 14px; background: linear-gradient(#1d2639, #0f1422); color: #ffc24a; font: 700 2.8rem/1 Inter, system-ui, sans-serif; cursor: pointer; }
+.fx-paso--l { left: calc(50% - 460px - 84px); } .fx-paso--r { right: calc(50% - 460px - 84px); }
+.fx-paso:hover:not(:disabled) { border-color: #ffc24a; background: linear-gradient(#2a3550, #171f33); } .fx-paso:focus-visible { outline: 3px solid #fff; outline-offset: 2px; } .fx-paso:disabled, .fx-pasos button:disabled { opacity: 0.25; cursor: default; }
+.modal-overlay:not(.open) .fx-paso { display: none; } .fx-pasos { display: none; }
+@media (max-width: 1100px) { .modal-overlay .fx-paso { display: none; } .fx-pasos { display: contents; } .fx .modal__footer .btn { order: 1; } .fx .modal__footer .fx-pasos .btn { flex: 0 0 46px; padding: 0 0 3px; font-size: 1.7rem; line-height: 1; color: #ffc24a; } .fx .modal__footer .fx-pasos [data-paso="-1"] { order: 0; } .fx .modal__footer .fx-pasos [data-paso="1"] { order: 2; } .fx .modal__footer .btn-primary { order: 3; } }
+@media (max-width: 640px) { .fx .modal__footer:has(.fx-pasos) .btn:not(.btn-primary) { flex-basis: 20%; } .fx .modal__footer .fx-pasos .btn { flex-basis: 46px !important; } }
