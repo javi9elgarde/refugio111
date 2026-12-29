@@ -120,18 +120,18 @@
 .ws--museo { --oro: #fdb813; --linea: color-mix(in srgb, var(--luz) 20%, #202a3a); background: color-mix(in srgb, var(--pared) 20%, #080c14); }
 .ws--museo::before { display: none; } .ws--museo::after { background: none; }
 .ws--museo .ws-nav { z-index: 3; }
-.wm-h { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, 27%); align-items: center; min-height: clamp(400px, 27vw, 560px); margin: -3.4rem calc(clamp(1rem, 5vw, 5rem) * -1) 0; padding: 4.2rem clamp(1rem, 5vw, 5rem) 2rem; }
-.wm-sala { position: absolute; z-index: 0; left: 50%; top: 0; height: auto; width: 86vw; aspect-ratio: 3.2; translate: -50% 0; background: url("../img/sala-museo.webp") center / 100% 100%; -webkit-mask: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent); mask: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent); }
+.wm-h { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(285px, 27%); align-items: center; min-height: clamp(400px, 27vw, 610px); margin: -3.4rem calc(clamp(1rem, 5vw, 5rem) * -1) 0; padding: 4.2rem clamp(1rem, 5vw, 5rem) 2rem; }
+.wm-sala { position: absolute; z-index: 0; left: 50%; top: 0; height: auto; width: min(80vw, 1900px); aspect-ratio: 3.2; pointer-events: none; translate: -50% 0; background: url("../img/sala-museo.webp") center / 100% 100%; -webkit-mask: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent); mask: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent); }
 .wm-luz { position: absolute; inset: 0; background: color-mix(in srgb, var(--luz) 62%, #6b7f9c); mix-blend-mode: color; opacity: 0.62; }
 .wm-sala::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent 78%, color-mix(in srgb, var(--pared) 20%, #080c14)), linear-gradient(90deg, rgba(6,9,16,0.75) 14%, transparent 30%, transparent 72%, rgba(6,9,16,0.7) 88%); }
 .wm-logo { position: absolute; z-index: 1; left: 43.500%; top: 25%; width: 13%; height: 40%; color: color-mix(in srgb, var(--luz) 45%, #fff); filter: drop-shadow(0 3px 1px rgba(0,0,0,0.55)) drop-shadow(0 0 22px color-mix(in srgb, var(--luz) 70%, transparent)); }
 .wm-logo--t { display: grid; place-items: center; text-align: center; font: 400 clamp(1rem, 1.7vw, 1.8rem)/1.2 var(--disp); }
-.wm-cu { position: absolute; top: 22.600%; width: 7.900%; height: 45.700%; padding: 0; border: 0; background: none; cursor: pointer; } .wm-cu--0 { left: 25.200%; } .wm-cu--1 { left: 66.900%; }
+.wm-cu { pointer-events: auto; position: absolute; top: 22.600%; width: 7.900%; height: 45.700%; padding: 0; border: 0; background: none; cursor: pointer; } .wm-cu--0 { left: 25.200%; } .wm-cu--1 { left: 66.900%; }
 .wm-cu img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.8) saturate(0.8); transition: filter 0.25s; -webkit-mask: linear-gradient(#000, rgba(0,0,0,0.72)); mask: linear-gradient(#000, rgba(0,0,0,0.72)); } .wm-cu:hover img, .wm-cu:focus-visible img { filter: none; }
 .wm-sign, .wm-cro { position: relative; z-index: 1; }
 .wm-sign { max-width: 23vw; text-shadow: 0 1px 10px #05080e; }
 .wm-sala__n { font-weight: 600; color: var(--oro); }
-.wm-sign h1 { margin: 0.4rem 0 0.7rem; font: 400 clamp(1.7rem, 2.9vw, 3rem)/1.08 var(--disp); letter-spacing: -0.03em; color: #fff; overflow-wrap: break-word; }
+.wm-sign h1 { --k: 27vw; --anc: calc(var(--k) / var(--let)); margin: 0.4rem 0 0.7rem; font: 400 min(clamp(1.7rem, 2.9vw, 3rem), var(--anc))/1.08 var(--disp); letter-spacing: -0.03em; color: #fff; overflow-wrap: break-word; }
 .wm-sign > p { font-size: 1rem; line-height: 1.5; color: #d5ddeb; } .wm-sign > .wm-sala__n { color: var(--oro); }
 .wm-sign ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0; padding: 0; list-style: none; text-shadow: none; }
 .wm-sign li { padding: 0.36rem 0.75rem; border: 1px solid var(--linea); border-radius: 6px; background: rgba(12,18,30,0.82); font-size: 0.88rem; line-height: 1.4; color: #dfe6f2; } .wm-sign .is-e { border-color: color-mix(in srgb, var(--oro) 55%, transparent); color: #ffd36b; }
@@ -160,13 +160,19 @@
 .wm-c__p { display: flex; gap: 0.45rem; color: #aab5c8; } .wm-c__p svg { width: 17px; height: 17px; }
 @media (min-width: 700px) { .wm-c.is-top { grid-column: span 2; grid-row: span 2; } .wm-c.is-top .wm-c__m { flex: 1; aspect-ratio: auto; min-height: 250px; } .wm-c.is-top .wm-c__t { flex: none; } .wm-c.is-top .wm-c__t b { font-size: 1.2rem; } .wm-c.is-top .wm-c__m > b { font-size: 1.6rem; } }
 .wm-g--anio { row-gap: 1.4rem; overflow-x: clip; overflow-clip-margin: 4px; } .wm-g--anio h3 { display: flex; align-items: center; gap: 0.6rem; height: 1.4rem; margin: 0 -0.9rem 0.6rem 0; font: 700 1rem 'JetBrains Mono', monospace; color: var(--oro); } .wm-g--anio h3::after { content: ''; flex: 1; height: 1px; background: var(--linea); }
-@media (max-width: 1100px) { .wm-sign { max-width: 30vw; } }
+@media (max-width: 1100px) { .wm-sign { max-width: 30vw; } .wm-sign h1 { --k: 35vw; } }
 @media (max-width: 860px) {
   .wm-h { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; min-height: 0; margin-top: 0; padding-top: min(56vw, 300px); padding-bottom: 1.4rem; } .wm-sala { width: auto; height: min(60vw, 320px); -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); } .wm-sala::after { background: none; }
-  .wm-sign { max-width: none; } .wm-cro { grid-column: 1; } .wm-cro li button { width: 84px; height: 48px; }
+  .wm-sign { max-width: none; } .wm-sign h1 { --k: 105vw; } .wm-cro { grid-column: 1; } .wm-cro li button { width: 84px; height: 48px; }
   .wm-dat ul { gap: 0.4rem 1.2rem; font-size: 0.9rem; } .wm-dat b { font-size: 1.1rem; }
   .wm-seg { width: 100%; } .wm-seg button { flex: 1; min-height: 44px; padding: 0 0.3rem; }
 }
 @media (max-width: 480px) { .wm-g { grid-template-columns: 1fr 1fr; gap: 0.6rem; } .wm-g--anio h3 { margin-right: -0.6rem; } .wm-c.is-top { grid-column: span 2; } .wm-c__t b { font-size: 0.86rem; } .wm-dat__p li { font-size: 0.86rem; } }
 @media (prefers-reduced-motion: reduce) { .wm-c > button, .wm-cu img { transition: none; } }
 .ws-med { overflow: hidden; } .ws-med img { width: 100%; height: 100%; object-fit: cover; } .ws-cred { display: block; margin-top: 0.5rem; font-size: 0.78rem; } .ws-cred a { color: #c6cede; } .ws-cred a:hover { text-decoration: underline; }
+
+/* el sello con la nota media del estudio: tinta un poco gastada, y el color dice si la casa es buena */
+.wm-sello { display: inline-flex; align-items: stretch; margin: 1.3rem 0 0 0.2rem; border: 3px solid var(--t); border-radius: 9px; outline: 1px solid var(--t); outline-offset: 3px; color: var(--t); rotate: -3deg; text-shadow: none; background: rgba(8,12,20,0.55);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='140'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -5 0 0 0 4.15'/%3E%3C/filter%3E%3Crect width='260' height='140' filter='url(%23t)'/%3E%3C/svg%3E") -6px -6px; mask-clip: no-clip; -webkit-mask-clip: no-clip; }
+.wm-sello__n { display: grid; place-items: center; padding: 0.35rem 0.85rem; background: var(--t); color: #0b111c; font: 800 2rem/1 'JetBrains Mono', monospace; }
+.wm-sello__t { display: grid; align-content: center; gap: 0.1rem; padding: 0.45rem 0.95rem; } .wm-sello__t b { font: 400 1.12rem/1.15 var(--disp); } .wm-sello__t small { font: 600 0.8rem/1.2 Inter, sans-serif; }

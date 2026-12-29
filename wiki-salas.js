@@ -101,11 +101,18 @@ window.GT.WikiSalas = (function () {
     return Object.keys(P).filter(function (k) { return P[k].tipo === t && E.slug(P[k].t) === o.id; })[0];
   }
 
-  /* ── SALA DE MUSEO (estudios con «museo») ─────────────────
+  /* ── SALA DE MUSEO (los estudios) ─────────────────
      img/sala-museo.webp es una sala vacía y gris, la misma para todos: el logo, los dos cuadros y el color de la luz se ponen encima. */
   function clave(t) { return ' ' + E.slug(t).replace(/-/g, ' ') + ' '; }
-  function cabeza(o) {
-    var d = o.d, logo = E.logo(o.n), con = o.js.filter(function (x) { return x.g.portadaUrl; });
+  // el sello: qué tal es la casa según vuestras notas
+  function sello(js, m) {
+    if (m === null) return '';
+    var n = js.filter(function (x) { return x.nota !== null; }).length,
+      v = m >= 9 ? ['Legendario', '#ffc93c'] : m >= 8.5 ? ['Excelente', '#5fe08a'] : m >= 8 ? ['Muy bueno', '#8fdc6a'] : m >= 7 ? ['Bueno', '#6fc3ff'] : m >= 6 ? ['Irregular', '#ffa04a'] : m >= 5 ? ['Flojo', '#ff7d4f'] : ['Malo', '#ff5a5a'];
+    return '<div class="wm-sello" style="--t:' + v[1] + '"><span class="wm-sello__n">' + U.formatScore(m) + '</span><span class="wm-sello__t"><small>Nota media</small><b>' + v[0] + '</b><small>' + (n === 1 ? 'Un juego puntuado' : n + ' juegos puntuados') + '</small></span></div>';
+  }
+  function cabeza(o, m) {
+    var d = o.d || {}, logo = E.logo(o.n), con = o.js.filter(function (x) { return x.g.portadaUrl; });
     // los dos mejores que no sean de la misma saga
     var cu = []; con.filter(function (x) { return x.nota !== null; }).sort(function (a, b) { return b.nota - a.nota; }).forEach(function (x) {
       if (cu.length < 2 && !cu.some(function (y) { return clave(y.g.titulo).split(' ')[1] === clave(x.g.titulo).split(' ')[1]; })) cu.push(x);
@@ -116,13 +123,13 @@ window.GT.WikiSalas = (function () {
       return '<li><b>[' + h[0] + ']</b><span>' + esc(h[1]) + '</span>' + (g ? '<button type="button" data-act="ficha" data-g="' + esc(g.g.id) + '" aria-label="' + esc(g.g.titulo) + ', abrir ficha"><img loading="lazy" src="' + esc(U.thumb(g.g.portadaUrl, 420)) + '" alt="" onerror="this.parentNode.remove()"></button>' : '') + '</li>';
     }
     return '<header class="wm-h"><div class="wm-sala"><span class="wm-luz"></span>' + cu.map(cuelga).join('') + (logo ? '<span class="wm-logo ws-logo" aria-hidden="true">' + logo + '</span>' : '<span class="wm-logo wm-logo--t" aria-hidden="true">' + esc(o.n) + '</span>') + '</div>' +
-      '<div class="wm-sign"><p class="wm-sala__n">Sala de estudio</p><h1 tabindex="-1">' + esc(o.n) + '</h1><p>Fundado en ' + d.f + ', ' + esc(d.l) + '</p>' +
-        '<ul>' + (d.e ? '<li class="is-e">' + esc(d.e) + '</li>' : '') + (d.q ? '<li>Fundadores: ' + esc(d.q) + '</li>' : '') + '</ul></div>' +
-      '<section class="wm-cro" aria-labelledby="wmCro"><h2 id="wmCro">Crónica de la sala</h2><ol>' + [[d.f, 'Se funda en ' + d.l]].concat(d.h || []).map(hito).join('') + '</ol><p>' + esc(d.x) + '</p></section></header>';
+      '<div class="wm-sign"><p class="wm-sala__n">Sala de estudio</p><h1 tabindex="-1" style="--let:' + Math.max.apply(null, o.n.split(/[\s-]/).map(function (w) { return w.length; })) + '">' + esc(o.n) + '</h1>' + (d.f ? '<p>Desde ' + d.f + ', ' + esc(d.l) + '</p>' : '<p>' + cuantos(o.js.length) + ' en la Biblioteca</p>') +
+        '<ul>' + (d.e ? '<li class="is-e">' + esc(d.e) + '</li>' : '') + (d.q ? '<li>' + (/ y |^Los |^Las |,/.test(d.q) ? 'Fundadores: ' : 'Fundador: ') + esc(d.q) + '</li>' : '') + '</ul>' + sello(o.js, m) + '</div>' +
+      (!d.x ? '' : '<section class="wm-cro" aria-labelledby="wmCro"><h2 id="wmCro">Crónica de la sala</h2><ol>' + [[d.f, 'Se funda en ' + d.l]].concat(d.h || []).map(hito).join('') + '</ol><p>' + esc(d.x) + '</p></section>') + '</header>';
   }
-  function marcador(js, hechos, m) {
+  function marcador(js, hechos) {
     function n(v, t) { return '<li><b>[' + v + ']</b> ' + t + '</li>'; }
-    return '<div class="wm-dat"><ul>' + n(js.length, 'en la Biblioteca') + n(hechos.length, 'jugados (' + Math.round(hechos.length / js.length * 100) + ' %)') + (m !== null ? n(U.formatScore(m), 'de nota media') : '') + '</ul><ul class="wm-dat__p">' +
+    return '<div class="wm-dat"><ul>' + n(js.length, js.length === 1 ? 'juego en la Biblioteca' : 'juegos en la Biblioteca') + n(hechos.length, 'jugados (' + Math.round(hechos.length / js.length * 100) + ' %)') + '</ul><ul class="wm-dat__p">' +
       PLAYERS.map(function (p) { return '<li>' + cara(p) + p + ' <b>' + js.filter(function (x) { return x.quien.indexOf(p) >= 0; }).length + '</b></li>'; }).join('') + '</ul></div>';
   }
   var MODOS = [['1', 'Por año'], ['5', 'Cada 5 años'], ['10', 'Décadas']], modo = '10';
@@ -166,14 +173,14 @@ window.GT.WikiSalas = (function () {
       var f = x.g.fechaLanzamiento, k = !f || (f > hoy && !U.inEarlyAccess(x.g)) ? 'Por salir' : Math.floor(x.y / 10) * 10, u = grupos[grupos.length - 1];
       if (!u || u.k !== k) grupos.push(u = { k: k, l: [] }); u.l.push(x);
     });
-    var museo = est && d.museo;
+    var museo = est && js.length;
     var gente = est ? Object.keys(o.per).map(function (k) { return [M.per[k], o.per[k]]; }).sort(function (a, b) { return C.puesto(a[0].n) - C.puesto(b[0].n); })
       : Object.keys(o.est).map(function (k) { return [M.est[k], o.est[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
     var pz = pieza(o, tipo), logo = est && E.logo(o.n);
     var titulo = '<h1 tabindex="-1"' + (logo ? ' class="is-con"' : '') + '>' + esc(o.n) + '</h1>';
     return { titulo: o.n, html: '<div class="ws ws--' + tipo + (museo ? ' ws--museo' : '') + ' ws-m-' + muro(o) + '" style="' + vars(o) + '">' +
       '<nav class="ws-nav"><a class="wk-back" href="#/' + (est ? 'estudios' : 'creadores') + '">' + (est ? 'Todos los estudios' : 'Todos los creadores') + '</a><a href="#/">Vestíbulo</a>' + (pz ? '<a href="#/pieza/' + pz + '">Su pieza en el Archivo</a>' : '') + '</nav>' +
-      (museo ? cabeza(o) + marcador(js, hechos, m) + cronologia(o) :
+      (museo ? cabeza(o, m) + marcador(js, hechos) + cronologia(o) :
       '<header class="ws-h"><div class="ws-sign">' + (logo ? '<span class="ws-logo">' + logo + '</span>' : est ? '' : med(o)) + titulo +
         '<p>' + esc(est ? (d.f ? 'Desde ' + d.f + ', ' + d.l : 'Estudio') : d.o ? d.o + ', ' + d.k : 'Creador') + '</p>' + (!est && foto(o) ? '<small class="ws-cred">' + credito(foto(o)) + '</small>' : '') + '</div>' +
         '<div class="ws-cart">' + (d.x ? '<p>' + esc(d.x) + '</p>' : '<p>Esta sala la llenan vuestros juegos: ' + cuantos(js.length) + ' de ' + esc(o.n) + ' en la Biblioteca.</p>') +
