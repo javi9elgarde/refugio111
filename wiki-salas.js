@@ -7,7 +7,7 @@ window.GT = window.GT || {};
 window.GT.WikiSalas = (function () {
   'use strict';
   var GT = window.GT, E = GT.Estudios, D = window.WIKI_SALAS, C = GT.Creditos, U = GT.Utils;
-  var PLAYERS = ['David', 'Javi', 'Mery'], M = null; // M: { est: {slug: sala}, per: {slug: sala} }
+  var PLAYERS = ['David', 'Javi', 'Mery'], M = null, FO = null; // M: { est: {slug: sala}, per: {slug: sala} }
   function esc(t) { return U.escapeHtml(t == null ? '' : String(t)); }
   function norm(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function anio(g) { return parseInt(g.fechaLanzamiento, 10) || 0; }
@@ -51,9 +51,15 @@ window.GT.WikiSalas = (function () {
   }
   function vars(o) { var c = color(o); return '--pared:' + c[0] + ';--luz:' + c[1]; }
   function muro(o) { return (o.d && o.d.m) || ['metal', 'madera', 'piedra', 'papel'][o.id.length % 4]; }
+  function foto(o) { // id de la pieza del museo con el mismo nombre, si tiene foto
+    if (!FO) { FO = {}; Object.keys(window.WIKI_FOTOS).forEach(function (k) { FO[E.slug(window.WIKI.piezas[k].t)] = k; }); }
+    return FO[o.id];
+  }
+  function med(o) { var f = foto(o); return '<span class="ws-med">' + (f ? '<img src="creadores/' + f + '.webp" alt="" loading="lazy">' : esc(GT.Ficha.iniciales(o.n))) + '</span>'; }
+  function credito(id) { var f = window.WIKI_FOTOS[id]; return '<a href="' + esc(f[2]) + '" target="_blank" rel="noopener">Foto: ' + esc((f[0] ? f[0] + ', ' : 'Wikimedia Commons, ') + f[1]) + '</a>'; }
   function sena(o, tipo) {
     var l = tipo === 'est' && E.logo(o.n);
-    return l ? '<span class="ws-logo">' + l + '</span>' : tipo === 'per' ? '<span class="ws-med">' + esc(GT.Ficha.iniciales(o.n)) + '</span>' : '';
+    return l ? '<span class="ws-logo">' + l + '</span>' : tipo === 'per' ? med(o) : '';
   }
   function ruta(o, tipo) { return '#/' + (tipo === 'est' ? 'estudio' : 'creador') + '/' + o.id; }
   function placa(o, tipo, nota) {
@@ -94,6 +100,62 @@ window.GT.WikiSalas = (function () {
     var P = window.WIKI.piezas, t = tipo === 'est' ? 'estudio' : 'persona';
     return Object.keys(P).filter(function (k) { return P[k].tipo === t && E.slug(P[k].t) === o.id; })[0];
   }
+
+  /* ── SALA DE MUSEO (estudios con «museo») ─────────────────
+     img/sala-museo.webp es una sala vacía y gris, la misma para todos: el logo, los dos cuadros y el color de la luz se ponen encima. */
+  function clave(t) { return ' ' + E.slug(t).replace(/-/g, ' ') + ' '; }
+  function cabeza(o) {
+    var d = o.d, logo = E.logo(o.n), con = o.js.filter(function (x) { return x.g.portadaUrl; });
+    // los dos mejores que no sean de la misma saga
+    var cu = []; con.filter(function (x) { return x.nota !== null; }).sort(function (a, b) { return b.nota - a.nota; }).forEach(function (x) {
+      if (cu.length < 2 && !cu.some(function (y) { return clave(y.g.titulo).split(' ')[1] === clave(x.g.titulo).split(' ')[1]; })) cu.push(x);
+    });
+    function cuelga(x, i) { return '<button type="button" class="wm-cu wm-cu--' + i + '" data-act="ficha" data-g="' + esc(x.g.id) + '" aria-label="' + esc(x.g.titulo) + ', abrir ficha"><img src="' + esc(U.thumb(x.g.portadaUrl, 640)) + '" alt="" style="object-position:' + esc(x.g.portadaPos || 'center top') + '" onerror="this.parentNode.remove()"></button>'; }
+    function hito(h) { // si el juego del que habla está en la Biblioteca, su portada
+      var t = clave(h[1]), g = con.filter(function (x) { return t.indexOf(clave(x.g.titulo)) >= 0; }).sort(function (a, b) { return b.g.titulo.length - a.g.titulo.length; })[0];
+      return '<li><b>[' + h[0] + ']</b><span>' + esc(h[1]) + '</span>' + (g ? '<button type="button" data-act="ficha" data-g="' + esc(g.g.id) + '" aria-label="' + esc(g.g.titulo) + ', abrir ficha"><img loading="lazy" src="' + esc(U.thumb(g.g.portadaUrl, 420)) + '" alt="" onerror="this.parentNode.remove()"></button>' : '') + '</li>';
+    }
+    return '<header class="wm-h"><div class="wm-sala"><span class="wm-luz"></span>' + cu.map(cuelga).join('') + (logo ? '<span class="wm-logo ws-logo" aria-hidden="true">' + logo + '</span>' : '<span class="wm-logo wm-logo--t" aria-hidden="true">' + esc(o.n) + '</span>') + '</div>' +
+      '<div class="wm-sign"><p class="wm-sala__n">Sala de estudio</p><h1 tabindex="-1">' + esc(o.n) + '</h1><p>Fundado en ' + d.f + ', ' + esc(d.l) + '</p>' +
+        '<ul>' + (d.e ? '<li class="is-e">' + esc(d.e) + '</li>' : '') + (d.q ? '<li>Fundadores: ' + esc(d.q) + '</li>' : '') + '</ul></div>' +
+      '<section class="wm-cro" aria-labelledby="wmCro"><h2 id="wmCro">Crónica de la sala</h2><ol>' + [[d.f, 'Se funda en ' + d.l]].concat(d.h || []).map(hito).join('') + '</ol><p>' + esc(d.x) + '</p></section></header>';
+  }
+  function marcador(js, hechos, m) {
+    function n(v, t) { return '<li><b>[' + v + ']</b> ' + t + '</li>'; }
+    return '<div class="wm-dat"><ul>' + n(js.length, 'en la Biblioteca') + n(hechos.length, 'jugados (' + Math.round(hechos.length / js.length * 100) + ' %)') + (m !== null ? n(U.formatScore(m), 'de nota media') : '') + '</ul><ul class="wm-dat__p">' +
+      PLAYERS.map(function (p) { return '<li>' + cara(p) + p + ' <b>' + js.filter(function (x) { return x.quien.indexOf(p) >= 0; }).length + '</b></li>'; }).join('') + '</ul></div>';
+  }
+  var MODOS = [['1', 'Por año'], ['5', 'Cada 5 años'], ['10', 'Décadas']], modo = '10';
+  try { modo = localStorage.getItem('ws_modo') || modo; } catch (e) { /* sin almacenamiento */ }
+  function cronologia(o) {
+    var elige = o.js.length >= 5; // con cuatro juegos no hay nada que agrupar
+    return '<section class="wm-cron"><div class="wm-cron__h"><h2>Todos sus juegos</h2>' + (elige ? '<div class="wm-seg" role="group" aria-label="Agrupar los juegos">' + MODOS.map(function (x) { return '<button type="button" data-act="agrupa" data-k="' + x[0] + '" data-o="' + o.id + '" aria-pressed="' + (x[0] === modo) + '">' + x[1] + '</button>'; }).join('') + '</div>' : '') + '</div><div id="wmCron">' + colgados(o, elige ? modo : '10') + '</div></section>';
+  }
+  function colgados(o, k) {
+    var hoy = new Date().toISOString().slice(0, 10), n = Number(k), gs = [], best = o.js.filter(function (x) { return x.nota !== null; }).sort(function (a, b) { return b.nota - a.nota; })[0];
+    o.js.forEach(function (x) {
+      var f = x.g.fechaLanzamiento, sin = !f || (f > hoy && !U.inEarlyAccess(x.g)), d = Math.floor(x.y / n) * n, t = sin ? 'Por salir' : n === 1 ? String(x.y) : n === 5 ? d + '–' + (d + 4) : 'Años ' + d, u = gs[gs.length - 1];
+      if (!u || u.t !== t) gs.push(u = { t: t, l: [] }); u.l.push(x);
+    });
+    function carta(x, tag, gordo) {
+      var g = x.g, pl = [].concat(g.plataformas || g.plataforma || []), vistos = [], ic = pl.map(E.plataforma).filter(function (s) { return s && vistos.indexOf(s) < 0 && vistos.push(s); });
+      return '<li class="wm-c' + (gordo ? ' is-top' : '') + (x.quien.length ? '' : ' is-no') + '">' + (tag !== null ? '<h3' + (tag ? '' : ' aria-hidden="true"') + '>' + tag + '</h3>' : '') +
+        '<button type="button" data-act="ficha" data-g="' + esc(g.id) + '" aria-label="' + esc(g.titulo) + ', abrir ficha"><span class="wm-c__m"><i>' + esc(g.titulo) + '</i>' + (g.portadaUrl ? '<img loading="lazy" src="' + esc(U.thumb(g.portadaUrl, gordo ? 1280 : 640)) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') +
+        (x.quien.length ? '<span class="wm-c__q">' + PLAYERS.filter(function (p) { return x.quien.indexOf(p) >= 0; }).map(cara).join('') + '</span>' : '') + (x.nota !== null ? '<b>' + U.formatScore(x.nota) + '</b>' : '') + '</span>' +
+        '<span class="wm-c__t"><b>' + esc(g.titulo) + '</b><small>' + (x.y || 'Sin fecha') + '</small><span class="wm-c__p" title="' + esc(pl.join(', ')) + '">' + ic.join('') + '</span></span></button></li>';
+    }
+    // por año casi todos van de uno en uno: una sola línea de tiempo seguida, con el año encima
+    if (n === 1) return '<ul class="wm-g wm-g--anio">' + gs.map(function (g) { return g.l.map(function (x, i) { return carta(x, i ? '' : g.t, false); }).join(''); }).join('') + '</ul>';
+    return gs.map(function (g) {
+      var top = g.l.length > 4 && g.l.filter(function (x) { return x.nota >= 9; }).sort(function (a, b) { return b.nota - a.nota; })[0] || (g.l.length > 3 && g.l.indexOf(best) >= 0 ? best : null);
+      return '<section class="wm-t"><h3>' + g.t + '<small>' + cuantos(g.l.length) + '</small></h3><ul class="wm-g">' + g.l.map(function (x) { return carta(x, null, x === top); }).join('') + '</ul></section>';
+    }).join('');
+  }
+  function agrupa(b) {
+    modo = b.dataset.k; try { localStorage.setItem('ws_modo', modo); } catch (e) { /* sin almacenamiento */ }
+    b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    document.getElementById('wmCron').innerHTML = colgados(salas().est[b.dataset.o], modo);
+  }
   function sala(tipo, id) {
     var o = salas()[tipo][E.slug(id)]; if (!o) return null;
     var est = tipo === 'est', d = o.d || {}, js = o.js, hechos = js.filter(function (x) { return x.quien.length; }), m = media(js), l = lista(tipo).filter(function (x) { return x.js.length; });
@@ -104,21 +166,23 @@ window.GT.WikiSalas = (function () {
       var f = x.g.fechaLanzamiento, k = !f || (f > hoy && !U.inEarlyAccess(x.g)) ? 'Por salir' : Math.floor(x.y / 10) * 10, u = grupos[grupos.length - 1];
       if (!u || u.k !== k) grupos.push(u = { k: k, l: [] }); u.l.push(x);
     });
+    var museo = est && d.museo;
     var gente = est ? Object.keys(o.per).map(function (k) { return [M.per[k], o.per[k]]; }).sort(function (a, b) { return C.puesto(a[0].n) - C.puesto(b[0].n); })
       : Object.keys(o.est).map(function (k) { return [M.est[k], o.est[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
     var pz = pieza(o, tipo), logo = est && E.logo(o.n);
     var titulo = '<h1 tabindex="-1"' + (logo ? ' class="is-con"' : '') + '>' + esc(o.n) + '</h1>';
-    return { titulo: o.n, html: '<div class="ws ws--' + tipo + ' ws-m-' + muro(o) + '" style="' + vars(o) + '">' +
+    return { titulo: o.n, html: '<div class="ws ws--' + tipo + (museo ? ' ws--museo' : '') + ' ws-m-' + muro(o) + '" style="' + vars(o) + '">' +
       '<nav class="ws-nav"><a class="wk-back" href="#/' + (est ? 'estudios' : 'creadores') + '">' + (est ? 'Todos los estudios' : 'Todos los creadores') + '</a><a href="#/">Vestíbulo</a>' + (pz ? '<a href="#/pieza/' + pz + '">Su pieza en el Archivo</a>' : '') + '</nav>' +
-      '<header class="ws-h"><div class="ws-sign">' + (logo ? '<span class="ws-logo">' + logo + '</span>' : est ? '' : '<span class="ws-med">' + esc(GT.Ficha.iniciales(o.n)) + '</span>') + titulo +
-        '<p>' + esc(est ? (d.f ? 'Desde ' + d.f + ', ' + d.l : 'Estudio') : d.o ? d.o + ', ' + d.k : 'Creador') + '</p></div>' +
+      (museo ? cabeza(o) + marcador(js, hechos, m) + cronologia(o) :
+      '<header class="ws-h"><div class="ws-sign">' + (logo ? '<span class="ws-logo">' + logo + '</span>' : est ? '' : med(o)) + titulo +
+        '<p>' + esc(est ? (d.f ? 'Desde ' + d.f + ', ' + d.l : 'Estudio') : d.o ? d.o + ', ' + d.k : 'Creador') + '</p>' + (!est && foto(o) ? '<small class="ws-cred">' + credito(foto(o)) + '</small>' : '') + '</div>' +
         '<div class="ws-cart">' + (d.x ? '<p>' + esc(d.x) + '</p>' : '<p>Esta sala la llenan vuestros juegos: ' + cuantos(js.length) + ' de ' + esc(o.n) + ' en la Biblioteca.</p>') +
           (d.h ? '<ol>' + d.h.map(function (h) { return '<li><b>' + h[0] + '</b>' + esc(h[1]) + '</li>'; }).join('') + '</ol>' : '') + '</div></header>' +
       (js.length ? '<ul class="ws-dat">' + dato(js.length, js.length === 1 ? 'en la Biblioteca' : 'en la Biblioteca') + dato(hechos.length, 'jugados por alguno') + (m !== null ? dato(U.formatScore(m), 'de nota media') : '') +
         PLAYERS.map(function (p) { var n = js.filter(function (x) { return x.quien.indexOf(p) >= 0; }).length; return '<li class="is-p">' + cara(p) + '<span>' + p + ' ha jugado ' + n + '</span></li>'; }).join('') + '</ul>' : '') +
       '<section class="ws-pared"><h2>' + (js.length ? est ? 'Todos sus juegos' : 'Lo que hizo' : 'La pared está vacía') + '</h2>' +
       (js.length ? grupos.map(function (g) { return '<div class="ws-dec"><h3>' + (g.k === 'Por salir' ? g.k : 'Años ' + g.k) + '</h3><ul class="ws-cus">' + g.l.map(function (x, i) { return cuadro(x, i, x === top && js.length > 3); }).join('') + '</ul></div>'; }).join('')
-        : '<p class="ws-nada">Todavía no tenéis ningún juego suyo en la Biblioteca. Cuando añadáis uno, aparecerá aquí.</p>') + '</section>' +
+        : '<p class="ws-nada">Todavía no tenéis ningún juego suyo en la Biblioteca. Cuando añadáis uno, aparecerá aquí.</p>') + '</section>') +
       (gente.length ? '<section class="ws-pared"><h2>' + (est ? 'Quién ha pasado por aquí' : 'Dónde los hizo') + '</h2><div class="ws-placas">' + gente.map(function (x) { return placa(x[0], est ? 'per' : 'est', cuantos(x[1]) + (est ? ' de esta sala' : ' suyos')); }).join('') + '</div></section>' : '') +
       (l.length > 1 && at >= 0 ? '<nav class="ws-pasillo" aria-label="Salas vecinas"><a style="' + vars(ant) + '" href="' + ruta(ant, tipo) + '"><small>Sala anterior</small><b>' + esc(ant.n) + '</b></a><a style="' + vars(sig) + '" href="' + ruta(sig, tipo) + '"><small>Sala siguiente</small><b>' + esc(sig.n) + '</b></a></nav>' : '') + '</div>' };
   }
@@ -128,7 +192,7 @@ window.GT.WikiSalas = (function () {
     var e = lista('est').filter(function (o) { return o.js.length; }), p = lista('per').filter(function (o) { return o.js.length; });
     return '<div class="ws-alas"><a class="ws-ala" href="#/estudios"><span><b>Los estudios</b><small>' + e.length + ' salas, una por estudio</small></span><i aria-hidden="true">' +
       e.filter(function (o) { return E.logo(o.n); }).slice(0, 7).map(function (o) { return '<span class="ws-logo">' + E.logo(o.n) + '</span>'; }).join('') + '</i></a>' +
-      '<a class="ws-ala" href="#/creadores"><span><b>Los creadores</b><small>' + p.length + ' salas, de Kojima a Miyamoto</small></span><i aria-hidden="true">' + p.slice(0, 7).map(function (o) { return '<span class="ws-med" style="' + vars(o) + '">' + esc(GT.Ficha.iniciales(o.n)) + '</span>'; }).join('') + '</i></a></div>';
+      '<a class="ws-ala" href="#/creadores"><span><b>Los creadores</b><small>' + p.length + ' salas, de Kojima a Miyamoto</small></span><i aria-hidden="true">' + p.slice(0, 7).map(function (o) { return med(o).replace('<span', '<span style="' + vars(o) + '"'); }).join('') + '</i></a></div>';
   }
   function de(nombre, tipo) { var o = salas()[tipo === 'estudio' ? 'est' : 'per'][E.slug(nombre)]; return o ? ruta(o, tipo === 'estudio' ? 'est' : 'per') : ''; } // sala de una pieza del museo, si la tiene
   function busca(q) { // para el buscador del museo
@@ -136,5 +200,5 @@ window.GT.WikiSalas = (function () {
     var r = []; ['est', 'per'].forEach(function (t) { lista(t).forEach(function (o) { if (norm(o.n).indexOf(q) >= 0) r.push(placa(o, t, t === 'est' ? 'Estudio, ' + cuantos(o.js.length) : 'Creador, ' + cuantos(o.js.length))); }); });
     return r.length ? '<div class="ws-placas ws-placas--fo">' + r.slice(0, 12).join('') + '</div>' : '';
   }
-  return { sala: sala, indice: indice, indiceLista: indiceLista, puertas: puertas, de: de, busca: busca, cambia: function () { M = null; } };
+  return { credito: credito, agrupa: agrupa, sala: sala, indice: indice, indiceLista: indiceLista, puertas: puertas, de: de, busca: busca, cambia: function () { M = null; } };
 })();

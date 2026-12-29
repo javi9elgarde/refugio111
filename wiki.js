@@ -91,16 +91,19 @@
   });
 
   /* ── PIEZAS ─────────────────────────────────────────────── */
-  var POSTER = window.WIKI_POSTERS;
+  var POSTER = window.WIKI_POSTERS, FOTOS = window.WIKI_FOTOS;
   var ART = { // lo que se ve de cada pieza (sin enlace)
     juego: function (id) {
       var o = P[id], con = (o.c || [])[0] || 'pc';
       return '<span class="wk-box" data-con="' + con + '" style="--h:' + hue(id) + '"><span class="wk-box__f"><span class="wk-box__t">' + esc(o.t) + '</span><img data-cover="' + id + '" alt=""></span></span>';
     },
     consola: function (id) { return '<span class="wk-con">' + (POSTER[id] ? '<img src="' + POSTER[id].sola + '" alt="" draggable="false">' : DIBUJO[id]) + '</span>'; },
-    estudio: function (id) { return '<span class="wk-plaque"><small>Estudio</small><b>' + esc(P[id].t) + '</b></span>'; },
+    estudio: function (id) {
+      var l = GT.Estudios.logo(P[id].t);
+      return l ? '<span class="wk-plaque wk-plaque--l"><i>' + l + '</i><b>' + esc(P[id].t) + '</b></span>' : '<span class="wk-plaque"><small>Estudio</small><b>' + esc(P[id].t) + '</b></span>';
+    },
     persona: function (id) {
-      return '<span class="wk-head"><span class="wk-head__i">' + esc(P[id].t.replace(/ y .*? /, ' ').split(' ').map(function (w) { return w[0]; }).slice(0, 2).join('')) + '</span><b>' + esc(P[id].t) + '</b></span>';
+      return '<span class="wk-head"><span class="wk-head__i">' + (FOTOS[id] ? '<img src="creadores/' + id + '.webp" alt="" loading="lazy" draggable="false">' : '') + esc(P[id].t.replace(/ y .*? /, ' ').split(' ').map(function (w) { return w[0]; }).slice(0, 2).join('')) + '</span><b>' + esc(P[id].t) + '</b></span>';
     }
   };
   function hue(id) { var h = 0; for (var i = 0; i < id.length; i++) h = (h * 37 + id.charCodeAt(i)) % 360; return h; }
@@ -234,7 +237,7 @@
   function door(l) {
     var o = P[l.id];
     return '<a class="wk-link wk-link--' + o.tipo + (seen.indexOf(l.id) >= 0 ? ' is-seen' : '') + '" href="' + href(l.id) + '"><span class="wk-link__a">' +
-      (o.tipo === 'anio' ? '<span class="wk-yr">' + o.t + '</span>' : o.tipo === 'persona' || o.tipo === 'estudio' ? '<span class="wk-mono wk-mono--' + o.tipo + '">' + esc(o.t.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2)) + '</span>' : art(l.id)) +
+      (o.tipo === 'anio' ? '<span class="wk-yr">' + o.t + '</span>' : FOTOS[l.id] ? '<span class="wk-mono wk-mono--persona"><img src="creadores/' + l.id + '.webp" alt="" loading="lazy"></span>' : o.tipo === 'estudio' && GT.Estudios.logo(o.t) ? '<span class="wk-mono wk-mono--logo">' + GT.Estudios.logo(o.t) + '</span>' : o.tipo === 'persona' || o.tipo === 'estudio' ? '<span class="wk-mono wk-mono--' + o.tipo + '">' + esc(o.t.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2)) + '</span>' : art(l.id)) +
       '</span><span class="wk-link__t"><b>' + esc(o.t) + '</b><small>' + esc(l.why) + '</small></span></a>';
   }
   // consola con ilustración: en vez de la cabecera normal, un póster con los colores de su sala
@@ -259,7 +262,7 @@
         trail.slice(-6).map(function (t) { return t === id ? '<b aria-current="page">' + esc(P[t].t) + '</b>' : '<a href="' + href(t) + '">' + esc(P[t].t) + '</a>'; }).join('') + '</nav>' +
       '<div class="wk-tri">' + epocas(s, o.y) +
       '<article class="wk-f__m">' +
-        (POSTER[id] ? poster(id) + '<div class="wk-f__t">' : '<div class="wk-f__a">' + (o.tipo === 'juego' ? '<img class="wk-f__bg" data-cover="' + id + '" data-wide="1" alt="">' : '') + '<span class="wk-f__art">' + art(id) + '</span></div>' +
+        (POSTER[id] ? poster(id) + '<div class="wk-f__t">' : '<div class="wk-f__a">' + (o.tipo === 'juego' ? '<img class="wk-f__bg" data-cover="' + id + '" data-wide="1" alt="">' : '') + '<span class="wk-f__art">' + art(id) + '</span>' + (FOTOS[id] ? '<small class="wk-f__cr">' + GT.WikiSalas.credito(id) + '</small>' : '') + '</div>' +
           '<div class="wk-f__t"><h1 tabindex="-1">' + esc(o.t) + '</h1><p class="wk-f__k">' + TIPOS[o.tipo][0] + ' · ' + esc(o.f) + '</p>') +
           '<p class="wk-f__x">' + esc(o.txt) + '</p>' +
           (o.dato && !POSTER[id] ? '<p class="wk-dato"><b>' + esc(o.dato[0]) + '</b> ' + esc(o.dato[1]) + '</p>' : '') +
@@ -371,7 +374,7 @@
       return '<line class="l' + b.l + '" data-b="' + e[1] + '" data-a="' + e[0] + '" x1="' + a.x + '" y1="' + dot(a) + '" x2="' + b.x + '" y2="' + dot(b) + '"/>';
     }).join('') + '</svg>' + nodes.map(function (n, i) {
       var o = P[n.id], t = type(n.id), name = o.t, jug = t === 'juego' && plays(n.id).length;
-      var ini = t === 'anio' ? '’' + o.t.slice(2) : t === 'persona' || t === 'estudio' ? esc(name.replace(/ y .*? /, ' ').split(' ').map(function (x) { return x[0]; }).join('').slice(0, 2)) : t === 'consola' ? DIBUJO[n.id] : '<img data-cover="' + n.id + '" data-mini="1" alt="">';
+      var ini = FOTOS[n.id] ? '<img class="is-ok" src="creadores/' + n.id + '.webp" alt="">' : t === 'anio' ? '’' + o.t.slice(2) : t === 'persona' || t === 'estudio' ? esc(name.replace(/ y .*? /, ' ').split(' ').map(function (x) { return x[0]; }).join('').slice(0, 2)) : t === 'consola' ? DIBUJO[n.id] : '<img data-cover="' + n.id + '" data-mini="1" alt="">';
       var tag = n.l ? 'a' : 'div';
       return '<' + tag + (tag === 'a' ? ' href="' + href(n.id) + '"' : '') + ' class="wk-n wk-n--' + n.l + ' is-' + t + (jug ? ' is-jug' : '') + '" data-i="' + i + '" style="left:' + (n.x - n.w / 2) + 'px;top:' + (n.y - n.h / 2) + 'px;width:' + n.w + 'px;--h:' + (t === 'juego' ? hue(n.id) : 0) + '" data-why="' + esc(n.why || '') + '">' +
         '<span class="wk-n__d">' + ini + '</span><span class="wk-n__t">' + esc(name) + '</span></' + tag + '>';
@@ -489,6 +492,7 @@
       if (b.dataset.tipo != null) { ft = b.dataset.tipo; root.querySelectorAll('[data-tipo]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); fondoList(); }
       else if (a === 'azar') { var l = VISITABLES.filter(function (id) { return seen.indexOf(id) < 0; }); if (!l.length) l = VISITABLES; location.hash = '#/pieza/' + l[Math.floor(Math.random() * l.length)]; }
       else if (a === 'anadir') anadir(b.dataset.p);
+      else if (a === 'agrupa') GT.WikiSalas.agrupa(b);
       else if (a === 'ficha') GT.GameDetailModal.open(b.dataset.g);
       else if (a === 'pend') {
         var g = GT.Biblioteca.getById(b.dataset.g), me = GT.getActivePlayer(); if (!g || !me) return;
