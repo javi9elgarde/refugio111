@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" sizes="64x64" href="logonavegador.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261103">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Refugio 111 — Wiki</title>
+  <link rel="stylesheet" href="styles.css?v=20261229a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#07070f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="css/mobile-native.css?v=20261101c">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&display=swap">
+  <link rel="stylesheet" href="css/wiki.css?v=20261229a">
+</head>
+<body>
+
+<div id="gtLoading" style="position:fixed;inset:0;background:#07070f;display:flex;align-items:center;justify-content:center;z-index:9999;color:rgba(232,232,248,.5);font-size:.8rem">Abriendo el museo...</div>
+
+<nav class="nav">
+  <a href="hub.html"          class="nav__link nav__link--hub nav__hub-solo">Hub</a>
+  <div class="nav__links nav__links--left">
+    <a href="biblioteca.html" class="nav__link">Biblioteca</a>
+    <a href="registro.html" class="nav__link">Registro</a>
+    <a href="backlog.html" class="nav__link">Pendientes</a>
+    <a href="halloffame.html" class="nav__link nav__link--hof">VAULTY</a>
+  </div>
+  <a href="index.html" class="nav__logo">
+    <div class="nav__logo-wrap"><img src="logonuevorotar.png" alt="" class="nav__logo-gear"><img src="logonuevosinrotar.png" alt="Refugio 111" class="nav__logo-inner"></div>
+  </a>
+  <div class="nav__links nav__links--right">
+    <a href="eventos.html" class="nav__link">Eventos</a>
+    <a href="jugadores.html" class="nav__link">Jugadores</a>
+    <a href="tombola.html" class="nav__link">Tómbola</a>
+    <a href="wiki.html" class="nav__link nav__link--active">Wiki</a>
+    <a href="chollos.html" class="nav__link">Chollos</a>
+  </div>
+  <button class="nav__hamburger" id="navHamburger" aria-label="Menú">☰</button>
+</nav>
+<div class="nav__mobile" id="navMobile">
+  <a href="hub.html"          class="nav__link nav__link--hub">&#127968; Hub</a>
+  <a href="index.html"        class="nav__link" data-intab>Inicio</a>
+  <a href="halloffame.html"   class="nav__link nav__link--hof">&#127942; VAULTY</a>
+  <a href="biblioteca.html"   class="nav__link" data-intab>Biblioteca</a>
+  <a href="registro.html"     class="nav__link" data-intab>Registro</a>
+  <a href="backlog.html"      class="nav__link" data-intab>&#9203; Pendientes</a>
+  <a href="eventos.html"      class="nav__link">&#128197; Eventos</a>
+  <a href="tombola.html"      class="nav__link">&#127920; Tómbola</a>
+  <a href="wiki.html"         class="nav__link">&#127963; Wiki</a>
+  <a href="chollos.html" class="nav__link">&#127991; Chollos</a>
+  <a href="jugadores.html"    class="nav__link">&#127918; Jugadores</a>
+</div>
+<nav class="tabbar" aria-label="Navegación principal">
+  <a href="biblioteca.html" class="tabbar__item"><span>&#128218;</span><span>Biblioteca</span></a>
+  <a href="registro.html" class="tabbar__item"><span>&#128203;</span><span>Registro</span></a>
+  <a href="index.html" class="tabbar__home" aria-label="Inicio"><span class="tabbar__gear"><img src="logonuevorotar.png" alt="" class="tabbar__gear-spin"><img src="logonuevosinrotar.png" alt="" class="tabbar__gear-in"></span></a>
+  <a href="backlog.html" class="tabbar__item"><span>&#9203;</span><span>Pendientes</span></a>
+  <button type="button" id="tabMore" class="tabbar__item tabbar__item--active" aria-expanded="false"><span>&#9776;</span><span>Más</span></button>
+</nav>
+<div class="page">
+  <main class="wk wk--v" id="wiki"></main>
+</div>
+
+<script>
+/* lo que ocupa la barra de arriba, para que la sala llene justo el resto de la pantalla */
+(function () {
+  function fit() {
+    var w = document.getElementById('wiki'), n = document.querySelector('.nav'), st = document.documentElement.style;
+    st.setProperty('--wk-top', Math.max(0, w.getBoundingClientRect().top + window.scrollY) + 'px');
+    st.setProperty('--wk-nav', n.offsetHeight + 'px');
+  }
+  window.addEventListener('load', fit); window.addEventListener('resize', fit); fit();
+})();
+</script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"       defer></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"      defer></script>
+<script src="firebase-config.js?v=20261030b" defer></script>
+<script src="js/sync-manager.js?v=20261101a" defer></script>
+<script src="main.js?v=20261120a"            defer></script>
+<script src="js/coop-match.js?v=20261101a" defer></script>
+<script src="wiki-data.js?v=20261229a" defer></script>
+<script src="wiki.js?v=20261229a" defer></script>
+<script src="js/mobile-ui.js?v=20261030m" defer></script>
+<script src="js/push-manager.js?v=20261030n" defer></script>
+<script src="app.js?v=20261023a" defer></script>
+</body>
+</html>
