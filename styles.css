@@ -2818,8 +2818,13 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; }
 }
 /* Per-page accent colors */
 .page-hero--biblio .page-hero__title {
-  background: linear-gradient(135deg, #fff 20%, #4facfe 60%, #a855f7 100%);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-size: clamp(2.7rem, 6.4vw, 4.8rem);
+  scale: 0.88 1; /* letra más estrecha, tipo terminal */
+  color: #fdb813;
+  text-shadow: 0 0 6px rgba(253,184,19,0.35), 0 0 26px rgba(253,160,19,0.4);
 }
 .page-hero--biblio .page-hero__orb--1 { background: rgba(79,172,254,0.4); }
 .page-hero--biblio .page-hero__orb--2 { background: rgba(168,85,247,0.3); }
@@ -5833,18 +5838,10 @@ button.nav__dropbtn { background: none; border: 0; font: inherit; font-size: 0.8
   .nav > .nav__link[href="halloffame.html"]::before, .nav__links > .nav__link[href="halloffame.html"]::before { content: ""; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z'/%3E%3Cpath d='M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3'/%3E%3C/svg%3E"); }
   .nav > .nav__link[href="eventos.html"]::before, .nav__links > .nav__link[href="eventos.html"]::before { content: ""; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E"); }
   .nav > .nav__link[href="jugadores.html"]::before, .nav__links > .nav__link[href="jugadores.html"]::before { content: ""; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2'/%3E%3Cpath d='M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9'/%3E%3C/svg%3E"); }
-  .nav__links > .nav__link[href="tombola.html"]::before { content: ""; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Ccircle cx='8' cy='8' r='1.2'/%3E%3Ccircle cx='16' cy='16' r='1.2'/%3E%3Ccircle cx='12' cy='12' r='1.2'/%3E%3C/svg%3E"); }
   .nav__links > .nav__link[href="wiki.html"]::before { content: ""; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 21h18M4 9l8-6 8 6zM6 9v9M10 9v9M14 9v9M18 9v9'/%3E%3C/svg%3E"); }
   .nav__links > .nav__link[href="chollos.html"]::before { content: ""; --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z'/%3E%3Ccircle cx='7.5' cy='7.5' r='1.5'/%3E%3C/svg%3E"); }
   .nav__logo-gear { filter: drop-shadow(0 4px 16px rgba(245,200,66,0.45)); }
   .nav__player-pill { border-color: rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); }
-}
-/* con nueve enlaces, en portátiles pequeños van más juntos para no pisar la cara del jugador */
-@media (min-width: 1200px) and (max-width: 1279px) { .nav__links a.nav__link[href]::before { display: none; } .nav__links a.nav__link.nav__link { --nav-w: calc(100% - 1.1rem); } }
-@media (min-width: 1200px) and (max-width: 1439px) {
-  .nav__links { gap: 0; }
-  .nav__links .nav__link { padding-inline: 0.55rem; font-size: 0.8rem; gap: 0.35rem; --nav-w: calc(100% - 1.1rem); background-position: right 0.55rem bottom 2px, right 0.55rem bottom 0; }
-  .nav__links a.nav__link { --nav-w: calc(100% - 1.1rem - 16px - 0.35rem); }
 }
 .nav__player-av { overflow: hidden; }
 .nav__player-av img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.9); transform-origin: 50% 30%; }

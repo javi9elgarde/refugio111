@@ -221,8 +221,37 @@
     btn.style.cursor  = has ? 'not-allowed' : '';
   }
 
+  /* ── PESTAÑAS BINGO / TÓMBOLA ───────────────────────────────── */
+  function showZone(name, byUser) {
+    if (name !== 'tombola') name = 'bingo';
+    document.querySelectorAll('[data-ez]').forEach(function (b) {
+      var on = b.dataset.ez === name;
+      b.setAttribute('aria-selected', on);
+      b.tabIndex = on ? 0 : -1;
+    });
+    document.getElementById('ezBingo').hidden   = name !== 'bingo';
+    document.getElementById('ezTombola').hidden = name !== 'tombola';
+    if (byUser) history.replaceState(null, '', name === 'tombola' ? '#tombola' : location.pathname + location.search);
+  }
+
+  function initZone() {
+    var tabs = Array.from(document.querySelectorAll('[data-ez]'));
+    tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () { showZone(b.dataset.ez, true); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var o = tabs[1 - i];
+        showZone(o.dataset.ez, true); o.focus();
+      });
+    });
+    function fromHash() { showZone(location.hash.slice(1)); }
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  }
+
   /* ── INIT ───────────────────────────────────────────────────── */
   function init() {
+    initZone();
     var fy = document.getElementById('footerYear');
     if (fy) fy.textContent = new Date().getFullYear();
 
@@ -355,7 +384,8 @@
         _events = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
         /* Ordenar siempre por fecha, ignorando el campo `order` */
         _events.sort(function (a, b) {
-          return new Date(a.isoDate).getTime() - new Date(b.isoDate).getTime();
+          /* los que no tienen fecha, al final */
+          return (new Date(a.isoDate).getTime() || Infinity) - (new Date(b.isoDate).getTime() || Infinity) || 0;
         });
 
         /* Índice inicial: en directo > próximo más cercano > más reciente pasado */
@@ -375,7 +405,7 @@
               liveIdx = i;
             } else if (diff > 0 && diff < nextDiff) { /* próximo */
               nextDiff = diff; nextIdx = i;
-            } else if (diff <= 0 && t > recentTime && !isHistoric(ev)) { /* reciente pasado */
+            } else if (diff <= 0 && t > recentTime) { /* el último que hubo */
               recentTime = t; recentIdx = i;
             }
           });
@@ -704,6 +734,7 @@
     });
     if (historic.length === 0) { el.style.display = 'none'; return; }
     el.style.display = '';
+    document.getElementById('evtHistCount').textContent = historic.length;
 
     var grid = document.getElementById('evtHistoricoGrid');
     if (!grid) return;
@@ -775,7 +806,7 @@
     } else {
       _activeCardId = null;
       document.getElementById('bingoBoardWrap').innerHTML =
-        '<div class="empty-state" style="margin-top:3rem">' +
+        '<div class="empty-state" style="padding:2.5rem 1rem">' +
           '<div class="empty-state__icon">🎰</div>' +
           '<div class="empty-state__title">No hay bingos para ' + escHtml(ev.nombre) + '</div>' +
           '<p>Crea el primero con el botón de arriba.</p>' +
@@ -799,7 +830,12 @@
       });
   }
 
+  var _landed = false;
   function hideLoading() {
+    if (!_landed) {  /* quien llega con #tombola va directo a ella */
+      _landed = true;
+      if (location.hash === '#tombola') document.getElementById('ezona').scrollIntoView();
+    }
     if (window.GT && window.GT.hideLoading) window.GT.hideLoading();
     else {
       var el = document.getElementById('gtLoading');

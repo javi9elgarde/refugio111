@@ -1,0 +1,53 @@
+/* Eventos: zona con dos pestañas, Bingo y Tómbola */
+.ez { margin-top: 0.5rem; scroll-margin-top: 80px; }
+.ez [hidden] { display: none !important; }
+
+.ez__tabs { display: flex; gap: 0.35rem; border-bottom: 1px solid var(--border); margin-bottom: 1.1rem; }
+.ez__tab {
+  display: inline-flex; align-items: center; gap: 0.55rem; min-height: 48px; padding: 0 1.25rem;
+  background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px;
+  font: 700 1.02rem 'Orbitron', sans-serif; letter-spacing: 0.04em; color: var(--txt3); cursor: pointer;
+  transition: color 0.18s, border-color 0.18s;
+}
+.ez__tab svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ez__tab:hover { color: var(--txt); }
+.ez__tab[aria-selected="true"] { color: var(--txt); border-bottom-color: #f5c842; }
+.ez__tab[aria-selected="true"] svg { color: #f5c842; }
+.ez__tab:focus-visible { outline: 2px solid #f5c842; outline-offset: -4px; border-radius: 6px; }
+
+.ez__tools { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 0.9rem; margin-bottom: 1rem; }
+.ez__tools .reg-player-filter { margin: 0; }
+.ez__tools #btnNewBingo { margin-left: auto; }
+.ez__tools #btnNewBingo:disabled { display: none; } /* ya hay bingo de este evento */
+.ez__tools .bingo-tabs:not(:has(> :nth-child(2))) { display: none; } /* con un solo bingo no hay nada que elegir */
+
+.ez__cols { display: grid; grid-template-columns: minmax(0, 600px) minmax(300px, 1fr); gap: 1.5rem; align-items: start; }
+.ez__cols .bingo-board { max-width: none; padding: 0.7rem; }
+.ez__cols .bingo-evento-title { justify-content: flex-start; margin-bottom: 0.6rem; font-size: 0.95rem; min-height: 32px; }
+.ez__cols .bingo-letter { font-size: 1.1rem; padding: 0.15rem 0 0.2rem; }
+.ez__side { padding-top: calc(32px + 0.6rem); }
+.ez__side .bingo-stats { max-width: none; margin: 0 0 1.25rem; padding: 0.8rem 1rem; justify-content: space-around; gap: 1rem; }
+.ez__h { font: 700 0.95rem 'Orbitron', sans-serif; letter-spacing: 0.03em; color: var(--txt); margin: 0 0 0.35rem; }
+.ez__side .bingo-ranking { max-width: none; margin: 0; }
+.ez__side .bingo-rank-year { margin: 0; }
+.ez__side .bingo-rank-year__hdr { padding-top: 0; }
+.ez__side .bingo-rank-item { padding: 0.55rem 0.8rem; gap: 0.7rem; margin-bottom: 0.4rem; }
+.ez__rules { font-size: 0.78rem; line-height: 1.45; color: var(--txt2); margin: 0.5rem 0 0; }
+
+.ez__hist { margin-top: 1.5rem; border-top: 1px solid var(--border); }
+.ez__hist summary { display: flex; align-items: center; gap: 0.6rem; min-height: 52px; cursor: pointer; font-weight: 600; font-size: 0.92rem; color: var(--txt2); list-style: none; }
+.ez__hist summary::-webkit-details-marker { display: none; }
+.ez__hist summary::before { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform 0.18s; margin: 0 0.25rem; }
+.ez__hist[open] summary::before { transform: rotate(45deg); }
+.ez__hist summary:hover { color: var(--txt); }
+#evtHistCount { color: var(--txt3); font-weight: 500; }
+
+@media (max-width: 900px) {
+  .ez__cols { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .ez__side { padding-top: 0; }
+}
+@media (max-width: 600px) {
+  .ez__tab { flex: 1; justify-content: center; padding: 0 0.5rem; }
+  .ez__tools .reg-player-filter { width: 100%; justify-content: space-between; }
+  .ez__tools #btnNewBingo { width: 100%; justify-content: center; min-height: 44px; }
+}
