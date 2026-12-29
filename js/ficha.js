@@ -28,7 +28,7 @@ window.GT.Estudios = (function () {
 })();
 
 window.GT.Ficha = (function () {
-  var V = '20261229y', PLAYERS = ['David', 'Javi', 'Mery'];
+  var V = '20261229z', PLAYERS = ['David', 'Javi', 'Mery'];
   var E = window.GT.Estudios;
   function U() { return window.GT.Utils; }
   function esc(t) { return U().escapeHtml(t == null ? '' : String(t)); }
@@ -79,13 +79,13 @@ window.GT.Ficha = (function () {
     var m = medalla(g.id), h = '', ests = E.de(g), plas = g.plataformas || [], entries = R.filter({ juegoId: g.id });
     if (m) h += '<div class="detail-goty-banner detail-goty-banner--' + m.tier + '"><span class="detail-goty-emoji">' + ['🥇', '🥈', '🥉'][m.pos - 1] + '</span><div><div class="detail-goty-label">' + m.pos + 'º mejor juego del año</div><div class="detail-goty-year">VAULTY ' + m.year + ' · Refugio 111</div></div></div>';
 
-    h += '<div class="fx-top"><div class="fx-cover">' +
+    h += '<div class="fx-top"><div class="fx-izq"><div class="fx-cover">' +
       (g.portadaUrl ? '<img src="' + esc(ut.thumb(g.portadaUrl, 1280)) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') +
-      '<span class="fx-cover__t">' + esc(g.titulo.charAt(0)) + '</span>' + (off ? '<div class="fx-corte"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO.corte + '</svg><b>SIN SEÑAL</b><small>Juego cerrado' + (ci.fecha ? ' el ' + fecha(ci.fecha) : '') + '</small></div>' : ea ? '<span class="fx-banda fx-banda--ea">Early Access</span>' : salir ? '<span class="fx-banda">Próximamente</span>' : '') + '</div>' +
-      '<div class="fx-side">' +
+      '<span class="fx-cover__t">' + esc(g.titulo.charAt(0)) + '</span>' + (off ? '<div class="fx-corte"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO.corte + '</svg><b>SIN SEÑAL</b><small>Juego cerrado' + (ci.fecha ? ' el ' + fecha(ci.fecha) : '') + '</small></div>' : ea ? '<span class="fx-banda fx-banda--ea">Early Access</span>' : salir ? '<span class="fx-banda">Próximamente</span>' : '') + '</div>';
+    var lado = '<div class="fx-side">' +
         ests.slice(0, 2).map(function (e) { return '<a class="fx-est" href="wiki.html#/estudio/' + E.slug(e) + '" title="Todos sus juegos, en su sala del Archivo"><span class="fx-logo" data-est="' + esc(e) + '"></span><span class="fx-est__n"><small>Estudio</small><b>' + esc(e) + '</b></span></a>'; }).join('') +
         (plas.length ? '<div class="fx-plas" style="--n:' + (plas.length < 6 ? plas.length : Math.ceil(plas.length / 2)) + '">' + plas.map(function (p) { return '<a class="fx-pla" href="' + esc(filtro('pla', p)) + '" title="Ver los de ' + esc(p) + '"><span class="fx-logo" data-pla="' + esc(p) + '"></span><b>' + esc(p.replace('Nintendo Switch', 'Switch').replace('Xbox Series X', 'Series X').replace(/^Xbox (?=One|360)/, '')) + '</b></a>'; }).join('') + '</div>' : '') +
-        pantalla(g) + '</div></div>';
+        pantalla(g) + '</div>';
 
     var ch = '';
     if (g.fechaLanzamiento) ch += chip('cal', (g.fechaEarlyAccess ? '1.0: ' : '') + fecha(g.fechaLanzamiento), filtro('ano', g.fechaLanzamiento.slice(0, 4)));
@@ -102,7 +102,7 @@ window.GT.Ficha = (function () {
     h += '<ul class="fx-chips">' + ch + '</ul>';
     var hype = parseInt(g.hype, 10) || 0;
     if (hype && salir) h += '<p class="fx-hype"><b>Hype</b>' + [1, 2, 3, 4, 5].map(function (i) { return '<span class="hype-fire' + (i > hype ? ' dim' : '') + '">🔥</span>'; }).join('') + '</p>';
-    h += '<div class="fx-gente"></div>';
+    h += '</div>' + lado + '</div><div class="fx-gente"></div>';
     if (g.descripcion) h += '<section class="fx-panel"><h3>Sinopsis</h3><p class="detail-desc">' + esc(g.descripcion) + '</p></section>';
     if (entries.length) h += '<section class="fx-panel fx-panel--reg"><h3>Vuestra historia en el Refugio</h3>' + entries.map(function (r) {
       return '<div class="detail-entry" data-rid="' + esc(r.id) + '"><span class="badge ' + ut.playerBadge(r.jugador) + '">' + esc(r.jugador) + '</span>' +
@@ -122,7 +122,7 @@ window.GT.Ficha = (function () {
       return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = u[0] + '?v=' + V; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
     })).catch(function (e) { carga = null; throw e; }));
   }
-  window.addEventListener('load', function () { setTimeout(function () { extras().catch(function () { /* se reintenta al abrir una ficha */ }); }, 1500); });
+  window.addEventListener('load', function () { setTimeout(function () { new Image().src = 'img/ficha-marco.webp?v=1'; extras().catch(function () { /* se reintenta al abrir una ficha */ }); }, 1500); });
 
   function iniciales(n) { var p = n.split(' '); return p[0][0] + (p.length > 1 ? p[p.length - 1][0] : ''); }
   // cada persona una vez, con todo lo que hizo
