@@ -285,8 +285,7 @@
     $('r1CalMonth').textContent = MESES[m] + ' ' + y;
     var mio = vista === 'mio'; // «Mi calendario» (js/plan.js) o el de lanzamientos
     $('r1Cal').hidden = mio; $('r1Plan').hidden = !mio;
-    $('r1CalT').textContent = mio ? '🎮 MI CALENDARIO' : '📅 CALENDARIO DE LANZAMIENTOS';
-    $('r1CalS').textContent = mio ? 'LO QUE VAIS A JUGAR Y CUÁNDO' : 'PASA EL RATÓN POR LOS DÍAS CON VARIOS JUEGOS';
+    $('r1CalS').textContent = mio ? 'QUÉ VAIS A JUGAR CADA DÍA' : 'QUÉ JUEGOS SALEN CADA DÍA';
     $('r1CalV').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.v === 'mio') === mio)); });
     if (mio) { GT.Plan.pinta($('r1Plan'), y, m, t); return; }
     var prefix = y + '-' + pad(m + 1) + '-';
@@ -301,7 +300,9 @@
       if (!isNaN(d) && d.getFullYear() === y && d.getMonth() === m) (evByDay[d.getDate()] = evByDay[d.getDate()] || []).push(ev);
     });
     var first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate(), html = '';
-    for (var i = 0; i < first; i++) html += '<div class="r1-day r1-day--pad"></div>';
+    // los días sueltos del mes de al lado, igual que en «Mi calendario»: al cambiar de uno a otro no se mueve nada
+    function suelto(n) { return '<div class="r1-day r1-day--pad"><div class="r1-day__n"><span>' + n + '</span></div></div>'; }
+    for (var i = first - 1; i >= 0; i--) html += suelto(new Date(y, m, -i).getDate());
     for (var day = 1; day <= days; day++) {
       var games = (byDay[day] || []).sort(function (a, b) { return isEsperado(b) - isEsperado(a); });
       var list = items[day] = calItems(evByDay[day] || [], games, eaByDay[day]), shown = list.slice(0, 5);
@@ -322,6 +323,7 @@
           }).join('') + '</div>' : '') +
         '</div></div>';
     }
+    for (var z = 1; (first + days + z - 1) % 7; z++) html += suelto(z);
     $('r1Cal').innerHTML = html;
     $('r1Cal')._items = items;
   }

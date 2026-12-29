@@ -2,6 +2,7 @@
    REFUGIO 111 — Mi calendario (Inicio): qué juego va en qué fechas
    settings/planes = { David: [{ k, i: juegoId, d: 'AAAA-MM-DD', h: 'AAAA-MM-DD', c: '#color' }], Javi: […], Mery: […] }
    Lo ven los tres; cada uno cambia solo el suyo (el jugador activo). inicio.js pone el mes y llama a pinta().
+   Cada día lleva el sello de su juego (carátula vertical de js/caratulas.js).
    ============================================================ */
 (function () {
   'use strict';
@@ -16,7 +17,6 @@
   function dias(a, b) { return Math.round((dia(b) - dia(a)) / 864e5) + 1; }
   function norm(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function fecha(s) { return GT.Ficha.fecha(s).replace(/ \d{4}$/, ''); }
-  function tinta(c) { var n = parseInt(c.slice(1), 16); return (n >> 16) * 0.299 + (n >> 8 & 255) * 0.587 + (n & 255) * 0.114 > 128 ? '#0b0f18' : '#fff'; }
 
   /* ── DATOS ───────────────────────────────────────────────── */
   function ref() { return GT.db.collection('settings').doc('planes'); }
@@ -29,71 +29,75 @@
     ref().set(cambio, { merge: true }).catch(function (e) { console.error('planes:', e); GT.Toast.show('No se pudo guardar tu calendario', 'error'); });
     repinta();
   }
-  // cada plan en el primer carril libre de la semana
-  function carriles(l) {
-    var fin = [];
-    return l.slice().sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : a.h < b.h ? 1 : -1; }).map(function (p) {
-      var n = 0; while (fin[n] && fin[n] >= p.d) n++;
-      fin[n] = p.h; return { p: p, n: n };
-    });
-  }
-  console.assert(carriles([{ d: '2026-01-01', h: '2026-01-05' }, { d: '2026-01-03', h: '2026-01-04' }, { d: '2026-01-06', h: '2026-01-07' }]).map(function (x) { return x.n; }).join('') === '010' &&
-    dias('2026-03-28', '2026-03-30') === 3 && mas('2026-12-31', 1) === '2027-01-01', 'plan');
+  // matasellos de los días señalados de un plan: el primero, la mitad (si es largo) y el último
+  function marca(p, x) { var n = dias(p.d, p.h), k = dias(p.d, x); return n < 3 ? '' : k === 1 ? 'Empieza' : k === n ? 'Final' : n > 6 && k === Math.ceil(n / 2) ? 'Mitad' : ''; }
+  console.assert(dias('2026-03-28', '2026-03-30') === 3 && mas('2026-12-31', 1) === '2027-01-01' && marca({ d: '2026-01-01', h: '2026-01-10' }, '2026-01-05') === 'Mitad', 'plan');
 
   /* ── EL MES ──────────────────────────────────────────────── */
   function hecho(p) { return GT.Registro.filter({ juegoId: p.i }).some(function (r) { return r.jugador === quien && r.estado === 'Terminado'; }); }
+  function sello(p, x) {
+    var g = B.getById(p.i), url = GT.Caratulas.url(g), src = url || (g.portadaUrl ? U.thumb(g.portadaUrl) : '');
+    return '<span class="pl-s" style="--c:' + p.c + '"><span>' + (src ? '<img src="' + esc(src) + '" alt="" loading="lazy" draggable="false" data-s="' + esc(p.i) + '"' + (url ? '' : ' style="object-position:' + esc(g.portadaPos || 'center top') + '"') + ' onerror="this.remove()">' : '') + (src ? '' : '<b>' + esc(g.titulo) + '</b>') + '</span></span>';
+  }
+  function casilla(x, l, otro, hoy, edita) {
+    l.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : a.k < b.k ? -1 : 1; });
+    var ver = l.length > 4 ? l.slice(0, 3) : l, uno = l.length === 1 && l[0], mk = otro ? [] : l.map(function (p) { var t = marca(p, x); return t && (uno ? t : t + ': ' + B.getById(p.i).titulo); }).filter(Boolean);
+    return '<div class="pl-dia n' + Math.min(4, l.length) + (otro ? ' is-otro' : '') + (x === hoy ? ' is-hoy' : x < hoy ? ' is-ayer' : '') + (mk.length ? ' is-mk' : '') + '" data-d="' + x + '">' +
+      (edita ? '<button type="button" class="pl-hueco" aria-label="Planificar desde el ' + esc(fecha(x)) + '"></button>' : '') + '<span class="pl-num">' + +x.slice(8) + (x === hoy ? ' <b>HOY</b>' : '') + '</span>' +
+      (l.length ? '<span class="pl-ss">' + ver.map(function (p) { var t = B.getById(p.i).titulo; return '<button type="button" data-k="' + esc(p.k) + '" title="' + esc(t) + ', día ' + dias(p.d, x) + ' de ' + dias(p.d, p.h) + '" aria-label="' + esc(t + ', ' + fecha(x)) + '">' + sello(p, x) + '</button>'; }).join('') + (l.length > 4 ? '<i class="pl-n">+' + (l.length - 3) + '</i>' : '') + '</span>' : '') +
+      (uno && dias(uno.d, uno.h) > 1 ? '<small>Día ' + dias(uno.d, x) + ' de ' + dias(uno.d, uno.h) + '</small>' : '') + (mk.length ? uno ? '<em class="pl-mk">' + mk[0] + '</em>' : '<small title="' + esc(mk.join('. ')) + '">' + esc(mk[0]) + (mk.length > 1 ? ' +' + (mk.length - 1) : '') + '</small>' : '') + '</div>';
+  }
+  // los que aún no tienen carátula vertical se preguntan una vez, y al llegar se repinta
+  var pedidas = {};
+  function busca() {
+    caja.querySelectorAll('img[data-s]').forEach(function (im) {
+      var g = B.getById(im.dataset.s); if (!g || pedidas[g.id] || GT.Caratulas.url(g)) return;
+      pedidas[g.id] = 1; var suelta = new Image(); suelta.onload = repinta; GT.Caratulas.pregunta(g, suelta);
+    });
+  }
   function pinta(el, y, m, hoy) {
     if (!caja) { caja = el; engancha(); }
     mes = { y: y, m: m, hoy: hoy };
     var act = GT.getActivePlayer(); if (!quien) quien = PLAYERS.indexOf(act) >= 0 ? act : 'David';
     var pri = new Date(y, m, 1), a = iso(new Date(y, m, 1 - (pri.getDay() + 6) % 7)), ult = iso(new Date(y, m + 1, 0)), l = de(quien), edita = mio(), h = '';
+    h += '<div class="pl-mes">';
+    for (var s = a, fin = mas(a, Math.ceil(dias(a, ult) / 7) * 7 - 1); s <= fin; s = mas(s, 1)) h += casilla(s, l.filter(function (p) { return p.d <= s && p.h >= s; }), +s.slice(5, 7) !== m + 1, hoy, edita);
+    h += '</div>';
+    // debajo de los días, para que la cuadrícula quede donde la de lanzamientos
     h += '<div class="pl-top"><div class="pl-quien" role="group" aria-label="De quién es el calendario">' + PLAYERS.map(function (p) {
       return '<button type="button" data-q="' + p + '" aria-pressed="' + (p === quien) + '"><img src="cara_' + p.toLowerCase() + '.png" alt="">' + (p === act ? 'El mío' : p) + '</button>'; }).join('') + '</div>' +
       (edita ? '<button type="button" class="pl-mas" data-nuevo>+ Añadir juego</button>' : '<span class="pl-solo">' + (PLAYERS.indexOf(act) >= 0 ? 'Este solo lo cambia ' + quien : 'Elige jugador arriba para hacer el tuyo') + '</span>') + '</div>';
-    for (var s = a; s <= ult; s = mas(s, 7)) {
-      var f = mas(s, 6), sem = carriles(l.filter(function (p) { return p.d <= f && p.h >= s; }));
-      h += '<div class="pl-sem" style="--n:' + Math.max.apply(null, [1].concat(sem.map(function (o) { return o.n + 1; }))) + '">';
-      for (var i = 0; i < 7; i++) {
-        var x = mas(s, i), n = +x.slice(8);
-        h += '<' + (edita ? 'button type="button"' : 'div') + ' class="pl-dia' + (+x.slice(5, 7) !== m + 1 ? ' is-otro' : '') + (x === hoy ? ' is-hoy' : '') + '" data-d="' + x + '" style="grid-column:' + (i + 1) + '"' + (edita ? ' aria-label="Planificar desde el ' + esc(fecha(x)) + '"' : '') + '><span>' + n + (x === hoy ? ' <b>HOY</b>' : '') + '</span></' + (edita ? 'button' : 'div') + '>';
-      }
-      sem.forEach(function (o) {
-        var p = o.p, g = B.getById(p.i), c0 = p.d < s ? 1 : dias(s, p.d), c1 = p.h > f ? 8 : dias(s, p.h) + 1, ok = hecho(p);
-        h += '<button type="button" class="pl-b' + (p.d < s ? ' is-sigue' : '') + (p.h > f ? ' is-va' : '') + '" data-k="' + esc(p.k) + '" style="--c:' + p.c + ';--t:' + tinta(p.c) + ';grid-area:' + (o.n + 2) + '/' + c0 + '/' + (o.n + 3) + '/' + c1 + '" title="' + esc(g.titulo) + ', del ' + fecha(p.d) + ' al ' + fecha(p.h) + '">' +
-          (g.portadaUrl ? '<img src="' + esc(U.thumb(g.portadaUrl)) + '" alt="" loading="lazy" style="object-position:' + esc(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') + '<span>' + (ok ? '✓ ' : '') + esc(g.titulo) + '</span></button>';
-      });
-      h += '</div>';
-    }
     var ini = iso(pri), este = l.filter(function (p) { return p.d <= ult && p.h >= ini; }).sort(function (p, q) { return p.d < q.d ? -1 : 1; });
     h += este.length ? '<ul class="pl-lista">' + este.map(function (p) {
       var g = B.getById(p.i), n = dias(p.d, p.h), dur = g.duracion !== 999 && parseFloat(g.duracion), r = dur ? dur / n : 0;
-      return '<li><button type="button" data-k="' + esc(p.k) + '" style="--c:' + p.c + '"><i></i><b>' + esc(g.titulo) + '</b><span>' + fecha(p.d) + (n > 1 ? ' a ' + fecha(p.h) : '') + (hecho(p) ? '. ✓ Terminado' : dur ? '. Unas ' + dur + ' h: ' + (r < 1 ? Math.max(5, Math.round(r * 12) * 5) + ' min' : String(Math.round(r * 2) / 2).replace('.', ',') + ' h') + ' al día' : '') + '</span></button></li>'; }).join('') + '</ul>'
+      return '<li><button type="button" data-k="' + esc(p.k) + '" style="--c:' + p.c + '">' + sello(p, p.d) + '<b>' + esc(g.titulo) + '</b><span>' + fecha(p.d) + (n > 1 ? ' a ' + fecha(p.h) : '') + (hecho(p) ? '. ✓ Terminado' : dur ? '. Unas ' + dur + ' h: ' + (r < 1 ? Math.max(5, Math.round(r * 12) * 5) + ' min' : String(Math.round(r * 2) / 2).replace('.', ',') + ' h') + ' al día' : '') + '</span></button></li>'; }).join('') + '</ul>'
       : '<p class="pl-nada">' + (edita ? '<b>Aún no hay nada planeado este mes.</b> Arrastra por los días en los que quieras jugar, o toca uno, y elige el juego.' : esc(quien) + ' no ha planeado nada este mes.') + '</p>';
-    caja.innerHTML = h;
+    caja.innerHTML = h; busca();
   }
   function repinta() { if (caja && mes && !caja.hidden) pinta(caja, mes.y, mes.m, mes.hoy); }
 
   function engancha() {
     var ini = null, fin = null, arr = false;
-    function marca() { var a = ini < fin ? ini : fin, b = ini < fin ? fin : ini; caja.querySelectorAll('.pl-dia').forEach(function (x) { x.classList.toggle('is-sel', !!ini && x.dataset.d >= a && x.dataset.d <= b); }); }
+    function pintaSel() { var a = ini < fin ? ini : fin, b = ini < fin ? fin : ini; caja.querySelectorAll('.pl-dia').forEach(function (x) { x.classList.toggle('is-sel', !!ini && x.dataset.d >= a && x.dataset.d <= b); }); }
     // con ratón se arrastra; en el móvil arrastrar es desplazar la página, así que se toca
-    caja.addEventListener('pointerdown', function (e) { var x = e.target.closest('button.pl-dia'); arr = false; if (!x || e.pointerType !== 'mouse' || e.button) return; ini = fin = x.dataset.d; e.preventDefault(); });
+    caja.addEventListener('pointerdown', function (e) { var x = e.target.closest('.pl-dia'); arr = false; if (!x || !mio() || e.pointerType !== 'mouse' || e.button) return; ini = fin = x.dataset.d; e.preventDefault(); });
     document.addEventListener('pointermove', function (e) {
       if (!ini) return;
       var x = document.elementsFromPoint(e.clientX, e.clientY).filter(function (n) { return n.classList.contains('pl-dia'); })[0];
-      if (x && x.dataset.d !== fin) { fin = x.dataset.d; arr = true; marca(); }
+      if (x && x.dataset.d !== fin) { fin = x.dataset.d; arr = true; pintaSel(); }
     });
     document.addEventListener('pointerup', function () {
       if (!ini) return;
       var a = ini < fin ? ini : fin, b = ini < fin ? fin : ini; ini = null;
-      if (arr) { abre({ d: a, h: b }); marca(); setTimeout(function () { arr = false; }); }
+      if (arr) { abre({ d: a, h: b }); pintaSel(); setTimeout(function () { arr = false; }); }
     });
     caja.addEventListener('click', function (e) {
-      var q = e.target.closest('[data-q]'), k = e.target.closest('[data-k]'), d = e.target.closest('button.pl-dia');
+      var q = e.target.closest('[data-q]'), k = e.target.closest('[data-k]'), d = e.target.closest('.pl-hueco') && e.target.closest('.pl-dia');
+      if (arr) return; // venía de arrastrar
       if (q) { quien = q.dataset.q; repinta(); caja.querySelector('[data-q="' + quien + '"]').focus(); return; }
       if (e.target.closest('[data-nuevo]')) { var m0 = iso(new Date(mes.y, mes.m, 1)), h0 = mes.hoy.slice(0, 7) === m0.slice(0, 7) ? mes.hoy : m0; abre({ d: h0, h: mas(h0, 6) }); return; }
       if (k) { var p = de(quien).filter(function (x) { return x.k === k.dataset.k; })[0]; if (!p) return; if (mio()) abre(p); else GT.GameDetailModal.open(p.i); return; }
-      if (d && !arr) abre({ d: d.dataset.d, h: mas(d.dataset.d, 6) });
+      if (d) abre({ d: d.dataset.d, h: mas(d.dataset.d, 6) });
     });
   }
 
