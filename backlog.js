@@ -139,7 +139,7 @@
         '</div>';
       }
 
-      bar.innerHTML =
+      var barra =
         '<div style="display:flex;flex-direction:column;align-items:center;gap:0.4rem;width:100%">' +
           '<div class="blg-player-trio">' +
             playerSlot(left, false) +
@@ -162,6 +162,12 @@
           '</div>' +
         '</div>';
 
+      /* Al cambiar el orden o los filtros las caras no se tocan: solo entran con su animación al cambiar de jugador */
+      if (bar._html !== barra) {
+      bar.classList.toggle('is-quieta', bar._de === key);
+      bar._html = barra; bar._de = key;
+      bar.innerHTML = barra;
+
       /* Clic en jugadores laterales → ver los suyos (sin cambiar quién eres: cada uno solo edita su cola) */
       bar.querySelectorAll('.blg-trio-player--side').forEach(function(btn) {
         btn.addEventListener('click', function() {
@@ -172,6 +178,7 @@
 
       document.getElementById('blgSort').addEventListener('change', function() { state.sort = this.value; render(); });
       document.getElementById('blgYear').addEventListener('change', function() { state.year = this.value; render(); });
+      }
     }
 
     renderCola(playerData);

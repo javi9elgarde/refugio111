@@ -4,7 +4,7 @@
 .cola__h { display: flex; align-items: baseline; justify-content: space-between; gap: 0.4rem 1rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
 .cola__h h2 { margin: 0; font-family: 'Orbitron', sans-serif; font-size: 1rem; letter-spacing: 0.05em; color: #fff; }
 .cola__h span { font-size: 0.8rem; color: #a3adc2; }
-.cola__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.cola__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 153px 153px; } /* alto fijo: igual con un juego que con cinco */
 .cola__it { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: #10141f; }
 .cola__it:first-child { grid-row: 1 / 3; border: 2px solid var(--pc); }
 .cola__it[draggable="true"] { cursor: grab; }
@@ -33,6 +33,8 @@
 .cola__it--free:hover { background: rgba(255,255,255,0.04); }
 .cola__none { margin: 0; font-size: 0.88rem; color: #a3adc2; }
 
+#blgPlayerBar.is-quieta * { animation: none; }
+
 /* botón «a la cola» en las tarjetas de pendientes, junto al ✓ */
 .blg-game-card__check-btn.blg-q { right: auto; left: 0.45rem; width: auto; padding: 0 0.6rem; border-radius: 999px; font: 700 0.7rem Inter, system-ui, sans-serif; color: #fff; }
 .blg-game-card__check-btn:focus-visible { opacity: 1; }
@@ -59,6 +61,8 @@
 
 @media (max-width: 900px) {
   .cola__list { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  .cola__it:not(:first-child) { min-height: 153px; }
+  .cola__it--free:first-child { min-height: 238px; }
   .cola__it:first-child { grid-row: auto; grid-column: 1 / -1; }
   .cola__it:first-child .cola__open { min-height: 190px; }
 }
@@ -66,6 +70,7 @@
   .cola { padding: 0.85rem; }
   /* del 2 al 5: filas bajas con los botones a la derecha; de los huecos libres, solo el primero */
   .cola__list { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .cola__it:not(:first-child), .cola__it--free:first-child { min-height: 0; }
   .cola__it:not(:first-child):not(.cola__it--free) { flex-direction: row; align-items: stretch; }
   .cola__it:not(:first-child) .cola__open { min-height: 72px; }
   .cola__it:not(:first-child) .cola__open::after { background: rgba(7,7,15,0.62); }
