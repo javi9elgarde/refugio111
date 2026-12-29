@@ -1,0 +1,156 @@
+/* ============================================================
+   REFUGIO 111 — La ficha de un juego (la misma en toda la web)
+   GT.Ficha.html(juego) da el contenido; lista(caja, juego) lo engancha y pone los logos y los creadores.
+   La usan main.js (GameDetailModal) y biblioteca.js (openDetail). Estilo: css/ficha.css.
+   ============================================================ */
+window.GT = window.GT || {};
+
+/* Estudios de un juego y su dirección en la Wiki */
+window.GT.Estudios = (function () {
+  // el mismo estudio escrito de varias maneras
+  var ALIAS = { 'monolith': 'monolith-productions', 'fromsoftware': 'from-software', 'mojang-studios': 'mojang', 'rockstar': 'rockstar-games', 'rockstar-north': 'rockstar-games', 'creative-assembly': 'the-creative-assembly', 'remedy-entertainment': 'remedy',
+    'sucker-punch-productions': 'sucker-punch', 'dontnod': 'don-t-nod', 'dontnod-entertainment': 'don-t-nod', 'cd-projekt-red': 'cd-projekt', 'frontier-developments': 'frontiers-development', 'frontiers-developments': 'frontiers-development', 'electronic-arts': 'ea', 'telltale': 'telltale-games',
+    'sony-santa-monica': 'santa-monica-studio', 'sie-santa-monica-studio': 'santa-monica-studio', 'bethesda': 'bethesda-softworks', 'bethesda-game-studios': 'bethesda-softworks', 'hazelight': 'hazelight-studios', 'larian': 'larian-studios', 'guerrilla': 'guerrilla-games', 'arkane': 'arkane-studios', 'double-fine-productions': 'double-fine' };
+  function slug(t) {
+    var s = String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return ALIAS[s] || s;
+  }
+  function de(g) {
+    return String(g.desarrollador || '').split(/\s*(?:,(?!\s*(?:inc|ltd|llc|co)\b)|;|\s\/\s(?!UM\b))\s*/i).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  function dibujo(i) { var d = window.GT_LOGOS.d[i]; return '<svg viewBox="' + d[0] + '" fill="currentColor" aria-hidden="true">' + d[1] + '</svg>'; }
+  function logo(nombre) { // '' si todavía no lo tenemos
+    var L = window.GT_LOGOS, s = slug(nombre); if (!L) return '';
+    return L.img[s] ? '<img src="' + L.img[s] + '" alt="">' : L.est[s] != null ? dibujo(L.est[s]) : '';
+  }
+  function plataforma(p) { var L = window.GT_LOGOS; return L && L.pla[p] != null ? dibujo(L.pla[p]) : ''; }
+  return { de: de, slug: slug, logo: logo, plataforma: plataforma };
+})();
+
+window.GT.Ficha = (function () {
+  var V = '20261229h', PLAYERS = ['David', 'Javi', 'Mery'];
+  var E = window.GT.Estudios;
+  function U() { return window.GT.Utils; }
+  function esc(t) { return U().escapeHtml(t == null ? '' : String(t)); }
+  function hoy() { return new Date().toISOString().slice(0, 10); }
+  function fecha(d) {
+    if (!d) return '';
+    var p = d.split('-'); if (p.length < 2) return d;
+    var dia = parseInt(p[2], 10), mes = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'][parseInt(p[1], 10) - 1] || '';
+    return (dia ? dia + ' ' : '') + mes + ' ' + p[0];
+  }
+  function filtro(cat, v) { return 'biblioteca.html?f=' + encodeURIComponent(cat + ':' + v); }
+
+  var ICO = {
+    cal: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>', reloj: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>', tag: '<path d="M3 11V4h7l11 11-7 6z"/><circle cx="7.500" cy="8" r="1"/>',
+    saga: '<path d="M5 4h9v16H5zM17 6l3 1-3 12"/>', caja: '<path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/>', rayo: '<path d="M13 2L5 14h6l-1 8 9-13h-6z"/>'
+  };
+  function ico(k) { return '<svg class="fx-i" viewBox="0 0 24 24" aria-hidden="true">' + ICO[k] + '</svg>'; }
+  function chip(k, txt, href, cls) { return '<li>' + (href ? '<a href="' + esc(href) + '"' : '<span') + ' class="fx-chip' + (cls ? ' ' + cls : '') + '">' + ico(k) + esc(txt) + (href ? '</a>' : '</span>') + '</li>'; }
+
+  /* ── LA PANTALLA: nota del Refugio, o lo que falta para que salga ── */
+  function palabra(n) { return n >= 9.5 ? 'Leyenda del yermo' : n >= 9 ? 'Obra maestra' : n >= 8 ? 'Muy bueno' : n >= 7 ? 'Bueno' : n >= 6 ? 'Se deja jugar' : n >= 5 ? 'Justito' : 'Radiactivo'; }
+  function pantalla(g) {
+    var R = window.GT.Registro, media = R.getNotaMedia(g.id), out;
+    var quien = PLAYERS.map(function (p) {
+      var rs = R.filter({ juegoId: g.id }).filter(function (r) { return r.jugador === p; }), f = R.firstNota(p, g.id);
+      return rs.length ? '<li><img src="cara_' + p.toLowerCase() + '.png" alt=""><span>' + p + '</span><b>' + (f ? U().formatScore(f.nota) : '—') + '</b></li>' : '';
+    }).join('');
+    if (media !== null) out = '<small>Nota Refugio</small><strong>' + U().formatScore(media) + '</strong><em>' + palabra(media) + '</em>';
+    else if (g.fechaLanzamiento && g.fechaLanzamiento > hoy() && !U().inEarlyAccess(g)) {
+      var d = Math.ceil((new Date(g.fechaLanzamiento) - new Date(hoy())) / 864e5);
+      out = '<small>Sale en</small><strong>' + d + '</strong><em>' + (d === 1 ? 'día' : 'días') + '</em>';
+    } else if (!g.fechaLanzamiento && !quien) out = '<small>Lanzamiento</small><strong class="is-txt">Sin fecha</strong><em>Esperando señal</em>';
+    else out = '<small>Nota Refugio</small><strong class="is-txt">Sin nota</strong><em>' + (quien ? 'Jugado, sin puntuar' : 'Nadie lo ha jugado') + '</em>';
+    return '<div class="fx-crt"><div class="fx-crt__s">' + out + (quien ? '<ul>' + quien + '</ul>' : '') + '</div></div>';
+  }
+
+  /* ── VAULTY: si fue de los tres mejores de un año ya cerrado ── */
+  function medalla(id) {
+    var R = window.GT.Registro, actual = new Date().getFullYear(), years = {};
+    R.getAll().forEach(function (r) { if (r.año && r.año < actual) years[r.año] = 1; });
+    for (var y in years) { var top = R.getRanking(Number(y)).slice(0, 3); for (var i = 0; i < top.length; i++) if (top[i].juegoId === id) return { pos: i + 1, year: y, tier: ['gold', 'silver', 'bronze'][i] }; }
+    return null;
+  }
+
+  function html(g) {
+    var R = window.GT.Registro, ut = U(), ea = ut.inEarlyAccess(g), dur = parseFloat(g.duracion) > 0, t = hoy(), salir = !dur && !ea && (!g.fechaLanzamiento || g.fechaLanzamiento > t);
+    var m = medalla(g.id), h = '', ests = E.de(g), plas = g.plataformas || [], entries = R.filter({ juegoId: g.id });
+    if (m) h += '<div class="detail-goty-banner detail-goty-banner--' + m.tier + '"><span class="detail-goty-emoji">' + ['🥇', '🥈', '🥉'][m.pos - 1] + '</span><div><div class="detail-goty-label">' + m.pos + 'º mejor juego del año</div><div class="detail-goty-year">VAULTY ' + m.year + ' · Refugio 111</div></div></div>';
+
+    h += '<div class="fx-top"><div class="fx-cover">' +
+      (g.portadaUrl ? '<img src="' + esc(ut.thumb(g.portadaUrl, 1280)) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') +
+      '<span class="fx-cover__t">' + esc(g.titulo.charAt(0)) + '</span>' + (ea ? '<span class="fx-banda fx-banda--ea">Early Access</span>' : salir ? '<span class="fx-banda">Próximamente</span>' : '') + '</div>' +
+      '<div class="fx-side">' +
+        ests.slice(0, 2).map(function (e) { return '<a class="fx-est" href="wiki.html#/estudio/' + E.slug(e) + '" title="Todos sus juegos, en su sala de la Wiki"><span class="fx-logo" data-est="' + esc(e) + '"></span><span class="fx-est__n"><small>Estudio</small><b>' + esc(e) + '</b></span></a>'; }).join('') +
+        (plas.length ? '<div class="fx-plas" style="--n:' + (plas.length < 6 ? plas.length : Math.ceil(plas.length / 2)) + '">' + plas.map(function (p) { return '<a class="fx-pla" href="' + esc(filtro('pla', p)) + '" title="Ver los de ' + esc(p) + '"><span class="fx-logo" data-pla="' + esc(p) + '"></span><b>' + esc(p.replace('Nintendo Switch', 'Switch').replace('Xbox Series X', 'Series X').replace(/^Xbox (?=One|360)/, '')) + '</b></a>'; }).join('') + '</div>' : '') +
+        pantalla(g) + '</div></div>';
+
+    var ch = '';
+    if (g.fechaLanzamiento) ch += chip('cal', (g.fechaEarlyAccess ? '1.0: ' : '') + fecha(g.fechaLanzamiento), filtro('ano', g.fechaLanzamiento.slice(0, 4)));
+    if (dur) ch += chip('reloj', ut.formatDuracion(g.duracion, false));
+    (g.generos || []).forEach(function (x) { ch += chip('tag', x, filtro('gen', x)); });
+    if (g.saga) ch += chip('saga', 'Saga ' + g.saga, filtro('sag', g.saga.trim()));
+    var tipo = { remake: 'Remake', remaster: 'Remaster', relanzamiento: 'Relanzamiento' }[g.tipoLanzamiento];
+    if (tipo) ch += chip('caja', tipo + (g.cuentaVaulty ? ', cuenta para VAULTY' : ', no cuenta en rankings'));
+    if (ea) ch += chip('rayo', 'Early Access', '', 'is-ea');
+    h += '<ul class="fx-chips">' + ch + '</ul>';
+    var hype = parseInt(g.hype, 10) || 0;
+    if (hype && salir) h += '<p class="fx-hype"><b>Hype</b>' + [1, 2, 3, 4, 5].map(function (i) { return '<span class="hype-fire' + (i > hype ? ' dim' : '') + '">🔥</span>'; }).join('') + '</p>';
+    h += '<div class="fx-gente"></div>';
+    if (g.descripcion) h += '<section class="fx-panel"><h3>Sinopsis</h3><p class="detail-desc">' + esc(g.descripcion) + '</p></section>';
+    if (entries.length) h += '<section class="fx-panel fx-panel--reg"><h3>Vuestra historia en el Refugio</h3>' + entries.map(function (r) {
+      return '<div class="detail-entry" data-rid="' + esc(r.id) + '"><span class="badge ' + ut.playerBadge(r.jugador) + '">' + esc(r.jugador) + '</span>' +
+        '<span class="fx-cuando">' + ut.monthName(r.mes) + ' ' + r.año + '</span><span class="badge ' + ut.statusBadge(r.estado) + '">' + esc(r.estado) + '</span>' +
+        (ut.playedInEarlyAccess(r, g) ? '<span class="badge badge-ea">⚡ Jugado en Early Access</span>' : '') +
+        (r.nota !== null && r.nota !== '' && r.nota !== undefined ? '<span class="detail-entry__score" style="color:' + ut.scoreColor(r.nota) + '">' + ut.formatScore(r.nota) + '</span>' : '') +
+        (r.horas ? '<span class="detail-entry__hours">' + r.horas + 'h</span>' : '') + window.GT.EntryEditor.button() + '</div>';
+    }).join('') + '</section>';
+    return h + ut.eaTimeline(g, fecha);
+  }
+
+  /* ── LOGOS Y CREADORES: se descargan una vez, en cuanto la página está tranquila ── */
+  var carga = null;
+  function extras() {
+    return carga || (carga = Promise.all([['js/logos.js', 'GT_LOGOS'], ['js/creditos.js', 'GT_ROLES'], ['js/creditos-data.js', 'GT_CREDITOS']].map(function (u) {
+      if (window[u[1]] || (u[1] === 'GT_ROLES' && window.GT.Creditos)) return null;
+      return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = u[0] + '?v=' + V; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    })).catch(function (e) { carga = null; throw e; }));
+  }
+  window.addEventListener('load', function () { setTimeout(function () { extras().catch(function () { /* se reintenta al abrir una ficha */ }); }, 1500); });
+
+  function iniciales(n) { var p = n.split(' '); return p[0][0] + (p.length > 1 ? p[p.length - 1][0] : ''); }
+  // cada persona una vez, con todo lo que hizo
+  function gente(g) {
+    var C = window.GT.Creditos, c = C.de(g), quien = {};
+    Object.keys(C.ROLES).forEach(function (r) { (c[r] || []).forEach(function (p) { (quien[p] = quien[p] || []).push(C.ROLES[r]); }); });
+    return Object.keys(quien).sort(function (a, b) { return C.puesto(a) - C.puesto(b); }).map(function (p) { return { n: p, r: quien[p].map(function (x, i) { return i ? x.toLowerCase() : x; }).join(', ') }; });
+  }
+
+  function lista(caja, g) { // caja: el .modal entero
+    var m = medalla(g.id), capa = caja.parentNode;
+    capa.classList.remove('goty-gold', 'goty-silver', 'goty-bronze'); if (m) capa.classList.add('goty-' + m.tier);
+    caja.classList.add('fx');
+    extras().then(function () {
+      caja.querySelectorAll('[data-est]').forEach(function (x) { var l = E.logo(x.dataset.est); x.innerHTML = l || '<i>' + esc(iniciales(x.dataset.est)) + '</i>'; x.classList.toggle('is-ini', !l); });
+      caja.querySelectorAll('[data-pla]').forEach(function (x) { x.innerHTML = E.plataforma(x.dataset.pla); });
+      caja.querySelector('.fx-gente').innerHTML = gente(g).map(function (p) {
+        return '<a class="fx-per" href="wiki.html#/creador/' + E.slug(p.n) + '" title="Su sala en la Wiki"><i>' + esc(iniciales(p.n)) + '</i><span><b>' + esc(p.n) + '</b><small>' + p.r + '</small></span></a>';
+      }).join('');
+    }).catch(function () { /* la ficha vale igual sin logos ni creadores */ });
+    // Pendientes: del jugador que esté puesto, si aún no lo ha jugado
+    var b = caja.querySelector('[data-pend]'), me = window.GT.getActivePlayer(), B = window.GT.Biblioteca;
+    var ya = me && window.GT.Registro.filter({ juegoId: g.id }).some(function (r) { return r.jugador === me; });
+    b.hidden = PLAYERS.indexOf(me) < 0 || ya;
+    function pinta() { var on = (B.getById(g.id).pendientePor || []).indexOf(me) >= 0; b.textContent = on ? '✓ En Pendientes' : '+ Pendientes'; b.setAttribute('aria-pressed', String(on)); }
+    b.onclick = function () {
+      var por = B.getById(g.id).pendientePor || [], on = por.indexOf(me) >= 0;
+      por = por.filter(function (p) { return p !== me; }); if (!on) por.push(me);
+      B.update(g.id, { pendientePor: por, pendiente: por.length > 0 });
+      window.GT.Toast.show(on ? 'Fuera de tus Pendientes' : '"' + g.titulo + '" está en tus Pendientes');
+      b.textContent = on ? '+ Pendientes' : '✓ En Pendientes'; b.setAttribute('aria-pressed', String(!on));
+    };
+    if (!b.hidden) pinta();
+  }
+  return { html: html, lista: lista, fecha: fecha, extras: extras, iniciales: iniciales };
+})();

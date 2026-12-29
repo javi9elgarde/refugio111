@@ -1,0 +1,140 @@
+/* ============================================================
+   REFUGIO 111 — Wiki: una sala para cada estudio y para cada creador
+   Rutas: #/estudios · #/estudio/{slug} · #/creadores · #/creador/{slug}
+   Los juegos salen de la Biblioteca; los textos y los colores, de wiki-salas-data.js. wiki.js pone las rutas y el resto del museo.
+   ============================================================ */
+window.GT = window.GT || {};
+window.GT.WikiSalas = (function () {
+  'use strict';
+  var GT = window.GT, E = GT.Estudios, D = window.WIKI_SALAS, C = GT.Creditos, U = GT.Utils;
+  var PLAYERS = ['David', 'Javi', 'Mery'], M = null; // M: { est: {slug: sala}, per: {slug: sala} }
+  function esc(t) { return U.escapeHtml(t == null ? '' : String(t)); }
+  function norm(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function anio(g) { return parseInt(g.fechaLanzamiento, 10) || 0; }
+  function cara(p) { return '<img class="wk-face" src="cara_' + p.toLowerCase() + '.png" alt="' + p + '" title="' + p + '">'; }
+
+  /* ── QUÉ HAY EN CADA SALA ───────────────────────────────── */
+  function salas() {
+    if (M) return M;
+    M = { est: {}, per: {} };
+    var jug = {}; GT.Registro.getAll().forEach(function (r) { var j = jug[r.juegoId] = jug[r.juegoId] || []; if (j.indexOf(r.jugador) < 0) j.push(r.jugador); });
+    (window.GT_CREADORES || []).forEach(function (n) { var s = E.slug(n); M.per[s] = { id: s, n: n, d: D.creadores[s], js: [], est: {} }; });
+    GT.Biblioteca.getAll().forEach(function (g) {
+      var it = { g: g, y: anio(g), nota: GT.Registro.getNotaMedia(g.id), quien: jug[g.id] || [] }, c = C.de(g), ests = E.de(g);
+      ests.forEach(function (n) {
+        var s = E.slug(n); if (!s) return;
+        var o = M.est[s] = M.est[s] || { id: s, n: n, d: D.estudios[s], js: [], per: {} };
+        if (o.js.indexOf(it) < 0) o.js.push(it);
+      });
+      Object.keys(C.ROLES).forEach(function (r) { (c[r] || []).forEach(function (n) {
+        var s = E.slug(n), o = M.per[s] = M.per[s] || { id: s, n: n, js: [], est: {} }, ya = o.js.filter(function (x) { return x.g === g; })[0];
+        if (ya) ya.rol.push(C.ROLES[r]); else o.js.push(Object.assign({ rol: [C.ROLES[r]] }, it));
+        ests.forEach(function (e) { var k = E.slug(e); if (!M.est[k]) return; o.est[k] = (o.est[k] || 0) + (ya ? 0 : 1); if (!ya) M.est[k].per[s] = (M.est[k].per[s] || 0) + 1; });
+      }); });
+    });
+    [M.est, M.per].forEach(function (t) { Object.keys(t).forEach(function (k) { t[k].js.sort(function (a, b) { return (a.y || 9999) - (b.y || 9999) || a.g.titulo.localeCompare(b.g.titulo, 'es'); }); }); });
+    return M;
+  }
+  function lista(tipo) { // los que tienen más juegos vuestros primero; a igualdad, los conocidos
+    var t = salas()[tipo];
+    return Object.keys(t).map(function (k) { return t[k]; }).sort(function (a, b) {
+      return tipo === 'per' ? (b.js.length > 0) - (a.js.length > 0) || C.puesto(a.n) - C.puesto(b.n) : b.js.length - a.js.length || (b.d ? 1 : 0) - (a.d ? 1 : 0) || a.n.localeCompare(b.n, 'es');
+    });
+  }
+  function media(js) { var l = js.filter(function (x) { return x.nota !== null; }); return l.length ? l.reduce(function (a, x) { return a + x.nota; }, 0) / l.length : null; }
+
+  /* ── SEÑAS: logo del estudio o medallón del creador ─────── */
+  function color(o) { // [pared, luz]; sin color propio, uno fijo sacado del nombre
+    if (o.d) return o.d.c;
+    var h = 0; for (var i = 0; i < o.id.length; i++) h = (h * 37 + o.id.charCodeAt(i)) % 360;
+    return ['hsl(' + h + ' 34% 17%)', 'hsl(' + ((h + 40) % 360) + ' 85% 74%)'];
+  }
+  function vars(o) { var c = color(o); return '--pared:' + c[0] + ';--luz:' + c[1]; }
+  function muro(o) { return (o.d && o.d.m) || ['metal', 'madera', 'piedra', 'papel'][o.id.length % 4]; }
+  function sena(o, tipo) {
+    var l = tipo === 'est' && E.logo(o.n);
+    return l ? '<span class="ws-logo">' + l + '</span>' : tipo === 'per' ? '<span class="ws-med">' + esc(GT.Ficha.iniciales(o.n)) + '</span>' : '';
+  }
+  function ruta(o, tipo) { return '#/' + (tipo === 'est' ? 'estudio' : 'creador') + '/' + o.id; }
+  function placa(o, tipo, nota) {
+    return '<a class="ws-placa ws-placa--' + tipo + '" style="' + vars(o) + '" href="' + ruta(o, tipo) + '">' + sena(o, tipo) + '<span class="ws-placa__t"><b>' + esc(o.n) + '</b><small>' + esc(nota) + '</small></span></a>';
+  }
+  function cuantos(n) { return n === 1 ? '1 juego' : n + ' juegos'; }
+
+  /* ── ÍNDICES ────────────────────────────────────────────── */
+  function indice(tipo) {
+    var est = tipo === 'est', l = lista(tipo), con = l.filter(function (o) { return o.js.length; });
+    return '<div class="ws-ix"><nav class="ws-nav"><a class="wk-back" href="#/">Vestíbulo</a><a href="#/estudios"' + (est ? ' aria-current="page"' : '') + '>Estudios</a><a href="#/creadores"' + (est ? '' : ' aria-current="page"') + '>Creadores</a></nav>' +
+      '<header><h1 tabindex="-1">' + (est ? 'Las salas de los estudios' : 'Las salas de los creadores') + '</h1><p>' +
+      (est ? con.length + ' estudios, cada uno con su sala y con todo lo suyo que tenéis en la Biblioteca.' : 'Los grandes nombres. Entra en su sala y verás qué hicieron de lo que tenéis en casa.') + '</p>' +
+      '<input type="search" data-ws-q="' + tipo + '" placeholder="' + (est ? 'Busca un estudio' : 'Busca a alguien') + '" aria-label="' + (est ? 'Buscar un estudio' : 'Buscar a alguien') + '"></header><div id="wsL">' + indiceLista(tipo, '') + '</div></div>';
+  }
+  function indiceLista(tipo, q) {
+    q = norm(q.trim());
+    var l = lista(tipo).filter(function (o) { return !q || norm(o.n + ' ' + ((o.d && (o.d.l || o.d.o || '')) || '')).indexOf(q) >= 0; });
+    if (!l.length) return '<p class="ws-nada">Nadie con ese nombre.</p>';
+    function grupo(t, a) { return a.length ? '<section><h2>' + t + '</h2><div class="ws-placas">' + a.map(function (o) { return placa(o, tipo, o.js.length ? cuantos(o.js.length) + (tipo === 'per' && o.d ? ', ' + o.d.o.charAt(0).toLowerCase() + o.d.o.slice(1) : '') : o.d ? o.d.o : ''); }).join('') + '</div></section>' : ''; }
+    if (q) return grupo('Resultados', l);
+    if (tipo === 'est') return '<div class="ws-gr">' + grupo('Las grandes salas', l.filter(function (o) { return o.d; })) + '</div>' + grupo('El resto de vuestros estudios', l.filter(function (o) { return !o.d; }));
+    var mus = function (o) { return !!(o.d && /^Composit/.test(o.d.o)); }, con = l.filter(function (o) { return o.js.length; });
+    return grupo('Quienes los imaginan', con.filter(function (o) { return !mus(o); })) + grupo('Quienes les ponen música', con.filter(mus)) + grupo('Aún no tenéis nada suyo', l.filter(function (o) { return !o.js.length; }));
+  }
+
+  /* ── LA SALA ────────────────────────────────────────────── */
+  function cuadro(x, i, mejor) {
+    var g = x.g;
+    return '<li class="ws-cu' + (mejor ? ' is-top' : '') + (x.quien.length ? '' : ' is-no') + '"><button type="button" data-act="ficha" data-g="' + esc(g.id) + '" aria-label="' + esc(g.titulo) + ', abrir ficha">' +
+      '<span class="ws-cu__m"><span class="ws-cu__i">' + esc(g.titulo) + '</span>' + (g.portadaUrl ? '<img loading="lazy" src="' + esc(U.thumb(g.portadaUrl, mejor ? 1280 : 640)) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') +
+      (x.nota !== null ? '<b class="ws-cu__n">' + U.formatScore(x.nota) + '</b>' : '') + '</span>' +
+      '<span class="ws-cu__c"><b>' + esc(g.titulo) + '</b><small>' + (x.y || 'Sin fecha') + (x.rol ? ', ' + esc(x.rol.join(', ').toLowerCase()) : '') + '</small><span class="ws-cu__q">' + (x.quien.length ? PLAYERS.filter(function (p) { return x.quien.indexOf(p) >= 0; }).map(cara).join('') : '') + '</span></span></button></li>';
+  }
+  function dato(n, t) { return '<li><b>' + n + '</b><span>' + t + '</span></li>'; }
+  // pieza del museo con el mismo nombre (sala 2000–2004)
+  function pieza(o, tipo) {
+    var P = window.WIKI.piezas, t = tipo === 'est' ? 'estudio' : 'persona';
+    return Object.keys(P).filter(function (k) { return P[k].tipo === t && E.slug(P[k].t) === o.id; })[0];
+  }
+  function sala(tipo, id) {
+    var o = salas()[tipo][E.slug(id)]; if (!o) return null;
+    var est = tipo === 'est', d = o.d || {}, js = o.js, hechos = js.filter(function (x) { return x.quien.length; }), m = media(js), l = lista(tipo).filter(function (x) { return x.js.length; });
+    var top = js.filter(function (x) { return x.nota !== null; }).sort(function (a, b) { return b.nota - a.nota; })[0], at = l.indexOf(o), sig = l[(at + 1) % l.length], ant = l[(at - 1 + l.length) % l.length];
+    // colgados por épocas: por salir aparte
+    var hoy = new Date().toISOString().slice(0, 10), grupos = [];
+    js.forEach(function (x) {
+      var f = x.g.fechaLanzamiento, k = !f || (f > hoy && !U.inEarlyAccess(x.g)) ? 'Por salir' : Math.floor(x.y / 10) * 10, u = grupos[grupos.length - 1];
+      if (!u || u.k !== k) grupos.push(u = { k: k, l: [] }); u.l.push(x);
+    });
+    var gente = est ? Object.keys(o.per).map(function (k) { return [M.per[k], o.per[k]]; }).sort(function (a, b) { return C.puesto(a[0].n) - C.puesto(b[0].n); })
+      : Object.keys(o.est).map(function (k) { return [M.est[k], o.est[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
+    var pz = pieza(o, tipo), logo = est && E.logo(o.n);
+    var titulo = '<h1 tabindex="-1"' + (logo ? ' class="is-con"' : '') + '>' + esc(o.n) + '</h1>';
+    return { titulo: o.n, html: '<div class="ws ws--' + tipo + ' ws-m-' + muro(o) + '" style="' + vars(o) + '">' +
+      '<nav class="ws-nav"><a class="wk-back" href="#/' + (est ? 'estudios' : 'creadores') + '">' + (est ? 'Todos los estudios' : 'Todos los creadores') + '</a><a href="#/">Vestíbulo</a>' + (pz ? '<a href="#/pieza/' + pz + '">Su pieza en el museo</a>' : '') + '</nav>' +
+      '<header class="ws-h"><div class="ws-sign">' + (logo ? '<span class="ws-logo">' + logo + '</span>' : est ? '' : '<span class="ws-med">' + esc(GT.Ficha.iniciales(o.n)) + '</span>') + titulo +
+        '<p>' + esc(est ? (d.f ? 'Desde ' + d.f + ', ' + d.l : 'Estudio') : d.o ? d.o + ', ' + d.k : 'Creador') + '</p></div>' +
+        '<div class="ws-cart">' + (d.x ? '<p>' + esc(d.x) + '</p>' : '<p>Esta sala la llenan vuestros juegos: ' + cuantos(js.length) + ' de ' + esc(o.n) + ' en la Biblioteca.</p>') +
+          (d.h ? '<ol>' + d.h.map(function (h) { return '<li><b>' + h[0] + '</b>' + esc(h[1]) + '</li>'; }).join('') + '</ol>' : '') + '</div></header>' +
+      (js.length ? '<ul class="ws-dat">' + dato(js.length, js.length === 1 ? 'en la Biblioteca' : 'en la Biblioteca') + dato(hechos.length, 'jugados por alguno') + (m !== null ? dato(U.formatScore(m), 'de nota media') : '') +
+        PLAYERS.map(function (p) { var n = js.filter(function (x) { return x.quien.indexOf(p) >= 0; }).length; return '<li class="is-p">' + cara(p) + '<span>' + p + ' ha jugado ' + n + '</span></li>'; }).join('') + '</ul>' : '') +
+      '<section class="ws-pared"><h2>' + (js.length ? est ? 'Todos sus juegos' : 'Lo que hizo' : 'La pared está vacía') + '</h2>' +
+      (js.length ? grupos.map(function (g) { return '<div class="ws-dec"><h3>' + (g.k === 'Por salir' ? g.k : 'Años ' + g.k) + '</h3><ul class="ws-cus">' + g.l.map(function (x, i) { return cuadro(x, i, x === top && js.length > 3); }).join('') + '</ul></div>'; }).join('')
+        : '<p class="ws-nada">Todavía no tenéis ningún juego suyo en la Biblioteca. Cuando añadáis uno, aparecerá aquí.</p>') + '</section>' +
+      (gente.length ? '<section class="ws-pared"><h2>' + (est ? 'Quién ha pasado por aquí' : 'Dónde los hizo') + '</h2><div class="ws-placas">' + gente.map(function (x) { return placa(x[0], est ? 'per' : 'est', cuantos(x[1]) + (est ? ' de esta sala' : ' suyos')); }).join('') + '</div></section>' : '') +
+      (l.length > 1 && at >= 0 ? '<nav class="ws-pasillo" aria-label="Salas vecinas"><a style="' + vars(ant) + '" href="' + ruta(ant, tipo) + '"><small>Sala anterior</small><b>' + esc(ant.n) + '</b></a><a style="' + vars(sig) + '" href="' + ruta(sig, tipo) + '"><small>Sala siguiente</small><b>' + esc(sig.n) + '</b></a></nav>' : '') + '</div>' };
+  }
+
+  /* ── EN EL RESTO DEL MUSEO ──────────────────────────────── */
+  function puertas() { // en el vestíbulo
+    var e = lista('est').filter(function (o) { return o.js.length; }), p = lista('per').filter(function (o) { return o.js.length; });
+    return '<div class="ws-alas"><a class="ws-ala" href="#/estudios"><span><b>Los estudios</b><small>' + e.length + ' salas, una por estudio</small></span><i aria-hidden="true">' +
+      e.filter(function (o) { return E.logo(o.n); }).slice(0, 7).map(function (o) { return '<span class="ws-logo">' + E.logo(o.n) + '</span>'; }).join('') + '</i></a>' +
+      '<a class="ws-ala" href="#/creadores"><span><b>Los creadores</b><small>' + p.length + ' salas, de Kojima a Miyamoto</small></span><i aria-hidden="true">' + p.slice(0, 7).map(function (o) { return '<span class="ws-med" style="' + vars(o) + '">' + esc(GT.Ficha.iniciales(o.n)) + '</span>'; }).join('') + '</i></a></div>';
+  }
+  function de(nombre, tipo) { var o = salas()[tipo === 'estudio' ? 'est' : 'per'][E.slug(nombre)]; return o ? ruta(o, tipo === 'estudio' ? 'est' : 'per') : ''; } // sala de una pieza del museo, si la tiene
+  function busca(q) { // para el buscador del museo
+    q = norm(q.trim()); if (q.length < 2) return '';
+    var r = []; ['est', 'per'].forEach(function (t) { lista(t).forEach(function (o) { if (norm(o.n).indexOf(q) >= 0) r.push(placa(o, t, t === 'est' ? 'Estudio, ' + cuantos(o.js.length) : 'Creador, ' + cuantos(o.js.length))); }); });
+    return r.length ? '<div class="ws-placas ws-placas--fo">' + r.slice(0, 12).join('') + '</div>' : '';
+  }
+  return { sala: sala, indice: indice, indiceLista: indiceLista, puertas: puertas, de: de, busca: busca, cambia: function () { M = null; } };
+})();

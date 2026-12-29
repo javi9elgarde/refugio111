@@ -581,47 +581,9 @@ window.GT.EntryEditor = (function () {
 })();
 
 /* ── GAME DETAIL MODAL (universal, any page) ───────────────── */
-/* Lo que pone en una ficha se puede pulsar: lleva a la Biblioteca filtrada por ese estudio, creador, género… */
-window.GT.fichaEnlaces = (function () {
-  var V = '20261229g', esc = function (t) { return window.GT.Utils.escapeHtml(t); };
-  function href(cat, v) { return 'biblioteca.html?f=' + encodeURIComponent(cat + ':' + v); }
-  function enlaza(el, cat, v) { var a = document.createElement('a'); a.className = el.className + ' ficha-f'; a.href = href(cat, v); a.innerHTML = el.innerHTML; el.replaceWith(a); }
-  var carga = null;
-  function creditos() { // solo se descargan al abrir la primera ficha
-    if (window.GT.Creditos && window.GT_CREDITOS) return Promise.resolve();
-    return carga || (carga = Promise.all(['js/creditos.js', 'js/creditos-data.js'].map(function (u) {
-      return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = u + '?v=' + V; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
-    })).catch(function (e) { carga = null; throw e; }));
-  }
-  return function (body, game) {
-    body.querySelectorAll('.detail-badges-row .badge-genre').forEach(function (b) { enlaza(b, 'gen', b.textContent); });
-    body.querySelectorAll('.detail-badges-row .badge-plat').forEach(function (b) { enlaza(b, 'pla', b.textContent); });
-    var est = body.querySelector('[data-f="est"]'), ano = body.querySelector('[data-f="ano"]');
-    if (est) enlaza(est, 'est', game.desarrollador.split(/,(?!\s*(?:inc|ltd|llc|co)\b)/i)[0].trim());
-    if (ano) enlaza(ano, 'ano', game.fechaLanzamiento.slice(0, 4));
-    var info = body.querySelector('.detail-info'), hueco = document.createElement('dl');
-    hueco.className = 'detail-gente'; info.appendChild(hueco);
-    creditos().then(function () {
-      var C = window.GT.Creditos, c = C.de(game);
-      hueco.innerHTML = Object.keys(C.ROLES).filter(function (r) { return (c[r] || []).length; }).map(function (r) {
-        return '<div><dt>' + C.ROLES[r] + '</dt><dd>' + c[r].map(function (p) { return '<a class="ficha-f" href="' + href('per', p) + '">' + esc(p) + '</a>'; }).join(', ') + '</dd></div>';
-      }).join('');
-    }).catch(function () { /* la ficha vale igual sin creadores */ });
-  };
-})();
-
+/* ── FICHA DE UN JUEGO, abierta desde cualquier página (el contenido, en js/ficha.js) ── */
 window.GT.GameDetailModal = (function () {
   var overlay;
-
-  function fmtDate(d) {
-    if (!d) return '';
-    var months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-    var p = d.split('-');
-    if (p.length < 2) return d;
-    var day = parseInt(p[2], 10);
-    var mon = months[parseInt(p[1], 10) - 1] || '';
-    return (day ? day + ' ' + mon + ' ' : mon + ' ') + p[0];
-  }
 
   var _gdGameId = null;
 
@@ -631,20 +593,21 @@ window.GT.GameDetailModal = (function () {
     overlay.className = 'modal-overlay';
     overlay.id = 'gdModal';
     overlay.innerHTML =
-      '<div class="modal" style="max-width:780px">' +
+      '<div class="modal fx" role="dialog" aria-modal="true" aria-labelledby="gdTitle">' +
         '<div class="modal__header">' +
           '<h2 class="modal__title" id="gdTitle">—</h2>' +
-          '<button class="modal__close" id="gdClose">✕</button>' +
+          '<button class="modal__close" id="gdClose" aria-label="Cerrar">✕</button>' +
         '</div>' +
         '<div class="modal__body" id="gdBody"></div>' +
         '<div class="modal__footer">' +
           '<a id="gdTrailer" href="#" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">▶ Tráiler</a>' +
           '<a id="gdEditLink" href="biblioteca.html" class="btn btn-secondary">✏️ Editar</a>' +
+          '<button type="button" class="btn btn-secondary" data-pend>+ Pendientes</button>' +
           '<a id="gdLibLink"  href="biblioteca.html" class="btn btn-primary">📚 Ver en Biblioteca</a>' +
         '</div>' +
       '</div>';
     document.body.appendChild(overlay);
-    overlay.addEventListener('click', function(e){ if (e.target === overlay) close(); });
+    overlay.addEventListener('click', function(e){ if (e.target === overlay || e.target.closest('a[href^="wiki.html"]')) close(); }); // al ir a una sala desde la propia Wiki no se cambia de página
     document.getElementById('gdClose').addEventListener('click', close);
     // «Editar» abre el formulario aquí mismo en vez de ir a Biblioteca (Ctrl+clic sigue yendo)
     document.getElementById('gdEditLink').addEventListener('click', function (e) {
@@ -678,125 +641,14 @@ window.GT.GameDetailModal = (function () {
     var game     = window.GT.Biblioteca.getById(gameId);
     if (!game) return;
     document.getElementById('gdTrailer').href = window.GT.Utils.trailerUrl(game);
-    var Registro = window.GT.Registro;
-    var Utils    = window.GT.Utils;
-
-    var notaMedia = Registro.getNotaMedia(gameId);
-    var entries   = Registro.filter({ juegoId: gameId });
-    var sc        = Utils.scoreColor(notaMedia);
-    var enc       = encodeURIComponent(gameId);
-
+    var enc = encodeURIComponent(gameId), body = document.getElementById('gdBody');
     document.getElementById('gdTitle').textContent = game.titulo;
     document.getElementById('gdLibLink').href  = 'biblioteca.html?open=' + enc;
     document.getElementById('gdEditLink').href = 'biblioteca.html?edit=' + enc;
-
-    /* Portada */
-    var coverInner = game.portadaUrl
-      ? '<img src="' + Utils.escapeHtml(Utils.thumb(game.portadaUrl, 1280)) + '" style="object-position:' + Utils.escapeHtml(game.portadaPos || 'center top') + '" onerror="this.style.display=\'none\'">'
-      : '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Orbitron,sans-serif;font-size:3rem;font-weight:900;color:rgba(79,172,254,0.35)">' + Utils.escapeHtml(game.titulo.charAt(0)) + '</div>';
-
-    /* Bandas sobre la portada */
-    var _todayBand  = new Date().toISOString().slice(0, 10);
-    var _hasDurBand = game.duracion !== null && game.duracion !== undefined && game.duracion !== '' && parseFloat(game.duracion) > 0;
-    var _isFutBand  = game.fechaLanzamiento && game.fechaLanzamiento > _todayBand;
-    var _inEA = window.GT.Utils.inEarlyAccess(game);
-    if (_inEA)                          coverInner += '<div class="detail-cover__ea-band">⚡ EARLY ACCESS</div>';
-    if (!_hasDurBand && _isFutBand && !_inEA) coverInner += '<div class="detail-cover__prox-band">PRÓXIMAMENTE</div>'; // en EA ya se juega
-
-    var scGlow = notaMedia !== null ? sc.replace('hsl(', 'hsla(').replace(')', ',0.35)') : 'transparent';
-    var scoreBadge = notaMedia !== null
-      ? '<div class="detail-score-badge" style="--sc:' + sc + ';--sc-glow:' + scGlow + '">' +
-          '<div class="detail-score-badge__val">' + Utils.formatScore(notaMedia) + '</div>' +
-          '<div class="detail-score-badge__lbl">NOTA MEDIA</div>' +
-        '</div>'
-      : '<div class="detail-score-badge detail-score-badge--empty">' +
-          '<div class="detail-score-badge__val">SIN NOTA</div>' +
-        '</div>';
-
-    /* Stats */
-    var stats = '';
-    if (game.desarrollador)    stats += '<div class="detail-stat" data-f="est"><span class="detail-stat__icon">🏢</span><span>' + Utils.escapeHtml(game.desarrollador) + '</span></div>';
-    if (game.fechaLanzamiento) stats += '<div class="detail-stat" data-f="ano"><span class="detail-stat__icon">' + (game.fechaEarlyAccess ? '🚀' : '📅') + '</span><span>' + (game.fechaEarlyAccess ? '1.0 · ' : '') + fmtDate(game.fechaLanzamiento) + '</span></div>';
-    if (game.duracion)         stats += '<div class="detail-stat"><span class="detail-stat__icon">⏱</span><span>' + Utils.formatDuracion(game.duracion, false) + '</span></div>';
-
-    var tipoMap  = { remake:'🔄 Remake', remaster:'✨ Remaster', relanzamiento:'📦 Relanzamiento / Port' };
-    var tipoHtml = game.tipoLanzamiento
-      ? '<div class="detail-tipo">' + (tipoMap[game.tipoLanzamiento] || '') + (game.cuentaVaulty ? ' <span style="color:#f5c842">· 🏆 cuenta para VAULTY (excepción)</span>' : ' <span style="opacity:0.6">· no computa en rankings</span>') + '</div>'
-      : '';
-
-    var html =
-      '<div class="detail-cover">' +
-        '<div class="detail-cover__wrap">' + coverInner + '</div>' +
-        scoreBadge +
-      '</div>' +
-      '<div class="detail-info">' +
-        '<div class="detail-badges-row">' +
-          (_inEA ? '<span class="badge badge-ea">⚡ Early Access</span>' : '') +
-          Utils.platformBadgesHtml(game.plataformas) +
-          Utils.genreBadgesHtml(game.generos) +
-        '</div>' +
-        (stats ? '<div class="detail-stats-grid">' + stats + '</div>' : '') +
-      '</div>';
-
-    if (entries.length) {
-      html += '<div class="detail-entries-hdr">Entradas en el Registro</div>' +
-        entries.map(function(r) {
-          var rSc = Utils.scoreColor(r.nota);
-          return '<div class="detail-entry" data-rid="' + Utils.escapeHtml(r.id) + '">' +
-            '<span class="badge ' + Utils.playerBadge(r.jugador) + '">' + Utils.escapeHtml(r.jugador) + '</span>' +
-            '<span style="font-size:0.78rem;color:var(--txt3)">' + Utils.monthName(r.mes) + ' ' + r.año + '</span>' +
-            '<span class="badge ' + Utils.statusBadge(r.estado) + '">' + Utils.escapeHtml(r.estado) + '</span>' +
-            (Utils.playedInEarlyAccess(r, game) ? '<span class="badge badge-ea">⚡ Jugado en Early Access</span>' : '') +
-            (r.nota !== null && r.nota !== '' && r.nota !== undefined
-              ? '<span class="detail-entry__score" style="color:' + rSc + '">' + Utils.formatScore(r.nota) + '</span>'
-              : '') +
-            (r.horas ? '<span class="detail-entry__hours">' + r.horas + 'h</span>' : '') +
-            window.GT.EntryEditor.button() +
-          '</div>';
-        }).join('');
-    }
-
-    // el Registro va justo después de los datos básicos, para verlo de un vistazo;
-    // lo complementario (Early Access, tipo de lanzamiento, descripción) queda debajo
-    var more = window.GT.Utils.eaTimeline(game, fmtDate) + tipoHtml +
-      (game.descripcion ? '<p class="detail-desc">' + Utils.escapeHtml(game.descripcion) + '</p>' : '');
-    if (more) html += '<div class="detail-info detail-info--more">' + more + '</div>';
-
-    /* ── GOTY Medal: check si el juego ganó top-3 en año pasado ── */
-    overlay.classList.remove('goty-gold', 'goty-silver', 'goty-bronze');
-    var _curYear  = new Date().getFullYear();
-    var _yearSet  = {};
-    Registro.getAll().forEach(function(r) { if (r.año) _yearSet[r.año] = true; });
-    var _gotyMedal = null;
-    Object.keys(_yearSet).map(Number)
-      .filter(function(y) { return y < _curYear; })
-      .forEach(function(yr) {
-        if (_gotyMedal) return;
-        var ranking = Registro.getRanking(yr);
-        for (var pos = 0; pos < Math.min(3, ranking.length); pos++) {
-          if (ranking[pos].juegoId === gameId) {
-            _gotyMedal = { pos: pos + 1, year: yr }; break;
-          }
-        }
-      });
-    if (_gotyMedal) {
-      var _tier   = _gotyMedal.pos === 1 ? 'gold' : _gotyMedal.pos === 2 ? 'silver' : 'bronze';
-      var _emojis = ['🥇','🥈','🥉'];
-      var _labels = ['🏆 1º MEJOR JUEGO DEL AÑO', '🥈 2º MEJOR JUEGO DEL AÑO', '🥉 3º MEJOR JUEGO DEL AÑO'];
-      overlay.classList.add('goty-' + _tier);
-      html = '<div class="detail-goty-banner detail-goty-banner--' + _tier + '">' +
-        '<span class="detail-goty-emoji">' + _emojis[_gotyMedal.pos - 1] + '</span>' +
-        '<div>' +
-          '<div class="detail-goty-label">' + _labels[_gotyMedal.pos - 1] + '</div>' +
-          '<div class="detail-goty-year">VAULTY ' + _gotyMedal.year + ' · Refugio 111</div>' +
-        '</div>' +
-      '</div>' + html;
-    }
-
-    document.getElementById('gdBody').innerHTML = html;
-    window.GT.EntryEditor.attach(document.getElementById('gdBody'), function () { open(_gdGameId); }); // la ficha que esté abierta
-    window.GT.fichaEnlaces(document.getElementById('gdBody'), game);
-    document.getElementById('gdBody').scrollTop = 0; // cada ficha empieza arriba, aunque la anterior se quedara bajada
+    body.innerHTML = window.GT.Ficha.html(game);
+    window.GT.Ficha.lista(overlay.firstChild, game);
+    window.GT.EntryEditor.attach(body, function () { open(_gdGameId); }); // la ficha que esté abierta
+    body.scrollTop = 0; // cada ficha empieza arriba, aunque la anterior se quedara bajada
     overlay.classList.add('open');
   }
 

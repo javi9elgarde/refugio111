@@ -29,9 +29,7 @@ window.GT.Filtros = (function () {
   Object.keys(CATS).forEach(function (k) { sel[k] = []; });
 
   /* ── QUÉ TIENE CADA JUEGO ───────────────────────────────── */
-  function estudios(g) {
-    return String(g.desarrollador || '').split(/\s*(?:,(?!\s*(?:inc|ltd|llc|co)\b)|;|\s\/\s(?!UM\b))\s*/i).map(function (s) { return s.trim(); }).filter(Boolean);
-  }
+  var estudios = window.GT.Estudios.de;
   function personas(g) { var c = C.de(g), out = []; Object.keys(C.ROLES).forEach(function (r) { (c[r] || []).forEach(function (n) { if (out.indexOf(n) < 0) out.push(n); }); }); return out; }
   function rango(l, v) { return Object.keys(l).filter(function (k) { return l[k].length > 2 && v >= l[k][1] && v < l[k][2]; }); }
   function facetas() {

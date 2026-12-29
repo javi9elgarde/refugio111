@@ -276,7 +276,7 @@
       : (isReleasedNoDur
           ? '<span class="game-card__dur game-card__dur--missing">⏱ ~0h</span>'
           : (game.fechaLanzamiento
-              ? '<span class="game-card__prox-date">' + (inEA ? '🚀 1.0 · ' : '📅 ') + fmtDate(game.fechaLanzamiento) + '</span>'
+              ? '<span class="game-card__prox-date">' + (inEA ? '🚀 1.0 · ' : '📅 ') + window.GT.Ficha.fecha(game.fechaLanzamiento) + '</span>'
               : '<span class="game-card__no-date">Sin fecha</span>'));
 
     // Saga: texto oculto que aparece en el hover de la portada
@@ -1017,34 +1017,6 @@
     } catch (e) {}
   }
 
-  /* ── HELPER: formatear fecha ──────────────────────────────── */
-  function fmtDate(d) {
-    if (!d) return '';
-    var months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
-    var p = d.split('-');
-    if (p.length < 2) return d;
-    var day = parseInt(p[2], 10);
-    var mon = months[parseInt(p[1], 10) - 1] || '';
-    return (day ? day + ' ' + mon + ' ' : mon + ' ') + p[0];
-  }
-
-  /* ── GOTY MEDAL: comprueba si un juego fue top-3 en año pasado ── */
-  function getGameGotyMedal(gameId) {
-    var currentYear = new Date().getFullYear();
-    var yearSet = {};
-    Registro.getAll().forEach(function(r) { if (r.año) yearSet[r.año] = true; });
-    var years = Object.keys(yearSet).map(Number).filter(function(y) { return y < currentYear; });
-    for (var yi = 0; yi < years.length; yi++) {
-      var ranking = Registro.getRanking(years[yi]);
-      for (var pos = 0; pos < Math.min(3, ranking.length); pos++) {
-        if (ranking[pos].juegoId === gameId) {
-          return { pos: pos + 1, year: years[yi] }; // pos: 1, 2 o 3
-        }
-      }
-    }
-    return null;
-  }
-
   /* ── DETAIL MODAL ───────────────────────────────────────── */
   function openDetail(id) {
     var game = Biblioteca.getById(id);
@@ -1055,136 +1027,13 @@
 
     document.getElementById('detailTitle').textContent = game.titulo;
 
-    var notaMedia = Registro.getNotaMedia(game.id);
-    var entries   = Registro.filter({ juegoId: id });
-    var sc        = Utils.scoreColor(notaMedia);
-
-    /* ── Portada 16:9 + badge nota ─────────────────────────── */
-    var coverInner = game.portadaUrl
-      ? '<img src="' + Utils.escapeHtml(Utils.thumb(game.portadaUrl, 1280)) + '" style="object-position:' + Utils.escapeHtml(game.portadaPos || 'center top') + '" onerror="this.style.display=\'none\'">'
-      : '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Orbitron,sans-serif;font-size:3rem;font-weight:900;color:rgba(79,172,254,0.35)">' + Utils.escapeHtml(game.titulo.charAt(0)) + '</div>';
-
-    /* Bandas superpuestas en la portada del modal */
-    var _today2  = new Date().toISOString().slice(0, 10);
-    var _hasDur2 = game.duracion !== null && game.duracion !== undefined && game.duracion !== '' && parseFloat(game.duracion) > 0;
-    var _isFut2  = game.fechaLanzamiento && game.fechaLanzamiento > _today2;
-    var _inEA2   = Utils.inEarlyAccess(game, _today2);
-    if (_inEA2)                                        coverInner += '<div class="detail-cover__ea-band">⚡ EARLY ACCESS</div>';
-    if (!_hasDur2 && !_inEA2 && (_isFut2 || !game.fechaLanzamiento)) coverInner += '<div class="detail-cover__prox-band">PRÓXIMAMENTE</div>';
-
-    var scGlow = notaMedia !== null ? sc.replace('hsl(', 'hsla(').replace(')', ',0.35)') : 'transparent';
-
-    var scoreBadge = notaMedia !== null
-      ? '<div class="detail-score-badge" style="--sc:' + sc + ';--sc-glow:' + scGlow + '">' +
-          '<div class="detail-score-badge__val">' + Utils.formatScore(notaMedia) + '</div>' +
-          '<div class="detail-score-badge__lbl">NOTA MEDIA</div>' +
-        '</div>'
-      : '<div class="detail-score-badge detail-score-badge--empty">' +
-          '<div class="detail-score-badge__val">SIN NOTA</div>' +
-        '</div>';
-
-    /* ── Stats ─────────────────────────────────────────────── */
-    var stats = '';
-    if (game.desarrollador)    stats += '<div class="detail-stat" data-f="est"><span class="detail-stat__icon">🏢</span><span>' + Utils.escapeHtml(game.desarrollador) + '</span></div>';
-    if (game.fechaLanzamiento) stats += '<div class="detail-stat" data-f="ano"><span class="detail-stat__icon">' + (game.fechaEarlyAccess ? '🚀' : '📅') + '</span><span>' + (game.fechaEarlyAccess ? '1.0 · ' : '') + fmtDate(game.fechaLanzamiento) + '</span></div>';
-    if (game.duracion)         stats += '<div class="detail-stat"><span class="detail-stat__icon">⏱</span><span>' + Utils.formatDuracion(game.duracion, false) + '</span></div>';
-
-    /* ── Tipo lanzamiento ──────────────────────────────────── */
-    var tipoMap = { remake:'🔄 Remake', remaster:'✨ Remaster', relanzamiento:'📦 Relanzamiento / Port' };
-    var tipoHtml = game.tipoLanzamiento
-      ? '<div class="detail-tipo">' + (tipoMap[game.tipoLanzamiento] || '') + (game.cuentaVaulty ? ' <span style="color:#f5c842">· 🏆 cuenta para VAULTY (excepción)</span>' : ' <span style="opacity:0.6">· no computa en rankings</span>') + '</div>'
-      : '';
-
-    var eaHtml = _inEA2
-      ? '<span class="badge badge-ea">⚡ Early Access</span>'
-      : '';
-
-    /* ── HTML final ────────────────────────────────────────── */
-    var html =
-      '<div class="detail-cover">' +
-        '<div class="detail-cover__wrap">' + coverInner + '</div>' +
-        scoreBadge +
-      '</div>' +
-
-      '<div class="detail-info">' +
-        '<div class="detail-badges-row">' +
-          eaHtml +
-          Utils.platformBadgesHtml(game.plataformas) +
-          Utils.genreBadgesHtml(game.generos) +
-        '</div>' +
-        (stats ? '<div class="detail-stats-grid">' + stats + '</div>' : '') +
-      '</div>';
-
-    /* ── Entradas del registro ─────────────────────────────── */
-    if (entries.length) {
-      html += '<div class="detail-entries-hdr">Entradas en el Registro</div>' +
-        entries.map(function (r) {
-          var rSc = Utils.scoreColor(r.nota);
-          return '<div class="detail-entry" data-rid="' + Utils.escapeHtml(r.id) + '">' +
-            '<span class="badge ' + Utils.playerBadge(r.jugador) + '">' + Utils.escapeHtml(r.jugador) + '</span>' +
-            '<span style="font-size:0.78rem;color:var(--txt3)">' + Utils.monthName(r.mes) + ' ' + r.año + '</span>' +
-            '<span class="badge ' + Utils.statusBadge(r.estado) + '">' + Utils.escapeHtml(r.estado) + '</span>' +
-            (Utils.playedInEarlyAccess(r, game) ? '<span class="badge badge-ea">⚡ Jugado en Early Access</span>' : '') +
-            (r.nota !== null && r.nota !== '' && r.nota !== undefined
-              ? '<span class="detail-entry__score" style="color:' + rSc + '">' + Utils.formatScore(r.nota) + '</span>'
-              : '') +
-            (r.horas ? '<span class="detail-entry__hours">' + r.horas + 'h</span>' : '') +
-            window.GT.EntryEditor.button() +
-          '</div>';
-        }).join('');
-    }
-
-    // el Registro va justo después de los datos básicos, para verlo de un vistazo;
-    // lo complementario (Early Access, tipo de lanzamiento, descripción) queda debajo
-    var more = Utils.eaTimeline(game, fmtDate) + tipoHtml +
-      (game.descripcion ? '<p class="detail-desc">' + Utils.escapeHtml(game.descripcion) + '</p>' : '');
-    if (more) html += '<div class="detail-info detail-info--more">' + more + '</div>';
-
-    // ── Medalla GOTY (años pasados) ──────────────────────
-    var gotyMedal  = getGameGotyMedal(id);
-    var modalEl    = document.getElementById('detailModal');
-    modalEl.classList.remove('goty-gold','goty-silver','goty-bronze');
-    if (gotyMedal) {
-      var _tier   = gotyMedal.pos === 1 ? 'gold' : gotyMedal.pos === 2 ? 'silver' : 'bronze';
-      var _emoji  = ['🥇','🥈','🥉'][gotyMedal.pos - 1];
-      var _labels = ['🏆 1º MEJOR JUEGO DEL AÑO', '🥈 2º MEJOR JUEGO DEL AÑO', '🥉 3º MEJOR JUEGO DEL AÑO'];
-      modalEl.classList.add('goty-' + _tier);
-      html = '<div class="detail-goty-banner detail-goty-banner--' + _tier + '">' +
-        '<span class="detail-goty-emoji">' + _emoji + '</span>' +
-        '<div>' +
-          '<div class="detail-goty-label">' + _labels[gotyMedal.pos - 1] + '</div>' +
-          '<div class="detail-goty-year">VAULTY ' + gotyMedal.year + ' · Refugio 111</div>' +
-        '</div>' +
-      '</div>' + html;
-    }
-
-    document.getElementById('detailBody').innerHTML = html;
-    window.GT.EntryEditor.attach(document.getElementById('detailBody'), function () { openDetail(state.detailId); });
-    document.getElementById('detailBody').scrollTop = 0; // cada ficha empieza arriba, aunque la anterior se quedara bajada
-    document.getElementById('detailModal').classList.add('open');
+    var body = document.getElementById('detailBody'), modal = document.getElementById('detailModal');
+    body.innerHTML = window.GT.Ficha.html(game);
+    window.GT.Ficha.lista(modal.querySelector('.modal'), game);
+    window.GT.EntryEditor.attach(body, function () { openDetail(state.detailId); });
+    body.scrollTop = 0; // cada ficha empieza arriba, aunque la anterior se quedara bajada
+    modal.classList.add('open');
     document.getElementById('detailEdit').onclick = function () { openEdit(id); };
-    window.GT.fichaEnlaces(document.getElementById('detailBody'), game);
-    // Hype en el modal de detalle — solo para juegos no lanzados
-    var _isUnreleased = !_hasDur2 && (_isFut2 || !game.fechaLanzamiento);
-    var hypeVal = parseInt(game.hype) || 0;
-    if (hypeVal > 0 && _isUnreleased) {
-      var fires = '';
-      for (var hfi = 1; hfi <= 5; hfi++) fires += '<span class="hype-fire' + (hfi > hypeVal ? ' dim' : '') + '">🔥</span>';
-      var hypeDiv = document.createElement('div');
-      hypeDiv.className = 'detail-hype';
-      hypeDiv.innerHTML = '<span class="detail-hype__label">Hype</span>' + fires;
-      var infoEl = document.getElementById('detailBody').querySelector('.detail-info');
-      if (infoEl) infoEl.insertBefore(hypeDiv, infoEl.firstChild);
-    }
-    // Saga in detail modal
-    if (game.saga) {
-      var sagaSpan = document.createElement('a');
-      sagaSpan.className = 'badge badge-saga ficha-f';
-      sagaSpan.href = 'biblioteca.html?f=' + encodeURIComponent('sag:' + game.saga.trim());
-      sagaSpan.textContent = '◈ ' + game.saga;
-      var infoEl2 = document.getElementById('detailBody').querySelector('.detail-badges-row');
-      if (infoEl2) infoEl2.insertBefore(sagaSpan, infoEl2.firstChild);
-    }
     document.getElementById('detailTrailer').href = Utils.trailerUrl(game);
   }
 

@@ -8,15 +8,16 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261103">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Refugio 111 — Biblioteca</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@800&text=BIBLIOTECA&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261229g">
+  <link rel="stylesheet" href="styles.css?v=20261229h">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="css/ficha.css?v=20261229h">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#07070f">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="stylesheet" href="css/mobile-native.css?v=20261229g">
-  <link rel="stylesheet" href="css/bib-filtros.css?v=20261229g">
+  <link rel="stylesheet" href="css/mobile-native.css?v=20261229h">
+  <link rel="stylesheet" href="css/bib-filtros.css?v=20261229h">
 </head>
 <body>
 
@@ -357,15 +358,16 @@
 
 <!-- MODAL GAME DETAIL -->
 <div class="modal-overlay" id="detailModal">
-  <div class="modal" style="max-width:780px">
+  <div class="modal fx" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
     <div class="modal__header">
       <h2 class="modal__title" id="detailTitle">—</h2>
-      <button class="modal__close" id="detailClose">✕</button>
+      <button class="modal__close" id="detailClose" aria-label="Cerrar">✕</button>
     </div>
     <div class="modal__body" id="detailBody"></div>
     <div class="modal__footer">
       <a class="btn btn-secondary" id="detailTrailer" href="#" target="_blank" rel="noopener noreferrer">▶ Tráiler</a>
       <button class="btn btn-secondary" id="detailEdit">✏️ Editar</button>
+      <button type="button" class="btn btn-secondary" data-pend>+ Pendientes</button>
       <a href="registro.html" class="btn btn-primary">📋 Ver Registro</a>
     </div>
   </div>
@@ -427,14 +429,16 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"      defer></script>
 <script src="firebase-config.js?v=20261229e" defer></script>
 <script src="js/obras.js?v=20261229e" defer></script>
-<script src="js/sync-manager.js?v=20261229g" defer></script>
-<script src="main.js?v=20261229g"            defer></script>
+<script src="js/sync-manager.js?v=20261229h" defer></script>
+<script src="main.js?v=20261229h"            defer></script>
+<script src="js/ficha.js?v=20261229h" defer></script>
 <script src="rawg.js?v=20261022a"            defer></script>
 <script src="igdb.js?v=20261022a"            defer></script>
-<script src="js/creditos.js?v=20261229g" defer></script>
-<script src="js/creditos-data.js?v=20261229g" defer></script>
-<script src="js/bib-filtros.js?v=20261229g" defer></script>
-<script src="biblioteca.js?v=20261229g" defer></script>
+<script src="js/logos.js?v=20261229h" defer></script>
+<script src="js/creditos.js?v=20261229h" defer></script>
+<script src="js/creditos-data.js?v=20261229h" defer></script>
+<script src="js/bib-filtros.js?v=20261229h" defer></script>
+<script src="biblioteca.js?v=20261229h" defer></script>
 <script src="js/mobile-ui.js?v=20261030m" defer></script>
 <script src="js/push-manager.js?v=20261030n" defer></script>
 <script src="app.js?v=20261023a" defer></script>

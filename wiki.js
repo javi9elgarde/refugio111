@@ -1,6 +1,6 @@
 /* ============================================================
    REFUGIO 111 — Wiki: museo del videojuego
-   Rutas (con el botón atrás de siempre): #/ vestíbulo · #/sala/2000 · #/pieza/{id} · #/fondo
+   Rutas (con el botón atrás de siempre): #/ vestíbulo · #/sala/2000 · #/pieza/{id} · #/fondo · salas de estudio y de creador en wiki-salas.js
    Contenido y portadas en wiki-data.js.
    ============================================================ */
 (function () {
@@ -126,7 +126,7 @@
   /* ── VESTÍBULO ──────────────────────────────────────────── */
   function vestibulo() {
     return '<header class="wk-v__h"><p>Wiki del Refugio</p><h1 tabindex="-1">Museo del videojuego</h1>' +
-      '<p class="wk-v__s">Ocho salas, una por época. Entra en una pieza y te llevará a la siguiente.</p>' +
+      '<p class="wk-v__s">Ocho salas, una por época. Y otra más para cada estudio y cada gran creador.</p>' +
       '<div class="wk-v__b">' + (trail.length ? '<a class="wk-btn wk-btn--on" href="#/pieza/' + trail[trail.length - 1] + '">Seguir por ' + esc(P[trail[trail.length - 1]].t) + '</a>' : '') +
       '<button type="button" class="wk-btn" data-act="azar">Sorpréndeme</button><a class="wk-btn" href="#/fondo">Buscar en el museo</a></div></header>' +
       '<div class="wk-doors">' + W.salas.map(function (s) {
@@ -135,7 +135,7 @@
         return s.abierta
           ? '<a class="wk-door wk-door--' + s.id + ' is-open" href="#/sala/' + s.id + '"><i class="wk-door__art" aria-hidden="true">' + DIBUJO.gamecube + DIBUJO.ps2 + DIBUJO.xbox + '</i>' + inn + '<span class="wk-door__go">Entrar en la sala</span></a>'
           : '<div class="wk-door wk-door--' + s.id + '"><i class="wk-door__art" aria-hidden="true"></i>' + inn + '<span class="wk-door__go">En obras</span></div>';
-      }).join('') + '</div>';
+      }).join('') + '</div>' + GT.WikiSalas.puertas();
   }
 
   /* ── SALA ───────────────────────────────────────────────── */
@@ -216,7 +216,7 @@
     if (o.tipo === 'estudio') groups.unshift(groups.splice(1, 1)[0]);
     var by = function (t) { return ls.filter(function (l) { return (P[l.id] ? P[l.id].tipo : 'consola') === t; }); };
     var next = ls.filter(function (l) { return P[l.id] && P[l.id].tipo !== 'anio' && seen.indexOf(l.id) < 0; })[0];
-    var ref = refugioHtml(id), chips = [];
+    var ref = refugioHtml(id), chips = [], suya = o.tipo === 'estudio' || o.tipo === 'persona' ? GT.WikiSalas.de(o.t, o.tipo) : '';
     [['p', 'Quién'], ['e', 'Estudio'], ['c', 'Consola']].forEach(function (k) { (o[k[0]] || []).forEach(function (x) { if (P[x]) chips.push([k[1], x]); }); });
     if (P['a' + o.y]) chips.push(['Año', 'a' + o.y]);
     return '<div class="wk-f y' + o.y + ' wk-f--' + o.tipo + '">' + barra() +
@@ -230,6 +230,7 @@
           (o.dato ? '<p class="wk-dato"><b>' + esc(o.dato[0]) + '</b> ' + esc(o.dato[1]) + '</p>' : '') +
           '<h2>Por qué está en el museo</h2><p>' + esc(o.leg) + '</p>' +
           '<ul class="wk-chips">' + chips.map(function (c) { return '<li><a href="' + href(c[1]) + '">' + c[0] + ': <b>' + esc(P[c[1]].t) + '</b></a></li>'; }).join('') + '</ul>' +
+          (suya ? '<a class="wk-next" href="' + suya + '"><small>' + (o.tipo === 'estudio' ? 'El estudio' : 'Esta persona') + ' tiene sala propia</small><b>Entrar en su sala</b><span>Con todos sus juegos de vuestra Biblioteca</span></a>' : '') +
           (ref ? '<section class="wk-ref"><h2>En el Refugio</h2>' + ref + '</section>' : '') +
           (next ? '<a class="wk-next" href="' + href(next.id) + '"><small>Sigue por aquí</small><b>' + esc(P[next.id].t) + '</b><span>' + esc(next.why) + '</span></a>' : '') +
         '</div></article>' +
@@ -367,8 +368,9 @@
     var q = norm(fq.trim());
     var l = VISITABLES.filter(function (id) { var o = P[id]; return (!ft || o.tipo === ft) && (!q || norm([o.t].concat(o.a || [], o.y, o.txt).join(' ')).indexOf(q) >= 0); })
       .sort(function (a, b) { var s = function (i) { return q && norm(P[i].t).indexOf(q) >= 0 ? 0 : 1; }; return s(a) - s(b) || P[a].y - P[b].y || P[a].t.localeCompare(P[b].t, 'es'); });
-    document.getElementById('wkL').innerHTML = l.length ? '<div class="wk-links__g">' + l.map(function (id) { return door({ id: id, why: TIPOS[P[id].tipo][0] + ', ' + P[id].y }); }).join('') + '</div>'
-      : '<p class="wk-none">No hay ninguna pieza con ese nombre. De momento solo está abierta la sala 2000–2004.</p>';
+    var de = GT.WikiSalas.busca(fq);
+    document.getElementById('wkL').innerHTML = (de ? '<h2 class="wk-links__h">Salas</h2>' + de : '') + (l.length ? '<div class="wk-links__g">' + l.map(function (id) { return door({ id: id, why: TIPOS[P[id].tipo][0] + ', ' + P[id].y }); }).join('') + '</div>'
+      : de ? '' : '<p class="wk-none">No hay ninguna pieza con ese nombre. De momento solo está abierta la sala 2000–2004.</p>');
     paint();
   }
 
@@ -389,11 +391,14 @@
       write(sessionStorage, 'wk_trail', trail);
       html = ficha(id);
     } else if (h[0] === 'fondo') { view = 'o'; html = fondo(); after = fondoList; title = 'Todas las piezas'; }
+    else if (h[0] === 'estudios' || h[0] === 'creadores') { view = 'x'; html = GT.WikiSalas.indice(h[0] === 'estudios' ? 'est' : 'per'); title = h[0] === 'estudios' ? 'Estudios' : 'Creadores'; }
+    else if ((h[0] === 'estudio' || h[0] === 'creador') && (s = GT.WikiSalas.sala(h[0] === 'estudio' ? 'est' : 'per', h[1] || ''))) { view = 'w'; html = s.html; title = s.titulo; }
     else html = vestibulo();
+    var clara = 'sfo'.indexOf(view) >= 0; // las salas de autor y el vestíbulo son oscuros
     function put() {
-      root.className = 'wk wk--' + view + (view === 'v' ? '' : ' era-y2k');
+      root.className = 'wk wk--' + view + (clara ? ' era-y2k' : '');
       root.innerHTML = html;
-      document.documentElement.classList.toggle('wk-light', view !== 'v');
+      document.documentElement.classList.toggle('wk-light', clara);
       document.title = 'Refugio 111 — ' + title;
       if (view !== 's') window.scrollTo({ top: 0, behavior: 'instant' });
       if (after) after();
@@ -429,9 +434,9 @@
         b.outerHTML = '<span class="wk-note">Lo tienes en Pendientes</span>';
       }
     });
-    root.addEventListener('input', function (e) { if (e.target.id === 'wkQ') { fq = e.target.value; fondoList(); } });
+    root.addEventListener('input', function (e) { if (e.target.id === 'wkQ') { fq = e.target.value; fondoList(); } else if (e.target.dataset.wsQ) document.getElementById('wsL').innerHTML = GT.WikiSalas.indiceLista(e.target.dataset.wsQ, e.target.value); });
     window.addEventListener('hashchange', route);
-    GT.onDataChange(function () { _lib = {}; });
+    GT.onDataChange(function () { _lib = {}; GT.WikiSalas.cambia(); });
     route();
   }
   document.addEventListener('DOMContentLoaded', function () { GT.onDataReady(init); });
