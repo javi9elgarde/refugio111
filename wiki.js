@@ -78,7 +78,7 @@
   function wide(id) { var l = lib(id); return l && !l.otra && l.game.portadaUrl ? U.thumb(l.game.portadaUrl, 1280) : W.portadas[id] ? igdb('t_1080p', W.portadas[id][1]) : ''; }
   function paint() {
     root.querySelectorAll('img[data-cover]').forEach(function (el) {
-      var id = el.dataset.cover, u = el.dataset.wide ? wide(id) : cover(id);
+      var id = el.dataset.cover, u = el.dataset.wide ? wide(id) : el.dataset.mini ? cover(id).replace('_big_2x', '_big') : cover(id);
       if (!u || el.getAttribute('src') === u) return;
       el.onload = function () { el.classList.add('is-ok'); };
       el.onerror = function () { el.classList.remove('is-ok'); };
@@ -162,7 +162,7 @@
     function horiz() { return st.scrollWidth > st.clientWidth + 4; }
     function go(y, smooth) {
       var b = document.getElementById('wk-' + y); if (!b) return;
-      var beh = smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto';
+      var beh = smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant';
       if (horiz()) st.scrollTo({ left: b.offsetLeft, behavior: beh });
       else window.scrollTo({ top: b.getBoundingClientRect().top + window.scrollY - 170, behavior: beh });
     }
@@ -179,7 +179,7 @@
     }, { rootMargin: horiz() ? '0% -65% 0% -34%' : '-35% 0% -60% 0%' });
     root.querySelectorAll('.wk-bay[id]').forEach(function (b) { io.observe(b); });
     if (year) go(year);
-    else if (horiz()) st.scrollLeft = lastSala; else window.scrollTo(0, lastSala);
+    else if (horiz()) st.scrollLeft = lastSala; else window.scrollTo({ top: lastSala, behavior: 'instant' });
   }
   function keepSala() { var st = root.querySelector('.wk-strip'); if (st) lastSala = st.scrollWidth > st.clientWidth + 4 ? st.scrollLeft : window.scrollY; }
 
@@ -216,20 +216,145 @@
     if (o.tipo === 'estudio') groups.unshift(groups.splice(1, 1)[0]);
     var by = function (t) { return ls.filter(function (l) { return (P[l.id] ? P[l.id].tipo : 'consola') === t; }); };
     var next = ls.filter(function (l) { return P[l.id] && P[l.id].tipo !== 'anio' && seen.indexOf(l.id) < 0; })[0];
-    var ref = refugioHtml(id);
-    return '<div class="wk-f y' + o.y + ' wk-f--' + o.tipo + '">' +
+    var ref = refugioHtml(id), chips = [];
+    [['p', 'Quién'], ['e', 'Estudio'], ['c', 'Consola']].forEach(function (k) { (o[k[0]] || []).forEach(function (x) { if (P[x]) chips.push([k[1], x]); }); });
+    if (P['a' + o.y]) chips.push(['Año', 'a' + o.y]);
+    return '<div class="wk-f y' + o.y + ' wk-f--' + o.tipo + '">' + barra() +
       '<nav class="wk-trail" aria-label="Tu recorrido"><a class="wk-back" href="#/sala/' + s.id + '">Sala ' + s.de + '–' + s.a + '</a>' +
         trail.slice(-6).map(function (t) { return t === id ? '<b aria-current="page">' + esc(P[t].t) + '</b>' : '<a href="' + href(t) + '">' + esc(P[t].t) + '</a>'; }).join('') + '</nav>' +
+      '<div class="wk-tri">' + epocas(s, o.y) +
       '<article class="wk-f__m">' +
         '<div class="wk-f__a">' + (o.tipo === 'juego' ? '<img class="wk-f__bg" data-cover="' + id + '" data-wide="1" alt="">' : '') + '<span class="wk-f__art">' + art(id) + '</span></div>' +
         '<div class="wk-f__t"><h1 tabindex="-1">' + esc(o.t) + '</h1><p class="wk-f__k">' + TIPOS[o.tipo][0] + ' · ' + esc(o.f) + '</p>' +
           '<p class="wk-f__x">' + esc(o.txt) + '</p>' +
           (o.dato ? '<p class="wk-dato"><b>' + esc(o.dato[0]) + '</b> ' + esc(o.dato[1]) + '</p>' : '') +
           '<h2>Por qué está en el museo</h2><p>' + esc(o.leg) + '</p>' +
+          '<ul class="wk-chips">' + chips.map(function (c) { return '<li><a href="' + href(c[1]) + '">' + c[0] + ': <b>' + esc(P[c[1]].t) + '</b></a></li>'; }).join('') + '</ul>' +
           (ref ? '<section class="wk-ref"><h2>En el Refugio</h2>' + ref + '</section>' : '') +
           (next ? '<a class="wk-next" href="' + href(next.id) + '"><small>Sigue por aquí</small><b>' + esc(P[next.id].t) + '</b><span>' + esc(next.why) + '</span></a>' : '') +
         '</div></article>' +
-      '<div class="wk-links">' + groups.map(function (g) { var l = by(g[0]); return l.length ? '<section><h2>' + g[1] + '</h2><div class="wk-links__g">' + l.map(door).join('') + '</div></section>' : ''; }).join('') + '</div></div>';
+      '<section class="wk-map" aria-labelledby="wkMapH"><h2 id="wkMapH">Mapa de conexiones</h2><div class="wk-map__b" id="wkMap" data-id="' + id + '"></div><p class="wk-map__c" id="wkMapC"></p></section>' +
+      '<div class="wk-links"><h2 class="wk-links__h">Todas sus conexiones</h2>' + groups.map(function (g) { var l = by(g[0]); return l.length ? '<section><h3>' + g[1] + '</h3><div class="wk-links__g">' + l.map(door).join('') + '</div></section>' : ''; }).join('') + '</div></div></div>';
+  }
+  function barra() {
+    return '<div class="wk-bar"><form class="wk-bar__q" role="search"><input type="search" name="q" placeholder="Buscar en el museo…" aria-label="Buscar en el museo"></form>' +
+      '<a class="wk-btn" href="#/">Vestíbulo</a><button type="button" class="wk-btn" data-act="azar">Sorpréndeme</button></div>';
+  }
+  /* columna izquierda: las épocas en su línea del tiempo y lo que llevas visto */
+  function epocas(s, anio) {
+    return '<aside class="wk-ep"><h2>Épocas del museo</h2><ol class="wk-ep__l">' + W.salas.map(function (x) {
+      var per = x.de + (x.a > 2090 ? '–hoy' : '–' + x.a), on = x === s, years = '';
+      var inn = '<i class="wk-ep__i wk-door--' + x.id + '" aria-hidden="true"><i class="wk-door__art">' + (x.abierta ? DIBUJO.gamecube : '') + '</i></i><span><small>' + per + '</small><b>' + esc(x.n) + '</b>' + (x.abierta ? '' : '<small>En obras</small>') + '</span>';
+      if (on) for (var y = x.de; y <= x.a; y++) if (P['a' + y]) years += '<a href="' + href('a' + y) + '" class="y' + y + '"' + (y === anio ? ' aria-current="true"' : '') + ' aria-label="Año ' + y + '">’' + String(y).slice(2) + '</a>';
+      return '<li class="' + (on ? 'is-on' : '') + '">' + (x.abierta ? '<a class="wk-ep__e" href="#/sala/' + x.id + '">' + inn + '</a>' : '<div class="wk-ep__e is-shut">' + inn + '</div>') + (years ? '<div class="wk-ep__y">' + years + '</div>' : '') + '</li>';
+    }).join('') + '</ol><h2>Lo que llevas visto</h2><ul class="wk-ep__v">' + ['juego', 'consola', 'estudio', 'persona'].map(function (t) {
+      var all = ids(t), n = all.filter(function (i) { return seen.indexOf(i) >= 0; }).length;
+      return '<li><span>' + TIPOS[t][1] + '</span><b>' + n + ' de ' + all.length + '</b><i style="--p:' + (n / all.length) + '"></i></li>';
+    }).join('') + '</ul></aside>';
+  }
+
+  /* ── MAPA DE CONEXIONES ─────────────────────────────────────
+     La pieza en el centro, sus enlaces alrededor y, más lejos, a dónde llevan esos. */
+  function mapa() {
+    var box = document.getElementById('wkMap'); if (!box) return;
+    var id = box.dataset.id, w = box.clientWidth, h = box.clientHeight, fino = w < 400;
+    if (!w || !h) return;
+    var type = function (x) { return P[x] ? P[x].tipo : 'futura'; };
+    var nodes = [{ id: id, l: 0, x: w / 2, y: h / 2 - 12 }], has = {}, edges = []; has[id] = 1;
+    // anillo cercano: variado, un tipo cada vez
+    var pool = links(id), near = [], order = ['persona', 'estudio', 'consola', 'anio', 'juego', 'juego'], max = 6;
+    for (var pass = 0; near.length < max && pool.length && pass < 9; pass++) order.forEach(function (t) {
+      if (near.length >= max) return;
+      for (var i = 0; i < pool.length; i++) if (type(pool[i].id) === t || (t === 'consola' && type(pool[i].id) === 'futura')) { near.push(pool.splice(i, 1)[0]); break; }
+    });
+    near.sort(function (a, b) { return a.id < b.id ? -1 : 1; }); // mismo sitio siempre
+    near.forEach(function (l, i) {
+      var a = -Math.PI / 2 + (i + 0.5) * 2 * Math.PI / near.length;
+      has[l.id] = 1; edges.push([0, nodes.length]);
+      nodes.push({ id: l.id, l: 1, why: l.why, a: a, kx: 0.25, ky: 0.24 });
+    });
+    // anillo lejano: hasta dos por cada uno
+    var far = fino ? 5 : 8, n1 = nodes.length, kids = {};
+    for (var r = 0; r < 2; r++) for (var i = 1; i < n1 && far; i++) {
+      if (!P[nodes[i].id]) continue;
+      var c = links(nodes[i].id).filter(function (l) { return !has[l.id] && P[l.id] && P[l.id].tipo !== 'anio'; })
+        .sort(function (a, b) { return (P[a.id].tipo === 'juego' ? 0 : 1) - (P[b.id].tipo === 'juego' ? 0 : 1); })[0];
+      if (!c) continue;
+      var aa = nodes[i].a + (r ? 1 : -1) * Math.PI / near.length * 0.55;
+      has[c.id] = 1; far--; edges.push([i, nodes.length]);
+      nodes.push({ id: c.id, l: 2, why: 'Desde ' + P[nodes[i].id].t + ': ' + c.why.charAt(0).toLowerCase() + c.why.slice(1), a: aa, kx: 0.42, ky: 0.42 });
+    }
+    nodes.forEach(function (n) { n.w = n.l === 0 ? 128 : n.l === 1 ? 96 : 86; n.h = n.l === 0 ? 122 : n.l === 1 ? 92 : 78; });
+    var dot = function (n) { return n.y - n.h / 2 + (n.l === 0 ? 42 : n.l === 1 ? 29 : 22); }; // centro del círculo, no del rótulo
+    // se prueba el dibujo girado de varias maneras y gana el que menos pisa rótulos y menos cruza líneas
+    function coloca(giro) {
+      var ns = nodes.map(function (n) { return n.l ? Object.assign({}, n, { x: w / 2 + Math.cos(n.a + giro) * w * n.kx, y: h / 2 + Math.sin(n.a + giro) * h * n.ky }) : Object.assign({}, n); });
+      var pisa = 0, k, p, q;
+      for (k = 0; k < 260; k++) {
+        pisa = 0;
+        for (p = 0; p < ns.length; p++) for (q = p + 1; q < ns.length; q++) {
+          var A = ns[p], B = ns[q], ox = (A.w + B.w) / 2 + 2 - Math.abs(A.x - B.x), oy = (A.h + B.h) / 2 + 2 - Math.abs(A.y - B.y);
+          if (ox <= 0.5 || oy <= 0.5) continue;
+          pisa += Math.min(ox, oy);
+          var hz = ox < oy, d = (hz ? ox : oy) * ((hz ? A.x <= B.x : A.y <= B.y) ? 1 : -1) * 0.52, ka = A.l ? 1 : 0;
+          if (hz) { A.x -= d * ka; B.x += d; } else { A.y -= d * ka; B.y += d; }
+        }
+        ns.forEach(function (n) { n.x = Math.min(w - n.w / 2, Math.max(n.w / 2, n.x)); n.y = Math.min(h - n.h / 2, Math.max(n.h / 2, n.y)); });
+        if (!pisa) break;
+      }
+      var cruz = 0, lado = function (a, b, c) { return (b.x - a.x) * (dot(c) - dot(a)) - (dot(b) - dot(a)) * (c.x - a.x) > 0; };
+      edges.forEach(function (e, i) {
+        edges.slice(i + 1).forEach(function (g) {
+          if (e[0] === g[0] || e[1] === g[1] || e[0] === g[1] || e[1] === g[0]) return;
+          var a = ns[e[0]], b = ns[e[1]], c = ns[g[0]], d = ns[g[1]];
+          if (lado(a, b, c) !== lado(a, b, d) && lado(c, d, a) !== lado(c, d, b)) cruz++;
+        });
+        // y que ninguna línea pase por encima de otro círculo
+        ns.forEach(function (n, j) {
+          if (j === e[0] || j === e[1]) return;
+          var a = ns[e[0]], b = ns[e[1]], dx = b.x - a.x, dy = dot(b) - dot(a), t = ((n.x - a.x) * dx + (dot(n) - dot(a)) * dy) / (dx * dx + dy * dy || 1);
+          if (t > 0 && t < 1 && Math.hypot(a.x + t * dx - n.x, dot(a) + t * dy - dot(n)) < 24) cruz++;
+        });
+      });
+      return { ns: ns, mal: pisa * 100 + cruz };
+    }
+    var best = null;
+    for (var v = 0; v < 24 && (!best || best.mal); v++) { var t = coloca(v * Math.PI / 12); if (!best || t.mal < best.mal) best = t; }
+    nodes = best.ns;
+    // y se estira hasta llenar el hueco (separar nunca hace que se pisen)
+    [['x', 'w', w], ['y', 'h', h]].forEach(function (e) {
+      var lo = Math.min.apply(null, nodes.map(function (n) { return n[e[0]] - n[e[1]] / 2; })), hi = Math.max.apply(null, nodes.map(function (n) { return n[e[0]] + n[e[1]] / 2; }));
+      var f = Math.max(1, Math.min(1.5, e[2] / (hi - lo))), mid = (lo + hi) / 2;
+      while (f > 1 && nodes.some(function (n) { var c = e[2] / 2 + (n[e[0]] - mid) * f; return c - n[e[1]] / 2 < 0 || c + n[e[1]] / 2 > e[2]; })) f -= 0.02;
+      if (f < 1) f = 1;
+      nodes.forEach(function (n) { n[e[0]] = e[2] / 2 + (n[e[0]] - mid) * f; });
+    });
+    var games = nodes.filter(function (n) { return type(n.id) === 'juego'; }), ok = games.filter(function (n) { return plays(n.id).length; }).length;
+    var def = games.length ? 'Entre los tres habéis jugado ' + ok + ' de los ' + games.length + ' juegos del mapa.' : '';
+    box.innerHTML = '<svg class="wk-map__l" aria-hidden="true" width="' + w + '" height="' + h + '">' + edges.map(function (e) {
+      var a = nodes[e[0]], b = nodes[e[1]];
+      return '<line class="l' + b.l + '" data-b="' + e[1] + '" data-a="' + e[0] + '" x1="' + a.x + '" y1="' + dot(a) + '" x2="' + b.x + '" y2="' + dot(b) + '"/>';
+    }).join('') + '</svg>' + nodes.map(function (n, i) {
+      var f = !P[n.id], o = P[n.id], t = type(n.id), name = f ? W.futuras[n.id][0] : o.t, jug = t === 'juego' && plays(n.id).length;
+      var ini = f ? '?' : t === 'anio' ? '’' + o.t.slice(2) : t === 'persona' || t === 'estudio' ? esc(name.replace(/ y .*? /, ' ').split(' ').map(function (x) { return x[0]; }).join('').slice(0, 2)) : t === 'consola' ? DIBUJO[n.id] : '<img data-cover="' + n.id + '" data-mini="1" alt="">';
+      var tag = f || !n.l ? 'div' : 'a';
+      return '<' + tag + (tag === 'a' ? ' href="' + href(n.id) + '"' : '') + ' class="wk-n wk-n--' + n.l + ' is-' + t + (jug ? ' is-jug' : '') + '" data-i="' + i + '" style="left:' + (n.x - n.w / 2) + 'px;top:' + (n.y - n.h / 2) + 'px;width:' + n.w + 'px;--h:' + (t === 'juego' ? hue(n.id) : 0) + '" data-why="' + esc(f ? 'Su sala todavía está en obras.' : n.why || '') + '">' +
+        '<span class="wk-n__d">' + ini + '</span><span class="wk-n__t">' + esc(name) + '</span></' + tag + '>';
+    }).join('');
+    var cap = document.getElementById('wkMapC'); cap.textContent = def;
+    function hi(e) {
+      var n = e.target.closest && e.target.closest('.wk-n'), i = n && n.dataset.i, on = n && i !== '0' && e.type !== 'focusout';
+      box.classList.toggle('is-hi', !!on);
+      var keep = {}; if (on) { keep[i] = keep[0] = 1; }
+      var ls = box.querySelectorAll('line');
+      if (on) ls.forEach(function (l) { if (l.dataset.b === i) keep[l.dataset.a] = 1; if (l.dataset.a === i) keep[l.dataset.b] = 1; });
+      ls.forEach(function (l) { l.classList.toggle('on', !!(on && keep[l.dataset.a] && keep[l.dataset.b])); });
+      box.querySelectorAll('.wk-n').forEach(function (x) { x.classList.toggle('on', !!keep[x.dataset.i]); });
+      cap.textContent = on ? n.dataset.why : def;
+    }
+    box.onmouseover = hi; box.onmouseleave = hi;
+    if (!box.dataset.f) { box.dataset.f = 1; box.addEventListener('focusin', hi); box.addEventListener('focusout', hi); }
+    paint();
   }
 
   /* ── FONDO: todas las piezas, con buscador ──────────────── */
@@ -257,7 +382,7 @@
     if (s) { view = 's'; html = sala(s); after = function () { wireSala(h[2]); }; title = s.n; }
     else if (h[0] === 'pieza' && P[h[1]] && P[h[1]].tipo !== 'anio') {
       var id = h[1];
-      view = 'f'; title = P[id].t;
+      view = 'f'; title = P[id].t; after = mapa;
       if (seen.indexOf(id) < 0) { seen.push(id); write(localStorage, 'wk_seen', seen); }
       // el recorrido: si vuelves a una pieza por la que ya pasaste, se recorta hasta ella
       var at = trail.indexOf(id); trail = at >= 0 ? trail.slice(0, at + 1) : trail.concat(id).slice(-30);
@@ -270,7 +395,7 @@
       root.innerHTML = html;
       document.documentElement.classList.toggle('wk-light', view !== 'v');
       document.title = 'Refugio 111 — ' + title;
-      if (view !== 's') window.scrollTo(0, 0);
+      if (view !== 's') window.scrollTo({ top: 0, behavior: 'instant' });
       if (after) after();
       paint();
       var tr = root.querySelector('.wk-trail'); if (tr) tr.scrollLeft = tr.scrollWidth;
@@ -287,7 +412,11 @@
     root = document.getElementById('wiki');
     history.scrollRestoration = 'manual'; // el sitio de la sala lo recuerda lastSala
     trail = trail.filter(function (id) { return P[id]; }); seen = seen.filter(function (id) { return P[id]; });
+    root.addEventListener('submit', function (e) { e.preventDefault(); fq = e.target.elements.q.value; ft = ''; location.hash = '#/fondo'; });
+    var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(mapa, 150); });
     root.addEventListener('click', function (e) {
+      // el nodo que pulsas viaja hasta el centro del mapa siguiente
+      var nd = e.target.closest('a.wk-n'); if (nd) { var c0 = root.querySelector('.wk-n--0 .wk-n__d'); c0.style.viewTransitionName = 'none'; nd.firstChild.style.viewTransitionName = 'wk-centro'; }
       var b = e.target.closest('[data-act],[data-tipo]'); if (!b) return;
       var a = b.dataset.act;
       if (b.dataset.tipo != null) { ft = b.dataset.tipo; root.querySelectorAll('[data-tipo]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); fondoList(); }
