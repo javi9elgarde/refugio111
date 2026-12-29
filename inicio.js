@@ -392,7 +392,8 @@
     document.addEventListener('click', function (e) { if (!e.target.closest('#r1Pop, .r1-day--multi') || e.target.closest('.r1-pop__x')) pop.hidden = true; });
     addEventListener('scroll', function () { if (!pop.classList.contains('r1-pop--sheet')) pop.hidden = true; }, { passive: true });
     // días con varios juegos: van pasando sus portadas y nombres
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(function () {
+    // también con los efectos de Windows apagados: es un fundido, y sin él no se ve que ese día hay más juegos
+    setInterval(function () {
       if (document.hidden) return;
       grid.querySelectorAll('.r1-day--multi').forEach(function (c) {
         var n = c.querySelectorAll('.r1-day__g').length, on = c.querySelector('.r1-day__g.is-on');

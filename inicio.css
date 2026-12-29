@@ -233,7 +233,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .r1-slide.is-on .r1-slide__bg, .r1-pc, .r1-sign__board { animation: none; }
-  .r1-slide, .r1-day__bg { transition: none; }
+  .r1-slide { transition: none; }
+  .r1-day__bg { transition: opacity 0.6s ease; }
 }
 
 /* el atributo hidden debe ganar a los display de arriba */
