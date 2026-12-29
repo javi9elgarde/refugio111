@@ -450,9 +450,8 @@
     }
     if (free >= 0) cells.push('<button type="button" class="jp-fav jp-fav--add" onclick="window.GT_Pend.openFavPicker(\'' + safeKey + '\',' + free + ')"><span>＋</span>Añadir favorito</button>');
 
-    return '<div class="jp" id="player-' + key.toLowerCase() + '" style="--pc:' + color + '">' + headHtml +
-      '<section class="jp-favs"><h3 class="jp-favs__h">MIS FAVORITOS</h3><div class="jp-gallery">' + cells.join('') + '</div></section>' +
-    '</div>';
+    return { cab: '<div class="jp" id="player-' + key.toLowerCase() + '" style="--pc:' + color + '">' + headHtml,
+      favs: '<section class="jp-favs"><h3 class="jp-favs__h">MIS FAVORITOS</h3><div class="jp-gallery">' + cells.join('') + '</div></section>' };
   }
 
   // cambia de sitio un favorito con el siguiente (o anterior) que haya
@@ -506,7 +505,9 @@
     if (!container) return;
     var sel = window.GT_JG && window.GT_JG.player;
     var list = sel ? PLAYERS.filter(function(p) { return p.key === sel; }) : PLAYERS;
-    container.innerHTML = list.map(renderPlayer).join('');
+    var favs = document.getElementById('playerFavs'), h = list.map(renderPlayer); // en Jugadores, los favoritos van en su propia pestaña
+    container.innerHTML = h.map(function (x) { return x.cab + (favs ? '' : x.favs) + '</div>'; }).join('');
+    if (favs) favs.innerHTML = h.map(function (x) { return x.favs; }).join('');
   }
 
   function saveTitulo(el) {

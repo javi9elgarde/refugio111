@@ -246,3 +246,20 @@ button.lg { cursor: pointer; }
 .st-top__bar i { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--pc) 45%, #f5c842), var(--pc)); transition: width 0.9s cubic-bezier(0.22,1,0.36,1) var(--d, 0ms); }
 .is-in .st-top__bar i { width: var(--w); }
 .st-top__g strong { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1rem; }
+
+/* ── barra: caras y pestañas en la misma línea ─────────────── */
+.jg-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; }
+.jg-bar .jg-switch { gap: 1.2rem; } .jg-bar .jg-switch button { flex-direction: row; gap: 0.6rem; min-height: 56px; } .jg-bar .jg-switch img { width: 48px; height: 48px; border-width: 2px; }
+.jg-tabs { display: flex; gap: 1.4rem; }
+.jg-tabs button { min-height: 44px; padding: 0 0.1rem; border: 0; border-bottom: 2px solid transparent; background: none; color: #a4acc0; font: 600 0.95rem Inter, system-ui, sans-serif; cursor: pointer; transition: color 0.2s, border-color 0.2s; }
+.jg-tabs button:hover { color: #fff; } .jg-tabs [aria-selected="true"] { color: #fff; border-color: #fdb813; }
+.jg-tabs button:focus-visible { outline: 2px solid #fdb813; outline-offset: 2px; }
+.jg[data-tab="pasaporte"] :is(#playerFavs, #stats, .jg-data), .jg[data-tab="stats"] #pasaporte { display: none; }
+.jg .jg-wrap { padding-top: 0.6rem; gap: 1.1rem; }
+.jg .jp-head { padding: 0.8rem 1.1rem; border-radius: 16px; } .jg .jp-av { width: 64px; height: 64px; } .jg .jp-medal { padding: 0.35rem 0.5rem; }
+@media (max-width: 600px) {
+  .jg-bar { justify-content: center; } .jg-bar .jg-switch { width: 100%; justify-content: space-between; gap: 0.4rem; }
+  .jg-tabs { width: 100%; justify-content: center; } .jg .jp-av { width: 52px; height: 52px; }
+  .jg .jp-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; } .jg .jp-kpi { min-width: 0; padding: 0.45rem 0.2rem; } .jg .jp-kpi b { font-size: 1rem; } .jg .jp-kpi span { font-size: 0.6rem; }
+  .jg .jp-kpi--plat img { width: 22px; top: -9px; right: -4px; } .jg .jp-medal { min-height: 40px; } .jg .jp-medal span { font-size: 1.1rem; }
+}

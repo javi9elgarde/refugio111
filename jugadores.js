@@ -77,10 +77,21 @@
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
     if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      var box = document.getElementById('playerProfiles');
+      var box = document.getElementById('playerFavs');
       box.addEventListener('pointermove', tilt);
       box.addEventListener('pointerout', function (e) { var c = e.target.closest('.jp-fav--filled'); if (c && !c.contains(e.relatedTarget)) { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); } });
     }
+    // pestañas: pasaporte · favoritos y estadísticas (#stats entra directo a la segunda)
+    var page = document.querySelector('.jg'), tabs = document.querySelectorAll('.jg-tabs [data-tab]');
+    function tab(t) {
+      page.dataset.tab = t;
+      tabs.forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === t)); });
+      try { sessionStorage.setItem('jg_tab', t); } catch (e) { /* solo se olvida la pestaña */ }
+      window.dispatchEvent(new Event('resize')); // la gráfica se mide al dejar de estar oculta
+    }
+    tabs.forEach(function (b) { b.addEventListener('click', function () { tab(b.dataset.tab); }); });
+    var antes = null; try { antes = sessionStorage.getItem('jg_tab'); } catch (e) { /* nada */ }
+    tab(location.hash === '#stats' || antes === 'stats' ? 'stats' : 'pasaporte');
     window.GT.onDataReady(function () { JG.setPlayer(JG.player); });
   });
 })();

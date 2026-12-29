@@ -46,21 +46,9 @@
   }
 
   /* ── VUESTRA BIBLIOTECA ─────────────────────────────────── */
-  var EDICION = /remake|remaster|resurrected|reforged|definitive|anniversary|enhanced|\bhd\b|coleccion|collection|classic/;
   var _lib = {};
   function lib(id) { // { game, otra }: el vuestro, o una reedición suya
-    if (id in _lib) return _lib[id];
-    var o = P[id], names = [o.t].concat(o.a || []), best = null, other = null;
-    GT.Biblioteca.getAll().forEach(function (g) {
-      names.forEach(function (n) {
-        var s = window.GT_CoopMatch.score(n, g.titulo);
-        if (s < 0.9) return;
-        var y = parseInt(g.fechaLanzamiento, 10), near = !y || Math.abs(y - o.y) <= 3;
-        if (s === 1 && near) best = best || g;
-        else if (s === 1 || EDICION.test(norm(g.titulo))) other = other || g;
-      });
-    });
-    return (_lib[id] = best ? { game: best } : other ? { game: other, otra: true } : null);
+    return id in _lib ? _lib[id] : (_lib[id] = GT.Archivo.busca(P[id]));
   }
   function plays(id) {
     var l = lib(id); if (!l) return [];

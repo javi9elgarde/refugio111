@@ -7,16 +7,17 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261103">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Refugio 111 — Jugadores</title>
-  <link rel="stylesheet" href="styles.css?v=20261229j">
+  <link rel="stylesheet" href="styles.css?v=20261229k">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap">
-  <link rel="stylesheet" href="css/ficha.css?v=20261229j">
-  <link rel="stylesheet" href="jugadores.css?v=20261030g">
+  <link rel="stylesheet" href="css/ficha.css?v=20261229k">
+  <link rel="stylesheet" href="css/pasaporte.css?v=20261229k">
+  <link rel="stylesheet" href="jugadores.css?v=20261229k">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#07070f">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="stylesheet" href="css/mobile-native.css?v=20261229j">
+  <link rel="stylesheet" href="css/mobile-native.css?v=20261229k">
 </head>
 <body>
 
@@ -66,24 +67,30 @@
   <button type="button" id="tabMore" class="tabbar__item tabbar__item--active" aria-expanded="false"><span>&#9776;</span><span>Más</span></button>
 </nav>
 <div class="page jg">
-  <div class="page-hero page-hero--jugadores">
-    <div class="page-hero__bg">
-      <div class="page-hero__orb page-hero__orb--1"></div>
-      <div class="page-hero__orb page-hero__orb--2"></div>
-      <div class="page-hero__orb page-hero__orb--3"></div>
-    </div>
-    <h1 class="page-hero__title">JUGADORES</h1>
+  <div class="page-hero page-hero--term">
+    <div class="gt-term"><h1>JUGADORES</h1></div>
+    <p class="gt-term__s">Expedientes y estadísticas de moradores</p>
   </div>
 
   <div class="jg-wrap">
-    <!-- selector de jugador: manda en el perfil y en las estadísticas -->
-    <div class="jg-switch" id="jgSwitch" role="tablist" aria-label="Jugador">
-      <button type="button" role="tab" data-player="David" style="--pc:#3b82f6"><img src="cara_david.png" alt=""><b>David</b></button>
-      <button type="button" role="tab" data-player="Javi" style="--pc:#dc2626"><img src="cara_javi.png" alt=""><b>Javi</b></button>
-      <button type="button" role="tab" data-player="Mery" style="--pc:#a855f7"><img src="cara_mery.png" alt=""><b>Mery</b></button>
+    <div class="jg-bar">
+      <!-- selector de jugador: manda en todo lo de abajo -->
+      <div class="jg-switch" id="jgSwitch" role="tablist" aria-label="Jugador">
+        <button type="button" role="tab" data-player="David" style="--pc:#3b82f6"><img src="cara_david.png" alt=""><b>David</b></button>
+        <button type="button" role="tab" data-player="Javi" style="--pc:#dc2626"><img src="cara_javi.png" alt=""><b>Javi</b></button>
+        <button type="button" role="tab" data-player="Mery" style="--pc:#a855f7"><img src="cara_mery.png" alt=""><b>Mery</b></button>
+      </div>
+      <div class="jg-tabs" role="tablist" aria-label="Apartado">
+        <button type="button" role="tab" data-tab="pasaporte">Pasaporte</button>
+        <button type="button" role="tab" data-tab="stats">Favoritos y estadísticas</button>
+      </div>
     </div>
 
     <div id="playerProfiles"></div>
+
+    <section id="pasaporte" class="ps" aria-label="Pasaporte"></section>
+
+    <div id="playerFavs"></div>
 
     <section class="jg-an" id="stats">
       <div class="jg-an__h">
@@ -131,12 +138,20 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"      defer></script>
 <script src="firebase-config.js?v=20261229e" defer></script>
 <script src="js/obras.js?v=20261229e" defer></script>
-<script src="js/sync-manager.js?v=20261229j" defer></script>
-<script src="main.js?v=20261229j"            defer></script>
-<script src="js/ficha.js?v=20261229j" defer></script>
-<script src="jugadores.js?v=20261030b"       defer></script>
-<script src="pendientes.js?v=20261030d"      defer></script>
+<script src="js/sync-manager.js?v=20261229k" defer></script>
+<script src="main.js?v=20261229k"            defer></script>
+<script src="js/ficha.js?v=20261229k" defer></script>
+<script src="js/coop-match.js?v=20261229k" defer></script>
+<script src="js/archivo.js?v=20261229k" defer></script>
+<script src="wiki-data.js?v=20261229k" defer></script>
+<script src="wiki-data-antes.js?v=20261229k" defer></script>
+<script src="wiki-data-despues.js?v=20261229k" defer></script>
+<script src="wiki-portadas.js?v=20261229k" defer></script>
+<script src="pasaporte-datos.js?v=20261229k" defer></script>
+<script src="jugadores.js?v=20261229k"       defer></script>
+<script src="pendientes.js?v=20261229k"      defer></script>
 <script src="estadisticas.js?v=20261030g"    defer></script>
+<script src="pasaporte.js?v=20261229k" defer></script>
 <script src="js/mobile-ui.js?v=20261030m" defer></script>
 <script src="js/push-manager.js?v=20261030n" defer></script>
 <script src="app.js?v=20261023a" defer></script>
