@@ -441,7 +441,10 @@
 
   /* ── RUTAS ──────────────────────────────────────────────── */
   var first = true;
+  // una pieza que aún no hayas visto; cuando ya las has visto todas, cualquiera
+  function azar() { var l = VISITABLES.filter(function (id) { return seen.indexOf(id) < 0; }); if (!l.length) l = VISITABLES; return l[Math.floor(Math.random() * l.length)]; }
   function route(e) {
+    if (location.hash === '#/azar') history.replaceState(null, '', '#/pieza/' + azar()); // desde el aviso de Inicio
     var h = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/'), html, after, title = 'Archivo';
     if (e) keepSala();
     var s = h[0] === 'sala' && W.salas.filter(function (x) { return x.id === h[1]; })[0];
@@ -490,7 +493,7 @@
       var b = e.target.closest('[data-act],[data-tipo]'); if (!b) return;
       var a = b.dataset.act;
       if (b.dataset.tipo != null) { ft = b.dataset.tipo; root.querySelectorAll('[data-tipo]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); fondoList(); }
-      else if (a === 'azar') { var l = VISITABLES.filter(function (id) { return seen.indexOf(id) < 0; }); if (!l.length) l = VISITABLES; location.hash = '#/pieza/' + l[Math.floor(Math.random() * l.length)]; }
+      else if (a === 'azar') { location.hash = '#/pieza/' + azar(); }
       else if (a === 'anadir') anadir(b.dataset.p);
       else if (a === 'agrupa') GT.WikiSalas.agrupa(b);
       else if (a === 'ficha') GT.GameDetailModal.open(b.dataset.g);
