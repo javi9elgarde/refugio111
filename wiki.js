@@ -1,15 +1,14 @@
 /* ============================================================
    REFUGIO 111 — Wiki: museo del videojuego
    Rutas (con el botón atrás de siempre): #/ vestíbulo · #/sala/2000 · #/pieza/{id} · #/fondo
-   Contenido en wiki-data.js. Las portadas salen de IGDB la primera vez y se guardan en settings/wikiImgs.
+   Contenido y portadas en wiki-data.js.
    ============================================================ */
 (function () {
   'use strict';
   var GT = window.GT, W = window.WIKI, P = W.piezas, U = GT.Utils;
-  var IGDB = 'https://refugio111-igdb.javi9play3.workers.dev/search?limit=8&q=';
   var TIPOS = { juego: ['Juego', 'Juegos'], consola: ['Consola', 'Consolas'], estudio: ['Estudio', 'Estudios'], persona: ['Persona', 'Personas'], anio: ['Año', 'Años'] };
   var PLAYERS = ['David', 'Javi', 'Mery'];
-  var root, imgs = {}, lastSala = 0, trail = read(sessionStorage, 'wk_trail', []), seen = read(localStorage, 'wk_seen', []);
+  var root, lastSala = 0, trail = read(sessionStorage, 'wk_trail', []), seen = read(localStorage, 'wk_seen', []);
 
   function read(st, k, d) { try { var v = JSON.parse(st.getItem(k)); return v || d; } catch (e) { return d; } }
   function write(st, k, v) { try { st.setItem(k, JSON.stringify(v)); } catch (e) { /* sin espacio: solo se pierde la memoria del recorrido */ } }
@@ -74,44 +73,13 @@
   function face(p, extra) { return '<img class="wk-face" src="cara_' + p.toLowerCase() + '.png" alt="' + p + '" title="' + p + (extra || '') + '">'; }
 
   /* ── PORTADAS ───────────────────────────────────────────── */
-  function cover(id) { var i = imgs[id]; return i && (i.c || i.w) || ''; }
-  function wide(id) { var l = lib(id), i = imgs[id]; return l && !l.otra && l.game.portadaUrl ? U.thumb(l.game.portadaUrl, 1280) : i && (i.w || i.c) || ''; }
-  function big(url) { return url.replace(/t_(thumb|cover_small|cover_big|logo_med)(\/|$)/, 't_cover_big_2x$2'); }
-  function pick(list, id) {
-    var o = P[id], names = [o.t].concat(o.a || []), top = null, sc = -1;
-    (list || []).forEach(function (g) {
-      var y = parseInt(g.released, 10), s = Math.max.apply(null, names.map(function (n) { return window.GT_CoopMatch.score(n, g.name || ''); }));
-      if (y && Math.abs(y - o.y) > 1) s -= 0.6; // el remake de 2024 no vale como portada del de 2001
-      if (!g.cover && !g.image) s -= 1;
-      if (s > sc) { sc = s; top = g; }
-    });
-    return sc >= 0.6 ? top : null;
-  }
-  function loadImgs() {
-    var ref = GT.db.collection('settings').doc('wikiImgs');
-    imgs = read(localStorage, 'wk_imgs', {});
-    if (Object.keys(imgs).length) paint();
-    ref.get().then(function (s) { imgs = Object.assign(imgs, s.exists ? s.data() : {}); paint(); })
-      .catch(function () { /* se buscan en IGDB */ })
-      .then(function () {
-        var todo = ids('juego').filter(function (id) { return !imgs[id]; }), found = {}, i = 0;
-        function next() {
-          var id = todo[i++]; if (!id) return Promise.resolve();
-          var q = (P[id].a || [P[id].t])[0];
-          return fetch(IGDB + encodeURIComponent(q)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-            .then(function (l) { var g = pick(l, id); if (g) { found[id] = imgs[id] = { c: big(g.cover || ''), w: g.image || '' }; paint(id); } })
-            .catch(function () { /* se queda la carátula dibujada */ }).then(next);
-        }
-        return Promise.all([next(), next(), next()]).then(function () {
-          write(localStorage, 'wk_imgs', imgs);
-          if (Object.keys(found).length) ref.set(found, { merge: true }).catch(function () {});
-        });
-      });
-  }
-  function paint(only) {
+  function igdb(size, img) { return 'https://images.igdb.com/igdb/image/upload/' + size + '/' + img + '.jpg'; }
+  function cover(id) { return W.portadas[id] ? igdb('t_cover_big_2x', W.portadas[id][0]) : ''; }
+  function wide(id) { var l = lib(id); return l && !l.otra && l.game.portadaUrl ? U.thumb(l.game.portadaUrl, 1280) : W.portadas[id] ? igdb('t_1080p', W.portadas[id][1]) : ''; }
+  function paint() {
     root.querySelectorAll('img[data-cover]').forEach(function (el) {
       var id = el.dataset.cover, u = el.dataset.wide ? wide(id) : cover(id);
-      if ((only && only !== id) || !u || el.getAttribute('src') === u) return;
+      if (!u || el.getAttribute('src') === u) return;
       el.onload = function () { el.classList.add('is-ok'); };
       el.onerror = function () { el.classList.remove('is-ok'); };
       el.src = u;
@@ -336,7 +304,6 @@
     window.addEventListener('hashchange', route);
     GT.onDataChange(function () { _lib = {}; });
     route();
-    loadImgs();
   }
   document.addEventListener('DOMContentLoaded', function () { GT.onDataReady(init); });
 })();
