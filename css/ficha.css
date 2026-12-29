@@ -99,3 +99,4 @@ a.fx-chip:hover { border-color: var(--am); color: var(--am); }
 
 /* los logos que son una imagen suelen ser apaisados: más ancho para que se lean */
 .fx-est .fx-logo:has(img) { width: 104px; }
+.fx-logo { grid-template: minmax(0, 1fr) / minmax(0, 1fr); } /* que el logo nunca se salga de su casilla */
