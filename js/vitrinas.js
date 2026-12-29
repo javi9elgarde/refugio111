@@ -10,10 +10,23 @@
   // cómo es la caja de cada consola: [clase de color, nombre en la banda]
   var CAJA = { 'PS5': ['ps5', 'PS5'], 'PS4': ['ps4', 'PS4'], 'PS3': ['ps3', 'PS3'], 'PS2': ['ps2', 'PS2'], 'PS1': ['ps2', 'PlayStation'], 'PSP': ['ps2', 'PSP'], 'PS Vita': ['ps4', 'PS Vita'], 'Xbox Series X': ['xsx', 'Xbox Series X'], 'Xbox One': ['xone', 'Xbox One'], 'Xbox 360': ['x360', 'Xbox 360'], 'Xbox': ['xone', 'Xbox'],
     'Nintendo Switch': ['nsw', 'Nintendo Switch'], 'Nintendo Switch 2': ['nsw', 'Nintendo Switch 2'], 'Wii': ['wii', 'Wii'], 'Wii U': ['wiiu', 'Wii U'], 'Nintendo DS': ['wii', 'Nintendo DS'], 'Nintendo 3DS': ['wii', 'Nintendo 3DS'], 'GameCube': ['ps2', 'GameCube'], 'PC': ['pc', 'PC'] };
+  // carátulas de verdad (img/cajas/nombre.webp y su lomo, nombre-l.webp): 'n' es caja de Switch, más estrecha
+  var REALES = { 'uncharted 4 a thief s end': 'uncharted-4', 'elden ring': 'elden-ring', 'the last of us parte 2': 'tlou2', 'the legend of zelda breath of the wild': ['zelda-botw', 'n'], 'the legend of zelda tears of the kingdom': ['zelda-totk', 'n'],
+    'god of war ragnarok': 'god-of-war-ragnarok', 'god of war 2018': 'god-of-war', 'dark souls iii': 'dark-souls-3', 'infamous second son': 'infamous-ss', 'stardew valley': ['stardew-valley', 'n'], 'animal crossing new horizons': ['animal-crossing-nh', 'n'],
+    'the walking dead season 1': 'walking-dead', 'fallout 4': 'fallout-4', 'bloodborne': 'bloodborne', 'resident evil 2 remake': 'resident-evil-2', 'grand theft auto vi': 'gta-6', 'kingdom come deliverance ii': 'kcd2', 'final fantasy vii remake': 'ff7-remake', 'silent hill 2 remake': 'silent-hill-2' };
+  function real(g) { // hay dos «God of War» a secas: el de verdad es el de 2018
+    var t = String(g.titulo).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    return REALES[t] || REALES[t + ' ' + String(g.fechaLanzamiento || '').slice(0, 4)];
+  }
   function esc(t) { return U.escapeHtml(t == null ? '' : String(t)); }
 
   function caja(f) {
     var g = f.g, c = CAJA[f.plat] || ['pc', f.plat || ''], url = GT.Caratulas.url(g), ico = GT.Estudios.plataforma(f.plat);
+    var r = real(g);
+    if (r) {
+      var nsw = r[1] === 'n' && Array.isArray(r), ruta = 'img/cajas/' + (nsw ? r[0] : r);
+      return '<span class="vt-caja is-real vt-c--' + (nsw ? 'nsw' : 'ps4') + '"><i class="vt-lomo"><img src="' + ruta + '-l.webp?v=1" alt=""></i><i class="vt-canto"></i><i class="vt-tapa"></i><span class="vt-fr"><img src="' + ruta + '.webp?v=1" alt=""></span></span>';
+    }
     var foto = url || (g.portadaUrl ? U.thumb(g.portadaUrl, 640) : '');
     return '<span class="vt-caja vt-c--' + c[0] + '"><i class="vt-lomo"><em>' + ico + '</em><b>' + esc(g.titulo) + '</b></i><i class="vt-canto"></i><i class="vt-tapa"></i>' +
       '<span class="vt-fr"><span class="vt-banda">' + ico + '<b>' + esc(c[1]) + '</b></span><span class="vt-arte">' + (foto ? '<img src="' + esc(foto) + '" alt="" data-j="' + esc(g.id) + '"' + (url ? '' : ' data-ancha') + '>' : '<b>' + esc(g.titulo) + '</b>') + '</span></span></span>';

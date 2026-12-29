@@ -1,8 +1,8 @@
 /* ============================================================
    REFUGIO 111 — Mi calendario (Inicio): qué juego va en qué fechas
-   settings/planes = { David: [{ k, i: juegoId, d: 'AAAA-MM-DD', h: 'AAAA-MM-DD', c: '#color' }], Javi: […], Mery: […] }
+   settings/planes = { David: [{ k, i: juegoId, d: 'AAAA-MM-DD', h: 'AAAA-MM-DD', c: '#color', p: 1 si es principal }], Javi: […], Mery: […] }
    Lo ven los tres; cada uno cambia solo el suyo (el jugador activo). inicio.js pone el mes y llama a pinta().
-   Cada día lleva el sello de su juego (carátula vertical de js/caratulas.js).
+   Cada día se llena con la portada de su juego; con dos, mitad y mitad en diagonal; con más, los dos principales (p: 1) y «+N».
    ============================================================ */
 (function () {
   'use strict';
@@ -35,25 +35,23 @@
 
   /* ── EL MES ──────────────────────────────────────────────── */
   function hecho(p) { return GT.Registro.filter({ juegoId: p.i }).some(function (r) { return r.jugador === quien && r.estado === 'Terminado'; }); }
-  function sello(p, x) {
-    var g = B.getById(p.i), url = GT.Caratulas.url(g), src = url || (g.portadaUrl ? U.thumb(g.portadaUrl) : '');
-    return '<span class="pl-s" style="--c:' + p.c + '"><span>' + (src ? '<img src="' + esc(src) + '" alt="" loading="lazy" draggable="false" data-s="' + esc(p.i) + '"' + (url ? '' : ' style="object-position:' + esc(g.portadaPos || 'center top') + '"') + ' onerror="this.remove()">' : '') + (src ? '' : '<b>' + esc(g.titulo) + '</b>') + '</span></span>';
+  function portada(g) { return g.portadaUrl ? '<img src="' + esc(U.thumb(g.portadaUrl, 640)) + '" alt="" loading="lazy" draggable="false" style="object-position:' + esc(g.portadaPos || 'center') + '" onerror="this.remove()">' : ''; }
+  // de los juegos de un día se ven dos como mucho: primero los marcados como principales y luego los que empezaron antes
+  function dosDe(l) {
+    function ini(a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : a.k < b.k ? -1 : 1; }
+    return l.slice().sort(function (a, b) { return (b.p ? 1 : 0) - (a.p ? 1 : 0) || ini(a, b); }).slice(0, 2).sort(ini); // el orden entre ellos no cambia, para que no salten de lado
   }
+  console.assert(dosDe([{ d: '1', k: 'a' }, { d: '2', k: 'b' }, { d: '3', k: 'c', p: 1 }]).map(function (p) { return p.k; }).join('') === 'ac', 'plan: dos');
   function casilla(x, l, otro, hoy, edita) {
-    l.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : a.k < b.k ? -1 : 1; });
-    var ver = l.length > 4 ? l.slice(0, 3) : l, uno = l.length === 1 && l[0], mk = otro ? [] : l.map(function (p) { var t = marca(p, x); return t && (uno ? t : t + ': ' + B.getById(p.i).titulo); }).filter(Boolean);
-    return '<div class="pl-dia n' + Math.min(4, l.length) + (otro ? ' is-otro' : '') + (x === hoy ? ' is-hoy' : x < hoy ? ' is-ayer' : '') + (mk.length ? ' is-mk' : '') + '" data-d="' + x + '">' +
-      (edita ? '<button type="button" class="pl-hueco" aria-label="Planificar desde el ' + esc(fecha(x)) + '"></button>' : '') + '<span class="pl-num">' + +x.slice(8) + (x === hoy ? ' <b>HOY</b>' : '') + '</span>' +
-      (l.length ? '<span class="pl-ss">' + ver.map(function (p) { var t = B.getById(p.i).titulo; return '<button type="button" data-k="' + esc(p.k) + '" title="' + esc(t) + ', día ' + dias(p.d, x) + ' de ' + dias(p.d, p.h) + '" aria-label="' + esc(t + ', ' + fecha(x)) + '">' + sello(p, x) + '</button>'; }).join('') + (l.length > 4 ? '<i class="pl-n">+' + (l.length - 3) + '</i>' : '') + '</span>' : '') +
-      (uno && dias(uno.d, uno.h) > 1 ? '<small>Día ' + dias(uno.d, x) + ' de ' + dias(uno.d, uno.h) + '</small>' : '') + (mk.length ? uno ? '<em class="pl-mk">' + mk[0] + '</em>' : '<small title="' + esc(mk.join('. ')) + '">' + esc(mk[0]) + (mk.length > 1 ? ' +' + (mk.length - 1) : '') + '</small>' : '') + '</div>';
-  }
-  // los que aún no tienen carátula vertical se preguntan una vez, y al llegar se repinta
-  var pedidas = {};
-  function busca() {
-    caja.querySelectorAll('img[data-s]').forEach(function (im) {
-      var g = B.getById(im.dataset.s); if (!g || pedidas[g.id] || GT.Caratulas.url(g)) return;
-      pedidas[g.id] = 1; var suelta = new Image(); suelta.onload = repinta; GT.Caratulas.pregunta(g, suelta);
-    });
+    var ver = dosDe(l), resto = l.filter(function (p) { return ver.indexOf(p) < 0; }), uno = l.length === 1 && l[0];
+    var mk = otro ? [] : ver.map(function (p) { var t = marca(p, x); return t && (uno ? t : t + ': ' + B.getById(p.i).titulo); }).filter(Boolean);
+    var pie = uno ? dias(uno.d, uno.h) > 1 ? 'Día ' + dias(uno.d, x) + ' de ' + dias(uno.d, uno.h) : '' : mk.length ? mk[0] : '';
+    return '<div class="pl-dia n' + Math.min(2, l.length) + (otro ? ' is-otro' : '') + (x === hoy ? ' is-hoy' : x < hoy ? ' is-ayer' : '') + (mk.length ? ' is-mk' : '') + '" data-d="' + x + '">' +
+      ver.map(function (p) { var g = B.getById(p.i), t = g.titulo; return '<button type="button" class="pl-p" data-k="' + esc(p.k) + '" style="--c:' + p.c + '" title="' + esc(t) + ', día ' + dias(p.d, x) + ' de ' + dias(p.d, p.h) + '" aria-label="' + esc(t + ', ' + fecha(x)) + '"><b>' + esc(t) + '</b>' + portada(g) + '</button>'; }).join('') +
+      (edita ? '<button type="button" class="pl-hueco" aria-label="Planificar desde el ' + esc(fecha(x)) + '" title="' + (l.length ? 'Añadir otro juego' : '') + '">' + (l.length ? '+' : '') + '</button>' : '') +
+      '<span class="pl-num">' + +x.slice(8) + (x === hoy ? ' <b>HOY</b>' : '') + '</span>' +
+      (resto.length ? '<i class="pl-n" title="' + esc('También: ' + resto.map(function (p) { return B.getById(p.i).titulo; }).join(', ')) + '">+' + resto.length + '</i>' : '') +
+      (pie ? '<small>' + esc(pie) + '</small>' : '') + (uno && mk.length ? '<em class="pl-mk">' + mk[0] + '</em>' : '') + '</div>';
   }
   function pinta(el, y, m, hoy) {
     if (!caja) { caja = el; engancha(); }
@@ -70,9 +68,9 @@
     var ini = iso(pri), este = l.filter(function (p) { return p.d <= ult && p.h >= ini; }).sort(function (p, q) { return p.d < q.d ? -1 : 1; });
     h += este.length ? '<ul class="pl-lista">' + este.map(function (p) {
       var g = B.getById(p.i), n = dias(p.d, p.h), dur = g.duracion !== 999 && parseFloat(g.duracion), r = dur ? dur / n : 0;
-      return '<li><button type="button" data-k="' + esc(p.k) + '" style="--c:' + p.c + '">' + sello(p, p.d) + '<b>' + esc(g.titulo) + '</b><span>' + fecha(p.d) + (n > 1 ? ' a ' + fecha(p.h) : '') + (hecho(p) ? '. ✓ Terminado' : dur ? '. Unas ' + dur + ' h: ' + (r < 1 ? Math.max(5, Math.round(r * 12) * 5) + ' min' : String(Math.round(r * 2) / 2).replace('.', ',') + ' h') + ' al día' : '') + '</span></button></li>'; }).join('') + '</ul>'
+      return '<li><button type="button" data-k="' + esc(p.k) + '" style="--c:' + p.c + '"><span class="pl-f">' + portada(g) + '</span><b>' + esc(g.titulo) + '</b><span>' + fecha(p.d) + (n > 1 ? ' a ' + fecha(p.h) : '') + (hecho(p) ? '. ✓ Terminado' : dur ? '. Unas ' + dur + ' h: ' + (r < 1 ? Math.max(5, Math.round(r * 12) * 5) + ' min' : String(Math.round(r * 2) / 2).replace('.', ',') + ' h') + ' al día' : '') + '</span></button></li>'; }).join('') + '</ul>'
       : '<p class="pl-nada">' + (edita ? '<b>Aún no hay nada planeado este mes.</b> Arrastra por los días en los que quieras jugar, o toca uno, y elige el juego.' : esc(quien) + ' no ha planeado nada este mes.') + '</p>';
-    caja.innerHTML = h; busca();
+    caja.innerHTML = h;
   }
   function repinta() { if (caja && mes && !caja.hidden) pinta(caja, mes.y, mes.m, mes.hoy); }
 
@@ -109,6 +107,7 @@
     dlg.querySelector('h3').textContent = ed.k ? 'Cambiar plan' : '¿Qué vas a jugar?';
     dlg.querySelector('[name=d]').value = p.d; dlg.querySelector('[name=h]').value = p.h; dlg.querySelector('[name=q]').value = '';
     dlg.querySelector('[data-borra]').hidden = dlg.querySelector('[data-ficha]').hidden = !ed.k; dlg.querySelector('[data-otro]').hidden = !!ed.k;
+    dlg.querySelector('[name=p]').checked = !!p.p;
     juegos(); colores(); aviso();
     if (!dlg.open) dlg.showModal();
     if (!ed.i && matchMedia('(pointer: fine)').matches) dlg.querySelector('[name=q]').focus();
@@ -145,6 +144,7 @@
       '<div class="pl-eleg"></div><div class="pl-busca"><input type="search" name="q" placeholder="Buscar un juego" aria-label="Buscar un juego" autocomplete="off"><div class="pl-js"></div></div>' +
       '<div class="pl-fs"><label>Desde<input type="date" name="d" required></label><label>Hasta<input type="date" name="h" required></label></div><p class="pl-av" role="status"></p>' +
       '<div class="pl-cs" role="group" aria-label="Color"></div>' +
+      '<label class="pl-pri"><input type="checkbox" name="p"><span><b>Principal</b>Los días con más de dos juegos se verá este</span></label>' +
       '<footer><button type="button" data-borra class="is-borra">Quitar</button><button type="button" data-ficha>Ver ficha</button><button type="button" data-otro data-guarda>Guardar y añadir otro</button><button type="button" data-guarda class="is-ok">Guardar</button></footer></form>';
     document.body.appendChild(dlg);
     dlg.addEventListener('submit', function (e) { e.preventDefault(); });
@@ -162,6 +162,7 @@
       else if ('borra' in o) { dlg.close(); guarda(de(quien).filter(function (p) { return p.k !== ed.k; })); GT.Toast.show('Fuera de tu calendario'); }
       else if ('guarda' in o) {
         var p = { k: ed.k || U.uuid(), i: ed.i, d: d, h: h, c: ed.c };
+        if (dlg.querySelector('[name=p]').checked) p.p = 1;
         guarda(de(quien).filter(function (x) { return x.k !== p.k; }).concat(p));
         GT.Toast.show('Guardado en tu calendario');
         if ('otro' in o) abre({ d: d, h: h }); else dlg.close();
