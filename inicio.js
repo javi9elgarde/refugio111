@@ -50,7 +50,7 @@
       '<div class="r1-slide__shade"></div>' +
       // cartel colgado arriba a la izquierda: deja ver el fondo
       '<div class="r1-sign"><div class="r1-sign__board">' +
-        '<div class="r1-meta"><span>' + (d === todayIso() ? (g.fechaEarlyAccess ? '🚀 ¡HOY SALE LA 1.0!' : '🎉 SALE HOY') : U.inEarlyAccess(g) ? '⚡ EN EARLY ACCESS · 1.0: ' + fmtLong(d) : '📅 ' + fmtLong(d)) + '</span></div>' +
+        '<div class="r1-meta"><span>' + (d === todayIso() ? (g.fechaEarlyAccess ? '🚀 ¡HOY SALE LA 1.0!' : '🎉 SALE HOY') : U.inEarlyAccess(g) ? '⚡ EN EARLY ACCESS · 1.0: ' + fmtLong(d) : fmtLong(d)) + '</span></div>' +
         '<h2 class="r1-title">' + esc(g.titulo) + '</h2>' +
         ((g.plataformas || []).length ? '<div class="r1-sign__pl">' + g.plataformas.slice(0, 4).map(function (p) { return '<span class="r1-pl">' + esc(p) + '</span>'; }).join('') + '</div>' : '') +
       '</div></div>' +
