@@ -156,3 +156,4 @@ html.pip:is(.r1-fiesta, .r1-tema--acento) { --pip-c: var(--party-c); }
 .bp-abc:has(.alpha-pick[hidden]) { display: none; } /* sin orden alfabético (Juegos esperados) no hay letras a las que ir */
 @media (max-width: 768px) { .pip .page-hero--biblio .page-hero__sub { font-size: 0.62rem; letter-spacing: -0.02em; } }
 .pip .letter-header > * { flex: none; white-space: nowrap; } @media (max-width: 768px) { .pip .letter-header:not([data-letter]) { gap: 0.5rem; font-size: 0.84rem; } .pip .letter-header:not([data-letter]) small { font-size: 0.74rem; } }
+@media (min-width: 769px) { .bp :is(.bf-btn, .bp-ir) { flex: none; box-sizing: border-box; width: 150px; min-width: 0; height: 42px; min-height: 0; } .bp .btn--esperados { height: 42px; } .bp-sec .bib-esperados-wrap { margin-right: calc(0.7rem - 0.55rem); } } /* Filtros y Buscar, uno encima del otro */
