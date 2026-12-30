@@ -115,3 +115,16 @@
   .bf-roles { display: flex; flex-wrap: nowrap; } .bf-roles button { flex: 1; padding: 0 0.2rem; font-size: 0.8rem; }
 }
 @media (prefers-reduced-motion: reduce) { .bf *, .bf-btn { transition: none !important; } }
+
+/* logos de estudio y fotos de creadores */
+.bf-logo { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); color: #fff; } .bf-logo :is(img, svg) { display: block; width: 100%; height: 100%; object-fit: contain; }
+.bf-tj.con-logo { flex-direction: column; align-items: stretch; justify-content: space-between; min-height: 124px; }
+.bf-tj.con-logo > img { opacity: 0.45; } .bf-tj.con-logo::after { background: linear-gradient(rgba(7,17,28,0.6), rgba(7,14,21,0.93) 80%); }
+.bf-tj .bf-logo { flex: none; position: relative; z-index: 1; height: 52px; padding: 0 12%; filter: drop-shadow(0 1px 5px rgba(0,0,0,0.75)); } .bf-tj .bf-logo img { position: static; transform: none !important; }
+.bf-tj.con-logo b { overflow: hidden; font-size: 0.86rem; text-overflow: ellipsis; white-space: nowrap; } .bf-pe > i { position: relative; overflow: hidden; } :is(.bf-pe, .bib-quien) > i img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bf-pe[aria-pressed="true"] > i { box-shadow: 0 0 0 2px #fdb813; }
+.bib-quien { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.2rem; padding: 0.9rem 1.3rem; border: 1px solid #2a4665; border-radius: 10px; background: linear-gradient(90deg, #14304a, #0b1826 70%); }
+.bib-quien > .bf-logo { flex: none; width: 170px; height: 62px; } .bib-quien > i { position: relative; overflow: hidden; flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: #2b3260; color: #cfe0ff; font: 700 1.3rem Inter, sans-serif; box-shadow: 0 0 0 2px #ffd000; }
+.bib-quien__t { flex: 1; min-width: 0; display: grid; gap: 0.15rem; } .bib-quien__t b { font-size: 1.2rem; color: #fff; } .bib-quien__t small { font-size: 0.88rem; color: #a9bbcd; }
+.bib-quien a { flex: none; padding: 0.6rem 0.9rem; border: 1px solid #35557a; border-radius: 6px; background: #0d2135; color: #c9dbea; font-size: 0.84rem; font-weight: 600; text-decoration: none; } .bib-quien a:hover { border-color: #7fa3c6; color: #fff; }
+@media (max-width: 768px) { .bib-quien { flex-wrap: wrap; gap: 0.8rem; padding: 0.8rem; } .bib-quien > .bf-logo { width: 110px; height: 48px; } .bib-quien > i { width: 58px; height: 58px; } .bib-quien__t b { font-size: 1.02rem; } .bib-quien a { flex: 1 0 100%; text-align: center; } }

@@ -146,13 +146,21 @@ window.GT.Filtros = (function () {
   function mas(ks, tope, que) { return !todo && ks.length > tope ? '<button type="button" class="bf-mas" data-bf="todo">Ver ' + que + ' (' + ks.length + ')</button>' : ''; }
 
   function tarjeta(cat, v, l) { // estudio o saga: con la portada de su juego mejor puntuado
-    var m = media(l);
-    return '<button class="bf-tj"' + attrs(cat, v) + '>' + foto(mejor(l)) + '<span class="bf-tj__t"><b>' + esc(v) + '</b><small>' + js(l.length) + (m == null ? '' : ' · media ' + U.formatScore(m)) + '</small></span></button>';
+    var m = media(l), lg = cat === 'est' ? GT.Estudios.logo(v) : '';
+    return '<button class="bf-tj' + (lg ? ' con-logo' : '') + '"' + attrs(cat, v) + '>' + foto(mejor(l)) + (lg ? '<span class="bf-logo" aria-hidden="true">' + lg + '</span>' : '') + '<span class="bf-tj__t"><b>' + esc(v) + '</b><small>' + js(l.length) + (m == null ? '' : ' · media ' + U.formatScore(m)) + '</small></span></button>';
   }
   function iniciales(v) { var p = v.replace(/["“”]/g, '').split(' '); return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(); }
   function rolesDe(v, l) { var r = []; l.forEach(function (g) { var c = C.de(g); Object.keys(C.ROLES).forEach(function (k) { if (r.indexOf(k) < 0 && (c[k] || []).some(function (x) { return C.norm(x) === C.norm(v); })) r.push(k); }); }); return r; }
+  function cara(v) { var f = (window.GT_CARAS || {})[v]; return '<i aria-hidden="true">' + esc(iniciales(v)) + (f ? '<img src="creadores/' + f + '.webp" alt="" loading="lazy" onerror="this.remove()">' : '') + '</i>'; }
+  // con un solo filtro puesto, y de estudio o de persona: su logo o su foto encabeza los resultados
+  function cartel(l) {
+    var c = n() === 1 && (sel.est.length ? 'est' : sel.per.length ? 'per' : ''); if (!c) return '';
+    var v = sel[c][0], lg = c === 'est' ? GT.Estudios.logo(v) : '', m = media(l);
+    return '<div class="bib-quien bib-quien--' + c + '">' + (c === 'per' ? cara(v) : lg ? '<span class="bf-logo" aria-hidden="true">' + lg + '</span>' : '') + '<span class="bib-quien__t"><b>' + esc(v) + '</b><small>' + js(l.length) + (m == null ? '' : ' · media ' + U.formatScore(m)) + '</small></span>' +
+      '<a href="wiki.html#/' + (c === 'est' ? 'estudio' : 'creador') + '/' + GT.Estudios.slug(v) + '">Ver su sala en el Archivo</a></div>';
+  }
   function persona(v, l) {
-    return '<button class="bf-pe"' + attrs('per', v) + '><i aria-hidden="true">' + esc(iniciales(v)) + '</i><span><b>' + esc(v) + '</b><small>' + rolesDe(v, l).map(function (r) { return C.ROLES[r]; }).join(', ') + '</small><small class="bf-pe__j">' + esc(l.slice(0, 2).map(function (g) { return g.titulo; }).join(', ')) + (l.length > 2 ? ' y ' + (l.length - 2) + ' más' : '') + '</small></span><em>' + l.length + '</em></button>';
+    return '<button class="bf-pe"' + attrs('per', v) + '>' + cara(v) + '<span><b>' + esc(v) + '</b><small>' + rolesDe(v, l).map(function (r) { return C.ROLES[r]; }).join(', ') + '</small><small class="bf-pe__j">' + esc(l.slice(0, 2).map(function (g) { return g.titulo; }).join(', ')) + (l.length > 2 ? ' y ' + (l.length - 2) + ' más' : '') + '</small></span><em>' + l.length + '</em></button>';
   }
   function chip(cat, v, k) { return '<button class="bf-ch' + (k ? '' : ' is-0') + '"' + attrs(cat, v) + '>' + esc(label(cat, v)) + ' <em>' + k + '</em></button>'; }
   function opciones(cat) { // apartados con lista cerrada
@@ -224,5 +232,5 @@ window.GT.Filtros = (function () {
   }
   function datos() { F = null; pintaBarra(); if (box && box.classList.contains('open')) pinta(); }
 
-  return { init: init, apply: apply, count: n, clear: clear, solo: solo, leer: function (t) { lee(t); cambio(); }, open: open, close: close, datos: datos, estudios: estudios };
+  return { cartel: cartel, init: init, apply: apply, count: n, clear: clear, solo: solo, leer: function (t) { lee(t); cambio(); }, open: open, close: close, datos: datos, estudios: estudios };
 })();

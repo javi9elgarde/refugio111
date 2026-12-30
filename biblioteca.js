@@ -588,7 +588,8 @@
     updateAlphaAvailable(corta ? [] : sortedLetters);
 
     var html = '';
-    if (corta) html = '<div class="letter-header"><span>Por fecha de lanzamiento</span><small>' + games.length + (games.length === 1 ? ' título' : ' títulos') + '</small></div>' + games.map(function(g) { return renderCard(g, true); }).join('');
+    html = Filtros.cartel(games);
+    if (corta) html += '<div class="letter-header"><span>Por fecha de lanzamiento</span><small>' + games.length + (games.length === 1 ? ' título' : ' títulos') + '</small></div>' + games.map(function(g) { return renderCard(g, true); }).join('');
     else sortedLetters.forEach(function(letter) {
       html += '<div class="letter-header" data-letter="' + letter + '"><span>Sección ' + letter + '</span><small>' + groups[letter].length + (groups[letter].length === 1 ? ' título' : ' títulos') + '</small></div>';
       groups[letter].forEach(function(game) { html += renderCard(game); });
