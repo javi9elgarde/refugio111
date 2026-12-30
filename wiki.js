@@ -15,8 +15,8 @@
   function write(st, k, v) { try { st.setItem(k, JSON.stringify(v)); } catch (e) { /* sin espacio: solo se pierde la memoria del recorrido */ } }
   function esc(t) { return U.escapeHtml(t == null ? '' : String(t)); }
   function norm(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
-  function href(id) { return P[id].tipo === 'anio' ? '#/sala/' + salaDe(id).id + '/' + P[id].y : '#/pieza/' + id; }
-  function salaDe(id) { return W.salas.filter(function (s) { return P[id].y >= s.de && P[id].y <= s.a; })[0]; }
+  function href(id) { return P[id].ruta || P[id].tipo === 'anio' ? '#/sala/' + salaDe(id).id + '/' + P[id].y : '#/pieza/' + id; }
+  function salaDe(id) { return W.salas.filter(function (s) { return P[id].y >= s.de && P[id].y <= s.a; })[0] || W.salas[W.salas.length - 1]; } // sin fecha: a la última
   function ids(tipo) { return Object.keys(P).filter(function (id) { return P[id].tipo === tipo; }); }
   var VISITABLES = Object.keys(P).filter(function (id) { return P[id].tipo !== 'anio'; });
 
@@ -24,7 +24,7 @@
   function links(id) {
     var o = P[id], out = [], has = {};
     function put(to, why) { if (to !== id && !has[to] && P[to]) { has[to] = 1; out.push({ id: to, why: why }); } }
-    (o.p || []).forEach(function (x) { put(x, P[x].f.split(' (')[0]); });
+    (o.p || []).forEach(function (x) { put(x, (o.rol && o.rol[x]) || P[x].f.split(' (')[0]); });
     (o.e || []).forEach(function (x) { put(x, 'El estudio que lo hizo'); });
     (o.c || []).forEach(function (x) { put(x, 'Donde se jugó'); });
     (o.r || []).forEach(function (x) { put(x[0], x[1]); });
@@ -48,7 +48,7 @@
   /* ── VUESTRA BIBLIOTECA ─────────────────────────────────── */
   var _lib = {};
   function lib(id) { // { game, otra }: el vuestro, o una reedición suya
-    return id in _lib ? _lib[id] : (_lib[id] = GT.Archivo.busca(P[id]));
+    return id in _lib ? _lib[id] : (_lib[id] = P[id].casa ? { game: GT.Biblioteca.getById(P[id].casa) } : GT.Archivo.busca(P[id]));
   }
   function plays(id) {
     var l = lib(id); if (!l) return [];
@@ -63,7 +63,7 @@
 
   /* ── PORTADAS ───────────────────────────────────────────── */
   function igdb(size, img) { return 'https://images.igdb.com/igdb/image/upload/' + size + '/' + img + '.jpg'; }
-  function cover(id) { return W.portadas[id] ? igdb('t_cover_big_2x', W.portadas[id][0]) : ''; }
+  function cover(id) { return P[id].casa ? GT.ArchivoCasa.portada(id) : W.portadas[id] ? igdb('t_cover_big_2x', W.portadas[id][0]) : ''; }
   function wide(id) { var l = lib(id); return l && !l.otra && l.game.portadaUrl ? U.thumb(l.game.portadaUrl, 1280) : W.portadas[id] ? igdb('t_1080p', W.portadas[id][1]) : ''; }
   function paint() {
     root.querySelectorAll('img[data-cover]').forEach(function (el) {
@@ -266,7 +266,7 @@
           '<div class="wk-f__t"><h1 tabindex="-1">' + esc(o.t) + '</h1><p class="wk-f__k">' + TIPOS[o.tipo][0] + ' · ' + esc(o.f) + '</p>') +
           '<p class="wk-f__x">' + esc(o.txt) + '</p>' +
           (o.dato && !POSTER[id] ? '<p class="wk-dato"><b>' + esc(o.dato[0]) + '</b> ' + esc(o.dato[1]) + '</p>' : '') +
-          '<h2>Por qué está en el Archivo</h2><p>' + esc(o.leg) + '</p>' +
+          '<h2>' + (o.casa ? 'Qué lo une al resto' : 'Por qué está en el Archivo') + '</h2><p>' + esc(o.leg) + '</p>' +
           '<ul class="wk-chips">' + chips.map(function (c) { return '<li><a href="' + href(c[1]) + '">' + c[0] + ': <b>' + esc(P[c[1]].t) + '</b></a></li>'; }).join('') + '</ul>' +
           (suya ? '<a class="wk-next" href="' + suya + '"><small>' + (o.tipo === 'estudio' ? 'El estudio' : 'Esta persona') + ' tiene sala propia</small><b>Entrar en su sala</b><span>Con todos sus juegos de vuestra Biblioteca</span></a>' : '') +
           (ref ? '<section class="wk-ref" id="wkRef" data-p="' + id + '"><h2>En el Refugio</h2>' + ref + '</section>' : '') +
@@ -443,9 +443,13 @@
   var first = true;
   // una pieza que aún no hayas visto; cuando ya las has visto todas, cualquiera
   function azar() { var l = VISITABLES.filter(function (id) { return seen.indexOf(id) < 0; }); if (!l.length) l = VISITABLES; return l[Math.floor(Math.random() * l.length)]; }
+  function despierta(id) { return P[id] || (/^b-/.test(id) && GT.ArchivoCasa.juego(id.slice(2))); }
   function route(e) {
     if (location.hash === '#/azar') history.replaceState(null, '', '#/pieza/' + azar()); // desde el aviso de Inicio
     var h = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/'), html, after, title = 'Archivo';
+    // cualquier juego de la Biblioteca: a su pieza del museo o a la que se le monta con vuestros datos
+    if (h[0] === 'juego' && (h[1] = GT.ArchivoCasa.juego(h[1]))) { h[0] = 'pieza'; history.replaceState(null, '', '#/pieza/' + h[1]); }
+    else if (h[0] === 'pieza') despierta(h[1]);
     if (e) keepSala();
     var s = h[0] === 'sala' && W.salas.filter(function (x) { return x.id === h[1]; })[0];
     var view = 'v', era = 'y2k';
@@ -453,7 +457,7 @@
     else if (h[0] === 'pieza' && P[h[1]] && P[h[1]].tipo !== 'anio') {
       var id = h[1];
       view = 'f'; era = salaDe(id).era; title = P[id].t; after = mapa;
-      if (seen.indexOf(id) < 0) { seen.push(id); write(localStorage, 'wk_seen', seen); }
+      if (!P[id].casa && seen.indexOf(id) < 0) { seen.push(id); write(localStorage, 'wk_seen', seen); }
       // el recorrido: si vuelves a una pieza por la que ya pasaste, se recorta hasta ella
       var at = trail.indexOf(id); trail = at >= 0 ? trail.slice(0, at + 1) : trail.concat(id).slice(-30);
       write(sessionStorage, 'wk_trail', trail);
@@ -484,7 +488,7 @@
   function init() {
     root = document.getElementById('wiki'); colores();
     history.scrollRestoration = 'manual'; // el sitio de la sala lo recuerda lastSala
-    trail = trail.filter(function (id) { return P[id]; }); seen = seen.filter(function (id) { return P[id]; });
+    trail = trail.filter(despierta); seen = seen.filter(function (id) { return P[id]; });
     root.addEventListener('submit', function (e) { e.preventDefault(); fq = e.target.elements.q.value; ft = ''; location.hash = '#/fondo'; });
     var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(mapa, 150); });
     root.addEventListener('click', function (e) {
@@ -506,7 +510,7 @@
     });
     root.addEventListener('input', function (e) { if (e.target.id === 'wkQ') { fq = e.target.value; fondoList(); } else if (e.target.dataset.wsQ) document.getElementById('wsL').innerHTML = GT.WikiSalas.indiceLista(e.target.dataset.wsQ, e.target.value); });
     window.addEventListener('hashchange', route);
-    GT.onDataChange(function () { _lib = {}; GT.WikiSalas.cambia(); llegado(); });
+    GT.onDataChange(function () { _lib = {}; GT.WikiSalas.cambia(); GT.ArchivoCasa.cambia(); llegado(); });
     route();
   }
   document.addEventListener('DOMContentLoaded', function () { GT.onDataReady(init); });

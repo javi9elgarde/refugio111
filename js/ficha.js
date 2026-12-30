@@ -28,7 +28,7 @@ window.GT.Estudios = (function () {
 })();
 
 window.GT.Ficha = (function () {
-  var V = '20261230l', PLAYERS = ['David', 'Javi', 'Mery'], CABEN = 2;
+  var V = '20261230m', PLAYERS = ['David', 'Javi', 'Mery'];
   var E = window.GT.Estudios;
   function U() { return window.GT.Utils; }
   function esc(t) { return U().escapeHtml(t == null ? '' : String(t)); }
@@ -44,6 +44,7 @@ window.GT.Ficha = (function () {
   var ICO = {
     cal: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>', reloj: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>', tag: '<path d="M3 11V4h7l11 11-7 6z"/><circle cx="7.500" cy="8" r="1"/>',
     saga: '<path d="M5 4h9v16H5zM17 6l3 1-3 12"/>', caja: '<path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/>', rayo: '<path d="M13 2L5 14h6l-1 8 9-13h-6z"/>',
+    mapa: '<circle cx="12" cy="12" r="3"/><circle cx="4.500" cy="5" r="2"/><circle cx="19.500" cy="6" r="2"/><circle cx="5.500" cy="19" r="2"/><circle cx="19" cy="18.500" r="2"/><path d="M6 6.400l3.800 3.500M17.800 7.100l-3.500 2.900M7 17.600l3-3.400M17.400 17.200l-3.100-3"/>',
     copa: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 14v4M8 20h8"/>',
     corte: '<path d="M2 8.5a15 15 0 0 1 20 0M5.500 12.200a10 10 0 0 1 13 0M8.800 15.700a5 5 0 0 1 6.400 0M12 19.200v.01M3 3l18 18"/>'
   };
@@ -85,7 +86,7 @@ window.GT.Ficha = (function () {
       (g.portadaUrl ? '<img src="' + esc(ut.thumb(g.portadaUrl, 1280)) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') +
       '<span class="fx-cover__t">' + esc(g.titulo.charAt(0)) + '</span>' + (off ? '<div class="fx-corte"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO.corte + '</svg><b>SIN SEÑAL</b><small>Juego cerrado' + (ci.fecha ? ' el ' + fecha(ci.fecha) : '') + '</small></div>' : ea ? '<span class="fx-banda fx-banda--ea">Early Access</span>' : salir ? '<span class="fx-banda">Próximamente</span>' : '') +
       (m ? '<span class="fx-med">' + ['🥇', '🥈', '🥉'][m.pos - 1] + ' ' + m.pos + 'º en VAULTY ' + m.year + '</span>' : '') +
-      (g.descripcion ? '<div class="fx-hoja" data-h="sin" hidden><h3>Sinopsis</h3><p class="detail-desc">' + esc(g.descripcion) + '</p></div>' : '') + (g.fechaEarlyAccess ? '<div class="fx-hoja" data-h="ea" hidden>' + ut.eaTimeline(g, fecha) + '</div>' : '') + '<div class="fx-hoja" data-h="gente" hidden></div></div>';
+      (g.descripcion ? '<div class="fx-hoja" data-h="sin" hidden><h3>Sinopsis</h3><p class="detail-desc">' + esc(g.descripcion) + '</p></div>' : '') + (g.fechaEarlyAccess ? '<div class="fx-hoja" data-h="ea" hidden>' + ut.eaTimeline(g, fecha) + '</div>' : '') + '</div>';
     var lado = '<div class="fx-ests">' +
         ests.slice(0, 2).map(function (e) { return '<a class="fx-est" href="wiki.html#/estudio/' + E.slug(e) + '" title="Todos sus juegos, en su sala del Archivo"><span class="fx-est__n"><small>Estudio</small><b' + (/[^\s-]{14}/.test(e) ? ' class="is-largo"' : '') + '>' + esc(e) + '</b></span><span class="fx-logo" data-est="' + esc(e) + '"></span></a>'; }).join('') + '</div>' +
         (plas.length ? '<div class="fx-plas' + (plas.length > 6 ? ' is-mini' : plas.length > 4 ? ' is-seis' : '') + '" style="--n:' + plas.length + '">' + plas.map(function (p) { return '<a class="fx-pla" href="' + esc(filtro('pla', p)) + '" title="Ver los de ' + esc(p) + '"><span class="fx-logo" data-pla="' + esc(p) + '"></span><b>' + esc(p.replace('Nintendo Switch', 'Switch').replace('Xbox Series X', 'Series X').replace(/^Xbox (?=One|360)/, '')) + '</b></a>'; }).join('') + '</div>' : '') +
@@ -118,7 +119,7 @@ window.GT.Ficha = (function () {
     return h + '</div>';
   }
 
-  /* ── PARA QUE NO QUEDEN HUECOS: datos vuestros y otros juegos de la casa ── */
+  /* ── PARA QUE NO QUEDEN HUECOS: datos vuestros ── */
   function notas() { var R = window.GT.Registro; return window.GT.Biblioteca.getAll().map(function (x) { return { g: x, n: R.getNotaMedia(x.id) }; }).filter(function (x) { return x.n !== null; }); }
   function puesto(l, n) { return l.filter(function (x) { return x.n > n; }).length + 1; }
   function datos(g) {
@@ -132,26 +133,6 @@ window.GT.Ficha = (function () {
     if (rs.length > 1 && h) out.push(['reloj', Math.round(h) + ' h entre todos']);
     if (/^\d{4}-\d\d-\d\d$/.test(f) && f < hoy()) { var d = Math.floor((new Date(hoy()) - new Date(f)) / 31557600000); if (d) out.push(['cal', 'Salió hace ' + d + (d === 1 ? ' año' : ' años')]); }
     return out;
-  }
-  // la sala de su estudio en el Archivo, cuando no hay nadie más que poner
-  function sala(g) {
-    var e = E.de(g)[0]; if (!e) return [];
-    var k = E.slug(e), n = window.GT.Biblioteca.getAll().filter(function (x) { return E.de(x).some(function (y) { return E.slug(y) === k; }); }).length, l = E.logo(e);
-    return ['<a class="fx-per fx-sala" href="wiki.html#/estudio/' + k + '" title="Su sala en el Archivo"><i class="fx-logo">' + (l || esc(iniciales(e))) + '</i><span><b>Sala de ' + esc(e) + '</b><small>En el Archivo, ' + n + (n === 1 ? ' juego' : ' juegos') + '</small></span></a>'];
-  }
-  // otro de su saga, de su estudio o, si no, el mejor de su género
-  function otros(g, cuantos) {
-    var B = window.GT.Biblioteca.getAll(), R = window.GT.Registro, es = E.de(g).map(E.slug), usado = {}, out = []; usado[g.id] = 1;
-    function mete(rot, ok) {
-      B.filter(function (x) { return !usado[x.id] && x.portadaUrl && ok(x); }).map(function (x) { var n = R.getNotaMedia(x.id); return { g: x, n: n === null ? -1 : n }; }).sort(function (a, b) { return b.n - a.n; })
-        .forEach(function (x) { if (out.length < cuantos) { usado[x.g.id] = 1; out.push({ g: x.g, n: x.n, r: rot }); } });
-    }
-    if (g.saga) mete('Misma saga', function (x) { return x.saga && x.saga.trim() === g.saga.trim(); });
-    mete('Mismo estudio', function (x) { return E.de(x).some(function (e) { return es.indexOf(E.slug(e)) >= 0; }); });
-    mete('Parecido', function (x) { return (x.generos || [])[0] && (g.generos || []).indexOf(x.generos[0]) >= 0; });
-    return out.map(function (x) {
-      return '<a class="fx-per fx-otro" href="biblioteca.html?open=' + encodeURIComponent(x.g.id) + '" data-ver="' + esc(x.g.id) + '" title="' + esc(x.g.titulo) + '"><i><img src="' + esc(U().thumb(x.g.portadaUrl, 320)) + '" alt="" onerror="this.remove()"></i><span><b>' + esc(x.g.titulo) + '</b><small>' + x.r + (x.n >= 0 ? ', ' + U().formatScore(x.n) : '') + '</small></span></a>';
-    });
   }
 
   /* ── LOGOS Y CREADORES: se descargan una vez, en cuanto la página está tranquila ── */
@@ -185,8 +166,6 @@ window.GT.Ficha = (function () {
       });
     });
     caja.querySelector('.modal__body').onclick = function (e) {
-      var v = e.target.closest('[data-ver]');
-      if (v && !e.ctrlKey && !e.metaKey) { e.preventDefault(); return capa.id === 'detailModal' ? window.GT_Bib.openDetail(v.dataset.ver) : window.GT.GameDetailModal.open(v.dataset.ver); }
       var b = e.target.closest('[data-hoja]'); if (!b) return;
       var on = b.getAttribute('aria-expanded') !== 'true';
       caja.querySelectorAll('[data-hoja]').forEach(function (x) { x.setAttribute('aria-expanded', String(on && x === b)); });
@@ -196,14 +175,10 @@ window.GT.Ficha = (function () {
     extras().then(function () {
       caja.querySelectorAll('[data-est]').forEach(function (x) { var l = E.logo(x.dataset.est); x.innerHTML = l || '<i>' + esc(iniciales(x.dataset.est)) + '</i>'; x.classList.toggle('is-ini', !l); });
       caja.querySelectorAll('[data-pla]').forEach(function (x) { x.innerHTML = E.plataforma(x.dataset.pla); });
-      var todos = gente(g).map(function (p) {
-        var f = (window.GT_CARAS || {})[p.n];
-        return '<a class="fx-per" href="wiki.html#/creador/' + E.slug(p.n) + '" title="Su sala en el Archivo"><i>' + esc(iniciales(p.n)) + (f ? '<img src="creadores/' + f + '.webp" alt="" onerror="this.remove()">' : '') + '</i><span><b>' + esc(p.n) + '</b><small>' + p.r + '</small></span></a>';
-      }), caben = innerWidth > 1000 ? CABEN : 99;
-      if (todos.length < CABEN) todos = todos.concat(sala(g));
-      if (todos.length < CABEN) todos = todos.concat(otros(g, CABEN - todos.length));
-      caja.querySelector('.fx-gente').innerHTML = todos.length > caben ? todos.slice(0, caben - 1).join('') + '<button type="button" class="fx-per" data-hoja="gente" aria-expanded="false">+' + (todos.length - caben + 1) + ' más</button>' : todos.join('');
-      caja.querySelector('[data-h="gente"]').innerHTML = todos.length > caben ? '<h3>Quién lo hizo</h3>' + todos.join('') : '';
+      // debajo de la nota: quien lo dirigió (o la persona más importante que conste) y su página en el Archivo, con todas sus conexiones
+      var l = gente(g), p = l.filter(function (x) { return /direcci/i.test(x.r); })[0] || l[0], f = p && (window.GT_CARAS || {})[p.n];
+      caja.querySelector('.fx-gente').innerHTML = (p ? '<a class="fx-per" href="wiki.html#/creador/' + E.slug(p.n) + '" title="Su sala en el Archivo"><i>' + esc(iniciales(p.n)) + (f ? '<img src="creadores/' + f + '.webp" alt="" onerror="this.remove()">' : '') + '</i><span><b>' + esc(p.n) + '</b><small>' + p.r + '</small></span></a>' : '') +
+        '<a class="fx-per fx-arch" href="wiki.html#/juego/' + encodeURIComponent(g.id) + '" title="' + esc(g.titulo) + ' en el Archivo"><i>' + ico('mapa') + '</i><span><b>Ver en el Archivo</b><small>Sus conexiones</small></span></a>';
     }).catch(function () { /* la ficha vale igual sin logos ni creadores */ });
     // Pendientes: del jugador que esté puesto, si aún no lo ha jugado
     var b = caja.querySelector('[data-pend]'), me = window.GT.getActivePlayer(), B = window.GT.Biblioteca;
