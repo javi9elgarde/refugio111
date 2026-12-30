@@ -1,7 +1,7 @@
 /* ============================================================
    REFUGIO 111 — Registro (pestañas, en curso, completados, mejores notas)
    ============================================================ */
-.rg { --rg-acc: #43e97b; --rg-panel: rgba(12,16,28,0.92); --rg-line: rgba(255,255,255,0.08); }
+.rg { --rg-acc: #43e97b; --rg-panel: rgba(14,23,18,0.92); --rg-line: rgba(255,255,255,0.08); }
 
 /* cabecera */
 .rg-hero { display: flex; align-items: center; justify-content: center; gap: 1.2rem; padding: 2.4rem 1.5rem 1.6rem; text-align: left;
@@ -19,7 +19,7 @@
 .rg-players { display: flex; flex-direction: column; gap: 0.4rem; }
 .rg-pl { position: relative; display: flex; align-items: center; gap: 0.65rem; padding: 0.5rem 0.6rem; border-radius: 12px; border: 1px solid transparent; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
 .rg-pl input { position: absolute; opacity: 0; pointer-events: none; }
-.rg-pl__av { width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%; object-fit: cover; object-position: 50% 12%; background: #1e293b; border: 2px solid var(--pc, #64748b); display: flex; align-items: center; justify-content: center; color: #f5c842; font-size: 1.1rem; }
+.rg-pl__av { width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%; object-fit: cover; object-position: 50% 12%; background: #213128; border: 2px solid var(--pc, #64748b); display: flex; align-items: center; justify-content: center; color: #f5c842; font-size: 1.1rem; }
 .rg-pl--david { --pc: #3b82f6; } .rg-pl--javi { --pc: #ec4899; } .rg-pl--mery { --pc: #a855f7; } .rg-pl--all { --pc: #f5c842; }
 .rg-pl__t { display: flex; flex-direction: column; min-width: 0; }
 .rg-pl__t b { font-size: 0.9rem; color: #f1f5f9; }
@@ -57,8 +57,8 @@
 
 /* en curso: filas grandes */
 .rg-rows { display: flex; flex-direction: column; gap: 0.55rem; }
-.rg-row { display: grid; grid-template-columns: 150px minmax(0, 1.6fr) minmax(0, 0.8fr) minmax(0, 1.3fr) minmax(0, 1fr) 40px; align-items: center; gap: 1rem; padding: 0.5rem 0.7rem 0.5rem 0.5rem; border-radius: 14px; background: rgba(5,7,13,0.6); border: 1px solid var(--rg-line); transition: border-color 0.2s; }
-.rg-row__cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; padding: 0; border: 0; border-radius: 10px; background: #1e293b; cursor: pointer; }
+.rg-row { display: grid; grid-template-columns: 150px minmax(0, 1.6fr) minmax(0, 0.8fr) minmax(0, 1.3fr) minmax(0, 1fr) 40px; align-items: center; gap: 1rem; padding: 0.5rem 0.7rem 0.5rem 0.5rem; border-radius: 14px; background: rgba(6,10,8,0.6); border: 1px solid var(--rg-line); transition: border-color 0.2s; }
+.rg-row__cover { position: relative; aspect-ratio: 16 / 9; overflow: hidden; padding: 0; border: 0; border-radius: 10px; background: #213128; cursor: pointer; }
 .rg-row__cover img, .rg-card__cover img, .rg-top__c img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .rg-ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.6rem; color: rgba(255,255,255,0.25); }
 .rg-row__t { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
@@ -73,17 +73,17 @@
 .rg-row__who { display: flex; align-items: center; gap: 0.15rem; flex-wrap: wrap; }
 .rg-row__who small { width: 100%; font-size: 0.7rem; color: var(--txt3); }
 .rg-who { padding: 0; border: 0; background: none; cursor: pointer; }
-.rg-av { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: 50% 10%; background: #1e293b; border: 2px solid var(--pc, #64748b); display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; }
+.rg-av { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: 50% 10%; background: #213128; border: 2px solid var(--pc, #64748b); display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; }
 .rg-row__go { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rg-line); background: rgba(255,255,255,0.04); color: #fff; font-size: 1.3rem; cursor: pointer; }
 
 /* completados + mejores notas */
 .rg-duo { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 1.2rem; align-items: start; }
 .rg-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 0.75rem; }
 .rg-cards--strip { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-.rg-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 12px; background: rgba(5,7,13,0.6); border: 1px solid var(--rg-line); transition: transform 0.18s ease-out, border-color 0.2s; }
+.rg-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 12px; background: rgba(6,10,8,0.6); border: 1px solid var(--rg-line); transition: transform 0.18s ease-out, border-color 0.2s; }
 .rg-card--plat { border-color: rgba(245,200,66,0.45); }
-.rg-card__cover { position: relative; aspect-ratio: 16 / 10; padding: 0; border: 0; background: #1e293b; cursor: pointer; }
-.rg-card__ok { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #43e97b; color: #05070d; font-weight: 900; font-size: 0.8rem; box-shadow: 0 0 10px rgba(67,233,123,0.7); }
+.rg-card__cover { position: relative; aspect-ratio: 16 / 10; padding: 0; border: 0; background: #213128; cursor: pointer; }
+.rg-card__ok { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #43e97b; color: #060a08; font-weight: 900; font-size: 0.8rem; box-shadow: 0 0 10px rgba(67,233,123,0.7); }
 .rg-card--plat .rg-card__ok { background: #f5c842; box-shadow: 0 0 10px rgba(245,200,66,0.7); }
 .rg-card__cover .rg-av { position: absolute; left: 6px; bottom: 6px; width: 28px; height: 28px; }
 .rg-card__b { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.55rem 0.6rem 0.6rem; min-width: 0; }
@@ -95,10 +95,10 @@
 .rg-nota--none { color: var(--txt3); font-size: 0.8rem; }
 .rg-card__ed { border: 0; background: none; cursor: pointer; font-size: 0.75rem; opacity: 0.45; padding: 0 0.1rem; }
 .rg-top { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
-.rg-top li { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.5rem; border-radius: 10px; background: rgba(5,7,13,0.55); border: 1px solid var(--rg-line); }
+.rg-top li { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.5rem; border-radius: 10px; background: rgba(6,10,8,0.55); border: 1px solid var(--rg-line); }
 .rg-top li:first-child { border-color: rgba(245,200,66,0.5); background: rgba(245,200,66,0.07); }
 .rg-top__n { width: 24px; text-align: center; font-family: 'Orbitron', sans-serif; font-weight: 900; color: #f5c842; }
-.rg-top__c { position: relative; width: 64px; aspect-ratio: 16 / 10; flex-shrink: 0; overflow: hidden; padding: 0; border: 0; border-radius: 7px; background: #1e293b; cursor: pointer; }
+.rg-top__c { position: relative; width: 64px; aspect-ratio: 16 / 10; flex-shrink: 0; overflow: hidden; padding: 0; border: 0; border-radius: 7px; background: #213128; cursor: pointer; }
 .rg-top__t { display: flex; flex-direction: column; min-width: 0; }
 .rg-top__t b { font-size: 0.82rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rg-top__t small { display: flex; align-items: center; gap: 0.3rem; font-size: 0.66rem; color: var(--txt3); }
@@ -110,7 +110,7 @@
   .rg-row:hover { border-color: rgba(67,233,123,0.4); }
   .rg-card:hover { transform: translateY(-3px); border-color: rgba(79,172,254,0.5); }
   .rg-card__ed:hover { opacity: 1; }
-  .rg-row__go:hover { background: var(--rg-acc); color: #05070d; }
+  .rg-row__go:hover { background: var(--rg-acc); color: #060a08; }
 }
 
 /* pantallas medianas y móvil */
@@ -148,7 +148,7 @@
 
 /* ══ Ajustes: lateral con logo, pestañas y filtros minimalistas, filas sin progreso, tarjetas más amplias ══ */
 .rg-pl--javi { --pc: #dc2626; }
-.rg-pl__av--logo { object-fit: contain; padding: 3px; background: #0b0d16; }
+.rg-pl__av--logo { object-fit: contain; padding: 3px; background: #0c120f; }
 
 /* pestañas solo texto, separadas por guiones finos */
 .rg-tabs { gap: 0; align-items: center; }
@@ -168,7 +168,7 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%2394a3b8' stroke-width='1.5'/%3E%3C/svg%3E");
   padding: 0.4rem 1.8rem 0.4rem 0.9rem; border-radius: 999px; color: #e2e8f0; font-size: 0.78rem; cursor: pointer; }
 .rg-filters select + select { border-left: 1px solid var(--rg-line); border-radius: 0 999px 999px 0; }
-.rg-filters select option { background: #0f1522; }
+.rg-filters select option { background: #111c16; }
 .rg-filters select:focus-visible { outline: 2px solid var(--rg-acc); outline-offset: 1px; }
 
 .rg-sec--retomar { --sc: rgba(249,115,22,0.45); }
@@ -256,7 +256,7 @@
 /* retomar en tarjetas */
 .rg-card__d { font-size: 0.7rem; color: var(--txt3); white-space: nowrap; }
 .rg-card__go { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--rg-line); background: rgba(255,255,255,0.04); color: #fff; font-size: 1rem; line-height: 1; cursor: pointer; }
-.rg-card__go:hover { background: #fb923c; color: #05070d; }
+.rg-card__go:hover { background: #fb923c; color: #060a08; }
 .rg-cards { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
 
 @media (max-width: 860px) {
@@ -286,8 +286,8 @@
 
 /* platinado: el trofeo de platino de verdad (el mismo de Jugadores), con su brillo azulado */
 .rg-card--plat .rg-card__ok { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(170,205,255,0.55);
-  background: radial-gradient(circle at 50% 40%, rgba(120,170,255,0.35), rgba(5,8,24,0.9) 70%); box-shadow: 0 0 14px rgba(120,170,255,0.65); }
+  background: radial-gradient(circle at 50% 40%, rgba(120,170,255,0.35), rgba(10,17,13,0.9) 70%); box-shadow: 0 0 14px rgba(120,170,255,0.65); }
 .rg-card__ok img { position: static; inset: auto; height: 27px; width: auto; object-fit: contain; filter: drop-shadow(0 0 6px rgba(150,190,255,0.85)); } /* la regla de las portadas (.rg-card__cover img) la ponía en absoluto, pegada arriba a la izquierda */
 /* platinado en PC: el trofeo de platino de Steam, con su brillo turquesa */
-.rg-card--plat .rg-card__ok--steam { border-color: rgba(120,220,235,0.55); background: radial-gradient(circle at 50% 40%, rgba(80,200,225,0.32), rgba(5,12,24,0.9) 70%); box-shadow: 0 0 14px rgba(80,200,225,0.6); }
+.rg-card--plat .rg-card__ok--steam { border-color: rgba(120,220,235,0.55); background: radial-gradient(circle at 50% 40%, rgba(80,200,225,0.32), rgba(10,17,13,0.9) 70%); box-shadow: 0 0 14px rgba(80,200,225,0.6); }
 .rg-card__ok--steam img { filter: drop-shadow(0 0 6px rgba(110,220,240,0.85)); }

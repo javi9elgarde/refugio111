@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="pip">
 <head>
   <meta charset="UTF-8">
   <link rel="icon" type="image/png" sizes="64x64" href="logonavegador.png">
@@ -7,15 +7,16 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261103">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Refugio 111 — VAULTY</title>
-  <link rel="stylesheet" href="styles.css?v=20261230h">
+  <link rel="stylesheet" href="styles.css?v=20261230i">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap">
-  <link rel="stylesheet" href="css/ficha.css?v=20261230h">
+  <link rel="stylesheet" href="css/ficha.css?v=20261230i">
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#07070f">
+  <meta name="theme-color" content="#090e0b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="stylesheet" href="css/mobile-native.css?v=20261230h">
+  <link rel="stylesheet" href="css/mobile-native.css?v=20261230i">
+  <link rel="stylesheet" href="css/pip.css?v=20261230i">
 </head>
 <body>
 
@@ -377,7 +378,7 @@
 .hof-plinth { position: relative; margin-top: 0.7rem; border-radius: 4px 4px 2px 2px; clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%); }
 .hof-plinth::after { content: ''; position: absolute; left: 10%; right: 10%; bottom: -14px; height: 14px; border-radius: 50%; background: radial-gradient(ellipse, var(--glow), transparent 70%); }
 .hof-place--1 .hof-plinth { height: 54px; --glow: rgba(245,200,66,0.35); background: linear-gradient(180deg, #ffe9a0 0, #d9a52a 3px, #6b4e08 4px, #3a2a04 60%, #1c1402); }
-.hof-place--2 .hof-plinth { height: 34px; --glow: rgba(210,215,225,0.2); background: linear-gradient(180deg, #ffffff 0, #c5cad2 3px, #4d525b 4px, #23262b 60%, #131518); }
+.hof-place--2 .hof-plinth { height: 34px; --glow: rgba(210,215,225,0.2); background: linear-gradient(180deg, #ffffff 0, #c5cad2 3px, #4d525b 4px, #222623 60%, #121514); }
 .hof-place--3 .hof-plinth { height: 20px; --glow: rgba(205,127,50,0.22); background: linear-gradient(180deg, #ffd2a8 0, #c9803e 3px, #5e3816 4px, #2b1a0a 60%, #170e05); }
 .hof-place--1::before { content: ''; position: absolute; inset: -60px -20px 25%; z-index: -1; pointer-events: none;
   background: radial-gradient(ellipse 60% 70% at 50% 45%, rgba(255,215,0,0.16), transparent 70%); }
@@ -396,7 +397,7 @@
 .hof-medal__l { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.52rem; letter-spacing: 0.2em; color: var(--m-mid); }
 .hof-place--1 .hof-medal { --m-edge: rgba(245,200,66,0.65); --m-bg1: rgba(90,66,8,0.85); --m-bg2: rgba(28,20,2,0.9); --m-hi: #fff6c8; --m-mid: #f5c842; --m-lo: #a8780c; --m-glow: rgba(245,200,66,0.25); min-width: 66px; }
 .hof-place--1 .hof-medal__n { font-size: 1.8rem; }
-.hof-place--2 .hof-medal { --m-edge: rgba(215,220,228,0.5); --m-bg1: rgba(70,75,84,0.8); --m-bg2: rgba(20,22,26,0.9); --m-hi: #ffffff; --m-mid: #cfd4db; --m-lo: #7c828c; --m-glow: rgba(210,215,225,0.12); }
+.hof-place--2 .hof-medal { --m-edge: rgba(215,220,228,0.5); --m-bg1: rgba(70,75,84,0.8); --m-bg2: rgba(19,23,21,0.9); --m-hi: #ffffff; --m-mid: #cfd4db; --m-lo: #7c828c; --m-glow: rgba(210,215,225,0.12); }
 .hof-place--3 .hof-medal { --m-edge: rgba(212,138,69,0.55); --m-bg1: rgba(94,56,22,0.8); --m-bg2: rgba(26,15,6,0.9); --m-hi: #ffe0c2; --m-mid: #d48a45; --m-lo: #7a4618; --m-glow: rgba(205,127,50,0.15); }
 @media (max-width: 900px) {
   .hof-podium { display: grid !important; flex-direction: unset !important; grid-template-columns: 1fr 1.25fr 1fr; gap: 0.2rem; margin-top: 1.5rem; }
@@ -474,7 +475,7 @@
   background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); }
 .aw-me { border-color: var(--pc, rgba(245,200,66,0.5)); background: color-mix(in srgb, var(--pc, #f5c842) 14%, transparent); }
 .aw-chip.is-done { border-color: rgba(74,222,128,0.5); color: #4ade80; }
-.aw-face { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; border: 2px solid var(--pc, #f5c842); background: #1e293b; flex: none; }
+.aw-face { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; border: 2px solid var(--pc, #f5c842); background: #213128; flex: none; }
 .aw-cat { margin: 1.6rem 0 0; padding: 1rem 1rem 1.1rem; border-radius: 16px; background: rgba(20,14,2,0.6); border: 1px solid rgba(245,200,66,0.18); }
 .aw-cat.is-voted { border-color: rgba(245,200,66,0.4); }
 .aw-cat__h { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
@@ -492,7 +493,7 @@
 .aw-nom__img.is-empty::before { content: '🎮'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; opacity: 0.35; }
 .aw-win, .aw-mine { position: absolute; left: 0.4rem; top: 0.4rem; padding: 0.15rem 0.45rem; border-radius: 6px; font-family: 'Orbitron', sans-serif; font-size: 0.55rem; font-weight: 900; letter-spacing: 0.06em; }
 .aw-win { background: linear-gradient(180deg, #ffe27a, #e0ad2a); color: #1a1200; box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
-.aw-mine { left: auto; right: 0.4rem; background: var(--pc, #f5c842); color: #07070f; }
+.aw-mine { left: auto; right: 0.4rem; background: var(--pc, #f5c842); color: #080c0a; }
 .aw-nom__t { padding: 0.5rem 0.6rem 0.2rem; font-weight: 800; font-size: 0.82rem; line-height: 1.25; }
 .aw-nom__t small { display: block; margin-top: 0.15rem; font-weight: 500; font-size: 0.66rem; color: rgba(232,232,248,0.5); }
 .aw-nom__f { display: flex; align-items: center; gap: 0.25rem; min-height: 32px; margin-top: auto; padding: 0.2rem 0.5rem 0.5rem; }
@@ -529,7 +530,7 @@ body.honor-open { overflow: hidden; }
 
 /* ── SALA DE HONOR: edición ── */
 .honor-btn { margin-top: 0.8rem; padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid rgba(245,197,24,0.4); background: rgba(10,8,0,0.8); color: #f5c518; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-.honor-btn--y { background: #f5c518; color: #0a0d14; }
+.honor-btn--y { background: #f5c518; color: #0b110d; }
 .honor-btn[disabled] { opacity: 0.6; cursor: default; }
 .honor-editor { margin: 0 0 1.2rem; padding: 1rem; border-radius: 14px; border: 1px solid rgba(245,197,24,0.3); background: rgba(10,8,0,0.85); color: #e8e8f8; }
 .honor-editor[hidden], #salaHonorEdit[hidden], #campeonesEdit[hidden] { display: none; }
@@ -667,7 +668,7 @@ body.honor-open { overflow: hidden; }
   width: 30px; height: 30px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   font-family: 'Orbitron', sans-serif; font-size: 0.72rem; font-weight: 900;
-  color: #07070f; flex-shrink: 0;
+  color: #080c0a; flex-shrink: 0;
 }
 .hof-video-card__name {
   font-size: 0.9rem; font-weight: 700; color: rgba(232,232,248,0.9); flex: 1;
@@ -805,10 +806,10 @@ body.honor-open { overflow: hidden; }
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"      defer></script>
 <script src="firebase-config.js?v=20261229e" defer></script>
 <script src="js/obras.js?v=20261229e" defer></script>
-<script src="js/sync-manager.js?v=20261230h" defer></script>
-<script src="main.js?v=20261230h"            defer></script>
-<script src="js/ficha.js?v=20261230h" defer></script>
-<script src="js/coop-match.js?v=20261230h"     defer></script>
+<script src="js/sync-manager.js?v=20261230i" defer></script>
+<script src="main.js?v=20261230i"            defer></script>
+<script src="js/ficha.js?v=20261230i" defer></script>
+<script src="js/coop-match.js?v=20261230i"     defer></script>
 <script src="vaulty-awards.js?v=20261120a"     defer></script>
 <script src="awards.js?v=20261120a"            defer></script>
 <script src="index.js?v=20261101d"           defer></script>

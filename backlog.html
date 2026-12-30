@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="pip">
 <head>
   <meta charset="UTF-8">
   <link rel="icon" type="image/png" sizes="64x64" href="logonavegador.png">
@@ -7,9 +7,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261103">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Refugio 111 — Pendientes</title>
-  <link rel="stylesheet" href="styles.css?v=20261230h">
+  <link rel="stylesheet" href="styles.css?v=20261230i">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap">
-  <link rel="stylesheet" href="css/ficha.css?v=20261230h">
+  <link rel="stylesheet" href="css/ficha.css?v=20261230i">
   <style>
     /* ── BACKLOG — selector de jugador + grid 16:9 ── */
 
@@ -69,11 +69,11 @@
     }
     .blg-player-hero__count { font-size: 0.8rem; color: var(--txt3); }
     /* desplegables de orden y año en una cápsula */
-    .blg-filters { display: inline-flex; padding: 0.15rem; border-radius: 999px; border: 1px solid var(--border); background: rgba(12,16,28,0.9); }
+    .blg-filters { display: inline-flex; padding: 0.15rem; border-radius: 999px; border: 1px solid var(--border); background: rgba(14,23,18,0.9); }
     .blg-filters select { appearance: none; -webkit-appearance: none; border: 0; padding: 0.35rem 1.7rem 0.35rem 0.85rem; border-radius: 999px; color: #e2e8f0; font-size: 0.76rem; cursor: pointer;
       background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%2394a3b8' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 0.65rem center / 9px 6px; }
     .blg-filters select + select { border-left: 1px solid var(--border); border-radius: 0 999px 999px 0; }
-    .blg-filters select option { background: #0f1522; }
+    .blg-filters select option { background: #111c16; }
     .blg-filters select:focus-visible { outline: 2px solid var(--pc, #4facfe); outline-offset: 1px; }
 
     /* Cabecera del jugador activo */
@@ -155,8 +155,8 @@
       position: absolute;
       inset: 0;
       background: linear-gradient(to top,
-        rgba(7,7,15,0.96) 0%,
-        rgba(7,7,15,0.45) 45%,
+        rgba(8,12,10,0.96) 0%,
+        rgba(8,12,10,0.45) 45%,
         transparent 100%);
       display: flex;
       flex-direction: column;
@@ -187,7 +187,7 @@
       width: 30px; height: 30px;
       border-radius: 50%;
       border: 1.5px solid rgba(255,255,255,0.25);
-      background: rgba(7,7,15,0.72);
+      background: rgba(8,12,10,0.72);
       color: rgba(255,255,255,0.5);
       display: flex; align-items: center; justify-content: center;
       cursor: pointer;
@@ -199,7 +199,7 @@
     .blg-game-card__check-btn:hover {
       background: var(--pc, var(--cyan));
       border-color: var(--pc, var(--cyan));
-      color: #07070f;
+      color: #080c0a;
       transform: scale(1.15);
     }
 
@@ -224,12 +224,13 @@
     .blg-empty__link  { font-size: 0.82rem; }
   </style>
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#07070f">
+  <meta name="theme-color" content="#090e0b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="stylesheet" href="css/mobile-native.css?v=20261230h">
-  <link rel="stylesheet" href="css/cola.css?v=20261230h">
+  <link rel="stylesheet" href="css/mobile-native.css?v=20261230i">
+  <link rel="stylesheet" href="css/cola.css?v=20261230i">
+  <link rel="stylesheet" href="css/pip.css?v=20261230i">
 </head>
 <body>
 
@@ -307,11 +308,11 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"      defer></script>
 <script src="firebase-config.js?v=20261229e" defer></script>
 <script src="js/obras.js?v=20261229e" defer></script>
-<script src="js/sync-manager.js?v=20261230h" defer></script>
-<script src="main.js?v=20261230h"            defer></script>
-<script src="js/ficha.js?v=20261230h" defer></script>
+<script src="js/sync-manager.js?v=20261230i" defer></script>
+<script src="main.js?v=20261230i"            defer></script>
+<script src="js/ficha.js?v=20261230i" defer></script>
 <script src="js/cola.js?v=20261228a" defer></script>
-<script src="backlog.js?v=20261230h"         defer></script>
+<script src="backlog.js?v=20261230i"         defer></script>
 <script src="js/mobile-ui.js?v=20261030m" defer></script>
 <script src="js/push-manager.js?v=20261030n" defer></script>
 <script src="app.js?v=20261023a" defer></script>

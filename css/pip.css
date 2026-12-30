@@ -1,18 +1,19 @@
 /* ============================================================
    REFUGIO 111 — Estética de terminal (Pip-Boy, en discreto)
-   Se activa con class="pip" en <html>. De momento solo en el Inicio.
+   Se activa con class="pip" en <html>: las páginas de videojuegos (las de cine siguen con lo suyo).
    Verde oscuro de fondo, ámbar para lo importante, escuadras en las esquinas
    y letra de máquina solo en datos. Los días de estreno manda el color del juego.
    ============================================================ */
 html.pip {
   --bg: #090e0b; --pip-c: #f2bd2c; --pip-v: #4e8f63; --pip-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --txt3: rgba(214,226,208,0.62);
+  --bg2: #111b15; --bg3: #17241c; --border: rgba(130,190,148,0.18); --border-glow: rgba(242,189,44,0.4); --card: rgba(150,210,165,0.05); --card-hover: rgba(150,210,165,0.09);
+  --cyan: #f2bd2c; --cyan-bright: #ffd75e; --txt: #ecefe2; --txt2: rgba(224,232,216,0.74); --txt3: rgba(214,226,208,0.62);
   --r1-y: #ffc81e; --r1-line: #22392b; --r1-panel: linear-gradient(180deg, rgba(20,31,23,0.95), rgba(12,19,15,0.95));
 }
 html.pip:is(.r1-fiesta, .r1-tema--acento) { --pip-c: var(--party-c); }
 
 /* fondo: cuadrícula de pantalla, luz verdosa al centro y bordes que se apagan */
-.pip .r1::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
+.pip:not(.wk-light) .page::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
   radial-gradient(ellipse 75% 85% at 50% 45%, transparent 40%, rgba(3,5,8,0.72)),
   repeating-linear-gradient(0deg, rgba(120,190,140,0.05) 0 1px, transparent 1px 38px),
   repeating-linear-gradient(90deg, rgba(120,190,140,0.05) 0 1px, transparent 1px 38px),
@@ -86,12 +87,45 @@ html.pip:is(.r1-fiesta, .r1-tema--acento) { --pip-c: var(--party-c); }
   .pip .nav__links .nav__link { color: #dcdcc4; } .pip .nav__links .nav__link:hover { color: #fff; }
   .pip .nav__links--right { margin-left: 0.4rem; } .pip .nav__links--left { margin-right: 0.4rem; }
 }
-/* esquinas de la pantalla, solo donde sobra sitio a los lados */
-@media (min-width: 1560px) {
-  .pip:not(.r1-fiesta, .r1-tema--fondos) .r1::after { content: ''; position: fixed; z-index: 0; inset: 24px; border: 2px solid var(--pip-c); border-radius: 12px; opacity: 0.38; pointer-events: none;
-    -webkit-mask: linear-gradient(90deg, #000 50px, transparent 0 calc(100% - 50px), #000 0) 0 0 / 100% 60px no-repeat, linear-gradient(90deg, #000 50px, transparent 0 calc(100% - 50px), #000 0) 0 100% / 100% 60px no-repeat;
-    mask: linear-gradient(90deg, #000 50px, transparent 0 calc(100% - 50px), #000 0) 0 0 / 100% 60px no-repeat, linear-gradient(90deg, #000 50px, transparent 0 calc(100% - 50px), #000 0) 0 100% / 100% 60px no-repeat; }
-}
 @media (max-width: 768px) { .pip .r1-slide__body { background: #0a110d; } .pip .tabbar { background: rgba(10,16,12,0.97); border-top-color: rgba(242,189,44,0.28); } }
 @media (max-width: 640px) { .pip .r1-hero::after { --e: 24px; border-width: 2px; } .pip .r1-panel::after { --e: 20px; } .pip .r1-dow > div { padding: 0.35rem 0; } .pip .r1-h svg { width: 26px; height: 26px; } }
 @media (min-width: 769px) and (max-width: 1199px) { .pip .nav { background: rgba(10,16,12,0.94); border-bottom-color: rgba(242,189,44,0.25); } .pip .nav__hub-solo { color: var(--r1-y); border-color: rgba(242,189,44,0.35); } }
+
+/* ══ LAS DEMÁS PÁGINAS ══ */
+/* cabecera con el nombre de la página: sin focos de color, con escuadras */
+.pip .page-hero { border-bottom-color: rgba(242,189,44,0.18); background: radial-gradient(ellipse 60% 90% at 50% 0%, rgba(110,190,130,0.1), transparent 75%); } .pip .page-hero__orb { display: none; }
+.pip .page-hero__bg::after { content: ''; position: absolute; inset: 16px max(1.5rem, calc((100% - 1400px) / 2 + 1.5rem)); border: 2px solid var(--pip-c); border-radius: 12px; opacity: 0.7;
+  --m: linear-gradient(90deg, #000 26px, transparent 0 calc(100% - 26px), #000 0); -webkit-mask: var(--m) 0 0 / 100% 26px no-repeat, var(--m) 0 100% / 100% 26px no-repeat; mask: var(--m) 0 0 / 100% 26px no-repeat, var(--m) 0 100% / 100% 26px no-repeat; }
+.pip .page-hero__title { color: var(--r1-y); text-shadow: 0 0 22px rgba(255,190,30,0.3); } .pip .page-hero__sub { font-family: var(--pip-mono); letter-spacing: 0; }
+
+/* piezas comunes: botones, campos, ventanas */
+.pip .btn-primary { background: var(--r1-y); color: #14140a; } .pip .btn-primary:hover { box-shadow: 0 6px 20px rgba(255,200,30,0.25); } .pip .btn-secondary:hover { border-color: rgba(242,189,44,0.45); } .pip .btn-ghost:hover { background: rgba(242,189,44,0.09); }
+.pip .btn-fab { background: var(--r1-y); color: #14140a; box-shadow: 0 4px 22px rgba(255,200,30,0.28); } .pip .btn-fab:hover { box-shadow: 0 8px 30px rgba(255,200,30,0.4); }
+.pip .modal { border-color: rgba(242,189,44,0.28); } .pip .m-sheet { background: #101a14; border-color: rgba(242,189,44,0.28); } .pip .m-sheet__actions button.is-primary { background: var(--r1-y); border-color: var(--r1-y); }
+.pip :is(.form-input, .form-select, .form-textarea):focus { background-color: rgba(242,189,44,0.06); } .pip .search-input { background: #0d1611; } .pip .search-input:focus { box-shadow: 0 0 0 3px rgba(242,189,44,0.14); }
+.pip .rank-section-title { background-image: linear-gradient(135deg, #fff 30%, var(--r1-y)); } .pip .rank-section-header::before { background: linear-gradient(90deg, transparent, rgba(242,189,44,0.35)); } .pip .rank-section-header::after { background: linear-gradient(90deg, rgba(242,189,44,0.35), transparent); }
+
+/* Biblioteca */
+.pip .alpha-bar-wrap { background: rgba(9,14,11,0.94); border-bottom-color: rgba(242,189,44,0.18); } .pip .letter-header::after { background: linear-gradient(90deg, rgba(242,189,44,0.45), transparent 75%); }
+.pip :is(.game-card, .blg-game-card, .rg-card, .rg-row) { border-radius: 8px; } .pip .game-card__cover, .pip .hof-card__cover { background: linear-gradient(160deg, #1b2a21, #0f1a14); }
+.pip .game-card:hover { box-shadow: 0 20px 50px rgba(0,0,0,0.55), 0 0 24px rgba(242,189,44,0.12); border-color: rgba(242,189,44,0.55); }
+.pip .bf-btn:not(.active) { border-color: rgba(242,189,44,0.45); background: rgba(242,189,44,0.07); color: #f3e3b0; } .pip .bf-btn:not(.active):hover { background: rgba(242,189,44,0.15); border-color: var(--r1-y); }
+
+/* Registro, Pendientes, Jugadores: escuadras en los paneles, del color de cada uno */
+.pip :is(.rg-sec, .cola, .jp-head) { position: relative; border-radius: 12px; }
+.pip :is(.rg-sec, .cola, .jp-head)::after { content: ''; position: absolute; inset: -1px; border: 2px solid var(--pip-c); border-radius: inherit; pointer-events: none;
+  --m: linear-gradient(90deg, #000 22px, transparent 0 calc(100% - 22px), #000 0); -webkit-mask: var(--m) 0 0 / 100% 22px no-repeat, var(--m) 0 100% / 100% 22px no-repeat; mask: var(--m) 0 0 / 100% 22px no-repeat, var(--m) 0 100% / 100% 22px no-repeat; }
+.pip .rg-sec::after { border-color: color-mix(in srgb, var(--sc, var(--pip-c)) 100%, transparent); } .pip :is(.cola, .jp-head)::after { border-color: color-mix(in srgb, var(--pc) 80%, #fff 8%); }
+.pip :is(.rg-pl__t small, .rg-card small, .rg-row__t small, .blg-game-card small) { color: var(--txt3); }
+
+/* Chollos */
+.pip .pal__bar { border-bottom-color: rgba(242,189,44,0.2); }
+
+/* móvil */
+@media (max-width: 768px) {
+  .pip body:has(.tabbar)::before { background: #090e0b; } .pip .tabbar__gear { background: radial-gradient(circle at 50% 40%, #1d3325, #090e0b 72%); }
+  .pip .alpha-pick { border-color: rgba(242,189,44,0.35); background: rgba(14,22,17,0.92); } .pip .alpha-pick b, .pip .alpha-grid button.is-active { background: var(--r1-y); border-color: var(--r1-y); }
+  .pip .alpha-grid button { border-color: rgba(242,189,44,0.25); background: #15211a; } .pip .page-hero__bg::after { inset: 10px 0.85rem; }
+}
+.pip .nav__mobile { background: rgba(11,18,14,0.98); } .pip .ws-ix input { border-color: #55705f; background: #0f1913; } .pip .modal-overlay { background: rgba(3,6,4,0.86); }
+.pip:not(.wk-light) .imp-page::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 80% 80% at 50% 40%, #16231a, #0a100c 80%); }
