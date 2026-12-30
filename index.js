@@ -522,7 +522,8 @@
     var years = Object.keys(yearSet).map(Number).sort(function(a, b) { return b - a; });
     if (!years.length) years = [new Date().getFullYear()];
     var currentYear = new Date().getFullYear();
-    var defaultYear = years.indexOf(currentYear) !== -1 ? currentYear : years[0];
+    var pide = Number(new URLSearchParams(location.search).get('ano')); // halloffame.html?ano=2016
+    var defaultYear = years.indexOf(pide) !== -1 ? pide : years.indexOf(currentYear) !== -1 ? currentYear : years[0];
     sel.innerHTML = years.map(function(y) {
       return '<option value="' + y + '"' + (y === defaultYear ? ' selected' : '') + '>' + y + '</option>';
     }).join('');
