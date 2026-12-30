@@ -172,7 +172,6 @@ button.fx-chip { font-family: inherit; cursor: pointer; } button.fx-chip:hover, 
 @media (min-width: 1001px) and (max-width: 1230px) { :is(#detailModal, #gdModal) { --z: 0.8; } }
 @media (min-width: 1231px) { .fx-paso--l { left: max(6px, calc(50% - 590px * var(--z) - 74px)); } .fx-paso--r { right: max(6px, calc(50% - 590px * var(--z) - 74px)); } }
 /* lo que rellena huecos: quién falta por jugarlo y otro juego de la casa */
-.fx .detail-entry.is-falta { opacity: 0.62; } .fx .is-falta .fx-nota { margin-right: 46px; } .fx .is-falta .fx-quien small { opacity: 0.85; }
 .fx-crt li.is-falta { opacity: 0.55; }
 .fx-per.fx-otro > i { width: 76px !important; height: 44px !important; border-radius: 5px; } .fx-otro b { font-size: 0.9rem; }
 @media (max-width: 1000px) { /* de arriba abajo; el aparato siempre igual de alto y se desplaza por dentro */
@@ -202,3 +201,19 @@ button.fx-chip { font-family: inherit; cursor: pointer; } button.fx-chip:hover, 
 @media (max-width: 640px) { .fx .modal__footer .fx-pasos .btn { font-size: 1.7rem !important; } }
 .fx-hist h3 small { flex: none; white-space: nowrap; }
 @media (min-width: 1001px) { .fx-g:has(.entry-ed) .fx-hist { grid-area: 1 / 1 / -1 / -1; z-index: 5; } } /* al editar una partida, la pantalla crece para que quepa el formulario */
+
+/* ══ CADA COSA EN SU SITIO: al pasar de un juego a otro solo cambian los datos ══ */
+.fx-crt__n { grid-template-rows: auto 3.6rem auto; } .fx-crt__n strong { align-self: center; } .fx-crt__n :is(small, em) { white-space: nowrap; }
+.fx .detail-entry.is-falta { justify-content: center; border-radius: 4px; background: repeating-linear-gradient(90deg, rgba(109,214,255,0.05) 0 2px, transparent 2px 5px), repeating-linear-gradient(0deg, rgba(109,214,255,0.045) 0 1px, transparent 1px 3px); font-size: 0.82rem; opacity: 0.6; } .detail-entry.is-falta > span::before { content: '[ '; } .detail-entry.is-falta > span::after { content: ' ]'; }
+.fx-est { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); } .fx-est::after { justify-self: end; margin: 0; }
+.fx-est .fx-logo, .fx-est .fx-logo:has(img) { width: 132px; height: 46px; } .fx-logo.is-ini i { width: 44px; height: 44px; }
+.fx-ests:has(> :nth-child(2)) .fx-est { grid-template-columns: minmax(0, 1fr) auto; } .fx-ests:has(> :nth-child(2)) .fx-est::after { display: none; } .fx-ests:has(> :nth-child(2)) .fx-est .fx-logo { width: 84px; }
+.fx-per.fx-sala > i { width: 62px; height: 42px; padding: 3px; border-radius: 5px; background: #0a1420; box-shadow: none; color: #eef2fa; } .fx-sala > i img { position: static !important; object-fit: contain !important; }
+.fx-paso { user-select: none; }
+@media (min-width: 1001px) {
+  .fx .fx-crt__s { display: grid; grid-template-columns: minmax(0, 1fr) 196px; gap: 0; } .fx .fx-crt ul { width: auto; align-self: center; gap: 0.35rem; padding-left: 1.3rem; } .fx .fx-crt li { grid-template-columns: 30px 1fr 3.4rem; justify-items: start; } .fx .fx-crt li b { justify-self: end; margin: 0; }
+  .fx .fx-hist__l:not(:has(> :nth-child(4))) { grid-auto-rows: minmax(0, 1fr); align-content: stretch; overflow: hidden; } .fx .fx-hist__l:not(:has(> :nth-child(4))) .detail-entry { padding: 0 !important; } .fx .fx-hist__l:has(.entry-ed) { display: block !important; overflow-y: auto !important; }
+}
+@media (max-width: 1000px) { .detail-entry:not(.is-falta) ~ .is-falta, .detail-entry.is-falta ~ .is-falta { display: none !important; } .fx .detail-entry.is-falta { display: flex; min-height: 56px; } }
+@media (max-width: 640px) { .fx-est { grid-template-columns: minmax(0, 1.25fr) auto minmax(0, 0.75fr); } .fx-est .fx-logo, .fx-est .fx-logo:has(img) { width: 92px; } .fx-est b { font-size: 0.9rem; } }
+@media (min-width: 641px) and (max-width: 1000px) { .fx .modal__footer .btn { font-size: 0.78rem; letter-spacing: -0.03em; } .fx .modal__footer .btn-primary { flex: 1.3; } }

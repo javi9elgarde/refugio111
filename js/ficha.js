@@ -28,7 +28,7 @@ window.GT.Estudios = (function () {
 })();
 
 window.GT.Ficha = (function () {
-  var V = '20261230k', PLAYERS = ['David', 'Javi', 'Mery'], CABEN = 2;
+  var V = '20261230l', PLAYERS = ['David', 'Javi', 'Mery'], CABEN = 2;
   var E = window.GT.Estudios;
   function U() { return window.GT.Utils; }
   function esc(t) { return U().escapeHtml(t == null ? '' : String(t)); }
@@ -61,14 +61,13 @@ window.GT.Ficha = (function () {
       if (rs.length) hay = true;
       return '<li' + (rs.length ? '' : ' class="is-falta"') + '><img src="cara_' + p.toLowerCase() + '.png" alt=""><span>' + p + '</span><b>' + (f ? U().formatScore(f.nota) : '—') + '</b></li>';
     }).join('');
-    if (!hay && (!g.fechaLanzamiento || g.fechaLanzamiento > hoy()) && !U().inEarlyAccess(g)) quien = ''; // sin salir no hay nada que puntuar
     if (media !== null) out = '<small>Nota Refugio</small><strong>' + U().formatScore(media) + '</strong><em>' + palabra(media) + '</em>';
     else if (g.fechaLanzamiento && g.fechaLanzamiento > hoy() && !U().inEarlyAccess(g)) {
       var d = Math.ceil((new Date(g.fechaLanzamiento) - new Date(hoy())) / 864e5);
       out = '<small>Sale en</small><strong>' + d + '</strong><em>' + (d === 1 ? 'día' : 'días') + '</em>';
     } else if (!g.fechaLanzamiento && !hay) out = '<small>Lanzamiento</small><strong class="is-txt">Sin fecha</strong><em>Esperando señal</em>';
     else out = '<small>Nota Refugio</small><strong class="is-txt">Sin nota</strong><em>' + (hay ? 'Jugado, sin puntuar' : 'Nadie lo ha jugado') + '</em>';
-    return '<div class="fx-crt"><div class="fx-crt__s"><div class="fx-crt__n">' + out + '</div>' + (quien ? '<ul>' + quien + '</ul>' : '') + '</div></div>';
+    return '<div class="fx-crt"><div class="fx-crt__s"><div class="fx-crt__n">' + out + '</div>' + '<ul>' + quien + '</ul>' + '</div></div>';
   }
 
   /* ── VAULTY: si fue de los tres mejores de un año ya cerrado ── */
@@ -88,7 +87,7 @@ window.GT.Ficha = (function () {
       (m ? '<span class="fx-med">' + ['🥇', '🥈', '🥉'][m.pos - 1] + ' ' + m.pos + 'º en VAULTY ' + m.year + '</span>' : '') +
       (g.descripcion ? '<div class="fx-hoja" data-h="sin" hidden><h3>Sinopsis</h3><p class="detail-desc">' + esc(g.descripcion) + '</p></div>' : '') + (g.fechaEarlyAccess ? '<div class="fx-hoja" data-h="ea" hidden>' + ut.eaTimeline(g, fecha) + '</div>' : '') + '<div class="fx-hoja" data-h="gente" hidden></div></div>';
     var lado = '<div class="fx-ests">' +
-        ests.slice(0, 2).map(function (e) { return '<a class="fx-est" href="wiki.html#/estudio/' + E.slug(e) + '" title="Todos sus juegos, en su sala del Archivo"><span class="fx-logo" data-est="' + esc(e) + '"></span><span class="fx-est__n"><small>Estudio</small><b' + (/[^\s-]{14}/.test(e) ? ' class="is-largo"' : '') + '>' + esc(e) + '</b></span></a>'; }).join('') + '</div>' +
+        ests.slice(0, 2).map(function (e) { return '<a class="fx-est" href="wiki.html#/estudio/' + E.slug(e) + '" title="Todos sus juegos, en su sala del Archivo"><span class="fx-est__n"><small>Estudio</small><b' + (/[^\s-]{14}/.test(e) ? ' class="is-largo"' : '') + '>' + esc(e) + '</b></span><span class="fx-logo" data-est="' + esc(e) + '"></span></a>'; }).join('') + '</div>' +
         (plas.length ? '<div class="fx-plas' + (plas.length > 6 ? ' is-mini' : plas.length > 4 ? ' is-seis' : '') + '" style="--n:' + plas.length + '">' + plas.map(function (p) { return '<a class="fx-pla" href="' + esc(filtro('pla', p)) + '" title="Ver los de ' + esc(p) + '"><span class="fx-logo" data-pla="' + esc(p) + '"></span><b>' + esc(p.replace('Nintendo Switch', 'Switch').replace('Xbox Series X', 'Series X').replace(/^Xbox (?=One|360)/, '')) + '</b></a>'; }).join('') + '</div>' : '') +
         pantalla(g);
 
@@ -115,11 +114,7 @@ window.GT.Ficha = (function () {
         '<span class="fx-estado' + (r.estado === 'Platinado' ? ' is-pla' : r.estado === 'Abandonado' ? ' is-no' : '') + '">' + esc(r.estado) + '</span>' +
         (ut.playedInEarlyAccess(r, g) ? '<span class="fx-estado is-ea">Early Access</span>' : '') +
         '<span class="fx-puntos"></span><span class="fx-nota">' + (con ? ut.formatScore(r.nota) : '<small>Sin nota</small>') + '</span>' + window.GT.EntryEditor.button() + '</div>';
-    }).join('') + PLAYERS.filter(function (p) { return !entries.some(function (r) { return r.jugador === p; }); }).map(function (p) {
-      var ap = (g.pendientePor || []).indexOf(p) >= 0, sale = !g.fechaLanzamiento || g.fechaLanzamiento > t;
-      return '<div class="detail-entry is-falta"><img src="cara_' + p.toLowerCase() + '.png" alt=""><span class="fx-quien"><b>' + p + '</b><small>' + (ap ? 'Lo tiene apuntado' : off ? 'Ya no se puede jugar' : sale && !ea ? 'Aún no ha salido' : 'No lo ha jugado') + '</small></span>' +
-        '<span class="fx-estado">' + (ap ? 'En Pendientes' : 'Sin partidas') + '</span><span class="fx-puntos"></span><span class="fx-nota">—</span></div>';
-    }).join('') + '</div></div></section>';
+    }).join('') + [1, 2, 3].slice(entries.length).map(function () { return '<div class="detail-entry is-falta"><span>Sin señal</span></div>'; }).join('') + '</div></div></section>';
     return h + '</div>';
   }
 
@@ -137,6 +132,12 @@ window.GT.Ficha = (function () {
     if (rs.length > 1 && h) out.push(['reloj', Math.round(h) + ' h entre todos']);
     if (/^\d{4}-\d\d-\d\d$/.test(f) && f < hoy()) { var d = Math.floor((new Date(hoy()) - new Date(f)) / 31557600000); if (d) out.push(['cal', 'Salió hace ' + d + (d === 1 ? ' año' : ' años')]); }
     return out;
+  }
+  // la sala de su estudio en el Archivo, cuando no hay nadie más que poner
+  function sala(g) {
+    var e = E.de(g)[0]; if (!e) return [];
+    var k = E.slug(e), n = window.GT.Biblioteca.getAll().filter(function (x) { return E.de(x).some(function (y) { return E.slug(y) === k; }); }).length, l = E.logo(e);
+    return ['<a class="fx-per fx-sala" href="wiki.html#/estudio/' + k + '" title="Su sala en el Archivo"><i class="fx-logo">' + (l || esc(iniciales(e))) + '</i><span><b>Sala de ' + esc(e) + '</b><small>En el Archivo, ' + n + (n === 1 ? ' juego' : ' juegos') + '</small></span></a>'];
   }
   // otro de su saga, de su estudio o, si no, el mejor de su género
   function otros(g, cuantos) {
@@ -199,6 +200,7 @@ window.GT.Ficha = (function () {
         var f = (window.GT_CARAS || {})[p.n];
         return '<a class="fx-per" href="wiki.html#/creador/' + E.slug(p.n) + '" title="Su sala en el Archivo"><i>' + esc(iniciales(p.n)) + (f ? '<img src="creadores/' + f + '.webp" alt="" onerror="this.remove()">' : '') + '</i><span><b>' + esc(p.n) + '</b><small>' + p.r + '</small></span></a>';
       }), caben = innerWidth > 1000 ? CABEN : 99;
+      if (todos.length < CABEN) todos = todos.concat(sala(g));
       if (todos.length < CABEN) todos = todos.concat(otros(g, CABEN - todos.length));
       caja.querySelector('.fx-gente').innerHTML = todos.length > caben ? todos.slice(0, caben - 1).join('') + '<button type="button" class="fx-per" data-hoja="gente" aria-expanded="false">+' + (todos.length - caben + 1) + ' más</button>' : todos.join('');
       caja.querySelector('[data-h="gente"]').innerHTML = todos.length > caben ? '<h3>Quién lo hizo</h3>' + todos.join('') : '';
