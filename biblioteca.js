@@ -290,7 +290,7 @@
     // Derecha del meta row: nota si está disponible, fueguitos de hype si no ha salido
     var hypeVal = showProx ? (parseInt(game.hype) || 0) : 0;
     var metaRight = notaMedia !== null
-      ? '<span class="game-card__score-inline" style="color:' + sc + '">' + Utils.formatScore(notaMedia) + '</span>'
+      ? '<span class="game-card__score-inline">' + Utils.formatScore(notaMedia) + '</span>'
       : (hypeVal > 0
           ? (function() {
               var f = '';
@@ -298,6 +298,9 @@
               return '<span class="game-card__hype-meta">' + f + '</span>';
             }())
           : '');
+
+    var plas = (game.plataformas || []).map(function (p) { return p.replace('Xbox Series X', 'Series').replace('Xbox One', 'XOne').replace('Xbox 360', 'X360').replace('Nintendo Switch', 'Switch').replace('Nintendo DS', 'DS').replace('Super Nintendo', 'SNES'); });
+    var plaTxt = plas.length ? '<span class="game-card__pla">[ ' + Utils.escapeHtml(plas.slice(0, 2).join(' • ')) + (plas.length > 2 ? ' +' + (plas.length - 2) : '') + ' ]</span>' : '';
 
     var metaLeft = hasDur
       ? (durStr ? '<span class="game-card__dur">' + durStr + '</span>' : '<span></span>')
@@ -326,7 +329,7 @@
         sagaHtml +
         (game.desarrollador ? '<div class="game-card__dev">' + Utils.escapeHtml(game.desarrollador) + '</div>' : '') +
         '<div class="game-card__meta">' +
-          metaLeft +
+          metaLeft + plaTxt +
           metaRight +
         '</div>' +
       '</div>' +
@@ -531,7 +534,7 @@
 
     var countTxt = games.length + ' juego' + (games.length !== 1 ? 's' : '') + (Filtros.count() || state.search ? ' con lo que has elegido' : ' en la biblioteca');
     countEl.textContent = countTxt;
-    if (heroSub) heroSub.textContent = countTxt;
+    if (heroSub) heroSub.textContent = Filtros.count() || state.search ? countTxt : 'Sistema de archivos del Refugio · ' + games.length + ' juegos registrados';
 
     if (!games.length) {
       grid.innerHTML = '';
@@ -582,7 +585,7 @@
 
     var html = '';
     sortedLetters.forEach(function(letter) {
-      html += '<div class="letter-header" data-letter="' + letter + '">' + letter + '</div>';
+      html += '<div class="letter-header" data-letter="' + letter + '"><span><i>Expedientes disponibles: </i>Sección ' + letter + '</span><small>' + groups[letter].length + (groups[letter].length === 1 ? ' título' : ' títulos') + '</small></div>';
       groups[letter].forEach(function(game) { html += renderCard(game); });
     });
     grid.innerHTML = html;
@@ -1222,6 +1225,13 @@
       state.search = this.value;
       renderGrid();
     });
+    // «Buscar» (o Intro): ya se filtra al escribir, así que baja a los resultados
+    var aResultados = function () { if (!state.search) return document.getElementById('searchInput').focus(); document.getElementById('searchInput').blur(); window.scrollTo({ top: document.getElementById('gameGrid').getBoundingClientRect().top + window.scrollY - 130, behavior: 'smooth' }); };
+    document.getElementById('btnBuscar').addEventListener('click', aResultados);
+    document.getElementById('searchInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') aResultados(); });
+    // el abecedario va dentro del panel y, al bajar, se queda pegado bajo el menú
+    var abc = document.getElementById('bpAbc');
+    new IntersectionObserver(function (es) { var e = es[es.length - 1]; abc.classList.toggle('is-fija', !e.isIntersecting && e.boundingClientRect.top < 200); }, { rootMargin: '-68px 0px 0px 0px', threshold: 0.9 }).observe(abc);
 
     // RAWG search
     document.getElementById('btnRawgSearch').addEventListener('click', function() { runSearch('rawg'); });

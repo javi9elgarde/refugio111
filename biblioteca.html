@@ -8,17 +8,17 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261103">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Refugio 111 — Biblioteca</title>
-  <link rel="stylesheet" href="styles.css?v=20261230m">
+  <link rel="stylesheet" href="styles.css?v=20261230n">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap">
-  <link rel="stylesheet" href="css/ficha.css?v=20261230m">
+  <link rel="stylesheet" href="css/ficha.css?v=20261230n">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#071019">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="stylesheet" href="css/mobile-native.css?v=20261230m">
-  <link rel="stylesheet" href="css/bib-filtros.css?v=20261230m">
-  <link rel="stylesheet" href="css/pip.css?v=20261230m">
+  <link rel="stylesheet" href="css/mobile-native.css?v=20261230n">
+  <link rel="stylesheet" href="css/bib-filtros.css?v=20261230n">
+  <link rel="stylesheet" href="css/pip.css?v=20261230n">
 </head>
 <body>
 
@@ -73,13 +73,14 @@
       <div class="page-hero__orb page-hero__orb--3"></div>
     </div>
     <h1 class="page-hero__title">BIBLIOTECA</h1>
-    <p class="page-hero__sub" id="libCountHero">Todos los juegos del Refugio</p>
+    <p class="page-hero__sub" id="libCountHero">Sistema de archivos del Refugio</p>
   </div>
 
-  <div class="section" style="padding-bottom:0.75rem">
+  <div class="section bp-sec"><div class="bp">
     <!-- Fila 1: jugadores + filtros secundarios -->
     <div class="bib-filter-top">
-      <div class="reg-player-filter" id="bibPlayerCards" style="margin-bottom:0">
+      <span class="bp-lbl" id="bpLbl">Filtrar por morador:</span>
+      <div class="reg-player-filter" id="bibPlayerCards" role="group" aria-labelledby="bpLbl" style="margin-bottom:0">
         <label class="reg-pcard reg-pcard--all">
           <input type="radio" name="bibPlayer" value="All" checked>
           <div class="reg-pcard__inner">
@@ -90,21 +91,21 @@
         <label class="reg-pcard reg-pcard--david">
           <input type="radio" name="bibPlayer" value="David">
           <div class="reg-pcard__inner">
-            <div class="reg-pcard__avatar">D</div>
+            <div class="reg-pcard__avatar"><img src="cara_david.png" alt=""></div>
             <div class="reg-pcard__name">David</div>
           </div>
         </label>
         <label class="reg-pcard reg-pcard--javi">
           <input type="radio" name="bibPlayer" value="Javi">
           <div class="reg-pcard__inner">
-            <div class="reg-pcard__avatar">J</div>
+            <div class="reg-pcard__avatar"><img src="cara_javi.png" alt=""></div>
             <div class="reg-pcard__name">Javi</div>
           </div>
         </label>
         <label class="reg-pcard reg-pcard--mery">
           <input type="radio" name="bibPlayer" value="Mery">
           <div class="reg-pcard__inner">
-            <div class="reg-pcard__avatar">M</div>
+            <div class="reg-pcard__avatar"><img src="cara_mery.png" alt=""></div>
             <div class="reg-pcard__name">Mery</div>
           </div>
         </label>
@@ -112,7 +113,7 @@
 
       <!-- Botón central: Juegos Esperados -->
       <div class="bib-esperados-wrap">
-        <button class="btn--esperados" id="btnEsperados">⭐ JUEGOS ESPERADOS</button>
+        <button class="btn--esperados" id="btnEsperados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200-5.600-3.100L6.400 20l1.200-6.200L3 9.500l6.300-.8z"/></svg>Juegos esperados</button>
       </div>
 
       <button type="button" class="bf-btn" id="btnFiltros" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg>Filtros <b hidden></b></button>
@@ -123,13 +124,11 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <input type="text" class="search-input" id="searchInput" placeholder="Buscar juego, desarrolladora, género...">
       </div>
+      <button type="button" class="bp-ir" id="btnBuscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Buscar</button>
     </div>
     <div class="bf-puestos" id="bibPuestos" aria-label="Filtros puestos" hidden></div>
-  </div>
-
-  <div class="alpha-bar-wrap">
-    <div class="alpha-bar" id="alphaBar"></div>
-  </div>
+    <div class="bp-abc" id="bpAbc"><div class="alpha-bar-wrap"><div class="alpha-bar" id="alphaBar"></div></div></div>
+  </div></div>
 
   <div class="section" style="padding-bottom:0">
     <div id="noduNotice"></div>
@@ -146,7 +145,7 @@
   </div>
 </div>
 
-<button class="btn-fab" id="fabAdd" title="Añadir juego">＋</button>
+<button class="btn-fab" id="fabAdd" title="Añadir juego">＋<span>Añadir juego</span></button>
 
 <!-- MODAL ADD/EDIT GAME -->
 <div class="modal-overlay" id="gameModal">
@@ -443,17 +442,17 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"      defer></script>
 <script src="firebase-config.js?v=20261229e" defer></script>
 <script src="js/obras.js?v=20261229e" defer></script>
-<script src="js/sync-manager.js?v=20261230m" defer></script>
-<script src="main.js?v=20261230m"            defer></script>
-<script src="js/ficha.js?v=20261230m" defer></script>
+<script src="js/sync-manager.js?v=20261230n" defer></script>
+<script src="main.js?v=20261230n"            defer></script>
+<script src="js/ficha.js?v=20261230n" defer></script>
 <script src="rawg.js?v=20261022a"            defer></script>
-<script src="igdb.js?v=20261230m"            defer></script>
-<script src="js/logos.js?v=20261230m" defer></script>
-<script src="js/coop-match.js?v=20261230m" defer></script>
-<script src="js/creditos.js?v=20261230m" defer></script>
-<script src="js/creditos-data.js?v=20261230m" defer></script>
-<script src="js/bib-filtros.js?v=20261230m" defer></script>
-<script src="biblioteca.js?v=20261230m" defer></script>
+<script src="igdb.js?v=20261230n"            defer></script>
+<script src="js/logos.js?v=20261230n" defer></script>
+<script src="js/coop-match.js?v=20261230n" defer></script>
+<script src="js/creditos.js?v=20261230n" defer></script>
+<script src="js/creditos-data.js?v=20261230n" defer></script>
+<script src="js/bib-filtros.js?v=20261230n" defer></script>
+<script src="biblioteca.js?v=20261230n" defer></script>
 <script src="js/mobile-ui.js?v=20261030m" defer></script>
 <script src="js/push-manager.js?v=20261030n" defer></script>
 <script src="app.js?v=20261023a" defer></script>
