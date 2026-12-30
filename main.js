@@ -610,10 +610,10 @@ window.GT.GameDetailModal = (function () {
         '</div>' +
         '<div class="modal__body" id="gdBody"></div>' +
         '<div class="modal__footer">' +
-          '<a id="gdTrailer" href="#" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">▶ Tráiler</a>' +
-          '<a id="gdEditLink" href="biblioteca.html" class="btn btn-secondary">✏️ Editar</a>' +
+          '<a id="gdTrailer" href="#" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><svg class="fx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg> Tráiler</a>' +
+          '<a id="gdEditLink" href="biblioteca.html" class="btn btn-secondary"><svg class="fx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg> Editar</a>' +
           '<button type="button" class="btn btn-secondary" data-pend>+ Pendientes</button>' +
-          '<a id="gdLibLink"  href="biblioteca.html" class="btn btn-primary">📚 Ver en Biblioteca</a>' +
+          '<a id="gdLibLink"  href="biblioteca.html" class="btn btn-primary"><svg class="fx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17H5zM9 9h6M9 13h6M9 17h4"/></svg> Ver en Biblioteca</a>' +
         '</div>' +
       '</div>';
     document.body.appendChild(overlay);

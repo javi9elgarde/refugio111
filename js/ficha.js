@@ -28,7 +28,7 @@ window.GT.Estudios = (function () {
 })();
 
 window.GT.Ficha = (function () {
-  var V = '20261230j', PLAYERS = ['David', 'Javi', 'Mery'], CABEN = document.documentElement.classList.contains('fxA') ? 2 : 3;
+  var V = '20261230k', PLAYERS = ['David', 'Javi', 'Mery'], CABEN = 2;
   var E = window.GT.Estudios;
   function U() { return window.GT.Utils; }
   function esc(t) { return U().escapeHtml(t == null ? '' : String(t)); }
@@ -44,6 +44,7 @@ window.GT.Ficha = (function () {
   var ICO = {
     cal: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>', reloj: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>', tag: '<path d="M3 11V4h7l11 11-7 6z"/><circle cx="7.500" cy="8" r="1"/>',
     saga: '<path d="M5 4h9v16H5zM17 6l3 1-3 12"/>', caja: '<path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/>', rayo: '<path d="M13 2L5 14h6l-1 8 9-13h-6z"/>',
+    copa: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1 4 3 4M17 6h3c0 3-1 4-3 4M12 14v4M8 20h8"/>',
     corte: '<path d="M2 8.5a15 15 0 0 1 20 0M5.500 12.200a10 10 0 0 1 13 0M8.800 15.700a5 5 0 0 1 6.400 0M12 19.200v.01M3 3l18 18"/>'
   };
   function ico(k) { return '<svg class="fx-i" viewBox="0 0 24 24" aria-hidden="true">' + ICO[k] + '</svg>'; }
@@ -54,17 +55,19 @@ window.GT.Ficha = (function () {
   /* ── LA PANTALLA: nota del Refugio, o lo que falta para que salga ── */
   function palabra(n) { return n >= 9.5 ? 'Leyenda del yermo' : n >= 9 ? 'Obra maestra' : n >= 8 ? 'Muy bueno' : n >= 7 ? 'Bueno' : n >= 6 ? 'Se deja jugar' : n >= 5 ? 'Justito' : 'Radiactivo'; }
   function pantalla(g) {
-    var R = window.GT.Registro, media = R.getNotaMedia(g.id), out;
+    var R = window.GT.Registro, media = R.getNotaMedia(g.id), hay = false, out;
     var quien = PLAYERS.map(function (p) {
       var rs = R.filter({ juegoId: g.id }).filter(function (r) { return r.jugador === p; }), f = R.firstNota(p, g.id);
-      return rs.length ? '<li><img src="cara_' + p.toLowerCase() + '.png" alt=""><span>' + p + '</span><b>' + (f ? U().formatScore(f.nota) : '—') + '</b></li>' : '';
+      if (rs.length) hay = true;
+      return '<li' + (rs.length ? '' : ' class="is-falta"') + '><img src="cara_' + p.toLowerCase() + '.png" alt=""><span>' + p + '</span><b>' + (f ? U().formatScore(f.nota) : '—') + '</b></li>';
     }).join('');
+    if (!hay && (!g.fechaLanzamiento || g.fechaLanzamiento > hoy()) && !U().inEarlyAccess(g)) quien = ''; // sin salir no hay nada que puntuar
     if (media !== null) out = '<small>Nota Refugio</small><strong>' + U().formatScore(media) + '</strong><em>' + palabra(media) + '</em>';
     else if (g.fechaLanzamiento && g.fechaLanzamiento > hoy() && !U().inEarlyAccess(g)) {
       var d = Math.ceil((new Date(g.fechaLanzamiento) - new Date(hoy())) / 864e5);
       out = '<small>Sale en</small><strong>' + d + '</strong><em>' + (d === 1 ? 'día' : 'días') + '</em>';
-    } else if (!g.fechaLanzamiento && !quien) out = '<small>Lanzamiento</small><strong class="is-txt">Sin fecha</strong><em>Esperando señal</em>';
-    else out = '<small>Nota Refugio</small><strong class="is-txt">Sin nota</strong><em>' + (quien ? 'Jugado, sin puntuar' : 'Nadie lo ha jugado') + '</em>';
+    } else if (!g.fechaLanzamiento && !hay) out = '<small>Lanzamiento</small><strong class="is-txt">Sin fecha</strong><em>Esperando señal</em>';
+    else out = '<small>Nota Refugio</small><strong class="is-txt">Sin nota</strong><em>' + (hay ? 'Jugado, sin puntuar' : 'Nadie lo ha jugado') + '</em>';
     return '<div class="fx-crt"><div class="fx-crt__s"><div class="fx-crt__n">' + out + '</div>' + (quien ? '<ul>' + quien + '</ul>' : '') + '</div></div>';
   }
 
@@ -105,15 +108,49 @@ window.GT.Ficha = (function () {
     var hype = parseInt(g.hype, 10) || 0;
     if (hype && salir) ch += '<li><span class="fx-chip">Hype ' + [1, 2, 3, 4, 5].map(function (i) { return '<span class="hype-fire' + (i > hype ? ' dim' : '') + '">🔥</span>'; }).join('') + '</span></li>';
     h += '<ul class="fx-chips">' + ch + '</ul>' + lado + '<div class="fx-gente"></div>';
-    h += '<section class="fx-hist"><div class="fx-hist__s"><h3>Vuestra historia en el Refugio' + (entries.length > 1 ? '<small>' + entries.length + ' partidas</small>' : '') + '</h3><div class="fx-hist__l" tabindex="0" role="group" aria-label="Partidas">' + (entries.length ? '' : '<p class="fx-hist__v">Sin partidas todavía<small>Cuando alguien lo juegue, saldrá aquí</small></p>') + entries.map(function (r) {
+    h += '<section class="fx-hist"><div class="fx-hist__s"><h3>Vuestra historia en el Refugio' + (entries.length > 1 ? '<small>' + entries.length + ' partidas</small>' : '') + '</h3><div class="fx-hist__l" tabindex="0" role="group" aria-label="Partidas">' + entries.map(function (r) {
       var con = r.nota !== null && r.nota !== '' && r.nota !== undefined, cara = PLAYERS.indexOf(r.jugador) >= 0;
       return '<div class="detail-entry" data-rid="' + esc(r.id) + '">' + (cara ? '<img src="cara_' + r.jugador.toLowerCase() + '.png" alt="">' : '<i></i>') +
         '<span class="fx-quien"><b>' + esc(r.jugador) + '</b><small>' + fecha(r.año + '-' + r.mes) + (r.horas ? ', ' + U().formatScore(r.horas).replace(/,00$/, '').replace(/(,\d)0$/, '$1') + '&nbsp;h' : '') + '</small></span>' +
         '<span class="fx-estado' + (r.estado === 'Platinado' ? ' is-pla' : r.estado === 'Abandonado' ? ' is-no' : '') + '">' + esc(r.estado) + '</span>' +
         (ut.playedInEarlyAccess(r, g) ? '<span class="fx-estado is-ea">Early Access</span>' : '') +
         '<span class="fx-puntos"></span><span class="fx-nota">' + (con ? ut.formatScore(r.nota) : '<small>Sin nota</small>') + '</span>' + window.GT.EntryEditor.button() + '</div>';
+    }).join('') + PLAYERS.filter(function (p) { return !entries.some(function (r) { return r.jugador === p; }); }).map(function (p) {
+      var ap = (g.pendientePor || []).indexOf(p) >= 0, sale = !g.fechaLanzamiento || g.fechaLanzamiento > t;
+      return '<div class="detail-entry is-falta"><img src="cara_' + p.toLowerCase() + '.png" alt=""><span class="fx-quien"><b>' + p + '</b><small>' + (ap ? 'Lo tiene apuntado' : off ? 'Ya no se puede jugar' : sale && !ea ? 'Aún no ha salido' : 'No lo ha jugado') + '</small></span>' +
+        '<span class="fx-estado">' + (ap ? 'En Pendientes' : 'Sin partidas') + '</span><span class="fx-puntos"></span><span class="fx-nota">—</span></div>';
     }).join('') + '</div></div></section>';
     return h + '</div>';
+  }
+
+  /* ── PARA QUE NO QUEDEN HUECOS: datos vuestros y otros juegos de la casa ── */
+  function notas() { var R = window.GT.Registro; return window.GT.Biblioteca.getAll().map(function (x) { return { g: x, n: R.getNotaMedia(x.id) }; }).filter(function (x) { return x.n !== null; }); }
+  function puesto(l, n) { return l.filter(function (x) { return x.n > n; }).length + 1; }
+  function datos(g) {
+    var R = window.GT.Registro, l = notas(), n = R.getNotaMedia(g.id), rs = R.filter({ juegoId: g.id }), f = String(g.fechaLanzamiento || ''), a = f.slice(0, 4), out = [];
+    if (n !== null) {
+      out.push(['copa', 'Nº ' + puesto(l, n) + ' del Refugio']);
+      var y = a && !medalla(g.id) ? R.getRanking(Number(a)).map(function (x) { return x.juegoId; }) : [], i = y.indexOf(g.id); // el mismo orden que en VAULTY
+      if (i >= 0 && y.length > 2) out.push(['copa', 'Nº ' + (i + 1) + ' de ' + a]);
+    }
+    var h = rs.reduce(function (s, r) { return s + (parseFloat(r.horas) || 0); }, 0);
+    if (rs.length > 1 && h) out.push(['reloj', Math.round(h) + ' h entre todos']);
+    if (/^\d{4}-\d\d-\d\d$/.test(f) && f < hoy()) { var d = Math.floor((new Date(hoy()) - new Date(f)) / 31557600000); if (d) out.push(['cal', 'Salió hace ' + d + (d === 1 ? ' año' : ' años')]); }
+    return out;
+  }
+  // otro de su saga, de su estudio o, si no, el mejor de su género
+  function otros(g, cuantos) {
+    var B = window.GT.Biblioteca.getAll(), R = window.GT.Registro, es = E.de(g).map(E.slug), usado = {}, out = []; usado[g.id] = 1;
+    function mete(rot, ok) {
+      B.filter(function (x) { return !usado[x.id] && x.portadaUrl && ok(x); }).map(function (x) { var n = R.getNotaMedia(x.id); return { g: x, n: n === null ? -1 : n }; }).sort(function (a, b) { return b.n - a.n; })
+        .forEach(function (x) { if (out.length < cuantos) { usado[x.g.id] = 1; out.push({ g: x.g, n: x.n, r: rot }); } });
+    }
+    if (g.saga) mete('Misma saga', function (x) { return x.saga && x.saga.trim() === g.saga.trim(); });
+    mete('Mismo estudio', function (x) { return E.de(x).some(function (e) { return es.indexOf(E.slug(e)) >= 0; }); });
+    mete('Parecido', function (x) { return (x.generos || [])[0] && (g.generos || []).indexOf(x.generos[0]) >= 0; });
+    return out.map(function (x) {
+      return '<a class="fx-per fx-otro" href="biblioteca.html?open=' + encodeURIComponent(x.g.id) + '" data-ver="' + esc(x.g.id) + '" title="' + esc(x.g.titulo) + '"><i><img src="' + esc(U().thumb(x.g.portadaUrl, 320)) + '" alt="" onerror="this.remove()"></i><span><b>' + esc(x.g.titulo) + '</b><small>' + x.r + (x.n >= 0 ? ', ' + U().formatScore(x.n) : '') + '</small></span></a>';
+    });
   }
 
   /* ── LOGOS Y CREADORES: se descargan una vez, en cuanto la página está tranquila ── */
@@ -138,11 +175,22 @@ window.GT.Ficha = (function () {
     var m = medalla(g.id), capa = caja.parentNode;
     capa.classList.remove('goty-gold', 'goty-silver', 'goty-bronze'); if (m) capa.classList.add('goty-' + m.tier);
     caja.classList.add('fx');
+    var ul = caja.querySelector('.fx-chips');
+    requestAnimationFrame(function () { // los que quepan en dos filas
+      datos(g).forEach(function (d) {
+        if (ul.children.length > 9) return;
+        ul.insertAdjacentHTML('beforeend', chip(d[0], d[1])); var u = ul.lastElementChild;
+        if (u.offsetTop - ul.firstElementChild.offsetTop > u.offsetHeight * 1.9) u.remove();
+      });
+    });
     caja.querySelector('.modal__body').onclick = function (e) {
+      var v = e.target.closest('[data-ver]');
+      if (v && !e.ctrlKey && !e.metaKey) { e.preventDefault(); return capa.id === 'detailModal' ? window.GT_Bib.openDetail(v.dataset.ver) : window.GT.GameDetailModal.open(v.dataset.ver); }
       var b = e.target.closest('[data-hoja]'); if (!b) return;
       var on = b.getAttribute('aria-expanded') !== 'true';
       caja.querySelectorAll('[data-hoja]').forEach(function (x) { x.setAttribute('aria-expanded', String(on && x === b)); });
       caja.querySelectorAll('.fx-hoja').forEach(function (x) { x.hidden = !(on && x.dataset.h === b.dataset.hoja); });
+      if (on) this.scrollTo({ top: 0, behavior: 'smooth' }); // en el móvil la portada puede haber quedado arriba
     };
     extras().then(function () {
       caja.querySelectorAll('[data-est]').forEach(function (x) { var l = E.logo(x.dataset.est); x.innerHTML = l || '<i>' + esc(iniciales(x.dataset.est)) + '</i>'; x.classList.toggle('is-ini', !l); });
@@ -151,8 +199,9 @@ window.GT.Ficha = (function () {
         var f = (window.GT_CARAS || {})[p.n];
         return '<a class="fx-per" href="wiki.html#/creador/' + E.slug(p.n) + '" title="Su sala en el Archivo"><i>' + esc(iniciales(p.n)) + (f ? '<img src="creadores/' + f + '.webp" alt="" onerror="this.remove()">' : '') + '</i><span><b>' + esc(p.n) + '</b><small>' + p.r + '</small></span></a>';
       }), caben = innerWidth > 1000 ? CABEN : 99;
+      if (todos.length < CABEN) todos = todos.concat(otros(g, CABEN - todos.length));
       caja.querySelector('.fx-gente').innerHTML = todos.length > caben ? todos.slice(0, caben - 1).join('') + '<button type="button" class="fx-per" data-hoja="gente" aria-expanded="false">+' + (todos.length - caben + 1) + ' más</button>' : todos.join('');
-      caja.querySelector('[data-h="gente"]').innerHTML = '<h3>Quién lo hizo</h3>' + todos.join('');
+      caja.querySelector('[data-h="gente"]').innerHTML = todos.length > caben ? '<h3>Quién lo hizo</h3>' + todos.join('') : '';
     }).catch(function () { /* la ficha vale igual sin logos ni creadores */ });
     // Pendientes: del jugador que esté puesto, si aún no lo ha jugado
     var b = caja.querySelector('[data-pend]'), me = window.GT.getActivePlayer(), B = window.GT.Biblioteca;
