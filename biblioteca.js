@@ -255,7 +255,8 @@
   }
 
   /* ── RENDER CARD ────────────────────────────────────────── */
-  function renderCard(game) {
+  var POCOS = 50; // hasta cuántos juegos filtrados salen seguidos, por fecha
+  function renderCard(game, conAnio) {
     var notaMedia = Registro.getNotaMedia(game.id);
     var sc = Utils.scoreColor(notaMedia);
     var objPos = Utils.escapeHtml(game.portadaPos || 'center top');
@@ -324,7 +325,7 @@
       '<div class="game-card__body">' +
         '<div class="game-card__title" title="' + Utils.escapeHtml(game.titulo) + '">' + Utils.escapeHtml(game.titulo) + '</div>' +
         sagaHtml +
-        '<div class="game-card__dev">' + Utils.escapeHtml(game.desarrollador || '') + '</div>' +
+        '<div class="game-card__dev">' + (conAnio && game.fechaLanzamiento ? '<b>' + game.fechaLanzamiento.slice(0, 4) + '</b> · ' : '') + Utils.escapeHtml(game.desarrollador || '') + '</div>' +
         '<div class="game-card__meta">' +
           metaLeft +
           metaRight +
@@ -564,6 +565,12 @@
       return da.localeCompare(db);
     });
 
+    // con algo elegido y pocos resultados no hay abecedario: todos seguidos, del primero que salió al último (sin fecha, al final)
+    var corta = games.length <= POCOS && (Filtros.count() || state.search || state.jugador !== 'All');
+    if (corta) games.sort(function(a, b) {
+      return (a.fechaLanzamiento || '9999').localeCompare(b.fechaLanzamiento || '9999') || a.titulo.localeCompare(b.titulo, 'es');
+    });
+
     // Group by first letter (numbers → '#')
     var groups = {}, letters = [];
     games.forEach(function(game) {
@@ -578,10 +585,11 @@
     });
     if (groups['#']) sortedLetters.push('#');
 
-    updateAlphaAvailable(sortedLetters);
+    updateAlphaAvailable(corta ? [] : sortedLetters);
 
     var html = '';
-    sortedLetters.forEach(function(letter) {
+    if (corta) html = '<div class="letter-header"><span>Por fecha de lanzamiento</span><small>' + games.length + (games.length === 1 ? ' título' : ' títulos') + '</small></div>' + games.map(function(g) { return renderCard(g, true); }).join('');
+    else sortedLetters.forEach(function(letter) {
       html += '<div class="letter-header" data-letter="' + letter + '"><span>Sección ' + letter + '</span><small>' + groups[letter].length + (groups[letter].length === 1 ? ' título' : ' títulos') + '</small></div>';
       groups[letter].forEach(function(game) { html += renderCard(game); });
     });

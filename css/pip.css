@@ -152,5 +152,7 @@ html.pip:is(.r1-fiesta, .r1-tema--acento) { --pip-c: var(--party-c); }
   .pip .alpha-grid button { border-color: rgba(255,208,0,0.25); background: #0e1d2b; } .pip .page-hero__bg::before { inset: 8px 0.85rem; border-width: 28px; border-image-width: 28px; } .pip .page-hero__bg::after { inset: 14px calc(0.85rem + 6px); }
 }
 .pip .nav__mobile { background: rgba(8,15,23,0.98); } .pip .ws-ix input { border-color: #45688c; background: #0b1520; } .pip .modal-overlay { background: rgba(2,5,7,0.86); }
+.pip .game-card__dev b { color: #ffd84a; font-weight: 600; }
 .bp-abc:has(.alpha-pick[hidden]) { display: none; } /* sin orden alfabético (Juegos esperados) no hay letras a las que ir */
 @media (max-width: 768px) { .pip .page-hero--biblio .page-hero__sub { font-size: 0.62rem; letter-spacing: -0.02em; } }
+.pip .letter-header > * { flex: none; white-space: nowrap; } @media (max-width: 768px) { .pip .letter-header:not([data-letter]) { gap: 0.5rem; font-size: 0.84rem; } .pip .letter-header:not([data-letter]) small { font-size: 0.74rem; } }
