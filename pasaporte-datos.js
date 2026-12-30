@@ -1,78 +1,95 @@
 /* ============================================================
-   REFUGIO 111 — Pasaportes: qué juegos hay en cada página
+   REFUGIO 111 — Pasaportes: qué juegos hay en cada categoría
    Los nombres cortos son piezas del Archivo (wiki-data*.js): de ahí salen título, año y carátula.
-   Para cambiar una página basta con cambiar su lista. Los que no están en el Archivo van en «extra».
+   Para cambiar una categoría basta con cambiar su lista. Los que no están en el Archivo van en «extra».
    ============================================================ */
 window.PASAPORTE = {
-  // 100 juegos, por orden de salida (no es un ranking)
-  historia: ('pong space-invaders pacman donkey-kong tetris smb zelda dragon-quest metroid castlevania ' +
-    'final-fantasy mega-man smb3 prince simcity smw monkey-island sonic sf2 civilization ' +
-    'zelda-lttp mario-kart mortal-kombat doom super-metroid ff6 dkc chrono-trigger mario64 resident-evil ' +
-    'tomb-raider pokemon crash diablo ff7 castlevania-sotn goldeneye fallout zelda-oot half-life ' +
-    'mgs starcraft baldurs aoe2 silent-hill sims diablo2 deus-ex counter-strike gta3 ' +
-    'halo ico sh2 ffx melee metroid-prime vice-city warcraft3 hl2 wow ' +
-    'san-andreas mgs3 re4 sotc gow oblivion okami bioshock portal cod4 ' +
-    'mario-galaxy mass-effect gta4 demons-souls minecraft uncharted2 arkham mass-effect2 rdr dark-souls ' +
-    'skyrim portal2 last-of-us gta5 witcher3 bloodborne undertale stardew botw hollow-knight ' +
-    'persona5 rdr2 gow2018 celeste disco-elysium hades elden-ring baldurs3 totk expedition33').split(' '),
+  // Los 100 juegos distintos mejor valorados de Metacritic, en su orden (lista leída el 31 de diciembre de 2026).
+  // Cada juego cuenta una vez, en el puesto de su mejor versión. Fuera: los deportivos de cada año (NFL 2K, Madden…), las expansiones y los recopilatorios; de The Orange Box se queda Portal.
+  historia: ('zelda-oot gta6 soulcalibur galaxy2 gta4 mario-galaxy gta5 botw tony-hawk3 perfect-dark ' +
+    'rdr2 metroid-prime gta3 mario-odyssey halo hl2 bioshock goldeneye uncharted2 re4 ' +
+    'baldurs3 portal tekken3 mass-effect2 fata-morgana elden-ring skyrim half-life totk wind-waker ' +
+    'gran-turismo mgs2 baldurs2 san-andreas vice-city lbp halo2 gt3 majora zelda-lttp ' +
+    'last-of-us twilight hades2 persona5 rdr portal2 astro-bot ff9 gow2018 tony-hawk4 ' +
+    'dmc arkham-city chrono-cross gears oblivion civ2 quake metaphor cod4 bioshock-inf ' +
+    'halo3 ninja-gaiden-xbox grim-fandango mgs jet-set-radio smb3 chaos-theory ragnarok code-veronica burnout3 ' +
+    'diablo mgs3 mw2 mgs4 gow kotor civ4 vf4 mario64 brawl ' +
+    'company-heroes gt2 tlou2 pandora-tomorrow chinatown-wars pacman-dx alyx divinity2 ut2004 braid ' +
+    'gow2 mario3dworld starcraft2 ssx sf4 minecraft persona4 homeworld splinter-cell quake3').split(' '),
 
-  // cinco por año
-  anios: {
-    1995: 'chrono-trigger rayman command-conquer tekken yoshi-island',
-    1996: 'mario64 resident-evil tomb-raider crash quake',
-    1997: 'ff7 castlevania-sotn goldeneye gta fallout',
-    1998: 'zelda-oot half-life mgs starcraft re2',
-    1999: 'aoe2 silent-hill planescape system-shock2 quake3',
-    2000: 'diablo2 deus-ex majora sims counter-strike',
-    2001: 'halo gta3 sh2 mgs2 ffx',
-    2002: 'metroid-prime vice-city warcraft3 morrowind kingdom-hearts',
-    2003: 'kotor sands-of-time call-of-duty bge viewtiful-joe',
-    2004: 'hl2 san-andreas mgs3 wow halo2',
-    2005: 're4 sotc gow psychonauts guitar-hero',
-    2006: 'oblivion twilight okami gears company-heroes',
-    2007: 'bioshock portal cod4 mario-galaxy mass-effect',
-    2008: 'gta4 mgs4 fallout3 dead-space left4dead',
-    2009: 'uncharted2 demons-souls arkham assassins2 minecraft',
-    2010: 'mass-effect2 rdr new-vegas limbo heavy-rain',
-    2011: 'skyrim dark-souls portal2 isaac terraria',
-    2012: 'journey dishonored walking-dead xcom-eu hotline',
-    2013: 'last-of-us gta5 papers bioshock-inf gone-home',
-    2014: 'mk8 alien-iso shovel-knight hearthstone pt',
-    2015: 'witcher3 bloodborne undertale mgsv rocket-league',
-    2016: 'uncharted4 overwatch stardew doom2016 inside',
-    2017: 'botw persona5 hollow-knight nier mario-odyssey',
-    2018: 'rdr2 gow2018 celeste spiderman obra-dinn',
-    2019: 'sekiro disco-elysium outer-wilds death-stranding re2-remake',
-    2020: 'hades tlou2 tsushima alyx ff7-remake',
-    2021: 'it-takes-two metroid-dread psychonauts2 returnal inscryption',
-    2022: 'elden-ring ragnarok stray vampire-survivors tunic',
-    2023: 'baldurs3 totk alan-wake2 re4-remake spiderman2',
-    2024: 'astro-bot balatro metaphor wukong silent-hill2r',
-    2025: 'expedition33 silksong kcd2 split-fiction hades2',
-    2026: 'gta6 re9 pragmata mewgenics wolverine'
+  // Lo mejor de cada era. Los años y el nombre de cada era son los de las salas del Archivo (wiki-data.js)
+  eras: {
+    1958: 'pong breakout',
+    1978: 'space-invaders asteroids pacman missile-command donkey-kong galaga frogger pitfall dragons-lair mario-bros tetris duck-hunt',
+    1985: 'smb ghosts-goblins zelda dragon-quest metroid castlevania arkanoid out-run final-fantasy metal-gear mega-man smb3 ninja-gaiden simcity prince mario-land',
+    1990: 'smw monkey-island sonic sf2 civilization lemmings another-world zelda-lttp mario-kart mortal-kombat wolf3d alone-dark sonic2 streets-rage doom secret-mana dott super-metroid ff6 dkc',
+    1995: 'chrono-trigger yoshi-island mario64 resident-evil tomb-raider pokemon crash diablo ff7 castlevania-sotn goldeneye fallout zelda-oot half-life mgs starcraft re2 baldurs aoe2 silent-hill',
+    2000: 'sims diablo2 deus-ex majora gta3 halo ico sh2 mgs2 ffx melee metroid-prime wind-waker vice-city warcraft3 kotor hl2 wow san-andreas mgs3',
+    2005: 're4 sotc gow oblivion bioshock portal cod4 mario-galaxy mass-effect gta4 demons-souls minecraft arkham uncharted2 mass-effect2 rdr dark-souls skyrim portal2 journey',
+    2013: 'last-of-us gta5 mk8 witcher3 bloodborne undertale stardew uncharted4 inside botw nier hollow-knight persona5 mario-odyssey celeste gow2018 rdr2 sekiro disco-elysium outer-wilds',
+    2020: 'animal-crossing hades tlou2 tsushima it-takes-two metroid-dread elden-ring ragnarok cyberpunk baldurs3 totk alan-wake2 astro-bot balatro metaphor wukong expedition33 silksong split-fiction hades2'
   },
 
-  // raros, pequeños o distintos a todo
-  joyas: ('another-world dott grim-fandango psychonauts viewtiful-joe katamari lumines braid fez papers ' +
-    'gone-home edith-finch hellblade obra-dinn into-breach goose immortality animal-well dave blue-prince').split(' '),
+  // Premio de cada categoría completada: ruta de la imagen (cuadrada, sin fondo). Mientras esté vacío sale un sello provisional.
+  premios: { historia: '', 1958: '', 1978: '', 1985: '', 1990: '', 1995: '', 2000: '', 2005: '', 2013: '', 2020: '' },
 
-  peores: 'et superman64 big-rigs ride-to-hell gollum'.split(' '),
+  // Vale cualquier versión. Los remakes y remasters con el mismo nombre se encuentran solos; aquí, las que se llaman de otra manera
+  versiones: {
+    uncharted: ['Uncharted: The Nathan Drake Collection'], uncharted2: ['Uncharted: The Nathan Drake Collection'], uncharted4: ['Uncharted: Legacy of Thieves Collection'],
+    'mass-effect': ['Mass Effect Legendary Edition'], 'mass-effect2': ['Mass Effect Legendary Edition'],
+    halo: ['Halo: The Master Chief Collection', 'Halo: Campaign Evolved'], halo2: ['Halo: The Master Chief Collection'],
+    mgs: ['Metal Gear Solid: Master Collection Vol. 1', 'Metal Gear Solid: The Twin Snakes'], mgs2: ['Metal Gear Solid: Master Collection Vol. 1', 'Metal Gear Solid HD Collection'], mgs3: ['Metal Gear Solid Delta: Snake Eater', 'Metal Gear Solid: Master Collection Vol. 1', 'Metal Gear Solid HD Collection'],
+    gta3: ['Grand Theft Auto: The Trilogy - The Definitive Edition'], 'vice-city': ['Grand Theft Auto: The Trilogy - The Definitive Edition'], 'san-andreas': ['Grand Theft Auto: The Trilogy - The Definitive Edition'],
+    crash: ['Crash Bandicoot N. Sane Trilogy'], ff7: ['Final Fantasy VII Remake', 'Final Fantasy VII Rebirth'], bioshock: ['BioShock: The Collection'], 'tomb-raider': ['Tomb Raider I-III Remastered', 'Tomb Raider: Anniversary'],
+    'mario-galaxy': ['Super Mario Galaxy + Super Mario Galaxy 2', 'Super Mario 3D All-Stars'], mario64: ['Super Mario 64 DS', 'Super Mario 3D All-Stars'], smb: ['Super Mario Bros. Deluxe', 'Super Mario All-Stars'], smb3: ['Super Mario All-Stars'],
+    galaxy2: ['Super Mario Galaxy + Super Mario Galaxy 2'], 'tony-hawk3': ['Tony Hawk’s Pro Skater 3 + 4'], 'tony-hawk4': ['Tony Hawk’s Pro Skater 3 + 4'], halo3: ['Halo: The Master Chief Collection'], 'perfect-dark': ['Rare Replay'],
+    'ninja-gaiden-xbox': ['Ninja Gaiden: Master Collection'], 'arkham-city': ['Batman: Return to Arkham'], gow: ['God of War Collection'], gow2: ['God of War Collection'], sotc: ['The Ico & Shadow of the Colossus Collection'], ico: ['The Ico & Shadow of the Colossus Collection'],
+    portal: ['The Orange Box', 'Portal: Companion Collection'], portal2: ['Portal: Companion Collection'], hl2: ['The Orange Box'], persona5: ['Persona 5 Royal'], mk8: ['Mario Kart 8 Deluxe'], persona4: ['Persona 4 Revival'], 'last-of-us': ['The Last of Us Part I', 'The Last of Us Parte I'],
+    'zelda-oot': ['The Legend of Zelda: Ocarina of Time 3D'], majora: ['The Legend of Zelda: Majora’s Mask 3D'], 'zelda-lttp': ['The Legend of Zelda: A Link to the Past / Four Swords'], dmc: ['Devil May Cry HD Collection'], 'chrono-cross': ['Chrono Cross: The Radical Dreamers Edition'],
+    'final-fantasy': ['Final Fantasy Pixel Remaster', 'Final Fantasy I'], ff6: ['Final Fantasy VI Pixel Remaster'], 'dragon-quest': ['Dragon Quest I & II HD-2D Remake'], diablo2: ['Diablo II: Resurrected'], sonic: ['Sonic Origins'], sonic2: ['Sonic Origins'],
+    pokemon: ['Pokémon Rojo Fuego', 'Pokémon Let’s Go, Pikachu!', 'Pokémon Let’s Go, Eevee!', 'Pokémon FireRed', 'Pokémon LeafGreen'], arkham: ['Batman: Return to Arkham'], metroid: ['Metroid: Zero Mission'], 'metal-gear': ['Metal Gear Solid: Master Collection Vol. 1'], castlevania: ['Castlevania Anniversary Collection']
+  },
 
-  espana: 'abadia commandos pc-futbol runaway lords-shadow rime gris blasphemous metroid-dread neva'.split(' '),
+  // Juegos que se llaman igual pero son otro: el año del que no vale
+  tocayos: { gow: [2018], gow2018: [2005], doom: [2016], mw2: [2022], ssx: [2012], 'tomb-raider': [2013], 'mortal-kombat': [2011], simcity: [2013], sonic: [2006], prince: [2008], 'alone-dark': [2008], 'ninja-gaiden': [2004], 'ninja-gaiden-xbox': [1988] },
 
-  // t: título · a: otros nombres · y: año · img: [carátula, imagen ancha] en IGDB
+  // Los que no están en el Archivo. t: título · a: otros nombres · y: año · img: [carátula, imagen ancha] en IGDB
   extra: {
-    superman64: { t: 'Superman 64', a: ['Superman: The New Superman Adventures', 'Superman'], y: 1999, img: ['co2b3i', 'scqafx'] },
-    'big-rigs': { t: 'Big Rigs: Over the Road Racing', y: 2003, img: ['co9k6j', 'ar3ecz'] },
-    'ride-to-hell': { t: 'Ride to Hell: Retribution', y: 2013, img: ['co6p1x', 'ckvmhlf7okioxnbsb6n5'] },
-    gollum: { t: 'The Lord of the Rings: Gollum', a: ['El Señor de los Anillos: Gollum'], y: 2023, img: ['co4sdl', 'ar6se'] },
-    commandos: { t: 'Commandos', a: ['Commandos: Behind Enemy Lines'], y: 1998, img: ['coar13', 'arilg'] },
-    'pc-futbol': { t: 'PC Fútbol 6.0', y: 1998, img: ['co835h', 'sc934l'] },
-    runaway: { t: 'Runaway: A Road Adventure', y: 2001, img: ['co2234', 'ar21pp'] },
-    'lords-shadow': { t: 'Castlevania: Lords of Shadow', y: 2010, img: ['co2slv', 'fqogsccibstke3aq8tta'] },
-    rime: { t: 'RiME', y: 2017, img: ['co2h4w', 'ar4q4'] },
-    gris: { t: 'Gris', y: 2018, img: ['co1qv5', 'arbue'] },
-    blasphemous: { t: 'Blasphemous', y: 2019, img: ['codc10', 'ar68m6'] },
-    neva: { t: 'Neva', y: 2024, img: ['co8x5c', 'ar2c1l'] }
+    soulcalibur: { t: 'SoulCalibur', y: 1998, img: ['co1x6g', 'ar10x7'] },
+    galaxy2: { t: 'Super Mario Galaxy 2', y: 2010, img: ['co21tl', 'ar4rw'] },
+    'tony-hawk3': { t: 'Tony Hawk’s Pro Skater 3', y: 2001, img: ['co6ss7', 'sckw2x'] },
+    'perfect-dark': { t: 'Perfect Dark', y: 2000, img: ['co77xv', 'ar21zm'] },
+    tekken3: { t: 'Tekken 3', y: 1997, img: ['co8d7q', 'scsslb'] },
+    'fata-morgana': { t: 'The House in Fata Morgana', y: 2012, img: ['co23cn', 'ar65gf'] },
+    baldurs2: { t: 'Baldur’s Gate II: Shadows of Amn', y: 2000, img: ['co71yr', 'yilgqbbkc4hdyzl2asmn'] },
+    gt3: { t: 'Gran Turismo 3: A-Spec', y: 2001, img: ['co5xru', 'sc8joe'] },
+    'tony-hawk4': { t: 'Tony Hawk’s Pro Skater 4', y: 2002, img: ['co48wx', 'ar63ax'] },
+    'arkham-city': { t: 'Batman: Arkham City', a: ['Batman Arkham City'], y: 2011, img: ['co1voh', 'tq08bqaup1ehcsikmm0h'] },
+    'chrono-cross': { t: 'Chrono Cross', y: 1999, img: ['co1oj7', 'ar4741'] },
+    civ2: { t: 'Civilization II', a: ['Civilization II', 'Sid Meier’s Civilization II'], y: 1996, img: ['co6yhe', 'edrj2towdfvdt55qkgrv'] },
+    halo3: { t: 'Halo 3', y: 2007, img: ['co1xhc', 'gbkhvfsgkpysj2yepuuq'] },
+    'ninja-gaiden-xbox': { t: 'Ninja Gaiden', a: ['Ninja Gaiden Black', 'Ninja Gaiden Sigma'], y: 2004, img: ['co41ls', 'ar79b'] },
+    'jet-set-radio': { t: 'Jet Set Radio', a: ['Jet Grind Radio'], y: 2000, img: ['cobxjl', 'sc12yjk'] },
+    'chaos-theory': { t: 'Splinter Cell: Chaos Theory', a: ['Splinter Cell: Chaos Theory', 'Tom Clancy’s Splinter Cell: Chaos Theory'], y: 2005, img: ['co95rb', 'scg84x'] },
+    'code-veronica': { t: 'Resident Evil Code: Veronica', a: ['Resident Evil Code: Veronica X', 'Resident Evil – Code: Veronica'], y: 2000, img: ['co2vzn', 'fkggyydebeejkyu5abc1'] },
+    burnout3: { t: 'Burnout 3: Takedown', y: 2004, img: ['co1y53', 'ar694q'] },
+    mw2: { t: 'Call of Duty: Modern Warfare 2', a: ['Call of Duty: Modern Warfare 2 Campaign Remastered'], y: 2009, img: ['co3cwt', 'ar5kzx'] },
+    civ4: { t: 'Civilization IV', a: ['Civilization IV', 'Sid Meier’s Civilization IV'], y: 2005, img: ['co1rjp', 'ar6uz'] },
+    vf4: { t: 'Virtua Fighter 4', y: 2001, img: ['co849r', 'sc8cm2'] },
+    brawl: { t: 'Super Smash Bros. Brawl', y: 2008, img: ['co221w', 'ar46xb'] },
+    gt2: { t: 'Gran Turismo 2', y: 1999, img: ['co20af', 'di5qv6tudawcbcvksiwb'] },
+    'pandora-tomorrow': { t: 'Splinter Cell: Pandora Tomorrow', a: ['Splinter Cell: Pandora Tomorrow', 'Tom Clancy’s Splinter Cell: Pandora Tomorrow'], y: 2004, img: ['co2tce', 'ar10gx'] },
+    'chinatown-wars': { t: 'Grand Theft Auto: Chinatown Wars', y: 2009, img: ['co2lba', 'uc9gnfnqi5egvludf7ls'] },
+    'pacman-dx': { t: 'Pac-Man Championship Edition DX', a: ['Pac-Man Championship Edition DX+'], y: 2010, img: ['co2qx6', 'xpa41nwakudv8zzrcymn'] },
+    divinity2: { t: 'Divinity: Original Sin II', a: ['Divinity: Original Sin 2'], y: 2017, img: ['co1y5v', 'ar4h4'] },
+    ut2004: { t: 'Unreal Tournament 2004', y: 2004, img: ['co2cpw', 'ar6qip'] },
+    gow2: { t: 'God of War II', y: 2007, img: ['co3dik', 'yn4dkxb3hl1sa4bzsew6'] },
+    mario3dworld: { t: 'Super Mario 3D World', a: ['Super Mario 3D World + Bowser’s Fury'], y: 2013, img: ['cob8wi', 'ar57ix'] },
+    starcraft2: { t: 'StarCraft II: Wings of Liberty', y: 2010, img: ['co1tnn', 'rchvtoqmrqxldczm19gy'] },
+    ssx: { t: 'SSX', y: 2000, img: ['co9232', 'sc93iq'] },
+    sf4: { t: 'Street Fighter IV', a: ['Super Street Fighter IV', 'Ultra Street Fighter IV'], y: 2008, img: ['co1w4t', 'wyvde1eqpnqe1xzndja5'] },
+    persona4: { t: 'Persona 4 Golden', a: ['Persona 4'], y: 2012, img: ['co1n1x', 'arm0o'] },
+    homeworld: { t: 'Homeworld', y: 1999, img: ['coc6i8', 'ilnzntjuwfenzaywtxlc'] },
+    'splinter-cell': { t: 'Splinter Cell', a: ['Splinter Cell', 'Tom Clancy’s Splinter Cell'], y: 2002, img: ['co95ri', 'ar8iu'] }
   }
 };
