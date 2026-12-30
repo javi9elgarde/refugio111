@@ -49,14 +49,6 @@ window.GT.Ficha = (function () {
   function ico(k) { return '<svg class="fx-i" viewBox="0 0 24 24" aria-hidden="true">' + ICO[k] + '</svg>'; }
   function chip(k, txt, href, cls) { return '<li>' + (href ? '<a href="' + esc(href) + '"' : '<span') + ' class="fx-chip' + (cls ? ' ' + cls : '') + '">' + ico(k) + esc(txt) + (href ? '</a>' : '</span>') + '</li>'; }
 
-  // la mascota de la casa: el engranaje del logo, con cara, guantes y botas
-  var MASCOTA = (function () {
-    for (var d = '', i = 0; i < 10; i++) d += '<rect class="r" x="71" y="22" width="18" height="16" rx="4" transform="rotate(' + i * 36 + ' 80 74)"/>';
-    return '<svg class="fx-mas" viewBox="-8 0 176 176" aria-hidden="true"><g class="tod"><path class="l" d="M66 118v34M94 118v34"/><path class="r" d="M70 148v16H46c0-9 7-13 16-13zM90 148v16h24c0-9-7-13-16-13z"/>' +
-      '<path class="l" d="M38 94C16 96 6 108 10 124"/><circle class="r" cx="11" cy="129" r="10"/><g class="bra"><path class="l" d="M122 94c22 2 32 14 28 30"/><circle class="r" cx="149" cy="129" r="10"/><path class="l" d="M143 124l-7-5"/></g>' +
-      '<g class="die">' + d + '</g><circle class="r" cx="80" cy="74" r="41"/><circle class="h" cx="80" cy="74" r="33"/><g class="ojo"><ellipse class="r" cx="68" cy="66" rx="4.500" ry="7.500"/><ellipse class="r" cx="92" cy="66" rx="4.500" ry="7.500"/></g><path class="l" d="M64 83c8 12 24 12 32 0"/></g></svg>';
-  })();
-
   function hoja(k, txt, h) { return '<li><button type="button" class="fx-chip" data-hoja="' + h + '" aria-expanded="false">' + ico(k) + txt + '</button></li>'; } // abre un panel sobre la portada
 
   /* ── LA PANTALLA: nota del Refugio, o lo que falta para que salga ── */
@@ -73,7 +65,7 @@ window.GT.Ficha = (function () {
       out = '<small>Sale en</small><strong>' + d + '</strong><em>' + (d === 1 ? 'día' : 'días') + '</em>';
     } else if (!g.fechaLanzamiento && !quien) out = '<small>Lanzamiento</small><strong class="is-txt">Sin fecha</strong><em>Esperando señal</em>';
     else out = '<small>Nota Refugio</small><strong class="is-txt">Sin nota</strong><em>' + (quien ? 'Jugado, sin puntuar' : 'Nadie lo ha jugado') + '</em>';
-    return '<div class="fx-crt"><div class="fx-crt__s">' + MASCOTA + '<div class="fx-crt__n">' + out + '</div>' + (quien ? '<ul>' + quien + '</ul>' : '') + '</div></div>';
+    return '<div class="fx-crt"><div class="fx-crt__s"><div class="fx-crt__n">' + out + '</div>' + (quien ? '<ul>' + quien + '</ul>' : '') + '</div></div>';
   }
 
   /* ── VAULTY: si fue de los tres mejores de un año ya cerrado ── */
