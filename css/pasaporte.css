@@ -64,14 +64,12 @@
 .ps-m__i { position: relative; display: block; width: 100%; height: 100%; border-radius: inherit; overflow: hidden; isolation: isolate; }
 .is-ok .ps-m__i { background: var(--t); }
 .ps-m__i img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.75) brightness(1.18); mix-blend-mode: screen; }
-.is-ok .ps-m i { inset: auto 0 7%; place-items: center; font-size: calc(0.66rem * (0.6 + 0.4 * var(--k, 1))); color: #fff; } .is-ok .ps-m i::before { content: ''; position: absolute; z-index: -1; inset: -2px 3px; background: var(--t); }
-.is-ok .ps-m i { z-index: 1; isolation: isolate; }
 .is-plat { --t: #a87408; } .is-plat .ps-m { mix-blend-mode: normal; border-color: #b8830f; background: linear-gradient(135deg, #fbe7a1, #d9a62c 45%, #fff3c4 55%, #b8830f); -webkit-mask: none; mask: none; box-shadow: 0 2px 5px rgba(80,50,0,0.45); }
 .ps button:focus-visible { outline: 3px solid #c2410c; outline-offset: 1px; } .ps-libro:focus-visible { outline: 3px solid #fdb813; outline-offset: 4px; }
 
 /* apertura de una categoría: emblema grabado y matasellos, impresos en la hoja */
 .ps-h--ap h3, .ps-h--ap span { text-transform: uppercase; letter-spacing: 0.02em; font-size: 0.92rem; }
-.ps-ap { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; } .ps-ap p { margin: 0; max-width: 40ch; text-align: center; font-size: 0.98rem; line-height: 1.5; color: var(--tinta); }
+.ps-ap { position: relative; margin-left: 0.4rem; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; } .ps-ap p { margin: 0; max-width: 40ch; text-align: center; font-size: 0.98rem; line-height: 1.5; color: var(--tinta); }
 .ps-em { width: 100%; max-width: 470px; min-height: 0; mix-blend-mode: multiply; -webkit-mask: radial-gradient(circle at 21% 66%, rgba(0,0,0,0.62) 0 2%, #000 11%), radial-gradient(circle at 72% 22%, rgba(0,0,0,0.66) 0 3%, #000 13%); -webkit-mask-composite: source-in; mask-composite: intersect; }
 .ps-em__g { font: 700 128px 'Times New Roman', 'Noto Serif', serif; stroke: #14263b; stroke-width: 3; paint-order: stroke; } .ps-em__c { font: 700 27px 'Times New Roman', 'Noto Serif', serif; }
 .ps-mt { overflow: visible; color: #54606b; mix-blend-mode: multiply; } .ps-mt__a { font: 700 12.5px 'JetBrains Mono', monospace; } .ps-mt__c { font: 800 21px 'JetBrains Mono', monospace; }
@@ -122,5 +120,5 @@
   .ps-id { gap: 1rem; } .ps-otros { gap: 0.8rem; }
   .ps-id { margin-bottom: 0.9rem; } .ps-ex { margin-bottom: 0.4rem; }
   .ps-falta { flex-direction: column; } .ps-s__t { -webkit-line-clamp: 3; }
-  .ps-ix small { display: block; margin: 0.1rem 0 0; } .ps-ap .ps-mt { width: 82px; } .ps-prs .ps-pr { width: 54px; height: 54px; font-size: 0.76rem; } .ps-prs button { font-size: 0.68rem; } .ps-co .ps-mt { width: 170px; right: -8px; } .ps-pt__t h3 { font-size: 1.6rem; } .ps-p--pt { padding: 1.2rem 1.1rem 2rem 1.3rem; }
+  .ps-ap { margin-left: -0.2rem; } .ps-ix small { display: block; margin: 0.1rem 0 0; } .ps-ap .ps-mt { width: 82px; } .ps-prs .ps-pr { width: 54px; height: 54px; font-size: 0.76rem; } .ps-prs button { font-size: 0.68rem; } .ps-co .ps-mt { width: 170px; right: -8px; } .ps-pt__t h3 { font-size: 1.6rem; } .ps-p--pt { padding: 1.2rem 1.1rem 2rem 1.3rem; }
 }

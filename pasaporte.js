@@ -49,7 +49,7 @@
     var est = '--g:' + ((h >>> 4) % 13 - 6) + 'deg;' + (x && !x.platino ? '--t:' + TINTAS[(h >>> 8) % TINTAS.length] + ';' : '');
     var txt = (pos ? pos + '.º, ' : '') + o.t + ', ' + o.y + (x ? '. Sellado' + (x.platino ? ' con platino' : '') + (x.nota != null ? ', nota ' + U.formatScore(x.nota) : '') : '. Sin sellar');
     return '<button type="button" class="ps-s ps-s--' + forma + (x ? ' is-ok' : '') + (x && x.platino ? ' is-plat' : '') + '" style="' + est + '" data-juego="' + id + '" aria-label="' + esc(txt) + '">' +
-      '<span class="ps-m"><span class="ps-m__i">' + (x ? '<img src="' + esc(img(id, ancha)) + '" data-c="' + esc(img(id)) + '" alt="" draggable="false" onerror="if(this.dataset.c){this.src=this.dataset.c;this.dataset.c=\'\'}else this.remove()">' : '') + '</span><i>' + (pos ? pos + '.º' : x && x.platino ? 'Platino' : o.y) + '</i></span>' +
+      '<span class="ps-m"><span class="ps-m__i">' + (x ? '<img src="' + esc(img(id, ancha)) + '" data-c="' + esc(img(id)) + '" alt="" draggable="false" onerror="if(this.dataset.c){this.src=this.dataset.c;this.dataset.c=\'\'}else this.remove()">' : '') + '</span>' + (x ? '' : '<i>' + (pos ? pos + '.º' : o.y) + '</i>') + '</span>' +
       '<span class="ps-s__t">' + esc(o.t.replace('The Legend of Zelda', 'Zelda').replace('Grand Theft Auto', 'GTA')) + '</span></button>';
   }
   function rejilla(l, s, mod, desde) { return '<div class="ps-g' + (mod || '') + '">' + l.map(function (id, i) { return sello(id, s, desde ? desde + i : 0); }).join('') + '</div>'; }
@@ -78,7 +78,7 @@
     [88, 432].forEach(function (x) {
       lado += '<circle cx="' + x + '" cy="146" r="74" fill="#c9d0cf"/><g fill="none" stroke="#24405f" stroke-width="0.9">' + roseta(x, 146, 62, 11, 12, 6) + roseta(x, 146, 42, 12, 9, 6) + roseta(x, 146, 20, 9, 7, 5) + '</g><circle cx="' + x + '" cy="146" r="75" fill="none" stroke="#24405f" stroke-width="2.4"/>';
     });
-    return '<svg class="ps-em" viewBox="0 0 520 300" aria-hidden="true"><defs><linearGradient id="emO' + id + '" x2="0" y2="1"><stop stop-color="#f3d58a"/><stop offset="0.5" stop-color="#c8963a"/><stop offset="0.52" stop-color="#e2bb63"/><stop offset="1" stop-color="#a8741f"/></linearGradient><path id="emC' + id + '" d="M84 238Q260 288 436 238"/></defs>' +
+    return '<svg class="ps-em" viewBox="0 0 520 300" aria-hidden="true"><defs><linearGradient id="emO' + id + '" x2="0" y2="1"><stop stop-color="#f3d58a"/><stop offset="0.5" stop-color="#c8963a"/><stop offset="0.52" stop-color="#e2bb63"/><stop offset="1" stop-color="#a8741f"/></linearGradient><path id="emC' + id + '" d="M72 243Q260 298 448 243"/></defs>' +
       lado + '<ellipse cx="260" cy="132" rx="170" ry="126" fill="#f3e9d2" stroke="#24405f" stroke-width="2.4"/><g fill="none" stroke="#24405f" stroke-width="0.8"><ellipse cx="260" cy="132" rx="163" ry="120"/><g transform="translate(260 132) scale(1 0.74)">' + roseta(0, 0, 155, 6, 48, 4) + '</g></g>' +
       '<ellipse cx="260" cy="132" rx="150" ry="108" fill="#24405f"/><path d="' + rayos + '" stroke="#7f95ab" stroke-width="0.9"/><ellipse cx="260" cy="132" rx="146" ry="104" fill="none" stroke="#c9d0cf" stroke-width="1.4"/>' +
       '<text x="260" y="174" text-anchor="middle" textLength="' + ancho + '" lengthAdjust="spacingAndGlyphs" class="ps-em__g" fill="url(#emO' + id + ')">' + grande + '</text>' +
