@@ -52,12 +52,13 @@
     return id in _lib ? _lib[id] : (_lib[id] = P[id].casa ? { game: GT.Biblioteca.getById(P[id].casa) } : GT.Archivo.busca(P[id]));
   }
   /* ── LO INVESTIGADO (js/saber-data.js): cómo nació, curiosidades y conexiones con su porqué ── */
-  var SABER = window.GT_SABER || {}, _tit = null;
+  var SABER = window.GT_SABER || {}, _tit = null, _mus = {};
   function saber(id) { // x: [{ id: pieza si lo tenéis, t, y, por }]
-    var l = lib(id), s = l && !l.otra && l.game && SABER[l.game.titulo.trim()];
+    var l = lib(id), g = l && !l.otra && l.game, s = g && (SABER[g.titulo.trim() + '|' + parseInt(g.fechaLanzamiento, 10)] || SABER[g.titulo.trim()]);
     if (!s) return { o: '', c: [], x: [] };
-    if (!_tit) { _tit = {}; GT.Biblioteca.getAll().forEach(function (g) { _tit[g.titulo.trim()] = g.id; }); }
-    return { o: s.o, c: s.c, x: s.x.map(function (x) { return { id: _tit[x[0]] ? GT.ArchivoCasa.juego(_tit[x[0]]) : '', t: x[0], y: x[1], por: x[2] }; }) };
+    if (!_tit) { _tit = {}; ids('juego').forEach(function (k) { [P[k].t].concat(P[k].a || []).forEach(function (n) { _mus[norm(n)] = k; }); }); // los que no tenéis pueden estar en el museo
+      GT.Biblioteca.getAll().forEach(function (b) { var t = b.titulo.trim(); _tit[t] = _tit[t] || b.id; _tit[t + '|' + parseInt(b.fechaLanzamiento, 10)] = b.id; }); }
+    return { o: s.o, c: s.c, x: s.x.map(function (x) { var b = _tit[x[0] + '|' + x[1]] || _tit[x[0]]; return { id: b ? GT.ArchivoCasa.juego(b) : _mus[norm(x[0])] || '', t: x[0], y: x[1], por: x[2] }; }) };
   }
   function saberHtml(s) {
     var fuera = s.x.filter(function (x) { return !x.id; });
@@ -66,7 +67,7 @@
       var web = c[1].split('/')[2].toLowerCase().replace(/^www\./, ''), t = '<p>' + esc(c[0]) + '</p>';
       return '<li>' + (c[2] ? '<details><summary>Destripa la historia. Tocar para leerla</summary>' + t + '</details>' : t) + '<a href="' + esc(c[1]) + '" target="_blank" rel="noopener">' + esc(web) + '</a></li>';
     }).join('') + '</ol>' : '') +
-    (fuera.length ? '<h2>También conecta con juegos que no tenéis</h2><ul>' + fuera.map(function (x) { return '<li><b>' + esc(x.t) + '</b> <small>' + x.y + '</small><p>' + esc(x.por) + '</p></li>'; }).join('') + '</ul>' : '') + '</section>';
+    (fuera.length ? '<h2>También conecta con</h2><ul>' + fuera.map(function (x) { return '<li><b>' + esc(x.t) + '</b> <small>' + x.y + '</small><p>' + esc(x.por) + '</p></li>'; }).join('') + '</ul>' : '') + '</section>';
   }
   function plays(id) {
     var l = lib(id); if (!l) return [];

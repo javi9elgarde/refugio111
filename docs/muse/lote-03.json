@@ -1,0 +1,822 @@
+[
+ {
+  "titulo": "The Last of Us Parte 2",
+  "anio": 2024,
+  "origen": "Empezó a desarrollarse en 2014, tras salir The Last of Us Remastered. La edición de 2024 lo llevó a PS5 como Remastered e incorporó No Return, un modo roguelike para un jugador de encuentros aleatorios y muerte permanente.",
+  "curiosidades": [
+   {
+    "texto": "Halley Gross venía de la serie Westworld. Su agente envió varios guiones a Druckmann y él eligió el suyo; ella contó que en ese momento estaba metida de lleno en Skyrim.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.cgmagonline.com/interviews/halley-gross-of-the-last-of-us/"
+   },
+   {
+    "texto": "Todos los enemigos humanos tienen nombre propio: se llaman entre ellos al coordinarse y gritan el nombre de un compañero cuando lo ven morir, para que no parezcan enemigos sin rostro.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.gamespot.com/articles/how-the-last-of-us-2-makes-killing-enemies-even-mo/1100-6470116/"
+   },
+   {
+    "texto": "Los sonidos de explosión de los Shamblers se crearon con objetos como pomelos, y para los silbidos de los Serafitas se tomaron como referencia lenguas silbadas como el silbo gomero.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/The_Last_of_Us_Part_II"
+   },
+   {
+    "texto": "Durante más de la mitad de la producción, el final era otro: Ellie mataba a Abby y volvía a la granja, donde un familiar de alguien a quien Ellie había matado la torturaba pero la perdonaba.",
+    "spoiler": true,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Characters_of_The_Last_of_Us_Part_II"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "The Last of Us Parte 1",
+    "anio": 2022,
+    "en_lista": true,
+    "tipo": "misma saga",
+    "por_que": "Parte 2 es la secuela del primer juego, del que Parte 1 es el remake; su historia arranca cuatro años después.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/The_Last_of_Us"
+   },
+   {
+    "juego": "Metal Gear Solid 2: Sons of Liberty",
+    "anio": 2001,
+    "en_lista": true,
+    "tipo": "inspirado por",
+    "por_que": "Druckmann se inspiró en una de sus grandes sorpresas, que Konami también escondió en la promoción.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Characters_of_The_Last_of_Us_Part_II"
+   },
+   {
+    "juego": "Uncharted 4: A Thief's End",
+    "anio": 2016,
+    "en_lista": true,
+    "tipo": "misma persona",
+    "por_que": "Neil Druckmann dirigió y escribió Part II repitiendo el papel que ya tuvo en Uncharted 4.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/The_Last_of_Us_Part_II"
+   },
+   {
+    "juego": "Uncharted: El Legado Perdido",
+    "anio": 2017,
+    "en_lista": true,
+    "tipo": "mismo estudio o heredero",
+    "por_que": "Al salir El Legado Perdido en 2017, todo el equipo de Naughty Dog pasó a desarrollar Part II.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/The_Last_of_Us_Part_II"
+   }
+  ],
+  "creditos": {
+   "direccion": [
+    "Neil Druckmann",
+    "Anthony Newman",
+    "Kurt Margenau"
+   ],
+   "guion": [
+    "Neil Druckmann",
+    "Halley Gross"
+   ],
+   "musica": [
+    "Gustavo Santaolalla",
+    "Mac Quayle"
+   ],
+   "creador_saga": [
+    "Neil Druckmann",
+    "Bruce Straley"
+   ]
+  }
+ },
+ {
+  "titulo": "Marvel Rivals",
+  "anio": 2024,
+  "origen": "Marvel Games se asoció con NetEase Games para hacer un hero shooter PvP por equipos: NetEase se encargó del diseño y el desarrollo del gameplay y Marvel supervisó que el contenido encajara con el tono de su marca y su propiedad intelectual.",
+  "curiosidades": [
+   {
+    "texto": "Para que la destrucción se sincronice online incluso con más de 100 de ping, se dividió en dos partes: ventanas y puertas se destruyen solo en el cliente, y el servidor solo registra si un trozo de pared sigue presente.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.techradar.com/gaming/the-marvel-rivals-team-on-how-to-build-a-hero-and-make-them-powerful"
+   },
+   {
+    "texto": "Los team-ups no se limitan a parejas conocidas de Marvel: junto a Groot con Rocket, el equipo creó otros nuevos, como Venom cediendo sus poderes a Peni Parker.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.thegamer.com/marvel-rivals-tokyo-game-show-interview//"
+   },
+   {
+    "texto": "El diseño de Psylocke en el juego se basa en la interpretación que Peach Momoko hizo del personaje en los cómics, y la propia artista participó asesorando su aspecto.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://www.techradar.com/gaming/the-marvel-rivals-team-on-how-to-build-a-hero-and-make-them-powerful"
+   },
+   {
+    "texto": "El juego no obliga a una composición de roles por equipo: Chen explicó que no hay cola de roles para dar más variedad de composiciones y poder usar los team-ups sin restricciones.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Marvel_Rivals"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "Marvel's Spider-Man",
+    "anio": 2018,
+    "en_lista": true,
+    "tipo": "misma persona",
+    "por_que": "Yuri Lowenthal vuelve a poner voz a Spider-Man en Rivals, el papel que lo hizo sinónimo del personaje en la saga de Insomniac.",
+    "seguro": "media",
+    "fuente": "https://www.siliconera.com/who-are-the-marvel-rivals-voice-actors/"
+   },
+   {
+    "juego": "Marvel's Spider-Man 2",
+    "anio": 2023,
+    "en_lista": true,
+    "tipo": "guiño",
+    "por_que": "Rivals tiene cosméticos que se desbloquean o se compran basados en versiones de otros juegos, como Marvel's Spider-Man 2.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Marvel_Rivals"
+   },
+   {
+    "juego": "Fortnite",
+    "anio": 2017,
+    "en_lista": true,
+    "tipo": "guiño",
+    "por_que": "Un planeador temático de Marvel Rivals se pudo conseguir en Fortnite Battle Royale jugando a Rivals y vinculando la cuenta de Epic.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Marvel_Rivals"
+   },
+   {
+    "juego": "Marvel Cosmic Invasion",
+    "anio": 2025,
+    "en_lista": false,
+    "tipo": "guiño",
+    "por_que": "Entre los cosméticos de Rivals basados en otros juegos también los hay de Marvel Cosmic Invasion.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Marvel_Rivals"
+   }
+  ],
+  "creditos": {
+   "direccion": [
+    "Guangyun Chen"
+   ],
+   "guion": [
+    "Jinghua Duan"
+   ],
+   "musica": [],
+   "creador_saga": []
+  }
+ },
+ {
+  "titulo": "Control",
+  "anio": 2019,
+  "origen": "Primer gran juego de Remedy tras separarse de Microsoft como editora. Se completó en tres años y apostó por un mundo abierto a la exploración, la Oldest House, en vez de la estructura lineal y cinemática de Quantum Break.",
+  "curiosidades": [
+   {
+    "texto": "El Ashtray Maze llevó casi un año de trabajo. Kasurinen dijo que no era especialmente complicado en lo técnico y que el equipo descartó acompañarlo con un tango antes de elegir «Take Control».",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Ashtray_Maze"
+   },
+   {
+    "texto": "Para crear los sonidos del Hiss, Petri Alanko grabó aparatos al romperse y prendió fuego a un piano: al calentarse, las cuerdas cambiaban de afinación y producían un brillo que describió como de otro mundo.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.inverse.com/article/59452-control-video-game-petri-alanko-interview-hiss"
+   },
+   {
+    "texto": "La Oldest House tiene un modelo real: Stuart Macdonald usó el 33 Thomas Street de Nueva York, el antiguo AT&T Long Lines Building, un edificio sin ventanas, como ejemplo moderno de brutalismo.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Control_(video_game)"
+   },
+   {
+    "texto": "El brutalismo no fue solo estética: Brooke Maggs explicó que sus líneas rectas y limpias hacen el entorno más legible mientras el jugador lo destruye con sus habilidades.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.gamedeveloper.com/design/exploring-the-world-driven-game-design-of-i-control-i-"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "Alan Wake Remastered",
+    "anio": 2010,
+    "en_lista": true,
+    "tipo": "mismo universo",
+    "por_que": "Lake confirmó que lo ocurrido en Alan Wake es un caso que la FBC investiga y que AWE es el primer cruce del Remedy Connected Universe.",
+    "seguro": "alta",
+    "fuente": "https://www.gamespot.com/articles/remedys-next-game-is-connected-to-control-and-alan/1100-6480717/"
+   },
+   {
+    "juego": "Quantum Break",
+    "anio": 2016,
+    "en_lista": true,
+    "tipo": "misma tecnología",
+    "por_que": "Control usa Northlight, el motor propio de Remedy que se estrenó en Quantum Break, su juego anterior.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Control_(video_game)"
+   },
+   {
+    "juego": "Dark Souls III",
+    "anio": 2016,
+    "en_lista": true,
+    "tipo": "inspirado por",
+    "por_que": "Kasurinen citó Dark Souls como inspiración para el enfoque narrativo de Control, con hilos que se dejan abiertos a interpretar.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Control_(video_game)"
+   },
+   {
+    "juego": "Max Payne 2",
+    "anio": 2003,
+    "en_lista": true,
+    "tipo": "misma persona",
+    "por_que": "Sam Lake, guionista y director creativo de Control, fue la cara literal de Max Payne en los inicios de la saga.",
+    "seguro": "media",
+    "fuente": "https://www.gamespot.com/articles/remedys-next-game-is-connected-to-control-and-alan/1100-6480717/"
+   }
+  ],
+  "creditos": {
+   "direccion": [
+    "Mikael Kasurinen"
+   ],
+   "guion": [
+    "Sam Lake"
+   ],
+   "musica": [
+    "Petri Alanko",
+    "Martin Stig Andersen"
+   ],
+   "creador_saga": []
+  }
+ },
+ {
+  "titulo": "Star Wars Jedi: Fallen Order",
+  "anio": 2019,
+  "origen": "Nació como un juego original sin relación con Star Wars: EA vio su demo, pensó que sus pilares encajaban en la saga y Respawn lo adaptó. Fue el primer juego de acción y aventura en tercera persona del estudio.",
+  "curiosidades": [
+   {
+    "texto": "Lucasfilm no aceptó sin más la idea de un juego de Jedi: propuso blásters o cazarrecompensas. Asmussen se negó y el acuerdo fue hablar de usuarios de la Fuerza, pero no de Jedi.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.pcgamer.com/lucasfilm-wanted-star-wars-jedi-fallen-order-to-be-about-bounty-hunters-and-blasters/"
+   },
+   {
+    "texto": "BD-1 era un nombre provisional que se quedó: venía de Buddy Droid 1. Por casualidad, el nombre en clave del proyecto, Bird Dog, compartía las mismas iniciales.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://twinfinite.net/news/respawn-talk-star-wars-jedi-fallen-order-at-e3-2019-combat-story-and-development-status/"
+   },
+   {
+    "texto": "La banda mongola The Hu escribió «Sugaan Essena» para el juego: primero compuso la letra en mongol y después creó con Respawn y Lucasfilm una lengua ficticia de Star Wars para cantarla.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.revolvermag.com/music/how-mongolian-band-hu-made-song-star-wars-alien-language/"
+   },
+   {
+    "texto": "La banda sonora de Stephen Barton y Gordy Haab se grabó en Abbey Road Studios con la Orquesta Sinfónica de Londres y el Bach Choir of London.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Star_Wars_Jedi:_Fallen_Order"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "Star Wars Jedi: Survivor",
+    "anio": 2023,
+    "en_lista": true,
+    "tipo": "misma saga",
+    "por_que": "Es su secuela, lanzada en abril de 2023, y continúa la aventura de Cal Kestis.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Star_Wars_Jedi:_Fallen_Order"
+   },
+   {
+    "juego": "Dark Souls III",
+    "anio": 2016,
+    "en_lista": true,
+    "tipo": "inspirado por",
+    "por_que": "De Heras, diseñador de combate, destacó de Dark Souls su combate de leer a cada enemigo, medir sus tiempos y reaccionar.",
+    "seguro": "alta",
+    "fuente": "https://gameinformer.com/2019/06/08/the-metroid-and-dark-souls-inspirations-of-star-wars-jedi-fallen-order"
+   },
+   {
+    "juego": "Metroid Prime",
+    "anio": 2002,
+    "en_lista": false,
+    "tipo": "inspirado por",
+    "por_que": "Asmussen dijo que miraron de cerca su estructura y que llegó a trazar el ritmo al que se consiguen las mejoras en Metroid.",
+    "seguro": "alta",
+    "fuente": "https://gameinformer.com/2019/06/08/the-metroid-and-dark-souls-inspirations-of-star-wars-jedi-fallen-order"
+   },
+   {
+    "juego": "Bloodborne",
+    "anio": 2015,
+    "en_lista": true,
+    "tipo": "inspirado por",
+    "por_que": "Asmussen dijo que miraron Bloodborne y Dark Souls, los estudiaron y les inspiraron para dar con la experiencia de su juego.",
+    "seguro": "alta",
+    "fuente": "https://gameinformer.com/2019/06/08/the-metroid-and-dark-souls-inspirations-of-star-wars-jedi-fallen-order"
+   },
+   {
+    "juego": "The Legend of Zelda: The Wind Waker",
+    "anio": 2002,
+    "en_lista": false,
+    "tipo": "inspirado por",
+    "por_que": "El combate y los niveles de Fallen Order se inspiraron también en The Wind Waker, junto a Metroid Prime y Dark Souls.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Star_Wars_Jedi:_Fallen_Order"
+   }
+  ],
+  "creditos": {
+   "direccion": [
+    "Stig Asmussen"
+   ],
+   "guion": [
+    "Aaron Contreras",
+    "Chris Avellone"
+   ],
+   "musica": [
+    "Stephen Barton",
+    "Gordy Haab"
+   ],
+   "creador_saga": []
+  }
+ },
+ {
+  "titulo": "Call of Duty: WWII",
+  "anio": 2017,
+  "origen": "Sledgehammer venía del futurista Advanced Warfare (2014) y Condrey dudaba de si un juego de la Segunda Guerra Mundial encajaría tras él, pero el estudio decidió hacerlo: fue el primer título de la saga ambientado principalmente en ese conflicto desde World at War (2008).",
+  "curiosidades": [
+   {
+    "texto": "Condrey y Schofield contrataron al historiador Martin Morgan como guía y se metieron en trincheras del bosque de Hürtgen, enterradas bajo la nieve, para ver los campos de batalla en persona.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.gamespot.com/articles/the-weight-of-history-exploring-the-real-life-insp/1100-6453656/"
+   },
+   {
+    "texto": "El protagonista se llama Daniels por el padre de Schofield: fue el propio Schofield quien le puso ese nombre al personaje.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://www.gamespot.com/articles/the-weight-of-history-exploring-the-real-life-insp/1100-6453656/"
+   },
+   {
+    "texto": "Headquarters obligó a un reto nuevo: 48 jugadores, cada uno con su uniforme y su arma, debían caber en memoria a la vez, y cada uno podía estar conectado a la vez a otra sala multijugador distinta.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.gamedeveloper.com/design/gdc-speaker-q-a-riley-pietsch-explores-i-call-of-duty-wwii-s-i-social-spaces"
+   },
+   {
+    "texto": "El director de arte Joseph Salud fue a la playa de Normandía un 6 de junio, aniversario del Día D, para capturar el color del cielo y el tamaño de las olas tal como pudieron ser en 1944.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://www.gamespot.com/articles/the-weight-of-history-exploring-the-real-life-insp/1100-6453656/"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "Call of Duty",
+    "anio": 2003,
+    "en_lista": true,
+    "tipo": "misma saga",
+    "por_que": "WWII es la decimocuarta entrega principal de la saga que empezó con este juego de 2003.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Call_of_Duty:_WWII"
+   },
+   {
+    "juego": "Dead Space",
+    "anio": 2008,
+    "en_lista": true,
+    "tipo": "misma persona",
+    "por_que": "Condrey y Schofield dirigieron Dead Space en EA Redwood Shores; el modo Nazi Zombies de WWII se parece a aquella experiencia.",
+    "seguro": "alta",
+    "fuente": "https://en.wikipedia.org/wiki/Call_of_Duty:_WWII"
+   },
+   {
+    "juego": "The Callisto Protocol",
+    "anio": 2022,
+    "en_lista": true,
+    "tipo": "misma persona",
+    "por_que": "Glen Schofield, director en WWII, fundó después Striking Distance y dirigió allí The Callisto Protocol.",
+    "seguro": "media",
+    "fuente": "https://gameinformer.com/2023/09/20/the-callisto-protocol-director-glen-schofield-leaves-studio-steve-papoutsis-named-ceo"
+   },
+   {
+    "juego": "World of Warcraft",
+    "anio": 2004,
+    "en_lista": false,
+    "tipo": "inspirado por",
+    "por_que": "Condrey declaró que le encantaban las ciudades de World of Warcraft y que de ahí salió el espacio social de Headquarters.",
+    "seguro": "alta",
+    "fuente": "https://gamesbeat.com/game-boss-interview-sledgehammer-ceo-on-making-call-of-duty-fights-unforgettable/2/"
+   }
+  ],
+  "creditos": {
+   "direccion": [
+    "Glen Schofield",
+    "Michael Condrey",
+    "Bret Robbins"
+   ],
+   "guion": [
+    "Jeremy Breslau"
+   ],
+   "musica": [
+    "Wilbert Roget II"
+   ],
+   "creador_saga": []
+  }
+ },
+ {
+  "titulo": "inFamous Second Son",
+  "anio": 2014,
+  "origen": "Sucker Punch lo planteó como un comienzo fresco para la saga: empezó a desarrollarlo en 2011, mientras la PS4 aún se estaba diseñando, y aportó a Sony ideas sobre la potencia de la consola y los cambios que quería en el DualShock 4.",
+  "curiosidades": [
+   {
+    "texto": "El final bueno de inFamous 2 se hizo canon porque los datos de trofeos decían que era el elegido por la mayoría; Nate Fox había escrito el final malo como canon.",
+    "spoiler": true,
+    "seguro": "alta",
+    "fuente": "https://www.pushsquare.com/news/2014/03/feature_how_you_helped_shape_ps4_sequel_infamous_second_son"
+   },
+   {
+    "texto": "Para el sonido del poder de neón pegaron un micrófono de contacto al letrero de neón de Sly Cooper que tenían en el estudio, y también grabaron tubos fluorescentes e interferencias electromagnéticas.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://blog.playstation.com/archive/2014/03/18/superhuman-sound-infamous-second-son/"
+   },
+   {
+    "texto": "Tener varios conjuntos de poderes fue una decisión temprana: según Brian Fleming, el conjunto único de inFAMOUS 2 se había vuelto demasiado sofisticado y difícil de jugar, y querían simplificar el mando.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://blog.playstation.com/archive/2014/03/11/infamous-second-son-questions-answered"
+   },
+   {
+    "texto": "Delsin se inspiró en el artista callejero Banksy, y al definir su personalidad el equipo se preguntó qué haría Johnny Knoxville si tuviera poderes.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Infamous:_Second_Son"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "inFamous 2",
+    "anio": 2011,
+    "en_lista": true,
+    "tipo": "misma saga",
+    "por_que": "Second Son es la tercera entrega de la saga y una secuela independiente de inFamous 2, situada siete años después.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Infamous:_Second_Son"
+   },
+   {
+    "juego": "Infamous: First Light",
+    "anio": 2014,
+    "en_lista": true,
+    "tipo": "mismo universo",
+    "por_que": "Es su acompañante independiente y precuela: Fetch, personaje secundario de Second Son, cuenta los hechos previos a su captura.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Infamous:_First_Light"
+   },
+   {
+    "juego": "Ghost of Tsushima",
+    "anio": 2020,
+    "en_lista": true,
+    "tipo": "guiño",
+    "por_que": "Tsushima esconde la cinta Band of the Second Son, granate como el gorro de lana de Delsin, colgando de una flecha en el monasterio de Omi.",
+    "seguro": "media",
+    "fuente": "https://www.gamespot.com/articles/ghost-of-tsushima-sly-cooper-and-infamous-easter-e/1100-6479892/"
+   },
+   {
+    "juego": "The Last of Us Parte 2",
+    "anio": 2024,
+    "en_lista": true,
+    "tipo": "misma tecnología",
+    "por_que": "Sucker Punch compartió su mapa 3D de Seattle con Naughty Dog, que lo usó para conocer la ciudad en la fase inicial de este juego.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Infamous:_Second_Son"
+   }
+  ],
+  "creditos": {
+   "direccion": [
+    "Nate Fox"
+   ],
+   "guion": [],
+   "musica": [
+    "Brain",
+    "Marc Canham",
+    "Nathan Johnson"
+   ],
+   "creador_saga": []
+  }
+ },
+ {
+  "anio": 2020,
+  "conexiones": [
+   {
+    "anio": 2024,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Astro's_Playroom",
+    "juego": "Astro Bot",
+    "por_que": "Es su secuela completa, lanzada en 2024; Playroom era el plataformas corto preinstalado y este lo expandió.",
+    "seguro": "media",
+    "tipo": "misma saga"
+   },
+   {
+    "anio": 2008,
+    "en_lista": true,
+    "fuente": "https://gamesbeat.com/astros-playroom-behind-the-creation-of-playstation-5s-charm-filled-platformer/",
+    "juego": "Little Big Planet",
+    "por_que": "Kenneth Young, compositor de Playroom, venía de Media Molecule, el estudio de LittleBigPlanet.",
+    "seguro": "alta",
+    "tipo": "misma persona"
+   },
+   {
+    "anio": 2018,
+    "en_lista": true,
+    "fuente": "https://gamesbeat.com/astros-playroom-behind-the-creation-of-playstation-5s-charm-filled-platformer/",
+    "juego": "God of War",
+    "por_que": "Hay bots disfrazados de Kratos: el equipo visitó a Santa Monica y al resto de estudios, que quisieron participar.",
+    "seguro": "alta",
+    "tipo": "guiño"
+   },
+   {
+    "anio": 1998,
+    "en_lista": true,
+    "fuente": "https://gamesbeat.com/astros-playroom-behind-the-creation-of-playstation-5s-charm-filled-platformer/",
+    "juego": "Metal Gear Solid",
+    "por_que": "Doucet lo citó entre los juegos de PS1 importantes que debían estar: los cameos no podían limitarse a sagas de Sony.",
+    "seguro": "alta",
+    "tipo": "guiño"
+   },
+   {
+    "anio": 2021,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Astro's_Playroom",
+    "juego": "Returnal",
+    "por_que": "En 2024 Playroom escondió un bot VIP temático de Returnal, rescatable después también en Astro Bot.",
+    "seguro": "media",
+    "tipo": "guiño"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [],
+   "direccion": [
+    "Nicolas Doucet"
+   ],
+   "guion": [],
+   "musica": [
+    "Kenneth C. M. Young"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://www.engadget.com/astros-playroom-nicolas-doucet-team-asobi-interview-143025371.html",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Solo tres desarrolladores trabajaron unos meses en los prototipos del DualSense y llegaron a crear 80 demos técnicas; la primera fue una galería de tiro para probar los gatillos adaptativos."
+   },
+   {
+    "fuente": "https://gamesbeat.com/astros-playroom-behind-the-creation-of-playstation-5s-charm-filled-platformer/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "La canción de la GPU la cantó primero el propio compositor, Kenneth Young; al día siguiente llegó la versión robótica, y la letra quedó escondida en el juego como si fueran runas antiguas."
+   },
+   {
+    "fuente": "https://gamesbeat.com/astros-playroom-behind-the-creation-of-playstation-5s-charm-filled-platformer/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Una persona dedicó unos nueve meses a modelar el hardware coleccionable; la primera PlayStation se reconstruyó solo mirando la caja, cuidando hasta pegatinas y números de serie."
+   },
+   {
+    "fuente": "https://gamesbeat.com/astros-playroom-behind-the-creation-of-playstation-5s-charm-filled-platformer/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Para los cameos de otras sagas, Team Asobi presentó propuestas a los editores externos y, según Doucet, todas y cada una de las que presentaron fueron aprobadas."
+   }
+  ],
+  "origen": "Nació como serie de demos técnicas para el DualSense: Team Asobi, en Japón junto al equipo de hardware de Sony, probó prototipos del mando con cables y decidió integrar esas demos en un plataformas completo y preinstalado, algo que el estudio quiso hacer desde el principio.",
+  "titulo": "Astro's Playroom"
+ },
+ {
+  "anio": 2017,
+  "conexiones": [
+   {
+    "anio": 2018,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Assassin's_Creed_Origins",
+    "juego": "Assassin's Creed Odyssey",
+    "por_que": "Su sucesor: ambientado en Grecia, expandió el sistema de juego renovado y continuó la historia marco de Layla.",
+    "seguro": "media",
+    "tipo": "misma saga"
+   },
+   {
+    "anio": 2013,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Assassin's_Creed_Origins",
+    "juego": "Assassin's Creed IV: Black Flag",
+    "por_que": "Jean Guesdon y Ashraf Ismail, directores de Origins, ya habían trabajado juntos en Black Flag.",
+    "seguro": "media",
+    "tipo": "misma persona"
+   },
+   {
+    "anio": 2014,
+    "en_lista": true,
+    "fuente": "https://www.pcgamesn.com/assassins-creed-origins/assassins-creed-watch-dogs-universe",
+    "juego": "Watch Dogs",
+    "por_que": "En los archivos de Layla hay una captura de Aiden Pearce matando a Olivier Garneau, directivo de Abstergo en Black Flag.",
+    "seguro": "media",
+    "tipo": "guiño"
+   },
+   {
+    "anio": 2016,
+    "en_lista": false,
+    "fuente": "https://en.wikipedia.org/wiki/Assassin's_Creed_Origins",
+    "juego": "Final Fantasy XV",
+    "por_que": "Ubisoft se alió con Square Enix para crear contenido cruzado entre Origins y Final Fantasy XV.",
+    "seguro": "media",
+    "tipo": "guiño"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [
+    "Patrice Désilets"
+   ],
+   "direccion": [
+    "Jean Guesdon",
+    "Ashraf Ismail"
+   ],
+   "guion": [
+    "Alain Mercieca"
+   ],
+   "musica": [
+    "Sarah Schachner"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://news.ubisoft.com/en-us/article/13sXevEgX278m7jxcX5uhM/null%20URL13",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "El modo Discovery Tour, un museo sin combates con visitas guiadas, era algo que, según Guesdon, les habían estado pidiendo profesores e instituciones."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Assassin's_Creed_Origins",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "La consultora histórica Evelyne Ferron convenció al equipo de cambiar una escena de momificación pública en un templo porque iba contra la mentalidad egipcia de la época."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Assassin's_Creed_Origins",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Abubakar Salim, la voz de Bayek, creyó al principio que se presentaba a una serie de animación para televisión que requería captura de movimiento."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Assassin's_Creed_Origins",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Alain Mercieca llegó a director narrativo tras ser invitado cuando un director de cinemáticas vio una de sus obras de teatro punk, Squeegee Nights."
+   }
+  ],
+  "origen": "Empezó tras Black Flag en Ubisoft Montreal y duró unos cuatro años: ante las críticas de fórmula agotada, el equipo reinventó la saga como RPG de mundo abierto, con un año extra tras el tropiezo de Unity y las ventas flojas de Syndicate.",
+  "titulo": "Assassin's Creed Origins"
+ },
+ {
+  "titulo": "Lost in Random",
+  "anio": 2021,
+  "origen": "Nació cuando Zoink, tras fusionarse con Image & Form en el grupo Thunderful y con más presupuesto después de Fe, pudo hacer el juego con el que soñaba: un cuento oscuro con aspecto de stop-motion.",
+  "curiosidades": [
+   {
+    "texto": "Klaus Lyngeled vio una pintura de Shaun Tan de una niña con un dado y pensó en una niña con un dado gigante y viviente; de esa idea, contó, surgió todo el mundo del juego.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.cbr.com/lost-in-random-zoink-director-interview/"
+   },
+   {
+    "texto": "Antes de encontrar el dado, el proyecto era un walking simulator atmosférico: una niña inquietante con un sombrerito cónico caminaba por un mundo sombrío inspirado en Shaun Tan.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.cbr.com/lost-in-random-zoink-director-interview/"
+   },
+   {
+    "texto": "La idea de pausar el tiempo al lanzar el dado vino del diseñador de combate Martin Storm, en charlas del equipo sobre qué hace divertidos a los juegos de mesa.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.cbr.com/lost-in-random-zoink-director-interview/"
+   },
+   {
+    "texto": "Un personaje se llama Korv: a Olov Redmalm le hace gracia porque suena a nombre de fantasía, pero en sueco, contó, significa simplemente perrito caliente.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://screenrant.com/klaus-lyngeled-olov-redmalm-interview-lost-in-random/"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "Lost in Random: The Eternal Die",
+    "anio": 2025,
+    "en_lista": false,
+    "tipo": "misma saga",
+    "por_que": "Es el spin-off de Lost in Random, lanzado en junio de 2025.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Lost_in_Random"
+   },
+   {
+    "juego": "Fe",
+    "anio": 2018,
+    "en_lista": false,
+    "tipo": "mismo estudio o heredero",
+    "por_que": "También de Zoink: fue el primer juego publicado del programa EA Originals, y Lost in Random fue la segunda colaboración del estudio con EA.",
+    "seguro": "alta",
+    "fuente": "https://www.cbr.com/lost-in-random-zoink-director-interview/"
+   },
+   {
+    "juego": "Stick It to the Man!",
+    "anio": 2013,
+    "en_lista": false,
+    "tipo": "guiño",
+    "por_que": "Un personaje de dos personalidades y dos caras repite una idea de Stick It to the Man!, con el mismo actor, contó Klaus Lyngeled.",
+    "seguro": "alta",
+    "fuente": "https://screenrant.com/klaus-lyngeled-olov-redmalm-interview-lost-in-random/"
+   }
+  ],
+  "creditos": {
+   "direccion": [
+    "Olov Redmalm",
+    "Klaus Lyngeled"
+   ],
+   "guion": [
+    "Ryan North"
+   ],
+   "musica": [
+    "Blake Robinson"
+   ],
+   "creador_saga": []
+  }
+ },
+ {
+  "titulo": "Fortnite",
+  "anio": 2017,
+  "origen": "Nació en una game jam interna de Epic Games tras publicar Gears of War 3, al mezclar juegos de construcción como Minecraft y Terraria con los shooters; su battle royale, hecho en unos dos meses, lo convirtió en un fenómeno cultural.",
+  "curiosidades": [
+   {
+    "texto": "Donald Mustard escribió el documento de diseño de una página de Battle Royale en la parte trasera de un Uber; al ver pasar un autobús escolar, decidió que los jugadores saltarían desde un autobús en el cielo.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://kotaku.com/fortnite-battle-royale-interview-epic-mustard-uber-ride-1851427317"
+   },
+   {
+    "texto": "Battle Royale se desarrolló en unos dos meses. Iba a ser un modo más dentro del acceso anticipado de pago, pero acabó lanzándose como un juego gratuito aparte.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://en.wikipedia.org/wiki/Fortnite"
+   },
+   {
+    "texto": "Donald Mustard contó que el anuncio del juego en 2011 llegó solo tres semanas después de que se les ocurriera la idea, antes incluso de que hubieran hecho el juego.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://en.wikipedia.org/wiki/Fortnite_Save_the_World"
+   },
+   {
+    "texto": "Durante su largo desarrollo cambió de Unreal Engine 3 a Unreal Engine 4, y su estilo visual pasó de un tono oscuro a otro más caricaturesco.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Fortnite"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "Minecraft",
+    "anio": 2011,
+    "en_lista": true,
+    "tipo": "inspirado por",
+    "por_que": "Epic lo describió como un cruce entre Minecraft y Left 4 Dead.",
+    "seguro": "alta",
+    "fuente": "https://en.wikipedia.org/wiki/Fortnite_Save_the_World"
+   },
+   {
+    "juego": "Gears of War",
+    "anio": 2006,
+    "en_lista": true,
+    "tipo": "mismo estudio o heredero",
+    "por_que": "Fortnite nació en una game jam interna de Epic Games tras publicar Gears of War 3, entrega de esta saga del mismo estudio.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Fortnite"
+   },
+   {
+    "juego": "PlayerUnknown's Battlegrounds",
+    "anio": 2017,
+    "en_lista": false,
+    "tipo": "inspirado por",
+    "por_que": "Mustard contó que, ante su auge en Steam, en Epic decidieron hacer su propio battle royale dentro de Fortnite.",
+    "seguro": "alta",
+    "fuente": "https://kotaku.com/fortnite-battle-royale-interview-epic-mustard-uber-ride-1851427317"
+   }
+  ],
+  "creditos": {
+   "direccion": [
+    "Darren Sugg"
+   ],
+   "guion": [],
+   "musica": [
+    "Rom Di Prisco"
+   ],
+   "creador_saga": []
+  }
+ }
+]
