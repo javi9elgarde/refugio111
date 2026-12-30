@@ -43,7 +43,7 @@
 .ps-tot i, .ps-ix i { display: block; height: 6px; margin-top: 0.3rem; border-radius: 4px; background: #dccaa4; overflow: hidden; } .ps em { display: block; height: 100%; background: color-mix(in srgb, var(--pc) 72%, #2a1c08); }
 .ps-mrz { margin: auto 0 0.5rem; font: 500 clamp(0.72rem, 1.28vw, 1.08rem)/1.55 'JetBrains Mono', monospace; letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; }
 .ps-ix { display: grid; } .ps-ix button { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding: 0.42rem 0.4rem; border: 0; border-bottom: 1px solid var(--raya); background: none; color: inherit; text-align: left; font: inherit; cursor: pointer; transition: background 0.2s; }
-.ps-ix button:hover { background: rgba(160,120,50,0.13); } .ps-ix b { font-size: 1rem; } .ps-ix span { font: 700 0.95rem 'JetBrains Mono', monospace; } .ps-ix small { margin-left: 0.3rem; font-weight: 400; font-size: 0.8rem; color: var(--tinta2); } .ps-ix i { grid-column: 1 / -1; }
+.ps-ix button:hover { background: rgba(160,120,50,0.13); } .ps-ix b { font-size: 1rem; } .ps-ix span { font: 700 0.95rem 'JetBrains Mono', monospace; } .ps-ix small { white-space: nowrap; margin-left: 0.3rem; font-weight: 400; font-size: 0.8rem; color: var(--tinta2); } .ps-ix i { grid-column: 1 / -1; }
 .ps:has(.is-tapa) .ps-tabs { justify-content: safe center; }
 .ps-sub { margin: 1.1rem 0 0.5rem; font: 700 0.95rem 'JetBrains Mono', monospace; color: var(--tinta); }
 .ps-otros { display: flex; gap: 1.6rem; } .ps-otros button { display: flex; align-items: center; gap: 0.7rem; padding: 0.2rem; border: 0; background: none; color: var(--tinta2); font: 400 0.85rem Inter, system-ui, sans-serif; text-align: left; cursor: pointer; }
@@ -69,14 +69,27 @@
 .is-plat { --t: #a87408; } .is-plat .ps-m { mix-blend-mode: normal; border-color: #b8830f; background: linear-gradient(135deg, #fbe7a1, #d9a62c 45%, #fff3c4 55%, #b8830f); -webkit-mask: none; mask: none; box-shadow: 0 2px 5px rgba(80,50,0,0.45); }
 .ps button:focus-visible { outline: 3px solid #c2410c; outline-offset: 1px; } .ps-libro:focus-visible { outline: 3px solid #fdb813; outline-offset: 4px; }
 
-/* portada de cada categoría: una estampa con los colores de su época y sus máquinas; debajo, cuánto llevas y el sitio del premio */
-.ps-pt { --f: #0d1d33; position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 6px; overflow: hidden; background: var(--f); color: #fff; box-shadow: 0 0 0 4px #fffaf0, 0 0 0 5px var(--raya); }
+/* apertura de una categoría: emblema grabado y matasellos, impresos en la hoja */
+.ps-h--ap h3, .ps-h--ap span { text-transform: uppercase; letter-spacing: 0.02em; font-size: 0.92rem; }
+.ps-ap { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; } .ps-ap p { margin: 0; max-width: 40ch; text-align: center; font-size: 0.98rem; line-height: 1.5; color: var(--tinta); }
+.ps-em { width: 100%; max-width: 470px; min-height: 0; mix-blend-mode: multiply; -webkit-mask: radial-gradient(circle at 21% 66%, rgba(0,0,0,0.62) 0 2%, #000 11%), radial-gradient(circle at 72% 22%, rgba(0,0,0,0.66) 0 3%, #000 13%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.ps-em__g { font: 700 128px 'Times New Roman', 'Noto Serif', serif; stroke: #14263b; stroke-width: 3; paint-order: stroke; } .ps-em__c { font: 700 27px 'Times New Roman', 'Noto Serif', serif; }
+.ps-mt { overflow: visible; color: #54606b; mix-blend-mode: multiply; } .ps-mt__a { font: 700 12.5px 'JetBrains Mono', monospace; } .ps-mt__c { font: 800 21px 'JetBrains Mono', monospace; }
+.ps-ap .ps-mt { position: absolute; left: 0; top: 0; width: 104px; rotate: -14deg; opacity: 0.62; }
+.ps-prs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.7rem 0.3rem; } .ps-prs button { display: grid; justify-items: center; align-content: start; gap: 0.35rem; padding: 0.35rem 0; border: 0; border-radius: 6px; background: none; color: var(--tinta2); font: 500 0.74rem/1.25 Inter, sans-serif; cursor: pointer; } .ps-prs button:hover { background: rgba(160,120,50,0.13); } .ps-prs small { font-size: inherit; }
+.ps-prs .ps-pr { width: 68px; height: 68px; font: 700 0.86rem 'JetBrains Mono', monospace; }
+.ps-ix--d { flex: 1; grid-auto-rows: minmax(0, 1fr); } .ps-ix--d button { grid-template-columns: 58px 1fr auto; align-content: center; } .ps-ix u { grid-row: 1 / 3; display: grid; place-items: center; } .ps-ix u svg { width: 50px; filter: drop-shadow(0 2px 1px rgba(60,40,10,0.35)); } .ps-ix--d i { grid-column: 2 / -1; }
+
+/* portada de cada era: un sello de correos pegado en la hoja, con su matasellos; debajo, cuánto llevas y el sitio del premio */
+.ps-co { position: relative; flex: 1; min-height: 0; display: flex; margin: 0.2rem 0.4rem; rotate: -1.2deg; filter: drop-shadow(0 1px 1px rgba(70,45,10,0.4)) drop-shadow(0 5px 7px rgba(70,45,10,0.28)); }
+.ps-co .ps-mt { position: absolute; z-index: 2; right: -14px; top: 10px; width: 210px; rotate: 9deg; color: #10151d; mix-blend-mode: normal; opacity: 0.72; filter: drop-shadow(0 0 1px rgba(255,255,255,0.75)); }
+.ps-co:has(.ps-pt--1958, .ps-pt--1978, .ps-pt--1990, .ps-pt--2020) .ps-mt { color: #f6f0e0; opacity: 0.85; filter: drop-shadow(0 0 1px rgba(0,0,0,0.9)); }
+.ps-pt { flex: 1; display: flex; padding: 15px; background: #fbf5e6; -webkit-mask: linear-gradient(#000 0 0) center / calc(100% - 14px) calc(100% - 14px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 0H11A5 5 0 0 0 16 5V11A5 5 0 0 0 11 16H5A5 5 0 0 0 0 11V5A5 5 0 0 0 5 0z'/%3E%3C/svg%3E") 0 0 / 16px 16px round; mask: linear-gradient(#000 0 0) center / calc(100% - 14px) calc(100% - 14px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 0H11A5 5 0 0 0 16 5V11A5 5 0 0 0 11 16H5A5 5 0 0 0 0 11V5A5 5 0 0 0 5 0z'/%3E%3C/svg%3E") 0 0 / 16px 16px round; }
+.ps-pt__in { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; color: #fff; }
 .ps-p--pt { padding-top: 1.6rem; }
-.ps-pt::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 42%, rgba(5,7,12,0.88) 78%); }
+.ps-pt__in::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 42%, rgba(5,7,12,0.88) 78%); }
 .ps-pt__f { position: absolute; inset: 6% 0 34%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; } .ps-pt__f svg { width: auto; height: 48%; filter: drop-shadow(0 12px 9px rgba(0,0,0,0.45)); }
-.ps-pt__f b { font: 800 9.5rem/1 'JetBrains Mono', monospace; letter-spacing: -0.07em; color: #ffc93c; }
 .ps-pt__t { position: relative; z-index: 1; padding: 1.3rem 1.4rem; } .ps-pt__t p { margin: 0; font: 700 1rem 'JetBrains Mono', monospace; color: #ffd66b; } .ps-pt__t h3 { margin: 0.2rem 0 0.35rem; font: 800 2rem/1.1 'JetBrains Mono', monospace; letter-spacing: -0.03em; } .ps-pt__t span { font-size: 0.95rem; line-height: 1.45; color: #e2e7f0; }
-.ps-pt--historia { background: radial-gradient(circle at 50% 34%, rgba(255,201,60,0.22), transparent 46%), repeating-conic-gradient(from 0deg at 50% 34%, #11284a 0 6deg, #0d1d33 6deg 12deg); }
 .ps-pt--1958 { background: radial-gradient(circle at 50% 34%, rgba(90,255,160,0.35), transparent 40%), repeating-linear-gradient(0deg, rgba(90,255,160,0.12) 0 1px, transparent 1px 22px), repeating-linear-gradient(90deg, rgba(90,255,160,0.12) 0 1px, transparent 1px 22px), #04140c; }
 .ps-pt--1978 { background: linear-gradient(#ff2e88 0 0) 50% 6% / 62% 8px no-repeat, linear-gradient(#ff2e88 0 0) 50% 9% / 80% 8px no-repeat, linear-gradient(#22d3ee 0 0) 50% 62% / 80% 8px no-repeat, linear-gradient(#22d3ee 0 0) 50% 65% / 62% 8px no-repeat, #0a0310; }
 .ps-pt--1985 { background: linear-gradient(#fff 0 0) 10% 12% / 62px 14px no-repeat, linear-gradient(#fff 0 0) 12% 9.5% / 34px 14px no-repeat, linear-gradient(#fff 0 0) 92% 22% / 54px 14px no-repeat, repeating-linear-gradient(90deg, #b3491a 0 26px, #7a2d0c 26px 29px) 0 100% / 100% 34% no-repeat, linear-gradient(#5fd13b 0 0) 0 66% / 100% 14px no-repeat, #5c94fc; }
@@ -109,5 +122,5 @@
   .ps-id { gap: 1rem; } .ps-otros { gap: 0.8rem; }
   .ps-id { margin-bottom: 0.9rem; } .ps-ex { margin-bottom: 0.4rem; }
   .ps-falta { flex-direction: column; } .ps-s__t { -webkit-line-clamp: 3; }
-  .ps-pt__f b { font-size: 7rem; } .ps-pt__t h3 { font-size: 1.6rem; } .ps-p--pt { padding: 1.2rem 1.1rem 2rem 1.3rem; }
+  .ps-ix small { display: block; margin: 0.1rem 0 0; } .ps-ap .ps-mt { width: 82px; } .ps-prs .ps-pr { width: 54px; height: 54px; font-size: 0.76rem; } .ps-prs button { font-size: 0.68rem; } .ps-co .ps-mt { width: 170px; right: -8px; } .ps-pt__t h3 { font-size: 1.6rem; } .ps-p--pt { padding: 1.2rem 1.1rem 2rem 1.3rem; }
 }

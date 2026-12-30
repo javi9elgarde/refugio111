@@ -2,7 +2,7 @@
    REFUGIO 111 — Pasaporte de cada jugador
    Un libro de páginas que se pasan arrastrando, con las flechas o con las pestañas.
    Un juego sella cuando está en el Registro del jugador, en cualquier versión (original, remaster o remake); con platino, el sello es dorado.
-   Categorías: 100 para la historia y una por cada era del Archivo. Cada una abre con su portada, a la izquierda, y guarda sitio para su premio.
+   Categorías (las pestañas): 100 para la historia y Eras. Cada una abre con un emblema grabado en la hoja; dentro de Eras hay un índice y una doble página por época, con su sello de correos y el sitio de su premio.
    Qué hay en cada página: pasaporte-datos.js. No guarda nada: todo se calcula de la Biblioteca y el Registro.
    ============================================================ */
 (function () {
@@ -12,8 +12,9 @@
   var MOVIL = matchMedia('(max-width: 900px)');
   var QUIETO = matchMedia('(prefers-reduced-motion: reduce)');
   var GRUPOS = [{ id: 'historia', p: 'Metacritic, diciembre de 2026', c: '100', n: '100 para la historia', s: 'Los juegos mejor valorados que se han hecho, por orden de nota', l: D.historia }].concat(W.salas.map(function (s) {
-    return { id: s.id, p: s.de + (s.a > 2090 ? ' a hoy' : ' a ' + s.a), c: s.id, n: s.n, s: s.s, i: s.i, l: D.eras[s.id].split(' ') };
+    return { id: String(s.id), p: s.de + (s.a > 2090 ? ' a hoy' : ' a ' + s.a), c: s.id, n: s.n, s: s.s, i: s.i, l: D.eras[s.id].split(' ') };
   }));
+  var ERAS = GRUPOS.slice(1);
   var box, pags = [], at = 0, hojas = {}, cache = {}, dueno = '', ocupado = false;
 
   function esc(t) { return U.escapeHtml(t == null ? '' : String(t)); }
@@ -56,15 +57,51 @@
   /* ── PÁGINAS ────────────────────────────────────────────── */
   function cab(t, l, s) { return '<header class="ps-h"><h3>' + t + '</h3><span>' + cuenta(l, s) + ' / ' + l.length + '</span></header>'; }
   // el hueco del premio: vacío, provisional si está completa y aún no hay imagen, o la imagen
-  function premio(g, n) {
+  function premio(g, n, mini) {
     var ok = n === g.l.length, im = D.premios[g.id];
-    return '<span class="ps-pr' + (ok ? ' is-ok' : '') + '">' + (im ? '<img src="' + esc(im) + '" alt="" draggable="false">' : '') + (!im || !ok ? '<span>' + (ok ? 'Completa' : im ? '' : 'Aquí va su sello') + '</span>' : '') + '</span>';
+    return '<span class="ps-pr' + (ok ? ' is-ok' : '') + '">' + (im ? '<img src="' + esc(im) + '" alt="" draggable="false">' : '') + (!im || !ok ? '<span>' + (mini ? ok ? '✓' : n + '/' + g.l.length : ok ? 'Completa' : im ? '' : 'Aquí va su sello') + '</span>' : '') + '</span>';
   }
-  function portada(g, s) {
-    var n = cuenta(g.l, s), faltan = g.l.length - n;
-    return '<div class="ps-pt ps-pt--' + g.id + '"><i class="ps-pt__f" aria-hidden="true">' + (g.i ? g.i.map(function (c) { return window.WIKI_DIBUJOS[c]; }).join('') : '<b>100</b>') + '</i>' +
-      '<div class="ps-pt__t"><p>' + g.p + '</p><h3>' + esc(g.n) + '</h3><span>' + esc(g.s) + '</span></div></div>' +
-      '<div class="ps-pt__p"><div><b>' + n + '<small> de ' + g.l.length + '</small></b><i><em style="width:' + (n / g.l.length * 100) + '%"></em></i><span>' + (!faltan ? 'Categoría completa' : faltan === 1 ? 'Falta uno para el sello' : 'Faltan ' + faltan + ' para el sello') + '</span></div>' + premio(g, n) + '</div>';
+  /* ── GRABADOS ───────────────────────────────────────────── */
+  // roseta de billete: varias vueltas de una misma onda, cada una girada un poco
+  function roseta(cx, cy, R, a, n, k) {
+    var o = '';
+    for (var v = 0; v < k; v++) {
+      var d = '';
+      for (var i = 0; i <= 180; i++) { var t = i / 90 * Math.PI, q = R + a * Math.sin(n * t + v / k * 2 * Math.PI); d += (i ? 'L' : 'M') + (cx + q * Math.cos(t)).toFixed(1) + ' ' + (cy + q * Math.sin(t)).toFixed(1); }
+      o += '<path d="' + d + 'z"/>';
+    }
+    return o;
+  }
+  function emblema(id, grande, ancho, cinta) {
+    var rayos = '', lado = '', i, t;
+    for (i = 0; i < 120; i++) { t = i / 60 * Math.PI; rayos += 'M' + (260 + 96 * Math.cos(t)).toFixed(1) + ' ' + (132 + 62 * Math.sin(t)).toFixed(1) + 'L' + (260 + 146 * Math.cos(t)).toFixed(1) + ' ' + (132 + 104 * Math.sin(t)).toFixed(1); }
+    [88, 432].forEach(function (x) {
+      lado += '<circle cx="' + x + '" cy="146" r="74" fill="#c9d0cf"/><g fill="none" stroke="#24405f" stroke-width="0.9">' + roseta(x, 146, 62, 11, 12, 6) + roseta(x, 146, 42, 12, 9, 6) + roseta(x, 146, 20, 9, 7, 5) + '</g><circle cx="' + x + '" cy="146" r="75" fill="none" stroke="#24405f" stroke-width="2.4"/>';
+    });
+    return '<svg class="ps-em" viewBox="0 0 520 300" aria-hidden="true"><defs><linearGradient id="emO' + id + '" x2="0" y2="1"><stop stop-color="#f3d58a"/><stop offset="0.5" stop-color="#c8963a"/><stop offset="0.52" stop-color="#e2bb63"/><stop offset="1" stop-color="#a8741f"/></linearGradient><path id="emC' + id + '" d="M84 238Q260 288 436 238"/></defs>' +
+      lado + '<ellipse cx="260" cy="132" rx="170" ry="126" fill="#f3e9d2" stroke="#24405f" stroke-width="2.4"/><g fill="none" stroke="#24405f" stroke-width="0.8"><ellipse cx="260" cy="132" rx="163" ry="120"/><g transform="translate(260 132) scale(1 0.74)">' + roseta(0, 0, 155, 6, 48, 4) + '</g></g>' +
+      '<ellipse cx="260" cy="132" rx="150" ry="108" fill="#24405f"/><path d="' + rayos + '" stroke="#7f95ab" stroke-width="0.9"/><ellipse cx="260" cy="132" rx="146" ry="104" fill="none" stroke="#c9d0cf" stroke-width="1.4"/>' +
+      '<text x="260" y="174" text-anchor="middle" textLength="' + ancho + '" lengthAdjust="spacingAndGlyphs" class="ps-em__g" fill="url(#emO' + id + ')">' + grande + '</text>' +
+      '<path d="M38 204l52 12v58l-52-14 16-26zM482 204l-52 12v58l52-14-16-26z" fill="#1a3049"/><path d="M72 212Q260 266 448 212V256Q260 312 72 256z" fill="#24405f" stroke="#f3e9d2" stroke-width="2.5"/><path d="M79 220Q260 272 441 220M79 252Q260 304 441 252" fill="none" stroke="#c9d0cf" stroke-width="1"/>' +
+      '<text class="ps-em__c" text-anchor="middle" fill="#f6ecd4"><textPath href="#emC' + id + '" startOffset="50%" textLength="' + cinta.length * 18.5 + '" lengthAdjust="spacing">' + cinta + '</textPath></text></svg>';
+  }
+  // matasellos redondo, con sus ondas si va encima de un sello de correos
+  function matasellos(id, arriba, centro, ondas) {
+    var o = ''; if (ondas) for (var i = 0; i < 5; i++) o += '<path d="M126 ' + (38 + i * 12) + 'q14-9 28 0t28 0 28 0 28 0"/>';
+    return '<svg class="ps-mt" viewBox="0 0 ' + (ondas ? 244 : 128) + ' 128" aria-hidden="true"><defs><path id="mt' + id + '" d="M64 64m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><g fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="64" cy="64" r="61"/><circle cx="64" cy="64" r="37" stroke-width="1.6"/>' + o + '</g>' +
+      '<g fill="currentColor"><text class="ps-mt__a"><textPath href="#mt' + id + '" textLength="280" lengthAdjust="spacing">' + arriba + '</textPath></text><text x="64" y="71" text-anchor="middle" class="ps-mt__c">' + centro + '</text></g></svg>';
+  }
+
+  function avance(g, n, que) {
+    var f = g.l.length - n;
+    return '<div class="ps-pt__p"><div><b>' + n + '<small> de ' + g.l.length + '</small></b><i><em style="width:' + (n / g.l.length * 100) + '%"></em></i><span>' + (!f ? que + ' completa' : f === 1 ? 'Falta uno para el sello' : 'Faltan ' + f + ' para el sello') + '</span></div>' + premio(g, n) + '</div>';
+  }
+  function portada(g, s) { // la de una era
+    return '<div class="ps-co"><div class="ps-pt"><div class="ps-pt__in ps-pt--' + g.id + '"><i class="ps-pt__f" aria-hidden="true">' + g.i.map(function (c) { return window.WIKI_DIBUJOS[c]; }).join('') + '</i>' +
+      '<div class="ps-pt__t"><p>' + g.p + '</p><h3>' + esc(g.n) + '</h3><span>' + esc(g.s) + '</span></div></div></div>' + matasellos(g.id, 'REFUGIO 111 · CORREO DEL YERMO · ', g.c, true) + '</div>' + avance(g, cuenta(g.l, s), 'Era');
+  }
+  function apertura(t, em, txt, sello, pie) { // la de una categoría: impresa en la propia hoja
+    return '<header class="ps-h ps-h--ap"><h3>' + t + '</h3><span>Refugio 111</span></header><div class="ps-ap">' + sello + em + '<p>' + txt + '</p></div>' + pie;
   }
   function crear(quien) {
     var s = sellosDe(quien), P = [], total = cuenta(UNICOS, s);
@@ -86,17 +123,27 @@
       '<p class="ps-ex">Cada juego de estas páginas que tengas en el Registro lleva su sello. Vale cualquier versión: el original, un remaster o un remake. Con platino, es dorado.</p>' +
       (ultimos.length ? '<h4 class="ps-sub">Últimos sellos</h4>' + rejilla(ultimos, s, ' ps-g--f') : '') +
       '<p class="ps-mrz" aria-hidden="true">' + esc(mrz('P<111' + (limpio.slice(1).join('<') || limpio[0]) + '<<' + limpio[0])) + '<br>' + esc(mrz(num.replace('-', '') + '<' + ('00' + total).slice(-3) + 'S<' + UNICOS.length)) + '</p>');
-    P.push('<header class="ps-h"><h3>Visados</h3></header><div class="ps-ix">' + GRUPOS.map(function (g) {
+    var todasEras = [].concat.apply([], ERAS.map(function (g) { return g.l; })), CAT = [{ id: 'historia', n: '100 para la historia', p: 'Metacritic', l: D.historia }, { id: 'eras', n: 'Eras', p: 'de 1958 a hoy', l: todasEras }];
+    function lineas(l, dib) { return '<div class="ps-ix' + (dib ? ' ps-ix--d' : '') + '">' + l.map(function (g) {
       var n = cuenta(g.l, s);
-      return '<button type="button" data-ir="' + g.id + '"' + (n === g.l.length ? ' class="is-ok"' : '') + '><b>' + esc(g.n) + ' <small>' + g.p.split(',')[0] + '</small></b><span>' + n + ' / ' + g.l.length + '</span><i><em style="width:' + (n / g.l.length * 100) + '%"></em></i></button>';
+      return '<button type="button" data-ir="' + g.id + '"' + (n === g.l.length ? ' class="is-ok"' : '') + '>' + (dib ? '<u aria-hidden="true">' + window.WIKI_DIBUJOS[g.i[0]] + '</u>' : '') + '<b>' + esc(g.n) + ' <small>' + g.p + '</small></b><span>' + n + ' / ' + g.l.length + '</span><i><em style="width:' + (n / g.l.length * 100) + '%"></em></i></button>';
+    }).join('') + '</div>'; }
+    P.push('<header class="ps-h"><h3>Categorías</h3></header>' + lineas(CAT) + '<h4 class="ps-sub">Sellos de categoría</h4><div class="ps-prs">' + GRUPOS.map(function (g) {
+      return '<button type="button" data-ir="' + g.id + '">' + premio(g, cuenta(g.l, s), true) + '<small>' + esc(g.n) + '</small></button>';
     }).join('') + '</div><h4 class="ps-sub">Los otros pasaportes</h4><div class="ps-otros">' + ['David', 'Javi', 'Mery'].filter(function (p) { return p !== quien; }).map(function (p) {
       return '<button type="button" data-de="' + p + '"><img src="cara_' + p.toLowerCase() + '.png" alt="" draggable="false"><span><b>' + p + '</b>' + cuenta(UNICOS, sellosDe(p)) + ' sellos</span></button>';
     }).join('') + '</div>');
-    GRUPOS.forEach(function (g) {
+    hojas.historia = P.length;
+    P.push(apertura('Registro de expedición', emblema('h', '100', 208, 'PARA LA HISTORIA'), 'Los 100 juegos mejor valorados de todos los tiempos, por su nota en Metacritic. Lista de diciembre de 2026.', matasellos('h', 'REFUGIO 111 · REGISTRO OFICIAL · ', 'N.º ' + num.slice(-1)), avance(GRUPOS[0], cuenta(D.historia, s), 'Categoría')));
+    for (var i = 0; i < D.historia.length; i += 20) { var h = D.historia.slice(i, i + 20); P.push(cab('Del ' + (i + 1) + ' al ' + (i + h.length), h, s) + rejilla(h, s, '', i + 1)); }
+    hojas.eras = P.length;
+    var ne = cuenta(todasEras, s), llenas = ERAS.filter(function (g) { return cuenta(g.l, s) === g.l.length; }).length;
+    P.push(apertura('Registro de épocas', emblema('e', 'ERAS', 232, 'DE 1958 A HOY'), 'Lo mejor de cada época del videojuego, en las mismas nueve salas del Archivo. Cada era completada tiene su propio sello.', matasellos('e', 'REFUGIO 111 · VIAJE EN EL TIEMPO · ', '1958'),
+      '<div class="ps-pt__p"><div><b>' + ne + '<small> de ' + todasEras.length + '</small></b><i><em style="width:' + (ne / todasEras.length * 100) + '%"></em></i><span>' + llenas + ' de ' + ERAS.length + ' eras completas' + '</span></div></div>'));
+    P.push('<header class="ps-h"><h3>Las nueve eras</h3></header>' + lineas(ERAS, true));
+    ERAS.forEach(function (g) {
       hojas[g.id] = P.length;
-      P.push(portada(g, s));
-      if (g.id !== 'historia') return P.push(cab(g.p, g.l, s) + rejilla(g.l, s, g.l.length < 3 ? ' ps-g--xl' : g.l.length < 13 ? ' ps-g--3' : ''));
-      for (var i = 0; i < g.l.length; i += 20) P.push(cab('Del ' + (i + 1) + ' al ' + Math.min(i + 20, g.l.length), g.l.slice(i, i + 20), s) + rejilla(g.l.slice(i, i + 20), s, '', i + 1));
+      P.push(portada(g, s), cab(g.p, g.l, s) + rejilla(g.l, s, g.l.length < 3 ? ' ps-g--xl' : g.l.length < 13 ? ' ps-g--3' : ''));
     });
     return P;
   }
@@ -108,7 +155,7 @@
   function ajusta(p) { return Math.max(0, Math.min(fin(), MOVIL.matches ? p : Math.ceil(p / 2) * 2)); }
   function hoja(i, lado) {
     if (i < 0 || i >= pags.length) return '<div class="ps-p ps-p--no"></div>';
-    return '<article class="ps-p ps-p--' + lado + (i === 0 ? ' ps-p--tapa' : /^<div class="ps-pt /.test(pags[i]) ? ' ps-p--pt' : '') + '">' + pags[i] + (i ? '<footer>' + i + '</footer>' : '') + '</article>';
+    return '<article class="ps-p ps-p--' + lado + (i === 0 ? ' ps-p--tapa' : /^<div class="ps-co"/.test(pags[i]) ? ' ps-p--pt' : '') + '">' + pags[i] + (i ? '<footer>' + i + '</footer>' : '') + '</article>';
   }
   function vista(p) { return MOVIL.matches ? { i: -1, d: p } : { i: p - 1, d: p }; }
   function pinta() {
@@ -121,7 +168,7 @@
   }
   function estado(p) {
     var v = vista(p), act = '';
-    GRUPOS.forEach(function (g) { if (hojas[g.id] <= v.d) act = g.id; });
+    ['historia', 'eras'].forEach(function (k) { if (hojas[k] <= v.d) act = k; });
     if (v.d < 3) act = v.d ? 'portada' : '';
     box.querySelectorAll('.ps-tabs [data-ir]').forEach(function (b) { b.setAttribute('aria-current', String(b.dataset.ir === act)); });
     var tb = box.querySelector('.ps-tabs'), on = tb.querySelector('[aria-current="true"]');
@@ -217,8 +264,8 @@
 
   /* ── MONTAJE ────────────────────────────────────────────── */
   function monta() {
-    box.innerHTML = '<nav class="ps-tabs" aria-label="Páginas del pasaporte">' + [{ id: 'portada', c: 'Identidad' }].concat(GRUPOS).map(function (g) {
-      return '<button type="button" data-ir="' + g.id + '"' + (g.i ? ' title="' + esc(g.n + ', ' + g.p) + '"' : '') + '>' + (g.id === 'historia' ? 'Historia' : g.c) + '</button>';
+    box.innerHTML = '<nav class="ps-tabs" aria-label="Páginas del pasaporte">' + [['portada', 'Identidad'], ['historia', 'Historia'], ['eras', 'Eras']].map(function (x) {
+      return '<button type="button" data-ir="' + x[0] + '">' + x[1] + '</button>';
     }).join('') + '</nav><div class="ps-libro" tabindex="0" role="group" aria-label="Pasaporte. Se pasa de página con las flechas"><div class="ps-izq"></div><div class="ps-der"></div><div class="ps-vuela" aria-hidden="true"></div></div>' +
       '<div class="ps-pie"><button type="button" data-pasa="-1" aria-label="Página anterior">‹</button><span class="ps-n" aria-live="polite"></span><button type="button" data-pasa="1" aria-label="Página siguiente">›</button></div>';
     arrastre(box.querySelector('.ps-libro'));
