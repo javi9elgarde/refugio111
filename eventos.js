@@ -910,6 +910,7 @@
     var prevFull    = _prevWasFull;
     _prevWasFull    = isFullBingo;
 
+    document.querySelector('.ez__cols').style.setProperty('--forma', cols / rows); // para que quepa entero en la pantalla
     document.getElementById('bingoBoardWrap').innerHTML =
       '<div class="bingo-evento-title">' +
         escHtml(card.titulo) +
