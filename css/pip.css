@@ -94,3 +94,4 @@ html.pip:is(.r1-fiesta, .r1-tema--acento) { --pip-c: var(--party-c); }
 }
 @media (max-width: 768px) { .pip .r1-slide__body { background: #0a110d; } .pip .tabbar { background: rgba(10,16,12,0.97); border-top-color: rgba(242,189,44,0.28); } }
 @media (max-width: 640px) { .pip .r1-hero::after { --e: 24px; border-width: 2px; } .pip .r1-panel::after { --e: 20px; } .pip .r1-dow > div { padding: 0.35rem 0; } .pip .r1-h svg { width: 26px; height: 26px; } }
+@media (min-width: 769px) and (max-width: 1199px) { .pip .nav { background: rgba(10,16,12,0.94); border-bottom-color: rgba(242,189,44,0.25); } .pip .nav__hub-solo { color: var(--r1-y); border-color: rgba(242,189,44,0.35); } }
