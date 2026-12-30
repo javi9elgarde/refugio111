@@ -456,6 +456,7 @@
     if (!esperando) return;
     _lib = {}; var l = lib(esperando), box = document.getElementById('wkRef');
     if (!l || l.otra) return;
+    GT.WikiSalas.cambia(); GT.ArchivoCasa.cambia(); GT.WikiSalas.refresca();
     if (box && box.dataset.p === esperando) box.innerHTML = '<h2>En el Refugio</h2>' + refugioHtml(esperando);
     GT.Toast.show('"' + l.game.titulo + '" ya está en la Biblioteca'); esperando = '';
   }

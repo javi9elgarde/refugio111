@@ -8,7 +8,7 @@
   'use strict';
   var GT = window.GT, P = window.WIKI.piezas, E = GT.Estudios, C = GT.Creditos, U = GT.Utils;
   var PLA = { PS1: 'psx', PS2: 'ps2', PS3: 'ps3', PS4: 'ps4', PS5: 'ps5', PSP: 'psp', Xbox: 'xbox', 'Xbox 360': 'x360', 'Xbox One': 'xone', 'Xbox Series X': 'series', 'Nintendo Switch': 'switch', 'Nintendo Switch 2': 'switch2', 'Nintendo DS': 'nds', DreamCast: 'dreamcast', 'Super Nintendo': 'snes' };
-  var suyas = null, nombres = {}; // suyas: { idBiblioteca: { es: pieza, viene: [piezas del original] } }
+  var suyas = null, mias = {}, nombres = {}; // suyas: { idBiblioteca: { es: pieza, viene: [piezas del original] } }
   Object.keys(P).forEach(function (k) { var t = P[k].tipo; if (t === 'estudio' || t === 'persona') nombres[t + E.slug(P[k].t)] = k; });
 
   function mete(id, o) { Object.defineProperty(P, id, { value: o, configurable: true }); return id; }
@@ -16,12 +16,12 @@
   function todos() { return GT.Biblioteca.getAll(); }
   function indice() {
     if (suyas) return suyas;
-    suyas = {};
+    suyas = {}; mias = {};
     Object.keys(P).forEach(function (k) {
       if (P[k].tipo !== 'juego') return;
       var l = GT.Archivo.busca(P[k]); if (!l) return;
       var s = suyas[l.game.id] = suyas[l.game.id] || { viene: [] };
-      if (l.otra) s.viene.push(k); else s.es = s.es || k;
+      if (l.otra) s.viene.push(k); else { s.es = s.es || k; mias[k] = l.game; }
     });
     return suyas;
   }
@@ -76,5 +76,5 @@
     var g = GT.Biblioteca.getById(P[id].casa); if (!g) return '';
     return GT.Caratulas.url(g) || (g.portadaUrl ? U.thumb(g.portadaUrl, mini ? 320 : 640) : '');
   }
-  GT.ArchivoCasa = { juego: juego, portada: portada, cambia: function () { suyas = null; } };
+  GT.ArchivoCasa = { juego: juego, tengo: function (k) { indice(); return mias[k]; } /* el juego de la Biblioteca que es esta pieza del museo, si lo tenéis */, portada: portada, cambia: function () { suyas = null; } };
 })();

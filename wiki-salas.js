@@ -32,6 +32,11 @@ window.GT.WikiSalas = (function () {
         ests.forEach(function (e) { var k = E.slug(e); if (!M.est[k]) return; o.est[k] = (o.est[k] || 0) + (ya ? 0 : 1); if (!ya) M.est[k].per[s] = (M.est[k].per[s] || 0) + 1; });
       }); });
     });
+    // los que tenéis con otro nombre de estudio (Nintendo EAD, por ejemplo) también cuelgan en su sala
+    Object.keys(window.WIKI.piezas).forEach(function (k) {
+      var ss = window.WIKI.piezas[k].tipo === 'juego' ? salasDe(k).filter(function (s) { return M.est[s]; }) : [], g = ss.length && GT.ArchivoCasa.tengo(k); if (!g) return;
+      ss.forEach(function (s) { if (!M.est[s].js.some(function (x) { return x.g.id === g.id; })) M.est[s].js.push({ g: g, y: anio(g), nota: GT.Registro.getNotaMedia(g.id), quien: jug[g.id] || [] }); });
+    });
     [M.est, M.per].forEach(function (t) { Object.keys(t).forEach(function (k) { t[k].js.sort(function (a, b) { return (a.y || 9999) - (b.y || 9999) || a.g.titulo.localeCompare(b.g.titulo, 'es'); }); }); });
     return M;
   }
@@ -146,17 +151,43 @@ window.GT.WikiSalas = (function () {
   }
   var MODOS = [['1', 'Por año'], ['5', 'Cada 5 años'], ['10', 'Décadas']], modo = '10';
   try { modo = localStorage.getItem('ws_modo') || modo; } catch (e) { /* sin almacenamiento */ }
+  /* Lo demás que hizo el estudio: las piezas del museo que no están en la Biblioteca. Salen apagadas, llevan a su ficha y se pueden añadir. */
+  var DE_CASA = { square: 'Square Enix', enix: 'Square Enix', kcej: 'Konami', 'team-silent': 'Konami', 'sega-am2': 'SEGA', namco: 'Bandai Namco', lucasarts: 'Lucasfilm Games' }; // el estudio del museo → vuestra sala
+  var SUELTOS = { rdr: 'Rockstar Games', rdr2: 'Rockstar Games', gta6: 'Rockstar Games', okami: 'Capcom', pt: 'Konami', psychonauts: 'Double Fine', 'xcom-eu': 'Firaxis Games', 'dead-space': 'Visceral Games', 'heavy-rain': 'Quantic Dream', 'last-guardian': 'genDESIGN',
+    lbp: 'Media Molecule', 'rocket-league': 'Psyonix', 'no-mans-sky': 'Hello Games', cuphead: 'Studio MDHR', celeste: 'Matt Makes Games', 'shovel-knight': 'Yacht Club Games', 'the-witness': 'Thekla Inc', isaac: 'Edmund McMillen', mewgenics: 'Edmund McMillen', papers: 'Lucas Pope', 'obra-dinn': 'Lucas Pope',
+    stardew: 'ConcernedApe', 'disco-elysium': 'ZA / UM', 'outer-wilds': 'Mobius Digital', goose: 'House House', genshin: 'miHoYo', returnal: 'Housemarque', saros: 'Housemarque', 'slay-spire': 'Mega Crit', stray: 'BlueTwelve Studio', dave: 'MINTROCKET', balatro: 'LocalThunk',
+    helldivers2: 'Arrowhead Game Studios', kcd2: 'Warhorse Studios', 'blue-prince': 'Dogubomb', bond: 'IO Interactive' }; // piezas sin estudio en el museo
+  function salasDe(k) { // las salas donde va una pieza del museo
+    var P = window.WIKI.piezas;
+    return (P[k].e || []).map(function (e) { return E.slug(DE_CASA[e] || P[e].t); }).concat(SUELTOS[k] ? E.slug(SUELTOS[k]) : []);
+  }
+  function fuera(o) {
+    if (o.fuera) return o.fuera;
+    var P = window.WIKI.piezas;
+    return o.fuera = Object.keys(P).filter(function (k) { return P[k].tipo === 'juego' && salasDe(k).indexOf(o.id) >= 0 && !GT.ArchivoCasa.tengo(k); }).map(function (k) { return { p: k, y: P[k].y, nota: null, quien: [] }; });
+  }
+  function maquina(k) { // en qué se jugó, en corto
+    var P = window.WIKI.piezas, c = (P[k].c || [])[0], t = c && P[c] ? P[c].t : '';
+    return /^El PC/.test(t) ? 'PC' : /recreativa/.test(t) ? 'Recreativa' : /^El tel/.test(t) ? 'Móvil' : t;
+  }
+  function apagada(x) {
+    var o = window.WIKI.piezas[x.p], f = (window.WIKI.portadas[x.p] || [])[1], m = maquina(x.p);
+    return '<div class="wm-c__w"><a href="#/pieza/' + x.p + '" aria-label="' + esc(o.t) + ', ver en el Archivo"><span class="wm-c__m"><i>' + esc(o.t) + '</i>' + (f ? '<img loading="lazy" src="https://images.igdb.com/igdb/image/upload/t_screenshot_med/' + esc(f) + '.jpg" alt="" onerror="this.remove()">' : '') + '</span>' +
+      '<span class="wm-c__t"><b>' + esc(o.t) + '</b><small>' + o.y + (m ? ' · ' + esc(m) : '') + '</small></span></a><button type="button" class="wm-c__add" data-act="anadir" data-p="' + x.p + '" aria-label="Añadir ' + esc(o.t) + ' a la Biblioteca">+<span> Añadir</span></button></div>';
+  }
   function cronologia(o) {
-    var elige = o.js.length >= 5; // con cuatro juegos no hay nada que agrupar
-    return '<section class="wm-cron"><div class="wm-cron__h"><h2>Todos sus juegos</h2>' + (elige ? '<div class="wm-seg" role="group" aria-label="Agrupar los juegos">' + MODOS.map(function (x) { return '<button type="button" data-act="agrupa" data-k="' + x[0] + '" data-o="' + o.id + '" aria-pressed="' + (x[0] === modo) + '">' + x[1] + '</button>'; }).join('') + '</div>' : '') + '</div><div id="wmCron">' + colgados(o, elige ? modo : '10') + '</div></section>';
+    var otros = fuera(o).length, elige = o.js.length + otros >= 5; // con cuatro juegos no hay nada que agrupar
+    return '<section class="wm-cron" data-o="' + o.id + '"><div class="wm-cron__h"><div><h2>' + (otros ? 'Sus juegos' : 'Todos sus juegos') + '</h2>' + (otros ? '<p>' + (o.js.length === 1 ? 'Iluminado, el que tenéis' : 'Iluminados, los ' + o.js.length + ' que tenéis') + ' en la Biblioteca. ' + (otros === 1 ? 'Apagado, otro importante que está en el Archivo.' : 'Apagados, otros ' + otros + ' importantes que están en el Archivo.') + ' Pincha en uno para ver su ficha o añádelo con el +.' + '</p>' : '') + '</div>' + (elige ? '<div class="wm-seg" role="group" aria-label="Agrupar los juegos">' + MODOS.map(function (x) { return '<button type="button" data-act="agrupa" data-k="' + x[0] + '" data-o="' + o.id + '" aria-pressed="' + (x[0] === modo) + '">' + x[1] + '</button>'; }).join('') + '</div>' : '') + '</div><div id="wmCron">' + colgados(o, elige ? modo : '10') + '</div></section>';
   }
   function colgados(o, k) {
     var hoy = new Date().toISOString().slice(0, 10), n = Number(k), gs = [], best = o.js.filter(function (x) { return x.nota !== null; }).sort(function (a, b) { return b.nota - a.nota; })[0];
-    o.js.forEach(function (x) {
-      var f = x.g.fechaLanzamiento, sin = !f || (f > hoy && !U.inEarlyAccess(x.g)), d = Math.floor(x.y / n) * n, t = sin ? 'Por salir' : n === 1 ? String(x.y) : n === 5 ? d + '–' + (d + 4) : 'Años ' + d, u = gs[gs.length - 1];
+    function porSalir(x) { if (x.p) return x.y > Number(hoy.slice(0, 4)); var f = x.g.fechaLanzamiento; return !f || (f > hoy && !U.inEarlyAccess(x.g)); }
+    o.js.concat(fuera(o)).sort(function (a, b) { return porSalir(a) - porSalir(b) || (a.y || 9999) - (b.y || 9999); }).forEach(function (x) {
+      var sin = porSalir(x), d = Math.floor(x.y / n) * n, t = sin ? 'Por salir' : n === 1 ? String(x.y) : n === 5 ? d + '–' + (d + 4) : 'Años ' + d, u = gs[gs.length - 1];
       if (!u || u.t !== t) gs.push(u = { t: t, l: [] }); u.l.push(x);
     });
     function carta(x, tag, gordo) {
+      if (x.p) return '<li class="wm-c is-fuera">' + (tag !== null ? '<h3' + (tag ? '' : ' aria-hidden="true"') + '>' + tag + '</h3>' : '') + apagada(x) + '</li>';
       var g = x.g, pl = [].concat(g.plataformas || g.plataforma || []), vistos = [], ic = pl.map(E.plataforma).filter(function (s) { return s && vistos.indexOf(s) < 0 && vistos.push(s); });
       return '<li class="wm-c' + (gordo ? ' is-top' : '') + (x.quien.length ? '' : ' is-no') + (U.apagado(g) ? ' is-off' : '') + '">' + (tag !== null ? '<h3' + (tag ? '' : ' aria-hidden="true"') + '>' + tag + '</h3>' : '') +
         '<button type="button" data-act="ficha" data-g="' + esc(g.id) + '" aria-label="' + esc(g.titulo) + ', abrir ficha"><span class="wm-c__m"><i>' + esc(g.titulo) + '</i>' + (g.portadaUrl ? '<img loading="lazy" src="' + esc(U.thumb(g.portadaUrl, gordo ? 1280 : 640)) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') +
@@ -167,13 +198,17 @@ window.GT.WikiSalas = (function () {
     if (n === 1) return '<ul class="wm-g wm-g--anio">' + gs.map(function (g) { return g.l.map(function (x, i) { return carta(x, i ? '' : g.t, false); }).join(''); }).join('') + '</ul>';
     return gs.map(function (g) {
       var top = g.l.length > 4 && g.l.filter(function (x) { return x.nota >= 9; }).sort(function (a, b) { return b.nota - a.nota; })[0] || (g.l.length > 3 && g.l.indexOf(best) >= 0 ? best : null);
-      return '<section class="wm-t"><h3>' + g.t + '<small>' + cuantos(g.l.length) + '</small></h3><ul class="wm-g">' + g.l.map(function (x) { return carta(x, null, x === top); }).join('') + '</ul></section>';
+      return '<section class="wm-t"><h3>' + g.t + '<small>' + (function (t, n) { return cuantos(t) + (n < t ? n ? ', ' + n + ' en la Biblioteca' : ', ninguno en la Biblioteca' : ''); })(g.l.length, g.l.filter(function (x) { return x.g; }).length) + '</small></h3><ul class="wm-g">' + g.l.map(function (x) { return carta(x, null, x === top); }).join('') + '</ul></section>';
     }).join('');
   }
   function agrupa(b) {
     modo = b.dataset.k; try { localStorage.setItem('ws_modo', modo); } catch (e) { /* sin almacenamiento */ }
     b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
     document.getElementById('wmCron').innerHTML = colgados(salas().est[b.dataset.o], modo);
+  }
+  function refresca() { // se acaba de añadir un juego desde la sala: que se encienda sin moverse del sitio
+    var s = document.querySelector('.wm-cron[data-o]'), o = s && salas().est[s.dataset.o], d = document.querySelector('.wm-dat'); if (!o) return;
+    s.outerHTML = cronologia(o); if (d) d.outerHTML = marcador(o.js, o.js.filter(function (x) { return x.quien.length; }));
   }
   function sala(tipo, id) {
     var o = salas()[tipo][E.slug(id)]; if (!o) return null;
@@ -219,5 +254,5 @@ window.GT.WikiSalas = (function () {
     var r = []; ['est', 'per'].forEach(function (t) { lista(t).forEach(function (o) { if (norm(o.n).indexOf(q) >= 0) r.push(placa(o, t, t === 'est' ? 'Estudio, ' + cuantos(o.js.length) : 'Creador, ' + cuantos(o.js.length))); }); });
     return r.length ? '<div class="ws-placas ws-placas--fo">' + r.slice(0, 12).join('') + '</div>' : '';
   }
-  return { ancha: ancha, credito: credito, agrupa: agrupa, sala: sala, indice: indice, indiceLista: indiceLista, puertas: puertas, de: de, busca: busca, cambia: function () { M = null; } };
+  return { refresca: refresca, ancha: ancha, credito: credito, agrupa: agrupa, sala: sala, indice: indice, indiceLista: indiceLista, puertas: puertas, de: de, busca: busca, cambia: function () { M = null; } };
 })();
