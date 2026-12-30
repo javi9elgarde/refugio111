@@ -8,6 +8,43 @@
   var GT = window.GT, U = GT.Utils, esc = U.escapeHtml, d = null, relojes = [], quieto = window.matchMedia('(prefers-reduced-motion: reduce)');
   function en(ms, f) { relojes.push(setTimeout(f, ms)); }
 
+  /* ── SONIDO: hecho al momento con el navegador, sin archivos. Cada uno se apunta en el instante t de un contexto de audio ── */
+  function ruido(c) { var b = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), x = b.getChannelData(0); for (var i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1; return b; }
+  function soplo(c, a, t, dur, vol, tipo, f0, f1, q, sube) { // ruido filtrado: golpes, chapa, aire
+    var s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = c.gtRuido || (c.gtRuido = ruido(c)); s.loop = true;
+    f.type = tipo; f.Q.value = q || 0.7; f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + (sube || 0.006)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(a); s.start(t, Math.random()); s.stop(t + dur + 0.05);
+  }
+  function tono(c, a, t, dur, vol, onda, f0, f1, sube, corte) {
+    var o = c.createOscillator(), g = c.createGain(), sal = g; o.type = onda; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur * 0.7);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + (sube || 0.005)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    if (corte) { sal = c.createBiquadFilter(); sal.type = 'lowpass'; sal.frequency.setValueAtTime(corte * 0.4, t); sal.frequency.exponentialRampToValueAtTime(corte, t + 0.12); g.connect(sal); }
+    o.connect(g); sal.connect(a); o.start(t); o.stop(t + dur + 0.05);
+  }
+  var SON = {
+    cierra: function (c, a, t) { soplo(c, a, t, 0.55, 0.22, 'lowpass', 160, 620, 1, 0.42); }, // las hojas corren
+    golpe: function (c, a, t) { tono(c, a, t, 0.9, 0.75, 'sine', 120, 34); soplo(c, a, t, 0.32, 0.5, 'lowpass', 1900, 160); [211, 347, 512, 803].forEach(function (f, i) { tono(c, a, t, 1.1 - i * 0.18, 0.06, 'triangle', f, f * 0.995); }); },
+    gira: function (c, a, t) { for (var i = 0; i < 9; i++) { var k = t + 0.8 * Math.pow(i / 8, 0.8); soplo(c, a, k, 0.05, 0.3, 'bandpass', 2300, 1500, 4); tono(c, a, k, 0.06, 0.12, 'square', 190, 120, 0.002, 900); } tono(c, a, t + 0.87, 0.35, 0.5, 'sine', 150, 55); soplo(c, a, t + 0.87, 0.12, 0.35, 'bandpass', 1200, 700, 2); },
+    abre: function (c, a, t) { soplo(c, a, t, 0.7, 0.2, 'highpass', 2600, 5200, 0.7, 0.03); soplo(c, a, t + 0.05, 1.15, 0.4, 'lowpass', 130, 320, 1.4, 0.3); tono(c, a, t + 0.05, 1.2, 0.2, 'sawtooth', 42, 58, 0.3, 260); },
+    luz: function (c, a, t) { // se encienden los focos y suena la fanfarria
+      tono(c, a, t, 0.25, 0.4, 'sine', 90, 50); soplo(c, a, t, 0.08, 0.3, 'bandpass', 3200, 2000, 2);
+      [[0, 392, 0.16], [0.16, 523.25, 0.16], [0.32, 659.25, 0.16], [0.48, 783.99, 1.9], [0.48, 523.25, 1.9], [0.48, 659.25, 1.9], [0.48, 261.63, 2]].forEach(function (n) { tono(c, a, t + 0.1 + n[0], n[2] + 0.12, 0.16, 'sawtooth', n[1], n[1], 0.025, 2600); tono(c, a, t + 0.1 + n[0], n[2] + 0.12, 0.09, 'sawtooth', n[1] * 1.005, n[1] * 1.005, 0.03, 1900); });
+      for (var i = 0; i < 10; i++) { var f = [1568, 2093, 2637, 3136][i % 4]; tono(c, a, t + 0.6 + i * 0.09, 0.7, 0.028, 'sine', f, f); }
+    }
+  };
+  var aud = null, mudo = false; try { mudo = localStorage.getItem('gt_camara_mudo') === '1'; } catch (e) { /* sin memoria */ }
+  function enciende() {
+    try { var C = window.AudioContext || window.webkitAudioContext, c = new C(), m = c.createGain(), k = c.createDynamicsCompressor(); m.gain.value = mudo ? 0 : 0.6; m.connect(k); k.connect(c.destination); if (c.resume) c.resume(); aud = { c: c, m: m }; } catch (e) { aud = null; }
+  }
+  function suena(n) { if (aud) try { SON[n](aud.c, aud.m, aud.c.currentTime + 0.02); } catch (e) { /* sin sonido se sigue igual */ } }
+  function apaga() { if (!aud) return; var a = aud; aud = null; try { a.m.gain.setTargetAtTime(0, a.c.currentTime, 0.07); setTimeout(function () { a.c.close(); }, 500); } catch (e) { /* ya cerrado */ } }
+  function calla(b) {
+    mudo = !mudo; try { localStorage.setItem('gt_camara_mudo', mudo ? '1' : '0'); } catch (e) { /* sin memoria */ }
+    if (aud) aud.m.gain.setTargetAtTime(mudo ? 0 : 0.6, aud.c.currentTime, 0.03); altavoz(b);
+  }
+  function altavoz(b) { b.setAttribute('aria-pressed', !mudo); b.setAttribute('aria-label', mudo ? 'Activar el sonido' : 'Quitar el sonido'); b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/>' + (mudo ? '<path d="M16 9.500l5 5M21 9.500l-5 5"/>' : '<path d="M15.500 9a4.500 4.500 0 0 1 0 6M18.200 6.500a8 8 0 0 1 0 11"/>') + '</svg>'; }
+
   function visor(caja) { // el mismo modelo que en la página VAULTY; sin él (sin conexión, sin 3D) se queda la imagen
     var pon = function () {
       if (!d || !caja.isConnected) return;
@@ -45,12 +82,12 @@
   function cierra() {
     if (!d) return;
     var x = d; d = null; relojes.forEach(clearTimeout); relojes = [];
-    x.classList.add('se-va'); setTimeout(function () { x.close(); x.remove(); }, quieto.matches ? 0 : 280);
+    apaga(); x.classList.add('se-va'); setTimeout(function () { x.close(); x.remove(); }, quieto.matches ? 0 : 280);
   }
   function abierta() { // todo encendido (también si se pulsa para saltar la entrada)
     if (!d || d.classList.contains('p-luz')) return;
     relojes.forEach(clearTimeout); relojes = [];
-    d.classList.add('p-cierra', 'p-gira', 'p-abre', 'p-luz'); if (!quieto.matches) confeti(d.querySelector('canvas'));
+    d.classList.add('p-cierra', 'p-gira', 'p-abre', 'p-luz'); suena('luz'); if (!quieto.matches) confeti(d.querySelector('canvas'));
     gira(); d.querySelector('.cv-ir').focus({ preventScroll: true });
   }
 
@@ -61,11 +98,12 @@
     d.innerHTML = '<div class="cv-todo"><div class="cv-sala"><img class="cv-fondo" src="img/camara-sala.webp?v=1" alt=""><i class="cv-rayos"></i><i class="cv-foco"></i><i class="cv-sombra"></i><div class="cv-tro" title="Ver los VAULTY ' + y + '"><img src="vaulty-trofeo.webp" alt="Trofeo VAULTY"></div><i class="cv-vela"></i></div>' +
       '<p class="cv-tit"><small>Juego del año</small><b>' + y + '</b></p>' +
       '<div class="cv-placa">' + (g.portadaUrl ? '<img src="' + esc(U.thumb(g.portadaUrl, 640)) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') + '<span><b>' + esc(g.titulo) + '</b>' + (o.nota == null ? '' : '<small>Nota Refugio <em>' + U.formatScore(o.nota) + '</em></small>') + '</span><a class="cv-ir" href="' + url + '">Ver los VAULTY ' + y + '</a></div>' +
-      '<canvas aria-hidden="true"></canvas><div class="cv-puerta cv-puerta--l"></div><div class="cv-puerta cv-puerta--r"></div><i class="cv-junta"></i><div class="cv-sello" aria-hidden="true"><i></i><span>VAULTY<b>' + y + '</b></span></div></div><button type="button" class="cv-x" aria-label="Cerrar">✕</button>';
+      '<canvas aria-hidden="true"></canvas><div class="cv-puerta cv-puerta--l"></div><div class="cv-puerta cv-puerta--r"></div><i class="cv-junta"></i><div class="cv-sello" aria-hidden="true"><i></i><span>VAULTY<b>' + y + '</b></span></div></div><button type="button" class="cv-x" aria-label="Cerrar">✕</button><button type="button" class="cv-x cv-son"></button>';
     document.body.appendChild(d); d.showModal();
     d.addEventListener('cancel', function (e) { e.preventDefault(); cierra(); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); cierra(); } e.stopPropagation(); }); // que Escape no cierre también la ficha
     d.querySelector('.cv-x').addEventListener('click', cierra);
+    var son = d.querySelector('.cv-son'); altavoz(son); son.addEventListener('click', function () { calla(son); }); enciende();
     var tro = d.querySelector('.cv-tro'), p0 = null;
     d.addEventListener('pointerdown', function (e) { p0 = [e.clientX, e.clientY, tro.contains(e.target)]; }, true);
     d.addEventListener('click', function (e) {
@@ -75,12 +113,12 @@
     });
     visor(tro);
     if (quieto.matches) { abierta(); return; }
-    var yo = d, paso = function (ms, c) { en(ms, function () { if (d === yo) d.classList.add(c); }); };
+    var yo = d, paso = function (ms, c) { en(ms, function () { if (d === yo) { d.classList.add(c); suena(c.slice(2)); } }); };
     paso(30, 'p-cierra'); paso(560, 'p-golpe'); paso(1250, 'p-gira'); paso(2150, 'p-abre'); en(2950, abierta);
   }
 
-  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'css/camara-vaulty.css?v=20261230s';
+  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'css/camara-vaulty.css?v=20261230t';
   var lista = new Promise(function (ok) { css.onload = css.onerror = ok; }); document.head.appendChild(css);
   var imgs = ['img/camara-puerta.webp?v=1', 'img/camara-sala.webp?v=1', 'vaulty-trofeo.webp'].map(function (u) { var i = new Image(); i.src = u; return i.decode ? i.decode().catch(function () {}) : null; });
-  GT.CamaraVaulty = { abre: function (o) { return Promise.all([lista, Promise.race([Promise.all(imgs), new Promise(function (ok) { setTimeout(ok, 2500); })])]).then(function () { abre(o); }); } };
+  GT.CamaraVaulty = { SON: SON, abre: function (o) { return Promise.all([lista, Promise.race([Promise.all(imgs), new Promise(function (ok) { setTimeout(ok, 2500); })])]).then(function () { abre(o); }); } };
 })();

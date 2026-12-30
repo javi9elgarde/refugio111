@@ -49,3 +49,4 @@
 .cv.cv.cv.cv, .cv.cv.cv.cv * { animation-play-state: running !important; }
 /* lo que ya se ha ido no debe tapar el trofeo al tocarlo */
 .cv-sello, .cv-junta, .p-luz .cv-puerta { pointer-events: none; }
+.cv-son { right: 78px; display: grid; place-items: center; } .cv-son svg { width: 24px; height: 24px; } .cv-son[aria-pressed="false"] { color: #93a9bf; }

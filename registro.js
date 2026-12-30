@@ -253,6 +253,7 @@
       '</div></div>';
   }
 
+  var anoDe = null; // el año con el que se abre la página
   function relYear() { return state.year || new Date().getFullYear(); }
   // juego que salió el año elegido (o el actual si se ven todos los años)
   function launched(r) { var g = Biblioteca.getById(r.juegoId); return !!g && String(g.fechaLanzamiento || '').indexOf(String(relYear())) === 0; }
@@ -267,7 +268,7 @@
   function renderSide(base) {
     document.querySelectorAll('#playerCards [data-count]').forEach(function (el) {
       var p = el.dataset.count, n = base.filter(function (r) { return p === 'All' || r.jugador === p; }).length;
-      el.textContent = n + ' juego' + (n !== 1 ? 's' : '');
+      el.textContent = n; el.title = n + ' juego' + (n !== 1 ? 's' : '');
     });
   }
 
@@ -298,6 +299,16 @@
     var activo = function (r) { return JUGANDO[r.estado] || RETOMAR[r.estado]; };
     // el año y el mes filtran todo, también lo que está en curso o por retomar
     var entries = base.filter(mine);
+
+    // el recorrido: cuántas hay en cada estado y, encima, la barra repartida en la misma proporción
+    var hay = { '': entries.length, curso: 0, retomar: 0, hecho: 0, otros: 0 };
+    entries.forEach(function (r) { hay[JUGANDO[r.estado] ? 'curso' : RETOMAR[r.estado] ? 'retomar' : OTROS[r.estado] ? 'otros' : 'hecho']++; });
+    document.querySelectorAll('#regTabs [data-tab]').forEach(function (b) { b.lastElementChild.textContent = hay[b.dataset.tab]; b.classList.toggle('is-cero', !hay[b.dataset.tab]); });
+    document.querySelectorAll('#regRuta [data-r]').forEach(function (i) { i.style.flexGrow = hay[i.dataset.r]; i.hidden = !hay[i.dataset.r]; i.classList.toggle('is-off', !!state.tab && state.tab !== i.dataset.r); });
+    // en amarillo solo lo que se ha cambiado
+    document.getElementById('filterYear').classList.toggle('is-on', state.year !== anoDe);
+    document.getElementById('filterMonth').classList.toggle('is-on', !!state.month);
+    document.getElementById('regSort').classList.toggle('is-on', !!state.sort && state.sort !== 'desc');
 
     var container = document.getElementById('regContainer'), empty = document.getElementById('regEmpty');
     if (!entries.length) { container.innerHTML = ''; empty.classList.remove('hidden'); return; }
@@ -347,7 +358,7 @@
       years.map(function(y) {
         return '<option value="' + y + '"' + (y === defaultYear ? ' selected' : '') + '>' + y + '</option>';
       }).join('');
-    state.year = defaultYear;
+    state.year = anoDe = defaultYear;
     sel.addEventListener('change', function() { state.year = this.value ? parseInt(this.value) : 0; renderTable(); });
   }
 

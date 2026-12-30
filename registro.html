@@ -7,17 +7,17 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261103">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Refugio 111 — Registro</title>
-  <link rel="stylesheet" href="styles.css?v=20261230s">
+  <link rel="stylesheet" href="styles.css?v=20261230t">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap">
-  <link rel="stylesheet" href="css/ficha.css?v=20261230s">
-  <link rel="stylesheet" href="registro.css?v=20261230s">
+  <link rel="stylesheet" href="css/ficha.css?v=20261230t">
+  <link rel="stylesheet" href="registro.css?v=20261230t">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#071019">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="stylesheet" href="css/mobile-native.css?v=20261230s">
-  <link rel="stylesheet" href="css/pip.css?v=20261230s">
+  <link rel="stylesheet" href="css/mobile-native.css?v=20261230t">
+  <link rel="stylesheet" href="css/pip.css?v=20261230t">
 </head>
 <body>
 
@@ -75,43 +75,38 @@
   </div>
 
   <div class="rg-layout">
-    <!-- JUGADORES: tres caras centradas y debajo «Todos» -->
-    <div class="rg-players" id="playerCards">
-      <div class="rg-trio">
-        <label class="rg-pl rg-pl--david"><input type="radio" name="regPlayer" value="David"><img class="rg-pl__av" src="cara_david.png" alt=""><b>David</b><small data-count="David"></small></label>
-        <label class="rg-pl rg-pl--javi"><input type="radio" name="regPlayer" value="Javi"><img class="rg-pl__av" src="cara_javi.png" alt=""><b>Javi</b><small data-count="Javi"></small></label>
-        <label class="rg-pl rg-pl--mery"><input type="radio" name="regPlayer" value="Mery"><img class="rg-pl__av" src="cara_mery.png" alt=""><b>Mery</b><small data-count="Mery"></small></label>
-      </div>
-      <label class="rg-all"><input type="radio" name="regPlayer" value="All" checked><img src="logonuevo.png" alt=""><b>Todos</b><small data-count="All"></small></label>
-    </div>
-
     <main class="rg-main">
-      <!-- PESTAÑAS Y FILTROS -->
-      <div class="rg-bar">
-        <div class="rg-tabs" id="regTabs" role="tablist">
-          <button type="button" role="tab" data-tab="" class="is-on">TODOS</button>
-          <button type="button" role="tab" data-tab="curso">EN CURSO</button>
-          <button type="button" role="tab" data-tab="retomar">RETOMAR</button>
-          <button type="button" role="tab" data-tab="hecho">COMPLETADOS</button>
-          <button type="button" role="tab" data-tab="otros">ABANDONADOS</button>
-        </div>
-        <div class="rg-tools">
-        <!-- buscar por juego: busca en todos los años mientras se escribe -->
-        <label class="rg-search" title="Busca en todos los años">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" id="regSearch" placeholder="Buscar juego…" autocomplete="off" aria-label="Buscar partidas por juego">
-        </label>
-        <div class="rg-filters">
-          <select id="filterYear" aria-label="Año"></select>
-          <select id="filterMonth" aria-label="Mes">
+      <!-- PANEL: morador, fechas y orden · buscador · recorrido de las partidas -->
+      <div class="bp rg-panel">
+        <div class="bib-filter-top">
+          <span class="bp-lbl" id="rgLbl">Partidas de:</span>
+          <div class="reg-player-filter" id="playerCards" role="group" aria-labelledby="rgLbl">
+            <label class="reg-pcard reg-pcard--all"><input type="radio" name="regPlayer" value="All" checked><div class="reg-pcard__inner"><div class="reg-pcard__avatar">★</div><div class="reg-pcard__name">Todos</div><small data-count="All"></small></div></label>
+            <label class="reg-pcard reg-pcard--david"><input type="radio" name="regPlayer" value="David"><div class="reg-pcard__inner"><div class="reg-pcard__avatar"><img src="cara_david.png" alt=""></div><div class="reg-pcard__name">David</div><small data-count="David"></small></div></label>
+            <label class="reg-pcard reg-pcard--javi"><input type="radio" name="regPlayer" value="Javi"><div class="reg-pcard__inner"><div class="reg-pcard__avatar"><img src="cara_javi.png" alt=""></div><div class="reg-pcard__name">Javi</div><small data-count="Javi"></small></div></label>
+            <label class="reg-pcard reg-pcard--mery"><input type="radio" name="regPlayer" value="Mery"><div class="reg-pcard__inner"><div class="reg-pcard__avatar"><img src="cara_mery.png" alt=""></div><div class="reg-pcard__name">Mery</div><small data-count="Mery"></small></div></label>
+          </div>
+          <div class="rg-filters">
+            <select id="filterYear" aria-label="Año"></select>
+            <select id="filterMonth" aria-label="Mes">
             <option value="">Todo el año</option>
             <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
             <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
             <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
             <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
           </select>
-          <select id="regSort" aria-label="Orden"><option value="desc">Más recientes</option><option value="asc">Más antiguos</option><option value="best">Mejores notas</option><option value="worst">Peores notas</option></select>
+            <select id="regSort" aria-label="Orden"><option value="desc">Recientes</option><option value="asc">Antiguas</option><option value="best">Mejor nota</option><option value="worst">Peor nota</option></select>
+          </div>
         </div>
+        <!-- busca en todos los años mientras se escribe -->
+        <div class="search-wrap"><input type="search" class="search-input" id="regSearch" placeholder="Buscar una partida..." autocomplete="off" aria-label="Buscar partidas por juego"></div>
+        <div class="rg-ruta" id="regRuta" aria-hidden="true"><i data-r="curso"></i><i data-r="retomar"></i><i data-r="hecho"></i><i data-r="otros"></i></div>
+        <div class="rg-tabs" id="regTabs" role="tablist" aria-label="Estado de las partidas">
+          <button type="button" role="tab" data-tab="" class="is-on" aria-selected="true"><span>Todos</span><b></b></button>
+          <button type="button" role="tab" data-tab="curso"><span>En curso</span><b></b></button>
+          <button type="button" role="tab" data-tab="retomar"><span>Retomar</span><b></b></button>
+          <button type="button" role="tab" data-tab="hecho"><span>Completados</span><b></b></button>
+          <button type="button" role="tab" data-tab="otros"><span>Abandonados</span><b></b></button>
         </div>
       </div>
 
@@ -174,10 +169,10 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"      defer></script>
 <script src="firebase-config.js?v=20261229e" defer></script>
 <script src="js/obras.js?v=20261229e" defer></script>
-<script src="js/sync-manager.js?v=20261230s" defer></script>
-<script src="main.js?v=20261230s"            defer></script>
-<script src="js/ficha.js?v=20261230s" defer></script>
-<script src="registro.js?v=20261119a"        defer></script>
+<script src="js/sync-manager.js?v=20261230t" defer></script>
+<script src="main.js?v=20261230t"            defer></script>
+<script src="js/ficha.js?v=20261230t" defer></script>
+<script src="registro.js?v=20261230t"        defer></script>
 <script src="js/mobile-ui.js?v=20261030m" defer></script>
 <script src="js/push-manager.js?v=20261030n" defer></script>
 <script src="app.js?v=20261023a" defer></script>

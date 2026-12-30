@@ -28,7 +28,7 @@ window.GT.Estudios = (function () {
 })();
 
 window.GT.Ficha = (function () {
-  var V = '20261230s', PLAYERS = ['David', 'Javi', 'Mery'];
+  var V = '20261230t', PLAYERS = ['David', 'Javi', 'Mery'];
   var E = window.GT.Estudios;
   function U() { return window.GT.Utils; }
   function esc(t) { return U().escapeHtml(t == null ? '' : String(t)); }
@@ -85,7 +85,7 @@ window.GT.Ficha = (function () {
     h += '<div class="fx-g"><div class="fx-cover">' +
       (g.portadaUrl ? '<img src="' + esc(ut.thumb(g.portadaUrl, 1280)) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') +
       '<span class="fx-cover__t">' + esc(g.titulo.charAt(0)) + '</span>' + (off ? '<div class="fx-corte"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO.corte + '</svg><b>SIN SEÑAL</b><small>Juego cerrado' + (ci.fecha ? ' el ' + fecha(ci.fecha) : '') + '</small></div>' : ea ? '<span class="fx-banda fx-banda--ea">Early Access</span>' : salir ? '<span class="fx-banda">Próximamente</span>' : '') +
-      (m ? (m.pos === 1 ? '<button type="button" data-camara class="fx-med is-oro">' : '<span class="fx-med">') + ['🥇', '🥈', '🥉'][m.pos - 1] + ' ' + m.pos + 'º en VAULTY ' + m.year + (m.pos === 1 ? '<b>Ver trofeo</b></button>' : '</span>') : '') +
+      (m ? (m.pos === 1 ? '<button type="button" data-camara class="fx-med is-oro">' + ico('copa') + 'VAULTY ' + m.year + '<b>Ver trofeo</b></button>' : '<span class="fx-med">' + ['🥇', '🥈', '🥉'][m.pos - 1] + ' ' + m.pos + 'º en VAULTY ' + m.year + '</span>') : '') +
       (g.descripcion ? '<div class="fx-hoja" data-h="sin" hidden><h3>Sinopsis</h3><p class="detail-desc">' + esc(g.descripcion) + '</p></div>' : '') + (g.fechaEarlyAccess ? '<div class="fx-hoja" data-h="ea" hidden>' + ut.eaTimeline(g, fecha) + '</div>' : '') + '</div>';
     var lado = '<div class="fx-ests">' +
         ests.slice(0, 2).map(function (e) { return '<a class="fx-est" href="wiki.html#/estudio/' + E.slug(e) + '" title="Todos sus juegos, en su sala del Archivo"><span class="fx-est__n"><small>Estudio</small><b' + (/[^\s-]{14}/.test(e) ? ' class="is-largo"' : '') + '>' + esc(e) + '</b></span><span class="fx-logo" data-est="' + esc(e) + '"></span></a>'; }).join('') + '</div>' +
@@ -153,17 +153,16 @@ window.GT.Ficha = (function () {
     return Object.keys(quien).sort(function (a, b) { return C.puesto(a) - C.puesto(b); }).map(function (p) { return { n: p, r: quien[p].map(function (x, i) { return i ? x.toLowerCase() : x; }).join(', ') }; });
   }
 
-  /* el juego del año lleva un pulsador dorado enganchado al marco, por fuera: abre la cámara con su trofeo (js/camara-vaulty.js).
-     Si a los lados no hay sitio, hace de botón el aviso que va sobre la portada */
+  /* el juego del año lleva una pieza encajada en lo alto del marco, gemela de la de los botones, con una tecla dorada que abre la cámara
+     de su trofeo (js/camara-vaulty.js). En tableta y móvil la tecla va al pie de la portada */
   function camara() {
     return cam || (cam = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'js/camara-vaulty.js?v=' + V; s.onload = ok; s.onerror = no; document.head.appendChild(s); }).catch(function (e) { cam = null; throw e; }));
   }
   var cam = null;
   function vitrina(caja, m, g) {
     caja.querySelectorAll('.fx-vit, .fx-oro').forEach(function (x) { x.remove(); });
-    if (!m || m.pos !== 1) { caja.classList.remove('is-vaulty', 'con-vit'); return; }
-    caja.insertAdjacentHTML('beforeend', '<button type="button" class="fx-vit" data-camara aria-label="Ganador de VAULTY ' + m.year + ', ver el trofeo"><i class="fx-vit__e"></i><i class="fx-vit__e"></i><span class="fx-vit__c">Ganador<b>VAULTY ' + m.year + '</b></span><span class="fx-vit__p"><i>' + ico('copa') + '</i></span><span class="fx-vit__b">Abrir la cámara</span></button><i class="fx-oro"></i><i class="fx-oro"></i><i class="fx-oro"></i><i class="fx-oro"></i>');
-    caja.classList.add('is-vaulty'); hueco(caja);
+    caja.classList.toggle('is-vaulty', !!m && m.pos === 1); if (!m || m.pos !== 1) return;
+    caja.insertAdjacentHTML('beforeend', '<div class="fx-vit"><button type="button" data-camara aria-label="Ganador de VAULTY ' + m.year + ', ver el trofeo">' + ico('copa') + '<b>VAULTY ' + m.year + '</b><span>Juego del año</span><em>Ver trofeo</em></button></div><i class="fx-oro"></i><i class="fx-oro"></i><i class="fx-oro"></i><i class="fx-oro"></i>');
     caja.querySelectorAll('[data-camara]').forEach(function (b) {
       b.onpointerenter = b.onfocus = function () { camara().catch(function () {}); }; // que al pulsar ya esté lista
       b.onclick = function () {
@@ -172,12 +171,6 @@ window.GT.Ficha = (function () {
       };
     });
   }
-  function hueco(caja) {
-    var z = parseFloat(getComputedStyle(caja.parentNode).getPropertyValue('--z')) || 1;
-    caja.classList.toggle('con-vit', window.innerWidth > 1000 && (window.innerWidth / z - 1180) / 2 > 190);
-  }
-  window.addEventListener('resize', function () { document.querySelectorAll('.modal.is-vaulty').forEach(hueco); });
-
   function lista(caja, g) { // caja: el .modal entero
     var m = medalla(g.id), capa = caja.parentNode;
     capa.classList.remove('goty-gold', 'goty-silver', 'goty-bronze'); if (m) capa.classList.add('goty-' + m.tier);

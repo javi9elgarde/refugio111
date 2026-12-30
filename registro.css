@@ -212,22 +212,6 @@
 
 /* ══ Registro centrado: cabecera común, jugadores arriba, paneles por color ══ */
 .rg-layout { display: block; max-width: 1240px; padding-top: 1.8rem; }
-.rg-players { flex-direction: column; align-items: center; gap: 0.9rem; margin-bottom: 1.8rem; }
-.rg-trio { display: flex; justify-content: center; gap: clamp(1.2rem, 5vw, 3.5rem); }
-.rg-pl { flex-direction: column; gap: 0.35rem; padding: 0.4rem 0.6rem; border: 0; background: none !important; box-shadow: none !important; text-align: center; }
-.rg-pl__av { width: 86px; height: 86px; border-width: 3px; opacity: 0.55; filter: grayscale(0.5); transition: opacity 0.2s, filter 0.2s, transform 0.2s ease-out, box-shadow 0.2s; }
-.rg-pl b { font-family: 'Orbitron', sans-serif; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--txt2); }
-.rg-pl small { font-size: 0.68rem; color: var(--txt3); }
-.rg-pl:has(input:checked) .rg-pl__av { opacity: 1; filter: none; transform: scale(1.08); box-shadow: 0 0 22px color-mix(in srgb, var(--pc) 55%, transparent); }
-.rg-pl:has(input:checked) b { color: var(--pc); }
-.rg-all { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.35rem 1rem 0.35rem 0.4rem; border-radius: 999px; border: 1px solid var(--rg-line); background: var(--rg-panel); cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s; }
-.rg-all input { position: absolute; opacity: 0; pointer-events: none; }
-.rg-all img { width: 26px; height: 26px; object-fit: contain; }
-.rg-all b { font-family: 'Orbitron', sans-serif; font-size: 0.74rem; letter-spacing: 0.1em; color: var(--txt2); }
-.rg-all small { font-size: 0.66rem; color: var(--txt3); }
-.rg-all:has(input:checked) { border-color: #f5c842; box-shadow: 0 0 16px rgba(245,200,66,0.25); }
-.rg-all:has(input:checked) b { color: #f5c842; }
-.rg-all:has(input:focus-visible), .rg-pl:has(input:focus-visible) { outline: 2px solid #f5c842; outline-offset: 3px; }
 .rg-bar { justify-content: center; flex-direction: column; gap: 0.9rem; margin-bottom: 1.5rem; }
 
 /* colores de cada panel */
@@ -263,7 +247,6 @@
   .rg-pl__av { width: 64px; height: 64px; }
   .rg-layout { padding-top: 1.2rem; }
 }
-.rg-players:has(.rg-all input:checked) .rg-pl__av { opacity: 1; filter: none; }
 
 /* partidas jugadas antes de la 1.0 de un juego con Early Access */
 .rg-ea { color: #c084fc; font-weight: 700; }
@@ -291,3 +274,27 @@
 /* platinado en PC: el trofeo de platino de Steam, con su brillo turquesa */
 .rg-card--plat .rg-card__ok--steam { border-color: rgba(120,220,235,0.55); background: radial-gradient(circle at 50% 40%, rgba(80,200,225,0.32), rgba(7,14,21,0.9) 70%); box-shadow: 0 0 14px rgba(80,200,225,0.6); }
 .rg-card__ok--steam img { filter: drop-shadow(0 0 6px rgba(110,220,240,0.85)); }
+
+/* ══ PANEL (mismo aparato que el de la Biblioteca, css/pip.css .bp) ══ */
+.rg-layout { padding-top: 0.7rem; }
+.bp.rg-panel { margin-bottom: 1.3rem; } .rg-panel .reg-player-filter { margin: 0; } .rg-panel .reg-pcard__inner small { min-width: 1.5em; padding: 0.12rem 0.4rem; border-radius: 4px; background: #081624; font: 700 0.76rem var(--pip-mono); text-align: center; color: #a9bbcd; } .rg-panel .reg-pcard__inner { padding-right: 0.5rem; }
+.rg-panel .reg-pcard input:checked ~ .reg-pcard__inner small { background: var(--pip-c); color: #14100a; }
+.rg-panel .rg-filters { gap: 0.5rem; margin-left: auto; padding: 0; border: 0; border-radius: 0; background: none; }
+.rg-panel .rg-filters select { min-height: 40px; padding: 0 2rem 0 0.9rem; border: 1px solid #35557a; border-radius: 6px; font: 700 0.8rem var(--pip-mono); color: #c9dbea; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23a9c4de' stroke-width='1.800'/%3E%3C/svg%3E") right 0.75rem center no-repeat, linear-gradient(#15304a, #0d2135); box-shadow: inset 0 1px 0 rgba(190,220,245,0.16), 0 2px 0 #050b12; }
+.rg-panel .rg-filters select:hover { border-color: #7fa3c6; color: #fff; } .rg-panel .rg-filters select.is-on { border-color: var(--pip-c); color: var(--pip-c); } .rg-panel .rg-filters select:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.rg-panel .search-wrap { max-width: none; } .rg-panel .search-input { width: 100%; padding-left: 2.5rem; }
+/* recorrido: barra repartida según cuántas hay en cada estado, y debajo sus cinco paradas */
+.rg-ruta { display: flex; gap: 3px; height: 6px; margin-top: 1rem; border-radius: 3px; overflow: hidden; background: #071320; } .rg-ruta i { flex: 0 1 0; min-width: 8px; background: var(--rc); transition: flex-grow 0.45s cubic-bezier(0.3,0.8,0.3,1), opacity 0.2s; } .rg-ruta i[hidden] { display: none; } .rg-ruta .is-off { opacity: 0.22; }
+.rg-panel :is([data-r="curso"], [data-tab="curso"]) { --rc: #4facfe; } .rg-panel :is([data-r="retomar"], [data-tab="retomar"]) { --rc: #f97316; } .rg-panel :is([data-r="hecho"], [data-tab="hecho"]) { --rc: #43e97b; } .rg-panel :is([data-r="otros"], [data-tab="otros"]) { --rc: #ef4444; }
+.rg-panel .rg-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; width: auto; padding: 0; overflow: visible; }
+.rg-panel .rg-tabs button { justify-content: center; gap: 0.55rem; min-height: 48px; padding: 0.4rem; background: none; border: 0; font: 500 0.9rem var(--pip-mono); letter-spacing: 0; text-transform: uppercase; text-shadow: none; color: #b9c8d8; } .rg-panel .rg-tabs button + button { border-left: 1px solid #1d3651; } .rg-panel .rg-tabs button + button::before { content: ''; width: 9px; height: 9px; margin: 0; border-radius: 2px; background: var(--rc); }
+.rg-panel .rg-tabs button b { padding: 0; font: 800 1rem var(--pip-mono); color: #fff; } .rg-panel .rg-tabs button.is-cero { color: #8194a7; } .rg-panel .rg-tabs button.is-cero b { color: inherit; } .rg-panel .rg-tabs button:hover { color: #fff; } .rg-panel .rg-tabs button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.rg-panel .rg-tabs button.is-on, .rg-panel .rg-tabs button.is-on b { color: var(--pip-c); } .rg-panel .rg-tabs button.is-on span { font-weight: 800; text-shadow: 0 0 10px rgba(255,208,0,0.5); } .rg-panel .rg-tabs button.is-on span::before { content: '['; } .rg-panel .rg-tabs button.is-on span::after { content: ']'; }
+@media (max-width: 1100px) { .rg-panel .rg-filters { flex: 1 0 100%; } .rg-panel .rg-filters select { flex: 1; min-width: 0; } }
+@media (max-width: 768px) {
+  .rg-panel .bp-lbl { display: none; } .rg-panel .rg-filters { gap: 0.35rem; } .rg-panel .rg-filters select { min-height: 44px; padding: 0 1.4rem 0 0.55rem; background-position: right 0.5rem center, 0 0; font-size: 0.74rem; text-overflow: ellipsis; }
+  .rg-panel .reg-pcard__inner { min-height: 44px; } .rg-panel .search-input { height: 46px; }
+  .rg-panel .rg-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); } .rg-panel .rg-tabs button { grid-column: span 2; font-size: 0.78rem; gap: 0.35rem; } .rg-panel .rg-tabs button:nth-child(n+4) { grid-column: span 3; border-top: 1px solid #1d3651; } .rg-panel .rg-tabs button:nth-child(4) { border-left: 0; }
+}
+@media (max-width: 480px) { .rg-panel .reg-pcard__avatar { display: none; } .rg-panel .reg-pcard__inner { padding: 0.25rem 0.35rem; gap: 0.3rem; } }
+@media (max-width: 480px) { .rg-panel .rg-filters select { flex: 1 1 auto; padding: 0 1.25rem 0 0.5rem; font-family: Inter, system-ui, sans-serif; font-weight: 600; background-position: right 0.4rem center, 0 0; } .rg-panel #filterYear { flex: 0 0 74px; } }
