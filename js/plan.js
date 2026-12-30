@@ -59,7 +59,7 @@
     var act = GT.getActivePlayer(); if (!quien) quien = PLAYERS.indexOf(act) >= 0 ? act : 'David';
     var pri = new Date(y, m, 1), a = iso(new Date(y, m, 1 - (pri.getDay() + 6) % 7)), ult = iso(new Date(y, m + 1, 0)), l = de(quien), edita = mio(), h = '';
     h += '<div class="pl-mes">';
-    for (var s = a, fin = mas(a, Math.ceil(dias(a, ult) / 7) * 7 - 1); s <= fin; s = mas(s, 1)) h += casilla(s, l.filter(function (p) { return p.d <= s && p.h >= s; }), +s.slice(5, 7) !== m + 1, hoy, edita);
+    for (var s = a, fin = mas(a, Math.ceil(dias(a, ult) / 7) * 7 - 1); s <= fin; s = mas(s, 1)) { var otro = +s.slice(5, 7) !== m + 1; h += casilla(s, otro ? [] : l.filter(function (p) { return p.d <= s && p.h >= s; }), otro, hoy, edita); } // los días de otro mes, sin juegos
     h += '</div>';
     // debajo de los días, para que la cuadrícula quede donde la de lanzamientos
     h += '<div class="pl-top"><div class="pl-quien" role="group" aria-label="De quién es el calendario">' + PLAYERS.map(function (p) {
