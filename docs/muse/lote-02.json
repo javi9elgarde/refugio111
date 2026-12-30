@@ -1,0 +1,758 @@
+[
+ {
+  "anio": 2021,
+  "conexiones": [
+   {
+    "anio": 2000,
+    "en_lista": false,
+    "fuente": "https://www.unrealengine.com/developer-interviews/the-magic-of-creating-kena-bridge-of-spirits",
+    "juego": "The Legend of Zelda: Majora's Mask",
+    "por_que": "Mike Grier cuenta que el juego les marcó de jóvenes y que de ahí salió el corto Terrible Fate, hecho con el compositor de Kena.",
+    "seguro": "alta",
+    "tipo": "inspirado por"
+   },
+   {
+    "anio": 2006,
+    "en_lista": false,
+    "fuente": "https://www.unrealengine.com/developer-interviews/the-magic-of-creating-kena-bridge-of-spirits",
+    "juego": "Okami",
+    "por_que": "Mike Grier lo cita expresamente, junto a los Zelda, al responder qué juegos inspiraron la creación de Kena.",
+    "seguro": "alta",
+    "tipo": "inspirado por"
+   },
+   {
+    "anio": 2001,
+    "en_lista": false,
+    "fuente": "https://gameinformer.com/2020/09/24/all-about-kena-bridge-of-spirits-adorable-rot-companions",
+    "juego": "Pikmin",
+    "por_que": "Probaron repartir a los Rot por separado como en Pikmin y lo descartaron: iba contra el mensaje de recomponer lo roto junto.",
+    "seguro": "alta",
+    "tipo": "inspirado por"
+   },
+   {
+    "anio": 2027,
+    "en_lista": false,
+    "fuente": "https://en.wikipedia.org/wiki/Kena:_Bridge_of_Spirits",
+    "juego": "Kena: Scars of Kosmora",
+    "por_que": "Secuela anunciada de Ember Lab con una Kena mayor y ya reconocida como guía espiritual, en un nuevo escenario, Kosmora.",
+    "seguro": "media",
+    "tipo": "misma saga"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [
+    "Mike Grier",
+    "Josh Grier"
+   ],
+   "direccion": [
+    "Mike Grier"
+   ],
+   "guion": [
+    "Josh Grier"
+   ],
+   "musica": [
+    "Jason Gallaty"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://www.unrealengine.com/developer-interviews/the-magic-of-creating-kena-bridge-of-spirits",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Antes de Kena, Ember Lab se hizo viral con Terrible Fate, un corto de fans sobre Majora's Mask. Varios editores ya lo conocían cuando el estudio fue a presentar su primer juego."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Kena:_Bridge_of_Spirits",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "En los primeros prototipos no estaba Kena y los Rot eran los antagonistas. Al crearla, era una niña de unos siete u ocho años, pero el equipo la hizo mayor porque la historia pedía más experiencia."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Kena:_Bridge_of_Spirits",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Cuando Jason Gallaty traía una muestra sagrada balinesa, Dewa Putu Berata avisaba si no era apropiada y componía en su lugar una pieza nueva con una sensación parecida."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Kena:_Bridge_of_Spirits",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "La voz de Kena, Dewa Ayu Dewi Larassanti, llegó al proyecto por sus padres, fundadores del conjunto Gamelan Çudamani que trabajó en la banda sonora. Ella también cantó en algunos temas."
+   }
+  ],
+  "origen": "Primer videojuego de Ember Lab, un estudio de animación y efectos visuales. Tras años de anuncios y cortos, el equipo dio el salto al videojuego y convirtió su oficio de contar historias con imagen en una aventura jugable.",
+  "titulo": "Kena: Bridge of Spirits"
+ },
+ {
+  "anio": 2024,
+  "conexiones": [
+   {
+    "anio": 2021,
+    "en_lista": false,
+    "fuente": "https://www.thomashoehl.com/about",
+    "juego": "Minute of Islands",
+    "por_que": "Thomas Höhl compuso la banda sonora de ambos: folk y orquestal en Luma Island, e instrumentos experimentales en Minute of Islands.",
+    "seguro": "media",
+    "tipo": "misma persona"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [],
+   "direccion": [],
+   "guion": [],
+   "musica": [
+    "Thomas Höhl"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "http://news.xbox.com/en-us/2026/11/11/how-luma-island-was-built-for-everyone-on-xbox-series-xs/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Buena parte del equipo venía del software 3D y la visualización arquitectónica, no de los videojuegos. Según el estudio, eso moldeó el detalle ambiental, la construcción y la iluminación."
+   },
+   {
+    "fuente": "http://news.xbox.com/en-us/2026/11/11/how-luma-island-was-built-for-everyone-on-xbox-series-xs/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Cada decisión de diseño se filtraba con una pregunta: ¿lo disfrutaría también alguien que casi no toca un mando, como sus hijos o sus padres? Querían una aventura compartible con ellos."
+   },
+   {
+    "fuente": "http://news.xbox.com/en-us/2026/11/11/how-luma-island-was-built-for-everyone-on-xbox-series-xs/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Quitaron a propósito tres clásicos del género: no hay barra de aguante, ni límite de inventario, ni reloj que te mande a la cama, para no cortar el ritmo a los jugadores casuales."
+   }
+  ],
+  "origen": "Debut de Feel Free Games, estudio neerlandés fundado por ingenieros de software de arquitectura y veteranos del 3D. Esa procedencia marcó su apuesta por mundos detallados, construcción táctil y una aventura pensada para jugar en familia.",
+  "titulo": "Luma Island"
+ },
+ {
+  "anio": 2025,
+  "conexiones": [
+   {
+    "anio": 2016,
+    "en_lista": true,
+    "fuente": "https://www.polygon.com/sword-of-the-sea-interview-matt-nava/",
+    "juego": "Abzû",
+    "por_que": "Nava confirmó que comparte universo con Abzû y que es una evolución visual y jugable de lo que exploró allí.",
+    "seguro": "alta",
+    "tipo": "mismo universo"
+   },
+   {
+    "anio": 2012,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Sword_of_the_Sea",
+    "juego": "Journey",
+    "por_que": "Matt Nava fue director de arte de Journey y aquí dirige; Austin Wintory puso música en ambos juegos.",
+    "seguro": "alta",
+    "tipo": "misma persona"
+   },
+   {
+    "anio": 2006,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Sword_of_the_Sea",
+    "juego": "Shadow of the Colossus",
+    "por_que": "Los encuentros con sus leviatanes gigantes se inspiraron en él.",
+    "seguro": "media",
+    "tipo": "inspirado por"
+   },
+   {
+    "anio": 2020,
+    "en_lista": false,
+    "fuente": "https://www.polygon.com/sword-of-the-sea-interview-matt-nava/",
+    "juego": "The Pathless",
+    "por_que": "Polygon recoge que Abzû, The Pathless y este juego transcurren en el mismo universo, con secretos que los enlazan.",
+    "seguro": "alta",
+    "tipo": "mismo universo"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [],
+   "direccion": [
+    "Matt Nava"
+   ],
+   "guion": [
+    "Steve Lerner"
+   ],
+   "musica": [
+    "Austin Wintory"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://www.polygon.com/sword-of-the-sea-interview-matt-nava/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Durante años, Nava evitó el color naranja para no parecerse a Journey. Con este juego dijo por fin que estaba listo para hacer su «juego naranja»."
+   },
+   {
+    "fuente": "https://www.polygon.com/sword-of-the-sea-interview-matt-nava/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Una versión temprana tenía personajes que hablaban. Al final se quedó a medio camino: sin diálogos y con la historia escondida en los poemas de unas estelas ocultas."
+   },
+   {
+    "fuente": "https://austinwintory.bandcamp.com/album/sword-of-the-sea?from=footer-cc-a3951352731",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Las voces de la música nacieron de una broma: Nava oyó a Werner Herzog fantasear con cantos de monjes ortodoxos para un documental de patinaje, y Wintory acabó escribiendo para un coro infantil."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Sword_of_the_Sea",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Los primeros prototipos tenían impulsos de velocidad y raíles para grindar al estilo Sonic, pero Nava los quitó porque no encajaban con el tono del juego."
+   }
+  ],
+  "origen": "Nació como la vuelta de Matt Nava al desierto tras Journey: quiso recuperar ideas que allí no llegó a usar y unir el surf, el snow y el buceo que ya marcaban su obra en un solo desplazamiento sobre una espada flotante.",
+  "titulo": "Sword of the Sea"
+ },
+ {
+  "anio": 2022,
+  "conexiones": [
+   {
+    "anio": 2017,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Horizon_Forbidden_West",
+    "juego": "Horizon Zero Dawn",
+    "por_que": "Es su secuela directa: continúa el viaje de Aloy y reutiliza y amplía el catálogo de máquinas del primer juego.",
+    "seguro": "alta",
+    "tipo": "misma saga"
+   },
+   {
+    "anio": 2009,
+    "en_lista": true,
+    "fuente": "https://mcvuk.com/business-news/guerrilla-games-on-their-journey-from-killzone-to-horizon-forbidden-west/",
+    "juego": "Killzone 2",
+    "por_que": "Guerrilla venía de Killzone y su motor propio evolucionó desde aquella etapa hasta rebautizarse como Decima.",
+    "seguro": "alta",
+    "tipo": "mismo estudio o heredero"
+   },
+   {
+    "anio": 2019,
+    "en_lista": true,
+    "fuente": "http://blog.playstation.com/archive/2017/02/23/the-hideo-kojima-death-stranding-interview-strands-decima-and-guerrilla-games",
+    "juego": "Death Stranding",
+    "por_que": "Kojima Productions usa Decima, el motor propio de Guerrilla, que le entregó su código en un USB sin contrato previo.",
+    "seguro": "alta",
+    "tipo": "misma tecnología"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [],
+   "direccion": [
+    "Mathijs de Jonge"
+   ],
+   "guion": [
+    "Benjamin McCaw",
+    "John Gonzalez"
+   ],
+   "musica": [
+    "Joris de Man",
+    "The Flight",
+    "Niels van der Leest"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://blog.playstation.com/2021/11/08/rebuilding-the-awe-inspiring-machines-of-horizon-forbidden-west",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Para crear el Sunwing estudiaron reptiles voladores y aves primitivas, y le dieron unas alas que recogen energía solar."
+   },
+   {
+    "fuente": "https://blog.playstation.com/2021/11/08/rebuilding-the-awe-inspiring-machines-of-horizon-forbidden-west",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "El Tremortusk mezcla mamut, elefantes de guerra históricos y una torre de asedio medieval con plataforma encima desde la que los humanos pueden disparar."
+   },
+   {
+    "fuente": "https://www.gamespot.com/articles/horizon-forbidden-west-almost-cut-an-entire-game-mechanic-due-to-ps4/1100-6515918/",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Volar estuvo a punto de quedarse fuera: hasta casi el último momento no sabían si PlayStation 4 podría con ello. Jan-Bart van Beek, de Guerrilla, bromeó con que «sacrificaron algo de código a los dioses»."
+   },
+   {
+    "fuente": "https://blog.playstation.com/2021/11/08/rebuilding-the-awe-inspiring-machines-of-horizon-forbidden-west",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "El Shellsnapper, la tortuga gigante, llevaba rondando la cabeza de uno de sus diseñadores desde el primer juego y por fin pudo colarlo en esta secuela."
+   }
+  ],
+  "origen": "Guerrilla lo planteó como la secuela que recogía ideas que no cupieron en Zero Dawn y ampliaba su mundo con exploración submarina y aérea, apoyándose de nuevo en Decima, su motor propio evolucionado desde Killzone.",
+  "titulo": "Horizon Forbidden West"
+ },
+ {
+  "anio": 2018,
+  "conexiones": [
+   {
+    "anio": 2013,
+    "en_lista": false,
+    "fuente": "https://www.ea.com/news/announcing-a-way-out",
+    "juego": "Brothers: A Tale of Two Sons",
+    "por_que": "Fue el primer juego de Josef Fares; tras él formó Hazelight con el equipo central de Brothers para hacer A Way Out.",
+    "seguro": "alta",
+    "tipo": "misma persona"
+   },
+   {
+    "anio": 2021,
+    "en_lista": true,
+    "fuente": "https://gamerant.com/it-takes-two-find-a-way-out-easter-egg-plastic-prison-breakers/",
+    "juego": "It Takes Two",
+    "por_que": "Esconde unas figuras accionables de Leo y Vincent en una sala secreta; al pulsar ambos botones a la vez, los muñecos hablan.",
+    "seguro": "media",
+    "tipo": "guiño"
+   },
+   {
+    "anio": 2025,
+    "en_lista": true,
+    "fuente": "https://hazelight.se/about",
+    "juego": "Split Fiction",
+    "por_que": "Es el tercer juego de Hazelight, tras A Way Out e It Takes Two, y mantiene el cooperativo como seña del estudio.",
+    "seguro": "alta",
+    "tipo": "mismo estudio o heredero"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [],
+   "direccion": [
+    "Josef Fares"
+   ],
+   "guion": [
+    "Josef Fares"
+   ],
+   "musica": [
+    "Sam Hulick",
+    "Gustaf Grefberg"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://www.ea.com/news/announcing-a-way-out",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "No tiene modo solitario: es cooperativo puro, también en línea y siempre a pantalla partida. Incluso puede ocurrir que un jugador esté en una cinemática mientras el otro sigue jugando."
+   },
+   {
+    "fuente": "https://facewaretech.com/blog/faceware-teams-up-with-ea-and-hazelight/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Josef Fares hizo él mismo la captura de movimiento de Leo y el jefe de estudio, Oskar Wolontis, la de Vincent. Sin especialista contratado, ellos dos rodaron también las peleas y los saltos."
+   },
+   {
+    "fuente": "https://facewaretech.com/blog/faceware-teams-up-with-ea-and-hazelight/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Tras cerca de un año probando caras para Leo, el equipo se quedó con la de Fares Fares, actor y hermano mayor del director, que además pone la voz al personaje."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/A_Way_Out_(video_game)",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Con una sola copia, el anfitrión puede invitar a un amigo a jugar toda la partida en línea aunque ese amigo no haya comprado el juego."
+   }
+  ],
+  "origen": "Nació cuando Josef Fares, cineasta sueco, buscó sin éxito un cooperativo narrativo que no fuera de entrar y salir. Fundó Hazelight con el núcleo del equipo de Brothers y lo convirtió en el primer juego de su estudio, solo cooperativo a pantalla partida.",
+  "titulo": "A Way Out"
+ },
+ {
+  "anio": 2020,
+  "conexiones": [
+   {
+    "anio": 2018,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Spider-Man:_Miles_Morales",
+    "juego": "Marvel's Spider-Man",
+    "por_que": "Miles Morales es su derivado y continuación, y la segunda entrega de la serie de Spider-Man de Insomniac.",
+    "seguro": "alta",
+    "tipo": "misma saga"
+   },
+   {
+    "anio": 2023,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Spider-Man:_Miles_Morales",
+    "juego": "Marvel's Spider-Man 2",
+    "por_que": "Es la continuación directa de Miles Morales dentro del mismo universo, con Peter y Miles ya como pareja de Spider-Men.",
+    "seguro": "alta",
+    "tipo": "mismo universo"
+   },
+   {
+    "anio": 2021,
+    "en_lista": true,
+    "fuente": "https://www.gematsu.com/2021/05/ratchet-clank-rift-apart-goes-gold",
+    "juego": "Ratchet & Clank: Una Dimensión Aparte",
+    "por_que": "También lo desarrolló Insomniac Games, que lo terminó y lo lanzó pocos meses después del juego de Miles.",
+    "seguro": "media",
+    "tipo": "mismo estudio o heredero"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [
+    "Brian Michael Bendis",
+    "Sara Pichelli"
+   ],
+   "direccion": [
+    "Brian Horton"
+   ],
+   "guion": [
+    "Ben Arfmann",
+    "Mary Kenney"
+   ],
+   "musica": [
+    "John Paesano"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://www.marvel.com/articles/games/spider-man-miles-morales-spider-cat",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Los remates del gato de la bodega nacieron de una broma del animador Boola Robello: animó uno por su cuenta, gustó y acabó en el juego. Los maullidos son de gatos reales de gente del equipo."
+   },
+   {
+    "fuente": "https://gizmodo.com/miles-morales-new-game-gives-him-his-amazing-spectacul-1845528404",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "El traje de Spider-Verse no es solo un aspecto: Miles se anima «a doses», con onomatopeyas de cómic, como en el cine. El diseñador de producción de la película asesoró a Insomniac."
+   },
+   {
+    "fuente": "https://www.gamespot.com/articles/spider-man-miles-morales-features-a-touching-dedication-in-its-credits/1100-6484286/?ftag=CAD-01-10abi2f",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Los créditos cierran con una dedicatoria a Chadwick Boseman, el Black Panther del cine, fallecido ese mismo año: «Su honor, fuerza y compasión resonarán durante generaciones. Wakanda para siempre»."
+   },
+   {
+    "fuente": "https://blog.playstation.com/2021/10/08/marvels-spider-man-miles-morales-an-homage-to-hispanic-heritage-and-representation/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Para el Harlem del juego, Insomniac viajó al barrio, trabajó con consultores puertorriqueños y un preparador de dialecto para el spanglish de Miles y Rio, y llenó el piso familiar de coquíes, banderas y tostones."
+   }
+  ],
+  "origen": "Insomniac lo planteó como aventura independiente y más compacta dentro de su universo de Spider-Man: la siguiente historia tras el juego de 2018, centrada en que Miles asumiera en solitario la defensa de su nuevo barrio, Harlem.",
+  "titulo": "Marvel's Spider-Man: Miles Morales"
+ },
+ {
+  "anio": 2025,
+  "conexiones": [
+   {
+    "anio": 2019,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Death_Stranding_2%3A_On_the_Beach",
+    "juego": "Death Stranding",
+    "por_que": "Es su antecesor directo: retoma a Sam, Fragile y Higgs y continúa el mundo y la red quiral del primer juego.",
+    "seguro": "alta",
+    "tipo": "misma saga"
+   },
+   {
+    "anio": 2022,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Decima_(game_engine)",
+    "juego": "Horizon Forbidden West",
+    "por_que": "Ambos usan una versión evolucionada de Decima, el motor propio de Guerrilla que Kojima Productions desarrolla junto a ellos.",
+    "seguro": "alta",
+    "tipo": "misma tecnología"
+   },
+   {
+    "anio": 1998,
+    "en_lista": true,
+    "fuente": "https://www.videogameschronicle.com/features/hideo-kojima-thinks-on-the-beach-could-be-death-stranding-2s-mgs2-moment-and-i-agree/",
+    "juego": "Metal Gear Solid",
+    "por_que": "Kojima dirige y escribe ambos, y él mismo compara el salto de esta secuela con el paso del primer Metal Gear Solid a su secuela.",
+    "seguro": "alta",
+    "tipo": "misma persona"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [
+    "Hideo Kojima"
+   ],
+   "direccion": [
+    "Hideo Kojima"
+   ],
+   "guion": [
+    "Hideo Kojima"
+   ],
+   "musica": [
+    "Ludvig Forssell",
+    "Woodkid"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://www.videogameschronicle.com/features/hideo-kojima-thinks-on-the-beach-could-be-death-stranding-2s-mgs2-moment-and-i-agree/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Kojima tenía la historia escrita antes de 2020 y la rehízo desde cero tras la pandemia: pasó de celebrar la conexión a preguntarse si conectar tanto era buena idea."
+   },
+   {
+    "fuente": "https://wccftech.com/hideo-kojima-changed-death-stranding-2-wasn-t-polarizing-enough/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "A mitad del desarrollo volvió a tocar el guion porque las pruebas gustaban demasiado. Según Woodkid, Kojima dijo que si gusta a todos es convencional y que había que cambiar algo."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Death_Stranding_2%3A_On_the_Beach",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "El cineasta George Miller pone la cara a Tarman, el capitán del DHV Magellan, pero no su voz: quien lo dobla e interpreta en captura es Marty Rhone."
+   }
+  ],
+  "origen": "Es el segundo juego de Kojima Productions como estudio independiente y la continuación directa de su saga de repartos. Kojima lo reescribió desde cero tras la pandemia, porque la historia pensada antes ya no le encajaba con el mundo que la había vivido.",
+  "titulo": "Death Stranding 2"
+ },
+ {
+  "anio": 2024,
+  "conexiones": [
+   {
+    "anio": 2014,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Great_Circle",
+    "juego": "Wolfenstein: The New Order",
+    "por_que": "MachineGames hizo ambos y fue elegida por su experiencia con Wolfenstein, donde los nazis también son los antagonistas centrales.",
+    "seguro": "media",
+    "tipo": "mismo estudio o heredero"
+   },
+   {
+    "anio": 1992,
+    "en_lista": false,
+    "fuente": "https://www.lucasfilm.com/news/craig-derrick-great-circle/",
+    "juego": "Indiana Jones and the Fate of Atlantis",
+    "por_que": "Lucasfilm Games lo definió como sucesor espiritual de Fate of Atlantis y de las aventuras clásicas, centrado en pensar y buscar pistas.",
+    "seguro": "alta",
+    "tipo": "inspirado por"
+   },
+   {
+    "anio": 2020,
+    "en_lista": true,
+    "fuente": "https://www.digitaltrends.com/computing/indiana-jones-great-circle-pc-performance-features/",
+    "juego": "Doom Eternal",
+    "por_que": "Usa Motor, la variante propia de MachineGames de id Tech 7, el mismo motor de id Software que mueve Doom Eternal.",
+    "seguro": "media",
+    "tipo": "misma tecnología"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [
+    "George Lucas"
+   ],
+   "direccion": [
+    "Jerk Gustafsson",
+    "Axel Torvenius"
+   ],
+   "guion": [
+    "Tommy Tordsson Björk"
+   ],
+   "musica": [
+    "Gordy Haab"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://news.xbox.com/en-us/2024/06/14/indiana-jones-and-the-great-circle-details/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "El Gran Círculo se creó para este juego: Howard llevaba años pensando una historia sobre esa alineación de lugares antiguos y Gustafsson dice que encajó perfecto con Indy."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Great_Circle",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Troy Baker pone voz y movimiento a Indy, con la cara de Harrison Ford. Todd Howard al principio no lo quería, pero entre decenas de actores el equipo lo elegía siempre a él."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Great_Circle",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Gordy Haab grabó la banda sonora en Abbey Road, el mismo estudio donde John Williams grabó la música de la primera película de Indy."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Great_Circle",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Para el látigo consultaron a un campeón sueco de látigo: grabaron referencias visuales y de sonido para que su física y su chasquido salieran creíbles."
+   }
+  ],
+  "origen": "Nació de una idea que Todd Howard llevaba años madurando sobre el Gran Círculo, una alineación real de lugares antiguos. Se la propuso a George Lucas hacia 2009, sin éxito, y pudo hacerla mucho después con MachineGames y Lucasfilm Games.",
+  "titulo": "Indiana Jones y El Gran Circulo"
+ },
+ {
+  "anio": 2017,
+  "conexiones": [
+   {
+    "anio": 2016,
+    "en_lista": true,
+    "fuente": "https://blog.es.playstation.com/2016/12/04/uncharted-the-lost-legacy-llegar-el-prximo-ao-a-ps4/",
+    "juego": "Uncharted 4: A Thief's End",
+    "por_que": "Empezó como DLC de historia de Uncharted 4 y creció hasta publicarse como juego independiente.",
+    "seguro": "alta",
+    "tipo": "nació como"
+   },
+   {
+    "anio": 2009,
+    "en_lista": true,
+    "fuente": "https://gamerant.com/uncharted-the-lost-legacy-finale-vehicle-set-piece-action-pacing/",
+    "juego": "Uncharted 2: Among Thieves",
+    "por_que": "Su final recupera el tren en marcha de Uncharted 2 y lo combina con la persecución en convoy de la cuarta entrega.",
+    "seguro": "media",
+    "tipo": "guiño"
+   },
+   {
+    "anio": 2011,
+    "en_lista": true,
+    "fuente": "https://www.psu.com/news/uncharted-the-lost-legacy-almost-replaced-nadine-with-a-classic-character/",
+    "juego": "Uncharted 3: Drake's Deception",
+    "por_que": "Chloe no protagonizaba una aventura desde la tercera entrega, y Cutter, su compañero allí, fue una pareja barajada para ella.",
+    "seguro": "alta",
+    "tipo": "misma saga"
+   },
+   {
+    "anio": 2017,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Uncharted:_The_Lost_Legacy",
+    "juego": "Jak and Daxter: El Legado de los Precursores",
+    "por_que": "La reserva del juego incluía como extra el Jak and Daxter original emulado, un guiño a la etapa anterior de Naughty Dog.",
+    "seguro": "media",
+    "tipo": "guiño"
+   },
+   {
+    "anio": 2022,
+    "en_lista": true,
+    "fuente": "https://blog.playstation.com/2022/06/09/the-growing-future-of-the-last-of-us/",
+    "juego": "The Last of Us Parte 1",
+    "por_que": "Shaun Escayg fue el director creativo de los dos.",
+    "seguro": "alta",
+    "tipo": "misma persona"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [
+    "Amy Hennig"
+   ],
+   "direccion": [
+    "Shaun Escayg",
+    "Kurt Margenau"
+   ],
+   "guion": [
+    "Josh Scherr",
+    "Shaun Escayg"
+   ],
+   "musica": [
+    "Henry Jackman"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Uncharted:_The_Lost_Legacy",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Al principio debía durar parecido a Left Behind, la expansión de The Last of Us. Al crecer durante el desarrollo, el equipo vio que ya no era un DLC y lo lanzó como título independiente."
+   },
+   {
+    "fuente": "https://www.psu.com/news/uncharted-the-lost-legacy-almost-replaced-nadine-with-a-classic-character/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Antes de quedarse con Chloe y Nadine se barajaron Sam con Sully, Cassie y Charlie Cutter. Sully se descartó en parte porque su edad chocaba con la agilidad que pedía el juego."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Uncharted:_The_Lost_Legacy",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Los actores aportaban tanto sobre sus personajes que, según el coguionista Josh Scherr, el guion se fue cambiando durante toda la producción."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Uncharted:_The_Lost_Legacy",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Para construir al villano Asav, Escayg lo comparó con José Manuel Mireles tras ver el documental Cartel Land; su actor buscó en revolucionarios históricos la lógica del personaje."
+   }
+  ],
+  "origen": "Nació como el primer DLC de historia de la saga tras cerrar la etapa de Nathan Drake. Al crecer la historia, Naughty Dog lo convirtió en un juego independiente y en el primer Uncharted protagonizado por Chloe Frazer.",
+  "titulo": "Uncharted: El Legado Perdido"
+ },
+ {
+  "anio": 2022,
+  "conexiones": [
+   {
+    "anio": 2024,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/The_Last_of_Us_Part_I",
+    "juego": "The Last of Us Parte 2",
+    "por_que": "Se reconstruyó sobre el motor propio actualizado de la secuela, heredando su tecnología, su IA y su accesibilidad.",
+    "seguro": "alta",
+    "tipo": "misma tecnología"
+   },
+   {
+    "anio": 2014,
+    "en_lista": true,
+    "fuente": "https://www.polygon.com/23331186/last-of-us-part-1-remake-naughty-dog-interview-accessibility",
+    "juego": "The Last of Us Remastered",
+    "por_que": "Es la versión anterior del mismo juego; Parte 1 no se limita a subir resolución, sino que rehace modelos, animación e IA.",
+    "seguro": "alta",
+    "tipo": "misma saga"
+   },
+   {
+    "anio": 2016,
+    "en_lista": true,
+    "fuente": "https://blog.playstation.com/2022/06/09/the-growing-future-of-the-last-of-us/",
+    "juego": "Uncharted 4: A Thief's End",
+    "por_que": "Gallant fue diseñador de combate y Escayg animador jefe de cinemáticas tanto en el original de The Last of Us como en Uncharted 4.",
+    "seguro": "alta",
+    "tipo": "misma persona"
+   },
+   {
+    "anio": 2017,
+    "en_lista": true,
+    "fuente": "https://blog.playstation.com/2022/06/09/the-growing-future-of-the-last-of-us/",
+    "juego": "Uncharted: El Legado Perdido",
+    "por_que": "Shaun Escayg venía de dirigir creativamente El Legado Perdido antes de regresar a Naughty Dog para codirigir este remake.",
+    "seguro": "alta",
+    "tipo": "misma persona"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [
+    "Neil Druckmann",
+    "Bruce Straley"
+   ],
+   "direccion": [
+    "Matthew Gallant",
+    "Shaun Escayg"
+   ],
+   "guion": [
+    "Neil Druckmann"
+   ],
+   "musica": [
+    "Gustavo Santaolalla"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://www.pushsquare.com/news/2021/04/the_last_of_us_is_getting_a_ps5_remake_eight_years_after_release_claims_report",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Según Bloomberg, el remake nació en un estudio de apoyo de Sony en San Diego, con el nombre en clave T1X y sin presupuesto para crecer, y acabó en manos de Naughty Dog."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/The_Last_of_Us_Part_I",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "No trajeron de la secuela el poder tirarse al suelo: el juego original no estaba pensado para ello y, según el equipo, habría roto el combate y los escenarios."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/The_Last_of_Us_Part_I",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Las audiodescripciones de las cinemáticas nacieron de un apunte del consultor ciego Brandon Cole en la secuela: faltaba el contexto visual y lo que los personajes se decían sin hablar."
+   },
+   {
+    "fuente": "https://www.nme.com/news/gaming-news/the-last-of-us-part-1-goes-gold-as-developer-says-there-was-no-crunch-3267151",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "El artista principal de entornos Anthony Vaccaro contó que fue el primer juego de sus 13 años de carrera que terminó sin hacer crunch para llegar a la fecha."
+   }
+  ],
+  "origen": "Remake rehecho desde cero del juego de 2013. Naughty Dog quiso que la primera parte y su secuela pudieran jugarse seguidas sin un salto visual ni tecnológico, aprovechando el motor y los avances de la segunda parte.",
+  "titulo": "The Last of Us Parte 1"
+ }
+]
