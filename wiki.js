@@ -22,12 +22,13 @@
 
   /* ── ENLACES: los de la pieza y los que otras hacen a ella ── */
   function links(id) {
-    var o = P[id], out = [], has = {};
+    var o = P[id], out = [], has = {}, n = 0;
     function put(to, why) { if (to !== id && !has[to] && P[to]) { has[to] = 1; out.push({ id: to, why: why }); } }
     (o.p || []).forEach(function (x) { put(x, (o.rol && o.rol[x]) || P[x].f.split(' (')[0]); });
     (o.e || []).forEach(function (x) { put(x, 'El estudio que lo hizo'); });
     (o.c || []).forEach(function (x) { put(x, 'Donde se jugó'); });
-    (o.r || []).forEach(function (x) { put(x[0], x[1]); });
+    if (o.tipo === 'juego') saber(id).x.forEach(function (x) { if (x.id) { put(x.id, x.por); n++; } }); // lo investigado va antes que «de la misma saga»
+    (o.r || []).forEach(function (x) { if (n < 2 || !/^También es de /.test(x[1])) put(x[0], x[1]); }); // y el género solo rellena si no hay nada mejor
     Object.keys(P).forEach(function (k) {
       var q = P[k];
       if (q.tipo === 'anio') return;
@@ -49,6 +50,23 @@
   var _lib = {};
   function lib(id) { // { game, otra }: el vuestro, o una reedición suya
     return id in _lib ? _lib[id] : (_lib[id] = P[id].casa ? { game: GT.Biblioteca.getById(P[id].casa) } : GT.Archivo.busca(P[id]));
+  }
+  /* ── LO INVESTIGADO (js/saber-data.js): cómo nació, curiosidades y conexiones con su porqué ── */
+  var SABER = window.GT_SABER || {}, _tit = null;
+  function saber(id) { // x: [{ id: pieza si lo tenéis, t, y, por }]
+    var l = lib(id), s = l && !l.otra && l.game && SABER[l.game.titulo.trim()];
+    if (!s) return { o: '', c: [], x: [] };
+    if (!_tit) { _tit = {}; GT.Biblioteca.getAll().forEach(function (g) { _tit[g.titulo.trim()] = g.id; }); }
+    return { o: s.o, c: s.c, x: s.x.map(function (x) { return { id: _tit[x[0]] ? GT.ArchivoCasa.juego(_tit[x[0]]) : '', t: x[0], y: x[1], por: x[2] }; }) };
+  }
+  function saberHtml(s) {
+    var fuera = s.x.filter(function (x) { return !x.id; });
+    if (!s.c.length && !fuera.length) return '';
+    return '<section class="wk-sab">' + (s.c.length ? '<h2>Curiosidades</h2><ol>' + s.c.map(function (c) {
+      var web = c[1].split('/')[2].toLowerCase().replace(/^www\./, ''), t = '<p>' + esc(c[0]) + '</p>';
+      return '<li>' + (c[2] ? '<details><summary>Destripa la historia. Tocar para leerla</summary>' + t + '</details>' : t) + '<a href="' + esc(c[1]) + '" target="_blank" rel="noopener">' + esc(web) + '</a></li>';
+    }).join('') + '</ol>' : '') +
+    (fuera.length ? '<h2>También conecta con juegos que no tenéis</h2><ul>' + fuera.map(function (x) { return '<li><b>' + esc(x.t) + '</b> <small>' + x.y + '</small><p>' + esc(x.por) + '</p></li>'; }).join('') + '</ul>' : '') + '</section>';
   }
   function plays(id) {
     var l = lib(id); if (!l) return [];
@@ -254,7 +272,7 @@
     if (o.tipo === 'estudio') groups.unshift(groups.splice(1, 1)[0]);
     var by = function (t) { return ls.filter(function (l) { return P[l.id].tipo === t; }); };
     var next = ls.filter(function (l) { return P[l.id].tipo !== 'anio' && seen.indexOf(l.id) < 0; })[0];
-    var ref = refugioHtml(id), chips = [], suya = o.tipo === 'estudio' || o.tipo === 'persona' ? GT.WikiSalas.de(o.t, o.tipo) : '';
+    var sb = o.tipo === 'juego' ? saber(id) : { c: [], x: [] }, ref = refugioHtml(id), chips = [], suya = o.tipo === 'estudio' || o.tipo === 'persona' ? GT.WikiSalas.de(o.t, o.tipo) : '';
     [['p', 'Quién'], ['e', 'Estudio'], ['c', 'Consola']].forEach(function (k) { (o[k[0]] || []).forEach(function (x) { if (P[x]) chips.push([k[1], x]); }); });
     if (P['a' + o.y]) chips.push(['Año', 'a' + o.y]);
     return '<div class="wk-f y' + o.y + ' wk-f--' + o.tipo + '">' + barra() +
@@ -266,6 +284,7 @@
           '<div class="wk-f__t"><h1 tabindex="-1">' + esc(o.t) + '</h1><p class="wk-f__k">' + TIPOS[o.tipo][0] + ' · ' + esc(o.f) + '</p>') +
           '<p class="wk-f__x">' + esc(o.txt) + '</p>' +
           (o.dato && !POSTER[id] ? '<p class="wk-dato"><b>' + esc(o.dato[0]) + '</b> ' + esc(o.dato[1]) + '</p>' : '') +
+          (sb.o ? '<h2>Cómo nació</h2><p>' + esc(sb.o) + '</p>' : '') +
           '<h2>' + (o.casa ? 'Qué lo une al resto' : 'Por qué está en el Archivo') + '</h2><p>' + esc(o.leg) + '</p>' +
           '<ul class="wk-chips">' + chips.map(function (c) { return '<li><a href="' + href(c[1]) + '">' + c[0] + ': <b>' + esc(P[c[1]].t) + '</b></a></li>'; }).join('') + '</ul>' +
           (suya ? '<a class="wk-next" href="' + suya + '"><small>' + (o.tipo === 'estudio' ? 'El estudio' : 'Esta persona') + ' tiene sala propia</small><b>Entrar en su sala</b><span>Con todos sus juegos de vuestra Biblioteca</span></a>' : '') +
@@ -273,6 +292,7 @@
           (next ? '<a class="wk-next" href="' + href(next.id) + '"><small>Sigue por aquí</small><b>' + esc(P[next.id].t) + '</b><span>' + esc(next.why) + '</span></a>' : '') +
         '</div></article>' +
       '<section class="wk-map" aria-labelledby="wkMapH"><h2 id="wkMapH">Mapa de conexiones</h2><div class="wk-map__b" id="wkMap" data-id="' + id + '"></div><p class="wk-map__c" id="wkMapC"></p></section>' +
+      saberHtml(sb) +
       '<div class="wk-links"><h2 class="wk-links__h">Todas sus conexiones</h2>' + groups.map(function (g) { var l = by(g[0]); return l.length ? '<section><h3>' + g[1] + '</h3><div class="wk-links__g">' + l.map(door).join('') + '</div></section>' : ''; }).join('') + '</div></div></div>';
   }
   function barra() {

@@ -1,0 +1,797 @@
+[
+ {
+  "anio": 2025,
+  "conexiones": [
+   {
+    "anio": 2012,
+    "en_lista": true,
+    "fuente": "https://syntystore.com/blogs/blog/made-with-synty-dispatch",
+    "juego": "The Walking Dead Season 1",
+    "por_que": "Los cuatro fundadores de AdHoc se conocieron en Telltale trabajando en esta aventura episódica.",
+    "seguro": "alta",
+    "tipo": "mismo estudio o heredero"
+   },
+   {
+    "anio": 2014,
+    "en_lista": true,
+    "fuente": "https://www.Inverse.Com/gaming/dispatch-developer-interview",
+    "juego": "The Wolf Among Us",
+    "por_que": "Pierre Shorette, cofundador de AdHoc y guionista de Dispatch, fue uno de los guionistas principales aquí.",
+    "seguro": "alta",
+    "tipo": "misma persona"
+   },
+   {
+    "anio": 2014,
+    "en_lista": true,
+    "fuente": "https://www.Inverse.Com/gaming/dispatch-developer-interview",
+    "juego": "Watch Dogs",
+    "por_que": "Las secciones de despacho empezaron como un sistema de cámaras para vigilar la ciudad, al estilo de este juego.",
+    "seguro": "media",
+    "tipo": "inspirado por"
+   },
+   {
+    "anio": 2012,
+    "en_lista": true,
+    "fuente": "https://www.Inverse.Com/gaming/dispatch-developer-interview",
+    "juego": "Xcom: Enemy Unknown",
+    "por_que": "Hablaron con diseñadores de XCOM: poner nombre y cara a quien mandas a una misión hace que te importe si cae.",
+    "seguro": "media",
+    "tipo": "inspirado por"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [],
+   "direccion": [
+    "Nick Herman",
+    "Dennis Lenart",
+    "Chris Rebbert"
+   ],
+   "guion": [
+    "Pierre Shorette",
+    "Suzee Matson",
+    "Ashley Jeffalone"
+   ],
+   "musica": [
+    "Andrew Arcadi"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://syntystore.com/blogs/blog/made-with-synty-dispatch",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Empezó como serie interactiva de imagen real para Eko, una plataforma parecida a Bandersnatch: los guiones estaban escritos y el rodaje iba a empezar en 2020, pero la pandemia lo canceló todo."
+   },
+   {
+    "fuente": "https://www.polygon.com/gaming/611909/dispatch-preview-adhoc-interview/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Su humor de oficina salió de un sitio raro: los anuncios «This Is SportsCenter» de ESPN, donde deportistas con todo el equipo puesto hacían vida normal entre mesas y fotocopiadoras."
+   },
+   {
+    "fuente": "https://www.polygon.com/gaming/611909/dispatch-preview-adhoc-interview/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "En la versión de imagen real, la sede de SDN iba a ser cutre a propósito: un local en un centro comercial, con un Baskin-Robbins al lado. Al pasar a animación, la hicieron moderna y apetecible."
+   },
+   {
+    "fuente": "https://syntystore.com/blogs/blog/made-with-synty-dispatch",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Una de las primeras llamadas que escribieron, el robo de una tienda de dónuts, se montó en 3D para probarla y aguantó todas las reescrituras: su composición inicial se reconoce en la escena final."
+   }
+  ],
+  "origen": "Nació en 2018 como serie interactiva de imagen real sobre superhéroes en una oficina para la plataforma Eko. La pandemia canceló el rodaje y AdHoc, fundado por veteranos de Telltale, lo reinventó años después como aventura episódica animada.",
+  "titulo": "Dispatch"
+ },
+ {
+  "anio": 2025,
+  "conexiones": [
+   {
+    "anio": 2024,
+    "en_lista": true,
+    "fuente": "https://www.gamedeveloper.com/production/how-co-op-climbing-hit-peak-achieved-2-million-sales-for-less-than-200-000-",
+    "juego": "Another Crab's Treasure",
+    "por_que": "Es el juego anterior de Aggro Crab: tardó unos tres años, dejó al equipo quemado y Peak lo superó en ventas en días.",
+    "seguro": "alta",
+    "tipo": "mismo estudio o heredero"
+   },
+   {
+    "anio": 2024,
+    "en_lista": false,
+    "fuente": "https://www.gamedeveloper.com/production/how-co-op-climbing-hit-peak-achieved-2-million-sales-for-less-than-200-000-",
+    "juego": "Content Warning",
+    "por_que": "Peak copió su método: Landfall ya había hecho este juego en una retirada de un mes en Seúl, y Aggro Crab quiso repetirlo.",
+    "seguro": "media",
+    "tipo": "inspirado por"
+   },
+   {
+    "anio": 2017,
+    "en_lista": true,
+    "fuente": "https://www.gamespot.com/articles/the-inexplicable-features-of-peak-explained/1100-6538762",
+    "juego": "The Legend of Zelda: Breath of the Wild",
+    "por_que": "Nick Kaman, jefe de Aggro Crab, lo citó en la GDC como una inspiración importante para Peak.",
+    "seguro": "media",
+    "tipo": "inspirado por"
+   },
+   {
+    "anio": 2017,
+    "en_lista": true,
+    "fuente": "https://www.gamespot.com/articles/the-inexplicable-features-of-peak-explained/1100-6538762",
+    "juego": "Fortnite",
+    "por_que": "El concierto de bbno$ dentro de Peak se hizo, según Kaman, como parodia de los conciertos de Fortnite, pero en versión mala.",
+    "seguro": "media",
+    "tipo": "guiño"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [],
+   "direccion": [],
+   "guion": [],
+   "musica": []
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://blog.playstation.com/2026/10/15/peak-climbs-its-way-onto-ps5-october-22/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "El tema del juego se les ocurrió meses antes de hacerlo, charlando dentro de un jacuzzi en Suecia. Luego se fueron a Seúl a construirlo en una jam de un mes."
+   },
+   {
+    "fuente": "https://www.gamedeveloper.com/production/how-co-op-climbing-hit-peak-achieved-2-million-sales-for-less-than-200-000-",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Wilhelm, diseñador jefe de Landfall, escribía solo la letra «f» en cada mensaje de guardado del código, porque decía que era la tecla más rápida de pulsar."
+   },
+   {
+    "fuente": "https://www.gamespot.com/articles/the-inexplicable-features-of-peak-explained/1100-6538762",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "La barra de resistencia que se gasta con todo (hambre, peso, heridas o veneno) no estaba al principio: se creó al tercer día del viaje a Corea."
+   },
+   {
+    "fuente": "https://www.gamedeveloper.com/production/how-co-op-climbing-hit-peak-achieved-2-million-sales-for-less-than-200-000-",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Costó menos de 200.000 dólares entre los dos estudios, se anunció y se lanzó en solo cinco días, y recuperó lo invertido en las primeras horas a la venta."
+   }
+  ],
+  "origen": "Nació como experimento entre amigos: Aggro Crab, quemado tras más de tres años con Another Crab's Treasure, se juntó con Landfall en una jam de un mes en Seúl en febrero de 2025. De ahí salió uno de los cooperativos más vendidos del año.",
+  "titulo": "Peak"
+ },
+ {
+  "anio": 2024,
+  "conexiones": [
+   {
+    "anio": 2019,
+    "en_lista": true,
+    "fuente": "https://www.nintendolife.com/features/a-new-surprise-on-every-page-how-kids-helped-shape-the-plucky-squire",
+    "juego": "Pokémon Espada - Escudo",
+    "por_que": "James Turner, codirector de Plucky, fue el director de arte de Espada y Escudo en Game Freak.",
+    "seguro": "alta",
+    "tipo": "misma persona"
+   },
+   {
+    "anio": 2010,
+    "en_lista": true,
+    "fuente": "https://bulbapedia.bulbagarden.net/wiki/James_Turner",
+    "juego": "Pokémon Negro - Blanco",
+    "por_que": "Turner diseñó allí a Vanillite, Golett o Vullaby y fue el primer occidental en diseñar Pokémon de forma oficial.",
+    "seguro": "alta",
+    "tipo": "misma persona"
+   },
+   {
+    "anio": 2015,
+    "en_lista": true,
+    "fuente": "https://www.nintendolife.com/features/a-new-surprise-on-every-page-how-kids-helped-shape-the-plucky-squire",
+    "juego": "The Witcher 3: Wild Hunt",
+    "por_que": "Algunas pegatinas del escritorio las dibujaron amigos de Turner; una es del diseñador de Geralt en The Witcher.",
+    "seguro": "media",
+    "tipo": "guiño"
+   },
+   {
+    "anio": 2013,
+    "en_lista": false,
+    "fuente": "https://Www.thegamer.com/the-plucky-squire-preview/",
+    "juego": "The Legend of Zelda: A Link Between Worlds",
+    "por_que": "Turner dice que Zelda, y este en concreto, influyó mucho: de ahí entrar en superficies planas 2D desde el mundo 3D.",
+    "seguro": "media",
+    "tipo": "inspirado por"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [],
+   "direccion": [
+    "James Turner",
+    "Jonathan Biddle"
+   ],
+   "guion": [
+    "James Turner"
+   ],
+   "musica": [
+    "Mike Georgiades"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://www.unrealengine.com/developer-interviews/the-plucky-squire-blends-2d-and-3d-visuals-in-aesthetically-pleasing-and-mechanically-interesting-ways",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Jot y su mentor Moonbeard ya existían antes del juego: Turner los había dibujado en un cómic suyo llamado «Cosmic» y los recuperó tal cual como héroe y mago del cuento."
+   },
+   {
+    "fuente": "https://www.cbr.com/plucky-squire-james-turner-interview",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "La idea le vino a Turner en casa, con su hijo de dos años y rodeado de libros ilustrados; al día siguiente de comentarla con Biddle ya estaban trabajando en el primer prototipo."
+   },
+   {
+    "fuente": "https://www.cbr.com/plucky-squire-james-turner-interview",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Descartaron una sección en la que Jot entraba por la ventanilla de un camión de juguete y lo conducía por el escritorio: cambiaba el ritmo del nivel y la física del coche prometía demasiados fallos."
+   },
+   {
+    "fuente": "https://www.nintendolife.com/features/a-new-surprise-on-every-page-how-kids-helped-shape-the-plucky-squire",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "El Rey Gelatina casi desaparece: al principio iba a seguir a Jot por el escritorio para que saltara sobre él y llegara a sitios altos, pero esa función pasó a la mochila propulsora y él acabó recolocado sobre una taza."
+   }
+  ],
+  "origen": "Nació en 2019, cuando James Turner y Jonathan Biddle fundaron All Possible Futures para hacer un juego original: Turner quiso llevar su estilo de ilustración sencilla y colorida a un cuento ilustrado del que el héroe pudiera saltar al mundo real en 3D.",
+  "titulo": "The Plucky Squire"
+ },
+ {
+  "anio": 2023,
+  "conexiones": [
+   {
+    "anio": 2013,
+    "en_lista": false,
+    "fuente": "https://en.wikipedia.org/wiki/Avalanche_Software",
+    "juego": "Disney Infinity",
+    "por_que": "Era el juego estrella de Avalanche Software antes de que Disney cerrara el estudio y Warner Bros. lo reabriera.",
+    "seguro": "media",
+    "tipo": "mismo estudio o heredero"
+   },
+   {
+    "anio": 2011,
+    "en_lista": false,
+    "fuente": "https://www.metacritic.com/person/moira-squier/",
+    "juego": "LEGO Harry Potter: Years 5-7",
+    "por_que": "Moira Squier, guionista principal de Hogwarts Legacy, ya había firmado el guion de este otro juego del mundo mágico.",
+    "seguro": "media",
+    "tipo": "misma persona"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [
+    "J. K. Rowling"
+   ],
+   "direccion": [
+    "Alan Tew"
+   ],
+   "guion": [
+    "Moira Squier"
+   ],
+   "musica": [
+    "Chuck E. Myers",
+    "J. Scott Rakozy",
+    "Peter Murray"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://www.theesa.com/magic-on-the-hill/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "El equipo trabajó con una regla interna muy clara, contada por su director Alan Tew: por cada cosa nueva que añadieran al mundo mágico, tenía que haber nueve ya familiares para el jugador."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Hogwarts_Legacy",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "El juego se dejó ver dos años antes de anunciarse: en 2018 se filtró en internet un vídeo con imágenes suyas, cuando aún no tenía ni título oficial."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Hogwarts_Legacy",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "En su acceso anticipado alcanzó 1,28 millones de espectadores simultáneos en Twitch, el récord para un juego de un solo jugador en la plataforma."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Hogwarts_Legacy",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Una actualización añadió un modo contra la aracnofobia: las arañas pierden las patas y llevan patines, como el boggart de Ron en la película El prisionero de Azkaban."
+   }
+  ],
+  "origen": "Tras comprar Avalanche Software en 2017, Warner Bros. le encargó su primer proyecto ajeno a Disney desde 2005. El equipo, fan de la saga, situó la historia en la década de 1890, sin los protagonistas conocidos, para que cada jugador viviera su propio paso por Hogwarts.",
+  "titulo": "Hogwarts Legacy"
+ },
+ {
+  "anio": 2015,
+  "conexiones": [
+   {
+    "anio": 2008,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Fallout_4",
+    "juego": "Fallout 3",
+    "por_que": "Cuarta entrega principal de la saga; su historia transcurre diez años después de la de Fallout 3.",
+    "seguro": "media",
+    "tipo": "misma saga"
+   },
+   {
+    "anio": 2011,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Fallout_4",
+    "juego": "The Elder Scrolls V: Skyrim",
+    "por_que": "Fallout 4 usa el Creation Engine, el motor que Bethesda creó expresamente para Skyrim.",
+    "seguro": "media",
+    "tipo": "misma tecnología"
+   },
+   {
+    "anio": 2010,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Fallout_4",
+    "juego": "Fallout New Vegas",
+    "por_que": "Comparten el mismo Estados Unidos postnuclear; New Vegas, de Obsidian, fue la entrega anterior y aún usaba el motor Gamebryo.",
+    "seguro": "media",
+    "tipo": "mismo universo"
+   },
+   {
+    "anio": 2023,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Creation_Engine",
+    "juego": "Starfield",
+    "por_que": "Starfield corre con Creation Engine 2, la gran evolución del motor de Fallout 4 dentro de Bethesda Game Studios.",
+    "seguro": "media",
+    "tipo": "misma tecnología"
+   },
+   {
+    "anio": 2020,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Fallout_(franchise)",
+    "juego": "Wasteland 3",
+    "por_que": "La saga Fallout nació como sucesora espiritual de Wasteland (1988), la saga que Wasteland 3 continúa décadas después.",
+    "seguro": "media",
+    "tipo": "nació como"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [
+    "Tim Cain",
+    "Leonard Boyarsky"
+   ],
+   "direccion": [
+    "Todd Howard"
+   ],
+   "guion": [
+    "Emil Pagliarulo"
+   ],
+   "musica": [
+    "Inon Zur"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://www.pcgamer.com/river-the-dog-best-known-as-fallout-4s-dogmeat-has-died/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Albóndiga es en realidad River, la pastora alemana del diseñador Joel Burgess: fue su modelo, le grabó los sonidos y su manía de traer objetos grandes inspiró que el perro te acerque cosas en el juego."
+   },
+   {
+    "fuente": "https://bethesda.net/en-US/news/bringing-voice-to-fallout-4",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Fue el primer Fallout con protagonista con voz: Brian T. Delaney y Courtenay Taylor grabaron más de 13.000 frases cada uno durante casi dos años y medio."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Fallout_4",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "El manejo de las armas no lo pulió Bethesda: se encargó id Software, el estudio de Doom, mientras Bethesda se centraba en el mundo y el rol."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Fallout_4",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "El Instituto, la facción obsesionada con los sintéticos, nace del MIT real de Boston: su versión ficticia, el Instituto Tecnológico de la Commonwealth, lo toma como modelo."
+   }
+  ],
+  "origen": "Sus primeros planes son de 2009: Todd Howard quería enseñar el mundo de Fallout antes de que cayeran las bombas. La producción plena no llegó hasta 2013, cuando el estudio cerró su trabajo en Skyrim y sus expansiones.",
+  "titulo": "Fallout 4"
+ },
+ {
+  "anio": 2017,
+  "conexiones": [
+   {
+    "anio": 2014,
+    "en_lista": false,
+    "fuente": "https://en.wikipedia.org/wiki/Destiny_2",
+    "juego": "Destiny",
+    "por_que": "Es la secuela directa del Destiny de 2014 y continúa su saga de la Luz y la Oscuridad.",
+    "seguro": "media",
+    "tipo": "misma saga"
+   },
+   {
+    "anio": 2003,
+    "en_lista": true,
+    "fuente": "https://www.polygon.com/22821053/destiny-2-halo-weapons-bungie-30-anniversary-exotics-gjallarhorn-magnum-pistol-forerunner",
+    "juego": "Halo: Combat Evolved",
+    "por_que": "El paquete del 30.º aniversario añadió Forerunner, una pistola que recrea la Magnum de Halo: Combat Evolved.",
+    "seguro": "media",
+    "tipo": "guiño"
+   },
+   {
+    "anio": 2026,
+    "en_lista": true,
+    "fuente": "https://blog.playstation.com/2025/04/13/20250414-marathon-interview/",
+    "juego": "Marathon",
+    "por_que": "Después de Destiny 2, Bungie recuperó con Marathon su saga de ciencia ficción de 1994, convertida en shooter de extracción.",
+    "seguro": "media",
+    "tipo": "mismo estudio o heredero"
+   },
+   {
+    "anio": 2016,
+    "en_lista": true,
+    "fuente": "https://www.gamespot.com/articles/destiny-2-replaces-cayde-6-actor-nathan-fillion-fo/1100-6460484/",
+    "juego": "Uncharted 4: A Thief's End",
+    "por_que": "Nolan North, la voz de Nathan Drake en Uncharted, sustituyó a Nathan Fillion como Cayde-6 en Los Renegados.",
+    "seguro": "media",
+    "tipo": "misma persona"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [],
+   "direccion": [
+    "Christopher Barrett",
+    "Luke Smith",
+    "Ryan Ellis"
+   ],
+   "guion": [
+    "Jason Harris",
+    "Christine Thompson"
+   ],
+   "musica": [
+    "Michael Salvatori",
+    "Skye Lewin",
+    "C Paul Johnson"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://www.gamespot.com/articles/destiny-2-replaces-cayde-6-actor-nathan-fillion-fo/1100-6460484/",
+    "seguro": "media",
+    "spoiler": true,
+    "texto": "En Los Renegados, la última aparición de Cayde-6 no tiene la voz de Nathan Fillion: no estaba disponible y lo sustituyó Nolan North, que ya era la voz del Espectro."
+   },
+   {
+    "fuente": "https://www.polygon.com/2017/5/18/15657886/destiny-2-blizzard-battle-net-pc-exclusive",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Su versión de PC se estrenó en Battle.net, la plataforma de Blizzard reservada a sus propios juegos: Destiny 2 fue el primer título ajeno a Blizzard que se vendió allí."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Destiny_2",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "En 2020 Bungie guardó en su Content Vault la campaña inicial, La Guerra Roja, y las expansiones La maldición de Osiris y El Estratega: dejaron de poder jugarse dentro del propio juego."
+   }
+  ],
+  "origen": "Secuela del Destiny de 2014: Bungie llevó su shooter de mundo compartido también a PC. En 2019 rompió con Activision, recuperó la publicación y lo relanzó gratis como New Light.",
+  "titulo": "Destiny 2"
+ },
+ {
+  "titulo": "The Operator",
+  "anio": 2024,
+  "origen": "Nació casi en solitario: Bastien Giafferi, exprogramador de DigixArt, vio por enésima vez Expediente X y se fijó en el técnico de laboratorio al que llaman los agentes. De ahí salió jugar como el de la silla, no como el agente de campo.",
+  "curiosidades": [
+   {
+    "texto": "Al principio, todo el juego iba a jugarse solo escribiendo comandos en la terminal del ordenador. Al final la terminal quedó como vía opcional, por pura inmersión, junto al sistema operativo completo.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.gamereactor.eu/the-operator-was-originally-only-playable-through-computer-terminal-1410463/"
+   },
+   {
+    "texto": "Giafferi reconoce que no sabe dibujar, así que convirtió su límite en el juego: todo ocurre en una interfaz, sin salir de la pantalla. Él mismo dice que usa sus limitaciones como herramienta creativa.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.gamedeveloper.com/design/the-operator-is-a-crime-solving-game-delivered-entirely-with-ui"
+   },
+   {
+    "texto": "Al empezar el desarrollo usó contenido generado por IA, pero lo retiró todo por dudas éticas sobre los datos de entrenamiento. Algunas pruebas, como fotos quemadas de un piso, se cortaron al no poder rehacerse.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.gamedeveloper.com/design/the-operator-is-a-crime-solving-game-delivered-entirely-with-ui"
+   },
+   {
+    "texto": "Detalle que casi nadie caza: al principio, Mike habla de su mujer, pero si en ese momento buscas su ficha en la base de datos verás que no tiene esposa. Es una pista escondida de que algo no cuadra.",
+    "spoiler": true,
+    "seguro": "alta",
+    "fuente": "https://www.gamedeveloper.com/design/the-operator-is-a-crime-solving-game-delivered-entirely-with-ui"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "Return of the Obra Dinn",
+    "anio": 2018,
+    "en_lista": true,
+    "tipo": "inspirado por",
+    "por_que": "Giafferi buscó su fórmula: darte todas las pruebas y que seas tú quien deduzca qué pasó.",
+    "seguro": "media",
+    "fuente": "https://newsletter.gamediscover.co/p/how-this-tiny-dev-narrative-game"
+   },
+   {
+    "juego": "Her Story",
+    "anio": 2015,
+    "en_lista": false,
+    "tipo": "inspirado por",
+    "por_que": "Giafferi lo cita, junto a Telling Lies, como influencia en su forma de plantear el misterio.",
+    "seguro": "alta",
+    "fuente": "https://www.pointnthink.fr/en/bastien-giafferi-the-operator/"
+   },
+   {
+    "juego": "The X-Files Game",
+    "anio": 1998,
+    "en_lista": false,
+    "tipo": "inspirado por",
+    "por_que": "Giafferi dijo que le marcó mucho y que apenas hay juegos con una vibra parecida.",
+    "seguro": "media",
+    "fuente": "https://newsletter.gamediscover.co/p/how-this-tiny-dev-narrative-game"
+   },
+   {
+    "juego": "Road 96",
+    "anio": 2021,
+    "en_lista": false,
+    "tipo": "misma persona",
+    "por_que": "Antes de irse en solitario, Giafferi fue programador de DigixArt en este juego.",
+    "seguro": "alta",
+    "fuente": "https://www.pointnthink.fr/en/bastien-giafferi-the-operator/"
+   }
+  ],
+  "creditos": {
+   "direccion": [
+    "Bastien Giafferi"
+   ],
+   "guion": [
+    "Ian Reiley",
+    "Bastien Giafferi"
+   ],
+   "musica": [
+    "Alexandre Guerin"
+   ],
+   "creador_saga": []
+  }
+ },
+ {
+  "titulo": "Thanks Goodness You Are Here",
+  "anio": 2024,
+  "origen": "Dos amigos de Barnsley, Will Todd y James Carbutt, pasaron de su corto gratuito The Good Time Garden a un pueblo entero de viñetas cómicas: Barnsworth, calco de su ciudad. Es el retrato jugable del norte de Inglaterra hecho por dos personas.",
+  "curiosidades": [
+   {
+    "texto": "Su título de trabajo era «mealworm» (gusano de la harina): buscaban un nombre que capturara la vibra ligeramente inquietante que querían para el proyecto.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Thank_Goodness_You%27re_Here!"
+   },
+   {
+    "texto": "Barnsworth iba a ser un mundo abierto con rutas ramificadas, pero lo tiraron: los jugadores daban vueltas en bucle, se perdían el chiste clave y todo se venía abajo.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.thegamer.com/thank-goodness-youre-here-interview-report-coal-supper-the-good-time-garden-2-james-carbutt-will-todd-british"
+   },
+   {
+    "texto": "Su método es la comedia primero: cuentan que escriben lo bueno en el pub, entre latas de cerveza y gritos, hasta que una idea hace gracia; el gameplay sale después del chiste.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.gamedeveloper.com/design/the-comedy-first-approach-to-thank-goodness-you-re-here"
+   },
+   {
+    "texto": "Era su primer proyecto grande y se les fue tres años por encima del plan: admiten que estaban muy poco cualificados y que no supieron cómo sería el juego hasta casi el final.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.gamedeveloper.com/design/the-comedy-first-approach-to-thank-goodness-you-re-here"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "Despelote",
+    "anio": 2025,
+    "en_lista": true,
+    "tipo": "mismo estudio o heredero",
+    "por_que": "Los dos los publica Panic, la editora de Untitled Goose Game.",
+    "seguro": "alta",
+    "fuente": "https://games.panic.com/"
+   },
+   {
+    "juego": "The Good Time Garden",
+    "anio": 2019,
+    "en_lista": false,
+    "tipo": "inspiró a",
+    "por_que": "De ahí viene el bofetón como único botón: ya buscaban una experiencia pura, sin interfaz ni controles complicados.",
+    "seguro": "alta",
+    "fuente": "https://www.gamedeveloper.com/design/the-comedy-first-approach-to-thank-goodness-you-re-here"
+   },
+   {
+    "juego": "WarioWare, Inc.: Mega Microgames!",
+    "anio": 2003,
+    "en_lista": false,
+    "tipo": "inspirado por",
+    "por_que": "La idea original eran viñetas cortas encadenadas, «como WarioWare», antes de meterlas dentro de un pueblo.",
+    "seguro": "alta",
+    "fuente": "https://www.thegamer.com/thank-goodness-youre-here-interview-report-coal-supper-the-good-time-garden-2-james-carbutt-will-todd-british"
+   }
+  ],
+  "creditos": {
+   "direccion": [
+    "Will Todd",
+    "James Carbutt"
+   ],
+   "guion": [
+    "Will Todd",
+    "James Carbutt"
+   ],
+   "musica": [
+    "James Carbutt"
+   ],
+   "creador_saga": []
+  }
+ },
+ {
+  "titulo": "Roadside Research",
+  "anio": 2026,
+  "origen": "Cybernetic Walrus probó la idea con un teaser antes de ponerse a producirla a fondo. Mezcla el simulador de llevar una gasolinera con una invasión alienígena cooperativa y caótica.",
+  "curiosidades": [
+   {
+    "texto": "Para diseñar las máscaras de papel, el estudio pidió a cada miembro que dibujara una; una salió tan parecida a un tripulante de Among Us que la dejaron en el juego porque les hizo gracia.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://thebackdash.com/gaming/roadside-research-preview-exclusive/"
+   },
+   {
+    "texto": "Fue el primer juego multijugador del estudio: aun con una empresa externa de control de calidad y casi 1.000 probadores beta, en la primera semana de la demo publicaron tres parches.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://thebackdash.com/gaming/roadside-research-preview-exclusive/"
+   },
+   {
+    "texto": "Antes del acceso anticipado, su demo ya había pasado por las manos de 800.000 jugadores y el juego sumaba 475.000 listas de deseos en Steam, según anunció el propio estudio.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.gamespot.com/articles/roadside-research-invades-early-access-later-this-month/1100-6537907/"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "Order 13",
+    "anio": 2025,
+    "en_lista": false,
+    "tipo": "mismo estudio o heredero",
+    "por_que": "El juego anterior de Cybernetic Walrus: preparar pedidos en un almacén embrujado cuidando de un gato.",
+    "seguro": "alta",
+    "fuente": "https://thebackdash.com/gaming/roadside-research-preview-exclusive/"
+   },
+   {
+    "juego": "Lethal Company",
+    "anio": 2023,
+    "en_lista": false,
+    "tipo": "inspirado por",
+    "por_que": "Coeck cuenta que miraron su auge de cooperativos cortos y peculiares para darle su propio giro alienígena.",
+    "seguro": "alta",
+    "fuente": "https://thebackdash.com/gaming/roadside-research-preview-exclusive/"
+   },
+   {
+    "juego": "R.E.P.O.",
+    "anio": 2025,
+    "en_lista": false,
+    "tipo": "inspirado por",
+    "por_que": "La otra referencia que cita el estudio, junto a Lethal Company, para su cooperativo caótico.",
+    "seguro": "alta",
+    "fuente": "https://thebackdash.com/gaming/roadside-research-preview-exclusive/"
+   },
+   {
+    "juego": "Among Us",
+    "anio": 2018,
+    "en_lista": false,
+    "tipo": "guiño",
+    "por_que": "Una máscara dibujada por el equipo salió parecida a un tripulante suyo y se quedó como chiste interno.",
+    "seguro": "alta",
+    "fuente": "https://thebackdash.com/gaming/roadside-research-preview-exclusive/"
+   }
+  ],
+  "creditos": {
+   "direccion": [],
+   "guion": [],
+   "musica": [],
+   "creador_saga": []
+  }
+ },
+ {
+  "titulo": "Lost Records: Bloom & Rage Parte 1",
+  "anio": 2025,
+  "origen": "Nació al terminar Life is Strange 2, cuando Michel Koch y Luc Baghadoust fundaron Don't Nod Montréal en plena pandemia para crear una IP propia y autopublicada, pensada como base de un universo mayor.",
+  "curiosidades": [
+   {
+    "texto": "El salto de 27 años entre 1995 y 2022 es un homenaje directo a It, de Stephen King: Koch dice que la doble línea temporal de la novela inspiró la estructura del juego.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://gamerant.com/lost-records-bloom-rage-1990s-interview/"
+   },
+   {
+    "texto": "En 1995 Swann se ve en tercera persona, rodeada del grupo, y en 2022 en primera persona: Cano explica que así se refuerza su aislamiento cuando el grupo ya no existe.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.pockettactics.com/lost-records-bloom-and-rage/interview"
+   },
+   {
+    "texto": "Hay un cartucho ficticio tipo Super Nintendo que, al examinarlo y girarlo en 3D, puedes soplar, como hacía todo jugador criado en los noventa, según cuenta Koch.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://gamerant.com/lost-records-bloom-rage-1990s-interview/"
+   },
+   {
+    "texto": "Don't Nod Montréal se fundó durante la pandemia y creció hasta unas 50 personas al lanzar este juego, que fue el primero del estudio.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://developer.microsoft.com/en-us/games/articles/2025/05/inside-indie-selects-lost-records-bloom-and-rage/"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "Lost Records: Bloom & Rage Parte 2",
+    "anio": 2025,
+    "en_lista": true,
+    "tipo": "misma saga",
+    "por_que": "Es la segunda cinta de la misma historia en dos partes: la primera es Bloom y esta segunda, Rage.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Lost_Records:_Bloom_%26_Rage"
+   },
+   {
+    "juego": "Life is Strange Remastered Collection",
+    "anio": 2022,
+    "en_lista": true,
+    "tipo": "misma persona",
+    "por_que": "Recoge el Life is Strange original de Koch y Cano, director y guionista también de Lost Records.",
+    "seguro": "alta",
+    "fuente": "https://news.xbox.com/en-us/2023/12/07/lost-records-bloom-rage-life-is-strange-dont-nod-game-awards/amp/"
+   },
+   {
+    "juego": "Open Roads",
+    "anio": 2024,
+    "en_lista": true,
+    "tipo": "misma persona",
+    "por_que": "Nina Freeman, diseñadora narrativa principal de Lost Records, ya había trabajado antes en Open Roads.",
+    "seguro": "media",
+    "fuente": "https://glaad.org/glaad-gaming-spotlight-michel-koch-and-nina-freeman-talk-queer-storytelling-teenage-cringe-and-learning-to-let-go-in-lost-records-bloom-and-rage/"
+   },
+   {
+    "juego": "Final Fantasy IX",
+    "anio": 2000,
+    "en_lista": true,
+    "tipo": "guiño",
+    "por_que": "No es una influencia declarada: Koch lo nombra, con Chrono Trigger, como el juego más cercano a su corazón.",
+    "seguro": "alta",
+    "fuente": "https://glaad.org/glaad-gaming-spotlight-michel-koch-and-nina-freeman-talk-queer-storytelling-teenage-cringe-and-learning-to-let-go-in-lost-records-bloom-and-rage/"
+   }
+  ],
+  "creditos": {
+   "direccion": [
+    "Michel Koch"
+   ],
+   "guion": [
+    "Desiree Cifre",
+    "Nina Freeman",
+    "Jean-Luc Cano"
+   ],
+   "musica": [
+    "Milk & Bone",
+    "Ruth Radelet",
+    "Nora Kelly"
+   ],
+   "creador_saga": [
+    "Jean-Luc Cano",
+    "Michel Koch"
+   ]
+  }
+ }
+]
