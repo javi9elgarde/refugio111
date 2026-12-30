@@ -290,7 +290,7 @@
     // Derecha del meta row: nota si está disponible, fueguitos de hype si no ha salido
     var hypeVal = showProx ? (parseInt(game.hype) || 0) : 0;
     var metaRight = notaMedia !== null
-      ? '<span class="game-card__score-inline">' + Utils.formatScore(notaMedia) + '</span>'
+      ? '<span class="game-card__score-inline" style="color:' + sc + '">' + Utils.formatScore(notaMedia) + '</span>'
       : (hypeVal > 0
           ? (function() {
               var f = '';
@@ -298,9 +298,6 @@
               return '<span class="game-card__hype-meta">' + f + '</span>';
             }())
           : '');
-
-    var plas = (game.plataformas || []).map(function (p) { return p.replace('Xbox Series X', 'Series').replace('Xbox One', 'XOne').replace('Xbox 360', 'X360').replace('Nintendo Switch', 'Switch').replace('Nintendo DS', 'DS').replace('Super Nintendo', 'SNES'); });
-    var plaTxt = plas.length ? '<span class="game-card__pla">[ ' + Utils.escapeHtml(plas.slice(0, 2).join(' • ')) + (plas.length > 2 ? ' +' + (plas.length - 2) : '') + ' ]</span>' : '';
 
     var metaLeft = hasDur
       ? (durStr ? '<span class="game-card__dur">' + durStr + '</span>' : '<span></span>')
@@ -325,11 +322,11 @@
           : '') +
       '</div>' +
       '<div class="game-card__body">' +
-        '<div class="game-card__title">' + Utils.escapeHtml(game.titulo) + '</div>' +
+        '<div class="game-card__title" title="' + Utils.escapeHtml(game.titulo) + '">' + Utils.escapeHtml(game.titulo) + '</div>' +
         sagaHtml +
-        (game.desarrollador ? '<div class="game-card__dev">' + Utils.escapeHtml(game.desarrollador) + '</div>' : '') +
+        '<div class="game-card__dev">' + Utils.escapeHtml(game.desarrollador || '') + '</div>' +
         '<div class="game-card__meta">' +
-          metaLeft + plaTxt +
+          metaLeft +
           metaRight +
         '</div>' +
       '</div>' +
@@ -585,7 +582,7 @@
 
     var html = '';
     sortedLetters.forEach(function(letter) {
-      html += '<div class="letter-header" data-letter="' + letter + '"><span><i>Expedientes disponibles: </i>Sección ' + letter + '</span><small>' + groups[letter].length + (groups[letter].length === 1 ? ' título' : ' títulos') + '</small></div>';
+      html += '<div class="letter-header" data-letter="' + letter + '"><span>Sección ' + letter + '</span><small>' + groups[letter].length + (groups[letter].length === 1 ? ' título' : ' títulos') + '</small></div>';
       groups[letter].forEach(function(game) { html += renderCard(game); });
     });
     grid.innerHTML = html;
