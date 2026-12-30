@@ -28,7 +28,7 @@ window.GT.Estudios = (function () {
 })();
 
 window.GT.Ficha = (function () {
-  var V = '20261230o', PLAYERS = ['David', 'Javi', 'Mery'];
+  var V = '20261230p', PLAYERS = ['David', 'Javi', 'Mery'];
   var E = window.GT.Estudios;
   function U() { return window.GT.Utils; }
   function esc(t) { return U().escapeHtml(t == null ? '' : String(t)); }
@@ -157,7 +157,7 @@ window.GT.Ficha = (function () {
   function vitrina(caja, m) {
     caja.querySelectorAll('.fx-vit, .fx-oro').forEach(function (x) { x.remove(); });
     if (!m || m.pos !== 1) { caja.classList.remove('is-vaulty', 'con-vit'); return; }
-    caja.insertAdjacentHTML('beforeend', '<a class="fx-vit" href="halloffame.html" aria-label="Ganador de VAULTY ' + m.year + ', ver el salón"><i class="fx-vit__e"></i><i class="fx-vit__e"></i><span class="fx-vit__c">Ganador<b>VAULTY ' + m.year + '</b></span><span class="fx-vit__v"><img src="vaulty.webp" alt=""></span><span class="fx-vit__b">Juego del año</span></a><i class="fx-oro"></i><i class="fx-oro"></i><i class="fx-oro"></i><i class="fx-oro"></i>');
+    caja.insertAdjacentHTML('beforeend', '<a class="fx-vit" href="halloffame.html" aria-label="Ganador de VAULTY ' + m.year + ', ver el salón"><i class="fx-vit__e"></i><i class="fx-vit__e"></i><span class="fx-vit__c">Ganador<b>VAULTY ' + m.year + '</b></span><span class="fx-vit__v"><img src="vaulty-trofeo.webp" alt=""></span><span class="fx-vit__b">Juego del año</span></a><i class="fx-oro"></i><i class="fx-oro"></i><i class="fx-oro"></i><i class="fx-oro"></i>');
     caja.classList.add('is-vaulty'); hueco(caja);
   }
   function hueco(caja) {

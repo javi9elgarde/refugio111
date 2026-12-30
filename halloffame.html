@@ -7,16 +7,16 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261103">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Refugio 111 — VAULTY</title>
-  <link rel="stylesheet" href="styles.css?v=20261230o">
+  <link rel="stylesheet" href="styles.css?v=20261230p">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap">
-  <link rel="stylesheet" href="css/ficha.css?v=20261230o">
+  <link rel="stylesheet" href="css/ficha.css?v=20261230p">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#071019">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="stylesheet" href="css/mobile-native.css?v=20261230o">
-  <link rel="stylesheet" href="css/pip.css?v=20261230o">
+  <link rel="stylesheet" href="css/mobile-native.css?v=20261230p">
+  <link rel="stylesheet" href="css/pip.css?v=20261230p">
 </head>
 <body>
 
@@ -79,7 +79,7 @@
     <div class="st-grid">
       <!-- el trofeo, en su campana de cristal: 3D si carga vaulty-trofeo.glb -->
       <div class="st-trophy" aria-label="Trofeo VAULTY">
-        <div class="st-dome"><div class="vitrina" id="vitrina"><img src="vaulty.webp" alt="Trofeo VAULTY de Javi, Mery y David"></div></div>
+        <div class="st-dome"><div class="vitrina" id="vitrina"><img src="vaulty-trofeo.webp" alt="Trofeo VAULTY"></div></div>
         <div class="st-pedestal" aria-hidden="true"></div>
       </div>
       <!-- PODIO -->
@@ -236,9 +236,10 @@
   border: 2px solid rgba(255,230,160,0.5); border-bottom: 0; border-radius: 85px 85px 6px 6px;
   background: linear-gradient(105deg, transparent 12%, rgba(255,255,255,0.14) 18%, transparent 26%), radial-gradient(ellipse at 50% 30%, rgba(255,230,150,0.16), rgba(255,215,110,0.04) 70%);
   box-shadow: inset 0 0 30px rgba(245,200,66,0.15), 0 0 30px rgba(245,200,66,0.12); }
-.st-dome .vitrina { width: 100%; margin: 0; display: flex; justify-content: center; align-items: flex-end; }
+.st-dome .vitrina { position: relative; width: 100%; margin: 0; display: flex; justify-content: center; align-items: flex-end; }
 .olimpo .st-dome .vitrina img { position: relative; height: 190px; width: auto; max-width: 100%; object-fit: contain; filter: drop-shadow(0 0 12px rgba(255,210,80,0.5)); }
-.st-dome .vitrina model-viewer { width: 100%; height: 220px; background: transparent; --poster-color: transparent; --progress-bar-color: #f5c842; }
+.olimpo .st-dome .vitrina img { margin-bottom: 8px; transition: opacity 0.35s; } .st-dome .vitrina model-viewer { position: absolute; left: 0; bottom: 0; width: 100%; height: 220px; background: transparent; --poster-color: transparent; --progress-bar-height: 0px; opacity: 0; transition: opacity 0.35s; }
+.st-dome .es-3d model-viewer { opacity: 1; } .olimpo .st-dome .es-3d img { opacity: 0; pointer-events: none; }
 /* base de la vitrina: un bloque rectangular con canto dorado arriba y abajo, donde encaja la campana */
 .st-pedestal { position: relative; width: 190px; height: 46px; border-radius: 3px;
   border-top: 3px solid #e0ad2a; border-bottom: 3px solid #c9961e;
@@ -806,10 +807,10 @@ body.honor-open { overflow: hidden; }
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"      defer></script>
 <script src="firebase-config.js?v=20261229e" defer></script>
 <script src="js/obras.js?v=20261229e" defer></script>
-<script src="js/sync-manager.js?v=20261230o" defer></script>
-<script src="main.js?v=20261230o"            defer></script>
-<script src="js/ficha.js?v=20261230o" defer></script>
-<script src="js/coop-match.js?v=20261230o"     defer></script>
+<script src="js/sync-manager.js?v=20261230p" defer></script>
+<script src="main.js?v=20261230p"            defer></script>
+<script src="js/ficha.js?v=20261230p" defer></script>
+<script src="js/coop-match.js?v=20261230p"     defer></script>
 <script src="vaulty-awards.js?v=20261120a"     defer></script>
 <script src="awards.js?v=20261120a"            defer></script>
 <script src="index.js?v=20261101d"           defer></script>
@@ -831,8 +832,7 @@ body.honor-open { overflow: hidden; }
       var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       var mv = document.createElement('model-viewer');
       mv.setAttribute('src', 'vaulty-trofeo.glb');
-      mv.setAttribute('poster', 'vaulty.webp');
-      mv.setAttribute('alt', 'Trofeo VAULTY de Javi, Mery y David en 3D');
+      mv.setAttribute('alt', 'Trofeo VAULTY en 3D');
       mv.setAttribute('camera-controls', '');
       mv.setAttribute('disable-zoom', '');
       mv.setAttribute('disable-pan', '');
@@ -850,10 +850,10 @@ body.honor-open { overflow: hidden; }
       mv.setAttribute('min-camera-orbit', 'auto 55deg auto');
       mv.setAttribute('max-camera-orbit', 'auto 95deg auto');
       if (!still) { mv.setAttribute('auto-rotate', ''); mv.setAttribute('auto-rotate-delay', '0'); mv.setAttribute('rotation-per-second', '18deg'); }
-      mv.addEventListener('load', function () { var img = box.querySelector('img'); if (img) img.remove(); });
       mv.addEventListener('error', function () { mv.remove(); });
-      mv.style.position = 'absolute'; mv.style.opacity = '0';
-      mv.addEventListener('load', function () { mv.style.position = ''; mv.style.opacity = ''; });
+      mv.innerHTML = '<div slot="progress-bar"></div>'; // sin la barra de carga del visor (la línea amarilla)
+      // el modelo se carga encima, invisible, y se funde con la imagen cuando ya está dibujado: es el mismo trofeo
+      mv.addEventListener('load', function () { requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('es-3d'); }); }); });
       box.appendChild(mv);
     };
     document.head.appendChild(s);
