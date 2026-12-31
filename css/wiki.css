@@ -350,8 +350,10 @@ a.wk-link:hover { border-color: var(--ac); box-shadow: 0 8px 16px -8px rgba(20,2
   .wk-strip.is-drag, .wk-strip.is-drag * { cursor: grabbing !important; }
 }
 
-/* consolas con ilustración: suelen ser más altas que anchas */
-.wk-con img { display: block; width: 100%; } .wk-pz .wk-con:has(img) { width: clamp(118px, 19vh, 190px); } .wk-link .wk-con:has(img) { width: 58px; }
+/* consolas con ilustración: las hay anchas y altas, así que mandan los dos topes */
+.wk-con:has(img) { width: auto; } .wk-con img { display: block; width: auto; height: auto; margin: 0 auto; }
+.wk-pz .wk-con img { max-width: clamp(170px, 29vh, 300px); max-height: clamp(150px, 27vh, 290px); }
+@media (max-width: 900px) { .wk-pz .wk-con img { max-width: 41vw; max-height: 44vw; } }
 
 /* ══ LOGOS Y FOTOS ══ los logos van claros, así que su placa es siempre oscura */
 .wk-plaque--l { gap: 0.6rem; background: linear-gradient(125deg, #252d3f, #121723) !important; border-color: #4a556c; } .wk-plaque--l i { display: grid; place-items: center; height: 54px; color: #fff; } .wk-plaque--l :is(img, svg) { display: block; max-width: 100%; height: 54px; object-fit: contain; } .wk-plaque--l b { color: #dbe2ee; text-align: center; font: 600 0.8rem/1.3 Inter, system-ui, sans-serif !important; }
