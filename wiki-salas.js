@@ -108,7 +108,7 @@ window.GT.WikiSalas = (function () {
 
   /* ── SALA DE MUSEO (los estudios) ─────────────────
      img/sala-museo.webp es una sala vacía y gris, la misma para todos: el logo, los dos cuadros y el color de la luz se ponen encima. */
-  function clave(t) { return ' ' + E.slug(t).replace(/-/g, ' ') + ' '; }
+  function clave(t) { return ' ' + E.llano(t).replace(/-/g, ' ') + ' '; }
   // el sello: qué tal es la casa según vuestras notas
   function sello(js, m) {
     if (m === null) return '';

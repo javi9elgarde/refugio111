@@ -77,7 +77,7 @@ window.GT.Filtros = (function () {
     pintaBarra(); opt.onChange(); if (box && box.classList.contains('open')) pinta();
   }
   function texto() { var o = []; for (var k in sel) sel[k].forEach(function (v) { o.push(k + ':' + v); }); return o.join('|'); }
-  function lee(t) { limpia(); String(t || '').split('|').forEach(function (p) { var i = p.indexOf(':'), k = p.slice(0, i), v = p.slice(i + 1); if (sel[k] && v && sel[k].indexOf(v) < 0) sel[k].push(v); }); }
+  function lee(t) { limpia(); String(t || '').split('|').forEach(function (p) { var i = p.indexOf(':'), k = p.slice(0, i), v = p.slice(i + 1); if (k === 'est') v = GT.Estudios.nombre(v); if (sel[k] && v && sel[k].indexOf(v) < 0) sel[k].push(v); }); }
 
   /* ── FUERA DEL PANEL: botón y lo que hay puesto ─────────── */
   function pintaBarra() {

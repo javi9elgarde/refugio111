@@ -18,9 +18,9 @@
     var h = mejor(function (n) { return n === t; }) || mejor(function (n, h) { return y && lejos(h) <= 1 && (n + ' ').indexOf(t + ' ') === 0 && n.length < t.length + 28; });
     return h ? h[2] : '';
   }
-  function caratula(g) { var k = window.GT.Estudios.slug(g.titulo), c = (window.WIKI_CARATULAS || {})[k] || recordadas[k]; return c ? 'https://images.igdb.com/igdb/image/upload/t_cover_big_2x/' + c + '.jpg' : ''; }
+  function caratula(g) { var k = window.GT.Estudios.llano(g.titulo), c = (window.WIKI_CARATULAS || {})[k] || recordadas[k]; return c ? 'https://images.igdb.com/igdb/image/upload/t_cover_big_2x/' + c + '.jpg' : ''; }
   function pregunta(g, img) {
-    var k = window.GT.Estudios.slug(g.titulo); if (recordadas[k] === '') return; // ya se buscó y no está
+    var k = window.GT.Estudios.llano(g.titulo); if (recordadas[k] === '') return; // ya se buscó y no está
     fetch('https://refugio111-igdb.javi9play3.workers.dev/search?limit=12&q=' + encodeURIComponent(comoBuscar(g.titulo))).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (l) {
       recordadas[k] = elige(g, l.map(function (h) { return [h.name, (h.released || '').slice(0, 4), (h.cover || '').split('/').pop().replace('.jpg', '')]; }));
       try { localStorage.setItem('ws_caratulas', JSON.stringify(recordadas)); } catch (e) { /* sin memoria */ }

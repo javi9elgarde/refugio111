@@ -103,7 +103,7 @@
     idxs.forEach(function (idx) {
       var r = _results[idx];
       window.GT.Biblioteca.add({
-        titulo: r.titulo, portadaUrl: r.portadaUrl, desarrollador: r.desarrollador,
+        titulo: r.titulo, portadaUrl: r.portadaUrl, desarrollador: window.GT.Estudios.limpio(r.desarrollador),
         fechaLanzamiento: r.fechaLanzamiento, duracion: r.duracion, saga: r.saga || '', generos: r.generos, plataformas: r.plataformas,
         pendientePor: [], pendiente: false, tipoLanzamiento: '', earlyAccess: false, hype: 0
       });

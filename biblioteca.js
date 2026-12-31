@@ -325,7 +325,7 @@
       '<div class="game-card__body">' +
         '<div class="game-card__title" title="' + Utils.escapeHtml(game.titulo) + '">' + Utils.escapeHtml(game.titulo) + '</div>' +
         sagaHtml +
-        '<div class="game-card__dev">' + (conAnio && game.fechaLanzamiento ? '<b>' + game.fechaLanzamiento.slice(0, 4) + '</b> · ' : '') + Utils.escapeHtml(game.desarrollador || '') + '</div>' +
+        '<div class="game-card__dev">' + (conAnio && game.fechaLanzamiento ? '<b>' + game.fechaLanzamiento.slice(0, 4) + '</b> · ' : '') + Utils.escapeHtml(window.GT.Estudios.de(game).join(', ')) + '</div>' +
         '<div class="game-card__meta">' +
           metaLeft +
           metaRight +
@@ -924,10 +924,7 @@
   function populateDevSuggestions() {
     var seen = {}, devs = [];
     Biblioteca.getAll().forEach(function(g) {
-      if (g.desarrollador && !seen[g.desarrollador]) {
-        seen[g.desarrollador] = true;
-        devs.push(g.desarrollador);
-      }
+      window.GT.Estudios.de(g).forEach(function (d) { if (!seen[d]) { seen[d] = true; devs.push(d); } });
     });
     devs.sort(function(a, b) { return a.localeCompare(b, 'es'); });
     var dl = document.getElementById('devSuggestions');
@@ -1170,7 +1167,7 @@
       cartelLado:       document.getElementById('fCartelLado').value,
       fiestaColor:      document.getElementById('fColorPropio').checked ? document.getElementById('fFiestaColor').value : '',
       fiestaColor2:     document.getElementById('fColorPropio').checked ? document.getElementById('fFiestaColor2').value : '',
-      desarrollador:    document.getElementById('fDesarrollador').value.trim(),
+      desarrollador:    window.GT.Estudios.limpio(document.getElementById('fDesarrollador').value),
       fechaLanzamiento: getDateFromSelects(),
       duracion:         parseFloat(document.getElementById('fDuracion').value) || null,
       pendientePor:     ['David','Javi','Mery'].filter(function(p){

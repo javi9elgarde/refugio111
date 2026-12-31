@@ -65,7 +65,7 @@
             var year = fullDate(g) ? ' · ' + g.fechaLanzamiento.slice(0, 4) : '';
             return '<a class="gen-search__item" href="biblioteca.html?open=' + esc(g.id) + '"><div class="gen-search__poster">' +
               (g.portadaUrl ? '<img src="' + esc(g.portadaUrl) + '" alt="" loading="lazy">' : '') + '</div><div><div class="gen-search__title">' + esc(g.titulo) +
-              '</div><div class="gen-search__meta">' + esc(g.desarrollador || 'Sin desarrolladora') + year + '</div></div></a>';
+              '</div><div class="gen-search__meta">' + esc(window.GT.Estudios.de(g).join(', ') || 'Sin desarrolladora') + year + '</div></div></a>';
           }).join('')
         : '<div class="gen-search__empty">Sin resultados en tu biblioteca</div>';
       box.style.display = 'block';
@@ -96,7 +96,7 @@
     $('heroPrev').style.display = $('heroNext').style.display = slides.length > 1 ? '' : 'none';
     hero.innerHTML = slides.map(function (s, i) {
       var g = s.g, d = fullDate(g);
-      var meta = [g.desarrollador, (g.generos || []).slice(0, 3).join(' · '), (g.plataformas || []).slice(0, 4).join(' · ')].filter(Boolean).join(' — ');
+      var meta = [window.GT.Estudios.de(g).join(', '), (g.generos || []).slice(0, 3).join(' · '), (g.plataformas || []).slice(0, 4).join(' · ')].filter(Boolean).join(' — ');
       return '<div class="gen-hero__slide' + (i === 0 ? ' gen-hero__slide--active' : '') + '">' +
         (g.portadaUrl ? '<img class="gen-hero__img" src="' + esc(g.portadaUrl) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center top') + '"' + (i > 0 ? ' loading="lazy"' : '') + '>' : '') +
         '<div class="gen-hero__shade"></div>' +
@@ -155,7 +155,7 @@
       var d = fullDate(g);
       return '<div class="pg-item" data-pick-id="' + esc(g.id) + '">' + thumb(g) +
         '<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:0.82rem">' + esc(g.titulo) + '</div>' +
-        '<div style="font-size:0.7rem;color:rgba(251,146,60,0.9)">' + (d ? fmtDate(d) : 'Sin fecha') + (g.desarrollador ? ' · ' + esc(g.desarrollador) : '') + '</div></div></div>';
+        '<div style="font-size:0.7rem;color:rgba(251,146,60,0.9)">' + (d ? fmtDate(d) : 'Sin fecha') + (g.desarrollador ? ' · ' + esc(window.GT.Estudios.de(g).join(', ')) : '') + '</div></div></div>';
     }).join('');
     $('pickGameOverlay').style.display = 'flex';
   }

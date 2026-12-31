@@ -5,30 +5,8 @@
    ============================================================ */
 window.GT = window.GT || {};
 
-/* Estudios de un juego y su dirección en el Archivo */
-window.GT.Estudios = (function () {
-  // el mismo estudio escrito de varias maneras
-  var ALIAS = { 'monolith': 'monolith-productions', 'fromsoftware': 'from-software', 'mojang-studios': 'mojang', 'rockstar': 'rockstar-games', 'rockstar-north': 'rockstar-games', 'creative-assembly': 'the-creative-assembly', 'remedy-entertainment': 'remedy',
-    'sucker-punch-productions': 'sucker-punch', 'dontnod': 'don-t-nod', 'dontnod-entertainment': 'don-t-nod', 'cd-projekt-red': 'cd-projekt', 'frontier-developments': 'frontiers-development', 'frontiers-developments': 'frontiers-development', 'electronic-arts': 'ea', 'telltale': 'telltale-games',
-    'sony-santa-monica': 'santa-monica-studio', 'sie-santa-monica-studio': 'santa-monica-studio', 'bethesda': 'bethesda-softworks', 'bethesda-game-studios': 'bethesda-softworks', 'hazelight': 'hazelight-studios', 'larian': 'larian-studios', 'guerrilla': 'guerrilla-games', 'arkane': 'arkane-studios', 'double-fine-productions': 'double-fine' };
-  function slug(t) {
-    var s = String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    return ALIAS[s] || s;
-  }
-  function de(g) {
-    return String(g.desarrollador || '').split(/\s*(?:,(?!\s*(?:inc|ltd|llc|co)\b)|;|\s\/\s(?!UM\b))\s*/i).map(function (s) { return s.trim(); }).filter(Boolean);
-  }
-  function dibujo(i) { var d = window.GT_LOGOS.d[i]; return '<svg viewBox="' + d[0] + '" fill="currentColor" aria-hidden="true">' + d[1] + '</svg>'; }
-  function logo(nombre) { // '' si todavía no lo tenemos
-    var L = window.GT_LOGOS, s = slug(nombre); if (!L) return '';
-    return L.img[s] ? '<img src="' + L.img[s] + '" alt="">' : L.est[s] != null ? dibujo(L.est[s]) : '';
-  }
-  function plataforma(p) { var L = window.GT_LOGOS; return L && L.pla[p] != null ? dibujo(L.pla[p]) : ''; }
-  return { de: de, slug: slug, logo: logo, plataforma: plataforma };
-})();
-
 window.GT.Ficha = (function () {
-  var V = '20261231c', PLAYERS = ['David', 'Javi', 'Mery'];
+  var V = '20261231d', PLAYERS = ['David', 'Javi', 'Mery'];
   var E = window.GT.Estudios;
   function U() { return window.GT.Utils; }
   function esc(t) { return U().escapeHtml(t == null ? '' : String(t)); }
