@@ -33,13 +33,6 @@
 .cola__it--free:hover { background: rgba(255,255,255,0.04); }
 .cola__none { margin: 0; font-size: 0.88rem; color: #a3adc2; }
 
-#blgPlayerBar.is-quieta * { animation: none; }
-
-/* botón «a la cola» en las tarjetas de pendientes, junto al ✓ */
-.blg-game-card__check-btn.blg-q { right: auto; left: 0.45rem; width: auto; padding: 0 0.6rem; border-radius: 999px; font: 700 0.7rem Inter, system-ui, sans-serif; color: #fff; }
-.blg-game-card__check-btn:focus-visible { opacity: 1; }
-.blg-tag { position: absolute; z-index: 1; left: 0.45rem; top: 0.45rem; padding: 0.2rem 0.5rem; border-radius: 6px; background: var(--pc); color: #fff; font: 800 0.7rem Inter, system-ui, sans-serif; }
-
 /* hoja para elegir juego */
 .cola-pick .m-sheet { display: flex; flex-direction: column; overflow: hidden; height: min(620px, 85dvh); }
 .cola-pick input { width: 100%; padding: 0.7rem 0.9rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18); background: #060c12; color: #fff; font-size: 16px; }

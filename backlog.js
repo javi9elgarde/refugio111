@@ -1,6 +1,6 @@
 /* ============================================================
    REFUGIO 111 — Backlog / Juegos Pendientes
-   Selector de jugador · portadas 16:9 · check → celebración
+   Panel como el de Registro · cola de cinco · carátulas como las de Biblioteca · ✓ → celebración
    ============================================================ */
 (function () {
   'use strict';
@@ -21,7 +21,7 @@
     { key: 'dur-desc', label: 'Más largos primero' }
   ];
 
-  var state = { player: 'David', sort: 'alpha', year: '' };
+  var state = { player: 'David', sort: 'alpha', year: '', tab: '', q: '' };
   var _doneModal = { gameId: null, playerKey: null };
 
   function safe(fn, name) {
@@ -92,150 +92,98 @@
   }
 
   /* ── RENDER ──────────────────────────────────────────────────── */
+  var TABS = { corto: 'Cortos, hasta 10 horas', medio: 'Medios, de 10 a 30 horas', largo: 'Largos, más de 30 horas', salir: 'Por salir' };
+  function norm(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function gameYear(g) { return String(g.fechaLanzamiento || '').slice(0, 4); }
+  function horas(g) { return g.duracion === 999 ? Infinity : parseFloat(g.duracion) || 0; }
+  function tramo(g) { // en qué pestaña va; los que ya han salido y no tienen horas solo están en «Todos»
+    var h = horas(g), f = g.fechaLanzamiento;
+    if ((!f || f > new Date().toISOString().slice(0, 10)) && !h && !Utils.inEarlyAccess(g)) return 'salir';
+    return !h ? '' : h <= 10 ? 'corto' : h <= 30 ? 'medio' : 'largo';
+  }
+  function pendientes(quien) { return Biblioteca.getAll().filter(function(g) { return (g.pendientePor || []).indexOf(quien) !== -1; }); }
+
+  function renderPanel(todos, vistos) {
+    PLAYERS.forEach(function(p) {
+      document.querySelector('#blgPlayerCards input[value="' + p.key + '"]').checked = p.key === state.player;
+      document.querySelector('#blgPlayerCards [data-count="' + p.key + '"]').textContent = pendientes(p.key).length;
+    });
+    var years = todos.map(gameYear).filter(function(y, i, a) { return /^\d{4}$/.test(y) && a.indexOf(y) === i; }).sort().reverse();
+    var sel = document.getElementById('blgYear'), ops = '<option value="">Todos los años</option>' + years.map(function(y) { return '<option>' + y + '</option>'; }).join('');
+    if (sel._ops !== ops) { sel._ops = ops; sel.innerHTML = ops; }
+    sel.value = state.year; sel.classList.toggle('is-on', !!state.year);
+    document.getElementById('blgSort').classList.toggle('is-on', state.sort !== 'alpha');
+    var n = { '': vistos.length }; vistos.forEach(function(g) { var t = tramo(g); if (t) n[t] = (n[t] || 0) + 1; });
+    document.querySelectorAll('#blgTabs button').forEach(function(b) {
+      var t = b.dataset.tab; b.querySelector('b').textContent = n[t] || 0;
+      b.classList.toggle('is-on', t === state.tab); b.classList.toggle('is-cero', !n[t]); b.setAttribute('aria-pressed', String(t === state.tab));
+    });
+    document.querySelectorAll('#blgRuta i').forEach(function(i) { var t = i.dataset.r; i.hidden = !n[t]; i.style.flexGrow = n[t] || 0; i.classList.toggle('is-off', !!state.tab && state.tab !== t); });
+  }
+
+  function tarjeta(g, key, cola, mine, playing) {
+    var e = Utils.escapeHtml, id = e(g.id), t = e(g.titulo), pos = cola.indexOf(g.id), salir = tramo(g) === 'salir', d = durText(g);
+    return '<div class="game-card pe-card" data-id="' + id + '">' +
+      '<div class="game-card__cover">' +
+        '<div class="game-card__ph"><span class="game-card__ph-letter">' + e(g.titulo.charAt(0)) + '</span></div>' +
+        (g.portadaUrl ? '<img src="' + e(Utils.thumb(g.portadaUrl)) + '" alt="" loading="lazy" style="object-position:' + e(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') +
+        (salir ? '<div class="game-card__prox' + (g.fechaLanzamiento ? '' : ' game-card__prox--nofecha') + '">PRÓXIMAMENTE</div>' : '') +
+        (pos !== -1 ? '<span class="pe-tag">' + (pos + 1) + 'º en la cola</span>' : playing[g.id] ? '<span class="pe-tag is-curso">En curso</span>' : '') +
+      '</div>' +
+      '<div class="game-card__body">' +
+        '<button type="button" class="game-card__title pe-abre" title="' + t + '">' + t + '</button>' +
+        '<div class="game-card__dev">' + (gameYear(g) ? '<b>' + gameYear(g) + '</b> · ' : '') + e(window.GT.Estudios.de(g).join(', ')) + '</div>' +
+        '<div class="game-card__meta">' +
+          '<span class="game-card__dur">' + (salir ? (g.fechaLanzamiento ? window.GT.Ficha.fecha(g.fechaLanzamiento) : 'Sin fecha') : d ? '⏱ ' + d : '') + '</span>' +
+          '<span class="pe-bts">' +
+            (mine && pos === -1 && !playing[g.id] ? '<button type="button" data-a="cola" aria-label="Poner ' + t + ' en mis próximos 5" title="A mis próximos 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>' : '') +
+            '<button type="button" data-a="hecho" aria-label="' + t + ', terminado o descartar" title="Terminado o descartar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></button>' +
+          '</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
   function render() {
-    var playerData = PLAYERS.find(function(p) { return p.key === state.player; });
-    if (!playerData) return;
-
-    var key   = playerData.key;
-    var color = playerData.color;
-    var hex   = playerData.hex;
-
-    var allPending = Biblioteca.getAll().filter(function(g) {
-      return (g.pendientePor || []).indexOf(key) !== -1;
-    });
-    var gameYear = function(g) { return String(g.fechaLanzamiento || '').slice(0, 4); };
-    var years = allPending.map(gameYear).filter(function(y, i, a) { return /^\d{4}$/.test(y) && a.indexOf(y) === i; }).sort().reverse();
-    if (years.indexOf(state.year) === -1) state.year = '';
-    var pendingGames = allPending.filter(function(g) { return !state.year || gameYear(g) === state.year; }).sort(function(a, b) {
-      if (state.sort === 'dur-asc') {
-        var da = (a.duracion === 999 ? Infinity : (parseFloat(a.duracion) || 0));
-        var db = (b.duracion === 999 ? Infinity : (parseFloat(b.duracion) || 0));
-        return da !== db ? da - db : a.titulo.localeCompare(b.titulo, 'es');
-      }
-      if (state.sort === 'dur-desc') {
-        var da2 = (a.duracion === 999 ? Infinity : (parseFloat(a.duracion) || 0));
-        var db2 = (b.duracion === 999 ? Infinity : (parseFloat(b.duracion) || 0));
-        return da2 !== db2 ? db2 - da2 : a.titulo.localeCompare(b.titulo, 'es');
-      }
-      return a.titulo.localeCompare(b.titulo, 'es');
-    });
-
-    /* ── Player bar ── */
-    var bar = document.getElementById('blgPlayerBar');
-    if (bar) {
-      bar.style.display = '';
-      bar.style.setProperty('--pc', color);
-
-      /* Ordenar: activo en el centro, los otros a los lados */
-      var others = PLAYERS.filter(function(p) { return p.key !== playerData.key; });
-      var left = others[0], right = others[1];
-
-      function playerSlot(p, isActive) {
-        var cls = 'blg-trio-player blg-trio-player--' + (isActive ? 'active' : 'side');
-        var borderStyle = 'border-color:' + p.hex + (isActive ? 'aa' : '44');
-        return '<div class="' + cls + '" data-key="' + p.key + '">' +
-          '<img class="blg-trio-icon" src="' + p.icon + '" alt="' + p.name + '" style="' + borderStyle + '" onerror="this.style.display=\'none\'">' +
-          '<span class="blg-trio-player__name" style="color:' + p.hex + '">' + p.key + '</span>' +
-        '</div>';
-      }
-
-      var barra =
-        '<div style="display:flex;flex-direction:column;align-items:center;gap:0.4rem;width:100%">' +
-          '<div class="blg-player-trio">' +
-            playerSlot(left, false) +
-            playerSlot(playerData, true) +
-            playerSlot(right, false) +
-          '</div>' +
-          '<div class="blg-player-hero__name" style="color:' + hex + ';text-shadow:0 0 24px ' + hex + '44">' +
-            Utils.escapeHtml(playerData.name) +
-          '</div>' +
-          '<div class="blg-player-hero__meta">' +
-            '<span class="blg-player-hero__count">' +
-              pendingGames.length + ' juego' + (pendingGames.length !== 1 ? 's' : '') + ' pendiente' + (pendingGames.length !== 1 ? 's' : '') +
-            '</span>' +
-            '<span class="blg-filters">' +
-              '<select id="blgSort" aria-label="Ordenar">' + SORT_STATES.map(function(s) {
-                return '<option value="' + s.key + '"' + (s.key === state.sort ? ' selected' : '') + '>' + s.label + '</option>'; }).join('') + '</select>' +
-              '<select id="blgYear" aria-label="Año del juego"><option value="">Todos los años</option>' + years.map(function(y) {
-                return '<option value="' + y + '"' + (y === state.year ? ' selected' : '') + '>' + y + '</option>'; }).join('') + '</select>' +
-            '</span>' +
-          '</div>' +
-        '</div>';
-
-      /* Al cambiar el orden o los filtros las caras no se tocan: solo entran con su animación al cambiar de jugador */
-      if (bar._html !== barra) {
-      bar.classList.toggle('is-quieta', bar._de === key);
-      bar._html = barra; bar._de = key;
-      bar.innerHTML = barra;
-
-      /* Clic en jugadores laterales → ver los suyos (sin cambiar quién eres: cada uno solo edita su cola) */
-      bar.querySelectorAll('.blg-trio-player--side').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          state.player = btn.dataset.key;
-          render();
-        });
-      });
-
-      document.getElementById('blgSort').addEventListener('change', function() { state.sort = this.value; render(); });
-      document.getElementById('blgYear').addEventListener('change', function() { state.year = this.value; render(); });
-      }
-    }
-
+    var playerData = PLAYERS.find(function(p) { return p.key === state.player; }), grid = document.getElementById('backlogGrid');
+    if (!playerData || !grid) return;
+    var key = playerData.key, todos = pendientes(key), q = norm(state.q.trim());
+    if (state.year && !todos.some(function(g) { return gameYear(g) === state.year; })) state.year = '';
+    var vistos = todos.filter(function(g) { return (!state.year || gameYear(g) === state.year) && (!q || norm(g.titulo + ' ' + window.GT.Estudios.de(g).join(' ')).indexOf(q) !== -1); });
+    renderPanel(todos, vistos);
     renderCola(playerData);
 
-    /* ── Game grid ── */
-    var grid = document.getElementById('backlogGrid');
-    if (!grid) return;
-
-    if (!pendingGames.length) {
-      grid.innerHTML =
-        '<div class="blg-empty">' +
-          '<div class="blg-empty__icon">✅</div>' +
-          '<div class="blg-empty__title">¡Sin pendientes!</div>' +
-          '<a href="biblioteca.html" class="blg-empty__link" style="color:' + hex + '">Añadir juegos en Biblioteca →</a>' +
-        '</div>';
+    var list = vistos.filter(function(g) { return !state.tab || tramo(g) === state.tab; }).sort(function(a, b) {
+      var x = horas(a), y = horas(b);
+      if (state.sort !== 'alpha' && x !== y) return !x ? 1 : !y ? -1 : (state.sort === 'dur-asc' ? x - y : y - x); // sin horas, al final
+      return a.titulo.localeCompare(b.titulo, 'es');
+    });
+    var cabeza = '<div class="letter-header"><span>' + (TABS[state.tab] || (state.year ? 'Pendientes de ' + state.year : 'Todos los pendientes')) + '</span><small>' + list.length + (list.length === 1 ? ' título' : ' títulos') + '</small></div>';
+    if (!list.length) {
+      grid.innerHTML = cabeza + '<div class="pe-nada"><b>' + (todos.length ? 'Sin señal' : 'Nada pendiente') + '</b><p>' + (todos.length ? 'No hay ningún pendiente con lo que has elegido.' : 'Añade juegos desde su ficha, con el botón «+ Pendientes».') + '</p>' +
+        (todos.length ? '<button type="button" class="bp-ir" data-a="limpia">Ver todos</button>' : '<a class="bp-ir" href="biblioteca.html">Ir a la Biblioteca</a>') + '</div>';
       return;
     }
-
     var cola = window.GT.Cola.get(key), mine = window.GT.Cola.canEdit(key), playing = {};
     window.GT.Registro.getAll().forEach(function(r) { if (r.jugador === key && r.estado === 'Jugando') playing[r.juegoId] = true; });
+    grid.innerHTML = cabeza + list.map(function(g) { return tarjeta(g, key, cola, mine, playing); }).join('');
+  }
 
-    grid.innerHTML = pendingGames.map(function(game) {
-      var pos = cola.indexOf(game.id);
-      var safeId  = game.id.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-      var safeKey = key.replace(/'/g, "\\'");
-      var dur     = game.duracion && game.duracion !== 999
-        ? '⏱ ~' + game.duracion + 'h'
-        : (game.duracion === 999 ? '⏱ ∞' : '');
-
-      var imgHtml = game.portadaUrl
-        ? '<img src="' + Utils.escapeHtml(Utils.thumb(game.portadaUrl)) + '" ' +
-            'class="blg-game-card__img" ' +
-            'style="object-position:' + Utils.escapeHtml(game.portadaPos || 'center center') + '" ' +
-            'loading="lazy" onerror="this.style.display=\'none\'">'
-        : '<div class="blg-game-card__ph">' + Utils.escapeHtml(game.titulo.charAt(0)) + '</div>';
-
-      return '<div class="blg-game-card" style="--pc:' + color + ';cursor:pointer" ' +
-          'onclick="window.GT_Backlog.tapCard(this,\'' + safeId + '\')">' +
-        '<div class="blg-game-card__img-wrap">' +
-          imgHtml +
-          '<div class="blg-game-card__overlay">' +
-            '<div class="blg-game-card__title">' + Utils.escapeHtml(game.titulo) + '</div>' +
-            (dur ? '<div class="blg-game-card__meta">' + dur + '</div>' : '') +
-          '</div>' +
-          (pos !== -1 ? '<span class="blg-tag">' + (pos + 1) + 'º en la cola</span>'
-            : playing[game.id] ? '<span class="blg-tag">▶ En curso</span>'
-            : mine ? '<button class="blg-game-card__check-btn blg-q" title="Añadir a mis próximos 5" data-cola-add="' + Utils.escapeHtml(game.id) + '" ' +
-                'onclick="event.stopPropagation();window.GT_Backlog.queue(this.dataset.colaAdd)">+ A la cola</button>' : '') +
-          '<button class="blg-game-card__check-btn" title="Marcar como jugado" ' +
-            'onclick="event.stopPropagation();window.GT_Backlog.openDoneModal(\'' + safeId + '\',\'' + safeKey + '\')">' +
-            '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14">' +
-              '<polyline points="4,10 8,14 16,6"/>' +
-            '</svg>' +
-          '</button>' +
-        '</div>' +
-      '</div>';
-    }).join('');
+  function initPanel() {
+    document.getElementById('blgSort').innerHTML = SORT_STATES.map(function(s) { return '<option value="' + s.key + '">' + s.label + '</option>'; }).join('');
+    document.getElementById('blgSort').addEventListener('change', function() { state.sort = this.value; render(); });
+    document.getElementById('blgYear').addEventListener('change', function() { state.year = this.value; render(); });
+    document.getElementById('blgSearch').addEventListener('input', function() { state.q = this.value; render(); });
+    document.getElementById('blgTabs').addEventListener('click', function(e) { var b = e.target.closest('button'); if (b) { state.tab = b.dataset.tab; render(); } });
+    // ver los de otro no cambia quién eres: cada uno solo edita su cola
+    document.getElementById('blgPlayerCards').addEventListener('change', function(e) { state.player = e.target.value; render(); });
+    document.getElementById('backlogGrid').addEventListener('click', function(e) {
+      var a = e.target.closest('[data-a]'), c = e.target.closest('.pe-card');
+      if (a && a.dataset.a === 'limpia') { state.q = state.year = state.tab = ''; document.getElementById('blgSearch').value = ''; render(); }
+      else if (a && a.dataset.a === 'cola') queue(c.dataset.id);
+      else if (a) openDoneModal(c.dataset.id, state.player);
+      else if (c) window.GT.GameDetailModal.open(c.dataset.id);
+    });
   }
 
   /* ── COLA: MIS PRÓXIMOS 5 ────────────────────────────────────── */
@@ -248,9 +196,9 @@
     var games = Cola.get(p.key).map(Biblioteca.getById), mine = Cola.canEdit(p.key);
     var horas = games.reduce(function(t, g) { return t + (g.duracion === 999 ? 0 : parseFloat(g.duracion) || 0); }, 0);
     box.hidden = false;
-    box.style.setProperty('--pc', p.hex);
+    box.classList.toggle('is-vacia', !games.length);
     var focus = document.activeElement && box.contains(document.activeElement) ? document.activeElement.dataset : null;
-    var html = '<div class="cola__h"><h2>' + (mine ? 'MIS PRÓXIMOS 5' : 'LOS PRÓXIMOS DE ' + p.key.toUpperCase()) + '</h2>' +
+    var html = '<div class="cola__h"><h2>' + (mine ? 'Mis próximos 5' : 'Los próximos de ' + p.key) + '</h2>' +
       (horas ? '<span>Unas ' + Math.round(horas) + ' h en total</span>' : '') + '</div>';
     if (!mine && !games.length) {
       box.innerHTML = html + '<p class="cola__none">' + p.key + ' todavía no ha elegido qué jugar.</p>';
@@ -298,7 +246,6 @@
       '<input type="search" placeholder="Buscar en tus pendientes…" aria-label="Buscar en tus pendientes"><div class="cola-pick__l"></div>' +
       '<div class="m-sheet__actions"><button type="button" data-sheet-close>Cancelar</button></div></div>';
     var inp = ov.querySelector('input'), box = ov.querySelector('.cola-pick__l'), back = document.activeElement;
-    function norm(t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
     function draw() {
       var q = norm(inp.value.trim());
       box.innerHTML = list.filter(function(g) { return norm(g.titulo).indexOf(q) !== -1; }).map(function(g) {
@@ -350,17 +297,6 @@
     box.addEventListener('drop', function(e) { var it = item(e); if (from < 0 || !it) return; e.preventDefault(); var a = from; from = -1; Cola.set(state.player, Cola.move(Cola.get(state.player), a, +it.dataset.i)); });
     box.addEventListener('dragend', function() { from = -1; clear(); });
     Cola.onChange(function() { safe(render, 'render'); });
-  }
-
-  /* ── PLAYER TABS ─────────────────────────────────────────────── */
-  function initPlayerTabs() {
-    var cards = document.getElementById('blgPlayerCards');
-    if (!cards) return;
-    cards.querySelectorAll('input[type="radio"]').forEach(function(radio) {
-      radio.addEventListener('change', function() {
-        if (this.checked) { state.player = this.value; render(); }
-      });
-    });
   }
 
   /* ── CELEBRATION ─────────────────────────────────────────────── */
@@ -468,28 +404,10 @@
     if (ap && ap !== 'All') state.player = ap;
 
     injectDoneModal();
+    initPanel();
     render();
     initCola();
   }
-
-  /* En táctil (sin ratón que pase por encima) el primer toque ilumina la tarjeta y saca el ✓;
-     el segundo toque en la misma abre la ficha. Con ratón, un clic abre la ficha como siempre. */
-  function tapCard(card, gameId) {
-    var touch = !matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if (touch && !card.classList.contains('is-picked')) {
-      document.querySelectorAll('.blg-game-card.is-picked').forEach(function (c) { c.classList.remove('is-picked'); });
-      card.classList.add('is-picked');
-      return;
-    }
-    card.classList.remove('is-picked');
-    window.GT.GameDetailModal.open(gameId);
-  }
-  // un toque fuera de las tarjetas las apaga
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest('.blg-game-card')) document.querySelectorAll('.blg-game-card.is-picked').forEach(function (c) { c.classList.remove('is-picked'); });
-  });
-
-  window.GT_Backlog = { openDoneModal: openDoneModal, tapCard: tapCard, queue: queue };
 
   document.addEventListener('DOMContentLoaded', function () {
     window.GT.onDataReady(function () {

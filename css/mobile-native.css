@@ -226,22 +226,6 @@
 .alpha-grid button.is-active { background: #4facfe; border-color: #4facfe; color: #07070f; }
 .alpha-grid button:disabled { opacity: 0.2; cursor: default; }
 
-/* ── Pendientes en el móvil ── */
-@media (max-width: 768px) {
-  .blg-player-hero__meta { flex-direction: column; gap: 0.55rem; width: 100%; padding: 0 1rem; }
-  .blg-player-hero__count { text-align: center; white-space: nowrap; font-size: 0.85rem; }
-  .blg-filters { display: flex; width: 100%; max-width: 360px; }
-  .blg-filters select { flex: 1 1 0; min-width: 0; height: 42px; text-overflow: ellipsis; }
-  .blg-player-trio { gap: 1rem !important; }
-}
-/* primer toque: tarjeta iluminada con su ✓; segundo toque: ficha */
-.blg-game-card.is-picked { border-color: var(--pc, #4facfe); box-shadow: 0 0 0 2px var(--pc, #4facfe), 0 0 24px color-mix(in srgb, var(--pc, #4facfe) 45%, transparent); }
-.blg-game-card.is-picked .blg-game-card__img { transform: scale(1.04); }
-@media (hover: none), (pointer: coarse) {
-  .blg-game-card__check-btn { pointer-events: none; width: 40px !important; height: 40px !important; }
-  .blg-game-card.is-picked .blg-game-card__check-btn { opacity: 1; pointer-events: auto; background: var(--pc, #4facfe); border-color: var(--pc, #4facfe); color: #07070f; }
-}
-
 /* ── Inicio en el móvil: la imagen arriba, limpia, y debajo un panel propio con cartel, botones,
       cuenta atrás y flechas. Nada tapa el fondo (ni las caras de los personajes) ── */
 @media (max-width: 640px) {

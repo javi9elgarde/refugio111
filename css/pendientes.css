@@ -1,0 +1,27 @@
+/* ══ PENDIENTES ══ el panel es el de Registro (registro.css, css/pip.css) y las carátulas las de Biblioteca (styles.css) */
+.pe-panel :is([data-r="corto"], [data-tab="corto"]) { --rc: #43e97b; } .pe-panel :is([data-r="medio"], [data-tab="medio"]) { --rc: #4facfe; } .pe-panel :is([data-r="largo"], [data-tab="largo"]) { --rc: #b57bff; } .pe-panel :is([data-r="salir"], [data-tab="salir"]) { --rc: #ffb52e; }
+.pe-panel .search-wrap { margin-top: 0.8rem; }
+
+/* mis próximos 5 */
+.pip .cola { --pc: #ffd000; margin: 0 0 1.4rem; padding: 1rem 1.2rem 1.2rem; border: 1px solid #28425c; background: linear-gradient(#0e1f31, #0a1624); }
+.pip .cola::after { border-color: var(--pip-c); }
+.pip .cola__h { margin-bottom: 0.8rem; } .pip .cola__h h2 { font: 700 1rem var(--pip-mono); letter-spacing: 0; text-transform: uppercase; color: var(--pip-c); } .pip .cola__h h2::before { content: '[ '; } .pip .cola__h h2::after { content: ' ]'; } .pip .cola__h span { font: 500 0.82rem var(--pip-mono); color: #b9c8d8; }
+.pip .cola__it { border: 1px solid #2a4665; border-radius: 8px; background: #0c1a2a; } .pip .cola__it:first-child { border: 2px solid var(--pip-c); }
+.pip .cola__n { border-radius: 5px; font: 800 0.9rem var(--pip-mono); } .pip .cola__it:first-child .cola__n { color: #14100a; font-size: 0.8rem; letter-spacing: 0; }
+.pip .cola__t small { font: 500 0.8rem var(--pip-mono); color: #d3deea; }
+.pip .cola__ctl button { border-color: #35557a; border-radius: 6px; background: linear-gradient(#15304a, #0d2135); color: #c9dbea; } .pip .cola__ctl button:not(:disabled):hover { border-color: #7fa3c6; background: linear-gradient(#1c4162, #122c46); } .pip .cola__ctl .cola__go { border-color: #ffe27a; background: linear-gradient(#ffd92e, #e8b400); color: #14100a; font-family: var(--pip-mono); text-transform: uppercase; } .pip .cola__ctl .cola__go:not(:disabled):hover { background: #ffe04d; }
+.pip .cola__it--free { border-color: #35557a !important; background: rgba(7,19,32,0.5); } .pip .cola__it--free:first-child { border: 1px dashed; } .pip .cola__it--free:hover { border-color: var(--pip-c) !important; } .pip .cola__add { font: 500 0.84rem var(--pip-mono); color: #b9c8d8; } .pip .cola__add b { font: 800 1.5rem/1.2 var(--pip-mono); color: var(--pip-c); }
+@media (min-width: 901px) { .pip .cola.is-vacia .cola__list { grid-template: 112px / repeat(5, 1fr); } .pip .cola.is-vacia .cola__it:first-child { grid-row: auto; } }
+
+/* carátulas */
+.pip .pe-card .game-card__title.pe-abre { width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; } .pe-abre:focus-visible, .pe-bts button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.pe-card .game-card__meta { align-items: center; min-height: 34px; } .pe-card .game-card__dur { min-width: 0; }
+.pe-bts { display: flex; gap: 0.4rem; margin-left: auto; } .pe-bts button { position: relative; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 1px solid #35557a; border-radius: 6px; background: linear-gradient(#15304a, #0d2135); color: #c9dbea; cursor: pointer; } .pe-bts button:hover { border-color: var(--pip-c); color: var(--pip-c); }
+.pe-bts button::after { content: ''; position: absolute; inset: -6px -3px; } .pe-bts svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pe-tag { position: absolute; z-index: 4; left: 8px; top: 8px; padding: 0.2rem 0.5rem; border: 1px solid var(--pip-c); border-radius: 5px; background: rgba(8,18,29,0.92); font: 700 0.76rem var(--pip-mono); color: var(--pip-c); } .pe-tag.is-curso { border-color: #4facfe; color: #8fd0ff; }
+.pe-nada { grid-column: 1 / -1; padding: 3rem 1rem; border: 1px dashed #35557a; border-radius: 10px; text-align: center; } .pe-nada b { font: 700 1.05rem var(--pip-mono); color: #8fdcff; } .pe-nada b::before { content: '[ '; } .pe-nada b::after { content: ' ]'; } .pe-nada p { margin: 0.5rem 0 1.1rem; color: #b9c8d8; }
+.pe-nada .bp-ir { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.2rem; border: 1px solid #35557a; border-radius: 6px; background: linear-gradient(#15304a, #0d2135); color: #c9dbea; font: 700 0.84rem var(--pip-mono); text-transform: uppercase; text-decoration: none; cursor: pointer; } .pe-nada .bp-ir:hover { border-color: var(--pip-c); color: var(--pip-c); }
+@media (max-width: 640px) { .pip .cola { padding: 0.9rem; } .pe-bts button { width: 36px; height: 36px; } }
+
+/* ventana del ✓ */
+.pip .pend-done-box { border: 1px solid var(--pip-c); border-radius: 12px; background: linear-gradient(#0e1f31, #0a1624); } .pip .pend-done-finish { border: 1px solid #ffe27a; border-radius: 6px; background: linear-gradient(#ffd92e, #e8b400); color: #14100a; box-shadow: none; font-family: var(--pip-mono); } .pip .pend-done-discard { border: 1px solid #35557a; border-radius: 6px; color: #c9dbea; }
