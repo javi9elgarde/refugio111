@@ -6,7 +6,7 @@
 window.GT = window.GT || {};
 
 window.GT.Ficha = (function () {
-  var V = '20261231p', PLAYERS = ['David', 'Javi', 'Mery'];
+  var V = '20261231q', PLAYERS = ['David', 'Javi', 'Mery'];
   var E = window.GT.Estudios;
   function U() { return window.GT.Utils; }
   function esc(t) { return U().escapeHtml(t == null ? '' : String(t)); }
@@ -29,6 +29,11 @@ window.GT.Ficha = (function () {
   function ico(k) { return '<svg class="fx-i" viewBox="0 0 24 24" aria-hidden="true">' + ICO[k] + '</svg>'; }
   function chip(k, txt, href, cls) { return '<li>' + (href ? '<a href="' + esc(href) + '"' : '<span') + ' class="fx-chip' + (cls ? ' ' + cls : '') + '">' + ico(k) + esc(txt) + (href ? '</a>' : '</span>') + '</li>'; }
 
+  function estreno(g) { // cartel sobre la portada con la fecha de salida; lleva a todos los de ese año
+    var f = g.fechaLanzamiento; if (!f) return '';
+    var y = f.slice(0, 4), dia = fecha(f).replace(/ ?\d{4}$/, '');
+    return '<a class="fx-estreno" href="' + esc(filtro('ano', y)) + '" title="Ver los juegos de ' + y + '" aria-label="' + (f > hoy() ? 'Sale' : 'Salió') + ' el ' + fecha(f) + ', ver los juegos de ' + y + '">' + ico('cal') + (dia || g.fechaEarlyAccess ? '<span>' + (g.fechaEarlyAccess ? '1.0 ' : '') + dia + '</span>' : '') + '<b>' + y + '</b></a>';
+  }
   function hoja(k, txt, h) { return '<li><button type="button" class="fx-chip" data-hoja="' + h + '" aria-expanded="false">' + ico(k) + txt + '</button></li>'; } // abre un panel sobre la portada
 
   /* ── LA PANTALLA: nota del Refugio, o lo que falta para que salga ── */
@@ -89,6 +94,7 @@ window.GT.Ficha = (function () {
       (g.portadaUrl ? '<img src="' + esc(ut.thumb(g.portadaUrl, 1280)) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') +
       '<span class="fx-cover__t">' + esc(g.titulo.charAt(0)) + '</span>' + (off ? '<div class="fx-corte"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO.corte + '</svg><b>SIN SEÑAL</b><small>Juego cerrado' + (ci.fecha ? ' el ' + fecha(ci.fecha) : '') + '</small></div>' : ea ? '<span class="fx-banda fx-banda--ea">Early Access</span>' : salir ? '<span class="fx-banda">Próximamente</span>' : '') +
       (m ? (m.pos === 1 ? '<button type="button" data-camara class="fx-med is-oro">' + ico('copa') + 'VAULTY ' + m.year + '<b>Ver trofeo</b></button>' : '<span class="fx-med">' + ['🥇', '🥈', '🥉'][m.pos - 1] + ' ' + m.pos + 'º en VAULTY ' + m.year + '</span>') : '') +
+      estreno(g) +
       (g.descripcion ? '<div class="fx-hoja" data-h="sin" hidden><h3>Sinopsis</h3><p class="detail-desc">' + esc(g.descripcion) + '</p></div>' : '') + (g.fechaEarlyAccess ? '<div class="fx-hoja" data-h="ea" hidden>' + ut.eaTimeline(g, fecha) + '</div>' : '') + (vs ? '<div class="fx-hoja" data-h="ver" hidden>' + vs.hoja + '</div>' : '') + '</div>';
     var lado = '<div class="fx-ests">' +
         ests.slice(0, 2).map(function (e) { return '<a class="fx-est" href="wiki.html#/estudio/' + E.slug(e) + '" title="Todos sus juegos, en su sala del Archivo"><span class="fx-est__n"><small>Estudio</small><b' + (/[^\s-]{14}/.test(e) ? ' class="is-largo"' : '') + '>' + esc(e) + '</b></span><span class="fx-logo" data-est="' + esc(e) + '"></span></a>'; }).join('') + '</div>' +
@@ -96,7 +102,6 @@ window.GT.Ficha = (function () {
         pantalla(g);
 
     var ch = '';
-    if (g.fechaLanzamiento) ch += chip('cal', (g.fechaEarlyAccess ? '1.0: ' : '') + fecha(g.fechaLanzamiento), filtro('ano', g.fechaLanzamiento.slice(0, 4)));
     if (ci) { // cuánto estuvo encendido, o cuándo se apaga
       var vivio = ci.fecha && /^\d{4}-\d\d-\d\d$/.test(g.fechaLanzamiento || '') ? ut.spanText(g.fechaLanzamiento, ci.fecha) : '';
       ch += chip('corte', (ci.tipo === 'online' ? 'Online ' : '') + (ci.ya ? (ci.tipo === 'online' ? 'cerrado' : 'Cerrado') : (ci.tipo === 'online' ? 'cierra' : 'Cierra')) + (ci.fecha ? ' el ' + fecha(ci.fecha) : '') + (ci.ya && vivio ? ', duró ' + vivio : ''), '', 'is-cierre');

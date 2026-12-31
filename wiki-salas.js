@@ -72,8 +72,17 @@ window.GT.WikiSalas = (function () {
     return l ? '<span class="ws-logo">' + l + '</span>' : tipo === 'per' ? med(o) : '<span class="ws-logo ws-logo--no" aria-hidden="true">' + esc(GT.Ficha.iniciales(o.n)) + '</span>';
   }
   function ruta(o, tipo) { return '#/' + (tipo === 'est' ? 'estudio' : 'creador') + '/' + o.id; }
+  // juegos del año de la casa, de años ya cerrados y con el mismo ranking que VAULTY → [{ g, y }]
+  function vaultys(o) {
+    if (!M.gan) {
+      M.gan = {}; var hoy = new Date().getFullYear(), ys = {}; GT.Registro.getAll().forEach(function (r) { if (r.año && r.año < hoy) ys[r.año] = 1; });
+      Object.keys(ys).forEach(function (y) { var t = GT.Registro.getRanking(Number(y))[0]; if (t) M.gan[t.juegoId] = y; });
+    }
+    return o.js.filter(function (x) { return M.gan[x.g.id]; }).map(function (x) { return { g: x.g, y: M.gan[x.g.id] }; }).sort(function (a, b) { return a.y - b.y; });
+  }
   function placa(o, tipo, nota) {
-    return '<a class="ws-placa ws-placa--' + tipo + (/\S{14}|[A-Z]{12}/.test(o.n) ? ' is-larga' : '') + '" style="' + vars(o) + '" href="' + ruta(o, tipo) + '">' + sena(o, tipo) + '<span class="ws-placa__t"><b>' + esc(o.n) + '</b><small>' + esc(nota) + '</small></span></a>';
+    var v = tipo === 'est' ? vaultys(o).length : 0;
+    return '<a class="ws-placa ws-placa--' + tipo + (/\S{14}|[A-Z]{12}/.test(o.n) ? ' is-larga' : '') + '" style="' + vars(o) + '" href="' + ruta(o, tipo) + '">' + sena(o, tipo) + '<span class="ws-placa__t"><b>' + esc(o.n) + '</b><small>' + esc(nota) + '</small></span>' + (v ? '<span class="ws-vau" role="img" aria-label="' + v + ' VAULTY" title="' + v + ' VAULTY"><i></i>' + v + '</span>' : '') + '</a>';
   }
   function cuantos(n) { return n === 1 ? '1 juego' : n + ' juegos'; }
 
@@ -135,10 +144,10 @@ window.GT.WikiSalas = (function () {
   }
   // los VAULTY de la casa: una estatuilla por cada juego del año, en una balda iluminada
   function expositor(o) {
-    var l = o.js.map(function (x) { return { g: x.g, m: GT.Ficha.medalla(x.g.id) }; }).filter(function (x) { return x.m && x.m.pos === 1; }).sort(function (a, b) { return a.m.year - b.m.year; });
+    var l = vaultys(o);
     return '<section class="wm-exp' + (l.length ? l.length > 4 ? ' is-muchos' : '' : ' is-vacio') + '" aria-labelledby="wmExp"><h2 id="wmExp">' + (l.length ? '<b>' + l.length + '</b> VAULTY' : 'Todavía sin VAULTY') + '</h2>' +
       (l.length ? '<ul>' + l.map(function (x) {
-        return '<li><button type="button" data-act="trofeo" data-g="' + esc(x.g.id) + '" data-y="' + x.m.year + '" title="' + esc(x.g.titulo) + '" aria-label="VAULTY ' + x.m.year + ', ' + esc(x.g.titulo) + ', ver el trofeo"><img src="vaulty-trofeo.webp" alt="" width="360" height="640"><b>' + x.m.year + '</b><span>' + esc(x.g.titulo) + '</span></button></li>';
+        return '<li><button type="button" data-act="trofeo" data-g="' + esc(x.g.id) + '" data-y="' + x.y + '" title="' + esc(x.g.titulo) + '" aria-label="VAULTY ' + x.y + ', ' + esc(x.g.titulo) + ', ver el trofeo"><img src="vaulty-trofeo.webp" alt="" width="360" height="640"><b>' + x.y + '</b><span>' + esc(x.g.titulo) + '</span></button></li>';
       }).join('') + '</ul>' : '') + '</section>';
   }
   function cabeza(o, m) {

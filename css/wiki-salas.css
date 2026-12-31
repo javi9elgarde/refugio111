@@ -199,3 +199,8 @@
 .wm-sello__t { display: grid; align-content: center; gap: 0.1rem; padding: 0.45rem 0.95rem; } .wm-sello__t b { font: 400 1.12rem/1.15 var(--disp); } .wm-sello__t small { font: 600 0.8rem/1.2 Inter, sans-serif; }
 
 .wm-c.is-off .wm-c__m > img { filter: grayscale(1) brightness(0.6); } .wm-c.is-off .wm-c__m::after { content: 'Cerrado'; position: absolute; left: 5px; top: 5px; padding: 0.12rem 0.5rem; border-radius: 5px; background: #06180e; color: #a9f5c0; font: 700 0.8rem 'JetBrains Mono', monospace; }
+
+/* en el índice: cuántos VAULTY tiene el estudio. La silueta es la propia estatuilla, usada como plantilla */
+.ws-placa--est { position: relative; } .ws-placa--est:has(.ws-vau) .ws-placa__t { padding-block: 1.75rem 0.4rem; }
+.ws-vau { position: absolute; top: 6px; right: 9px; display: flex; align-items: center; gap: 0.3rem; font: 800 0.98rem/1 'JetBrains Mono', monospace; color: #ffd000; }
+.ws-vau i { width: 15px; height: 25px; background: #ffd000; -webkit-mask: url("../vaulty-trofeo.webp") center / contain no-repeat; mask: url("../vaulty-trofeo.webp") center / contain no-repeat; }
