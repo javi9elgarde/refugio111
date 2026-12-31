@@ -61,14 +61,14 @@ window.GT.WikiSalas = (function () {
     return FO[o.id];
   }
   function med(o) { var f = foto(o); return '<span class="ws-med">' + (f ? '<img src="creadores/' + f + '.webp" alt="" loading="lazy">' : esc(GT.Ficha.iniciales(o.n))) + '</span>'; }
-  function credito(id) { var f = window.WIKI_FOTOS[id]; return '<a href="' + esc(f[2]) + '" target="_blank" rel="noopener">Foto: ' + esc((f[0] ? f[0] + ', ' : 'Wikimedia Commons, ') + f[1]) + '</a>'; }
+  function credito(id) { var f = window.WIKI_FOTOS[id]; return !f[2] ? '' : '<a href="' + esc(f[2]) + '" target="_blank" rel="noopener">Foto: ' + esc((f[0] ? f[0] + ', ' : 'Wikimedia Commons, ') + f[1]) + '</a>'; }
   function sena(o, tipo) {
     var l = tipo === 'est' && E.logo(o.n);
-    return l ? '<span class="ws-logo">' + l + '</span>' : tipo === 'per' ? med(o) : '';
+    return l ? '<span class="ws-logo">' + l + '</span>' : tipo === 'per' ? med(o) : '<span class="ws-logo ws-logo--no" aria-hidden="true">' + esc(GT.Ficha.iniciales(o.n)) + '</span>';
   }
   function ruta(o, tipo) { return '#/' + (tipo === 'est' ? 'estudio' : 'creador') + '/' + o.id; }
   function placa(o, tipo, nota) {
-    return '<a class="ws-placa ws-placa--' + tipo + '" style="' + vars(o) + '" href="' + ruta(o, tipo) + '">' + sena(o, tipo) + '<span class="ws-placa__t"><b>' + esc(o.n) + '</b><small>' + esc(nota) + '</small></span></a>';
+    return '<a class="ws-placa ws-placa--' + tipo + (/\S{13}/.test(o.n) ? ' is-larga' : '') + '" style="' + vars(o) + '" href="' + ruta(o, tipo) + '">' + sena(o, tipo) + '<span class="ws-placa__t"><b>' + esc(o.n) + '</b><small>' + esc(nota) + '</small></span></a>';
   }
   function cuantos(n) { return n === 1 ? '1 juego' : n + ' juegos'; }
 
@@ -229,7 +229,7 @@ window.GT.WikiSalas = (function () {
       '<nav class="ws-nav"><a class="wk-back" href="#/' + (est ? 'estudios' : 'creadores') + '">' + (est ? 'Todos los estudios' : 'Todos los creadores') + '</a><a href="#/">Vestíbulo</a>' + (pz ? '<a href="#/pieza/' + pz + '">Su pieza en el Archivo</a>' : '') + '</nav>' +
       (museo ? cabeza(o, m) + marcador(js, hechos) + cronologia(o) :
       '<header class="ws-h"><div class="ws-sign">' + (logo ? '<span class="ws-logo">' + logo + '</span>' : est ? '' : med(o)) + titulo +
-        '<p>' + esc(est ? (d.f ? 'Desde ' + d.f + ', ' + d.l : 'Estudio') : d.o ? d.o + ', ' + d.k : 'Creador') + '</p>' + (!est && foto(o) ? '<small class="ws-cred">' + credito(foto(o)) + '</small>' : '') + '</div>' +
+        '<p>' + esc(est ? (d.f ? 'Desde ' + d.f + ', ' + d.l : 'Estudio') : d.o ? d.o + ', ' + d.k : 'Creador') + '</p>' + (!est && foto(o) && window.WIKI_FOTOS[foto(o)][2] ? '<small class="ws-cred">' + credito(foto(o)) + '</small>' : '') + '</div>' +
         '<div class="ws-cart">' + (d.x ? '<p>' + esc(d.x) + '</p>' : '<p>Esta sala la llenan vuestros juegos: ' + cuantos(js.length) + ' de ' + esc(o.n) + ' en la Biblioteca.</p>') +
           (d.h ? '<ol>' + d.h.map(function (h) { return '<li><b>' + h[0] + '</b>' + esc(h[1]) + '</li>'; }).join('') + '</ol>' : '') + '</div></header>' +
       (js.length ? '<ul class="ws-dat">' + dato(js.length, js.length === 1 ? 'en la Biblioteca' : 'en la Biblioteca') + dato(hechos.length, 'jugados por alguno') + (m !== null ? dato(U.formatScore(m), 'de nota media') : '') +

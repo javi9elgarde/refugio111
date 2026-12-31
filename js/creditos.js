@@ -5,7 +5,7 @@
    ============================================================ */
 (function (root) {
   'use strict';
-  var ROLES = { c: 'Creador de la saga', d: 'Dirección', s: 'Diseño', w: 'Guion', m: 'Música' };
+  var ROLES = { c: 'Creador de la saga', d: 'Dirección', r: 'Dirección creativa', s: 'Diseño', w: 'Guion', m: 'Música' };
   var CAMPO = { d: 'director', s: 'designer', w: 'writer', m: 'composer' };
   function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim(); }
 
@@ -77,7 +77,7 @@
   }
 
   var api = { ROLES: ROLES, norm: norm, parse: parse, encaja: encaja, candidatos: candidatos, parecido: parecido, lookup: lookup };
-  // { c, d, s, w, m } del juego, con listas de nombres; en cada papel gana lo guardado en la ficha
+  // { c, d, r, s, w, m } del juego, con listas de nombres; en cada papel gana lo guardado en la ficha
   api.de = function (g) {
     var k = norm(g.titulo), y = parseInt(g.fechaLanzamiento, 10), o = {}, fijo = (root.GT_CREDITOS || {})[k] || {}, mio = g.creditos || {};
     Object.keys(ROLES).forEach(function (r) {

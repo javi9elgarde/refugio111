@@ -73,6 +73,13 @@
 .ws-placa b { display: block; font-size: 1rem; line-height: 1.25; overflow-wrap: anywhere; }
 .ws-placa small { font-size: 0.83rem; color: #dfe5ef; }
 .ws-placas--fo { margin-bottom: 1.6rem; }
+/* estudios: media casilla para el logo, media para el nombre */
+.ws-placa--est { display: grid; grid-template-columns: 1fr 1fr; gap: 0; min-height: 112px; padding: 0; overflow: hidden; }
+.ws-placas:has(.ws-placa--est) { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.ws-placa--est .ws-logo { box-sizing: border-box; width: 100%; height: 112px; padding: 16px 14px; border-right: 1px solid color-mix(in srgb, var(--luz) 22%, transparent); background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--luz) 12%, transparent), rgba(0,0,0,0.22)); }
+.ws-placa--est .ws-logo--no { font: 700 1.9rem var(--disp); }
+.wk-azul .ws-placas .ws-placa--est.is-larga b { font-size: 0.84rem; }
+.ws-placa--est .ws-placa__t { padding: 0.6rem 0.7rem; } .ws-placas .ws-placa--est b { font-size: 1rem; overflow-wrap: break-word; }
 .ws-pasillo { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 3rem; }
 .ws-pasillo a { display: grid; gap: 0.2rem; padding: 1.1rem 1.3rem; border-radius: 6px; background: var(--pared); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--luz) 45%, transparent), inset 0 60px 60px -40px color-mix(in srgb, var(--luz) 30%, transparent); }
 .ws-pasillo a:last-child { text-align: right; }
@@ -88,7 +95,6 @@
 .ws-ix input::placeholder { color: #a5afc4; }
 .ws-ix h2 { margin: 1.9rem 0 0.9rem; font: 700 1.1rem Inter, system-ui, sans-serif; color: #fff; }
 .ws-gr .ws-placa { min-height: 118px; }
-.ws-gr .ws-placa .ws-logo { width: 74px; height: 66px; }
 .ws-gr .ws-placa b { font: 400 1.02rem/1.3 var(--disp); }
 
 @media (max-width: 900px) {
@@ -101,7 +107,7 @@
 @media (max-width: 560px) {
   .ws-cart { padding: 1.2rem; }
   .ws-cus { grid-template-columns: minmax(0, 1fr); }
-  .ws-placas { grid-template-columns: minmax(0, 1fr); }
+  .ws-placas, .ws-placas:has(.ws-placa--est) { grid-template-columns: minmax(0, 1fr); }
   .ws-dat { gap: 0.6rem 1.6rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ws-cu__m, .ws-placa { transition: none; } }

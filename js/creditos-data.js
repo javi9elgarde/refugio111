@@ -2,7 +2,7 @@
    REFUGIO 111 — Creadores: solo los grandes nombres
    · GT_CREADORES: quién sale, en este orden. Para añadir a alguien, su nombre aquí y sus obras debajo.
    · GT_OBRAS: [título (en minúsculas, sin tildes ni signos), papel, nombre, años opcionales]. Vale también para juegos que añadáis más adelante.
-     papeles: c creador de la saga · d dirección · s diseño · w guion · m música
+     papeles: c creador de la saga · d dirección · r dirección creativa · s diseño · w guion · m música
    · GT_CREDITOS: por título exacto, de las fichas de Wikipedia en inglés (CC BY-SA 4.0), solo con gente de la lista.
    · Lo que se escriba en la ficha de un juego manda sobre todo esto.
    ============================================================ */
@@ -20,7 +20,7 @@ window.GT_OBRAS = [
   [/^kingdom hearts/, 'd', 'Tetsuya Nomura'], [/^kingdom hearts/, 'm', 'Yoko Shimomura'],
   [/^nier/, 'd', 'Yoko Taro'], [/^nier/, 'm', 'Keiichi Okabe'], [/^alan wake|^max payne$|^max payne 2/, 'w', 'Sam Lake'], [/^bioshock/, 'c', 'Ken Levine'],
   [/^(grand theft auto|gta) (iii|3|iv|4|v|5|vice city|san andreas)\b|^red dead redemption|^max payne 3/, 'w', 'Dan Houser'],
-  [/^uncharted/, 'c', 'Amy Hennig'], [/^god of war/, 'c', 'David Jaffe'], [/^god of war$/, 'd', 'David Jaffe', 2004, 2012], [/^god of war$/, 'd', 'Cory Barlog', 2017, 2023], [/^god of war$|^god of war ragnarok/, 'm', 'Bear McCreary', 2017, 2025], [/^god of war (ii|2)$/, 'd', 'Cory Barlog'],
+  [/^uncharted/, 'c', 'Amy Hennig'], [/^god of war/, 'c', 'David Jaffe', 2004, 2007], [/^god of war$/, 'd', 'David Jaffe', 2004, 2007], [/^god of war$/, 'd', 'Cory Barlog', 2017, 2023], [/^god of war$|^god of war ragnarok/, 'm', 'Bear McCreary', 2017, 2025], [/^god of war (ii|2)$/, 'd', 'Cory Barlog'],
   [/smash bros|^kirby/, 'c', 'Masahiro Sakurai'], [/^pokemon/, 'c', 'Satoshi Tajiri'], [/zelda (majora|the wind waker|twilight princess)/, 'd', 'Eiji Aonuma'], [/zelda (breath|tears|skyward)/, 'd', 'Hidemaro Fujibayashi'],
   [/^shenmue|^virtua fighter/, 'c', 'Yu Suzuki'], [/^yakuza|^like a dragon/, 'c', 'Toshihiro Nagoshi'], [/^gang of dragon/, 'd', 'Toshihiro Nagoshi'], [/^dragon s dogma/, 'd', 'Hideaki Itsuno'], [/^no more heroes|^killer7/, 'd', 'Goichi Suda'],
   [/^silent hill|^gravity rush|^slitterhead/, 'c', 'Keiichiro Toyama'], [/^silent hill( [234]| the room)?( remake)?$/, 'm', 'Akira Yamaoka'], [/^bloodstained/, 'c', 'Koji Igarashi'], [/^persona [345]( royal| golden)?$/, 'd', 'Katsura Hashino'], [/^persona [345]\b/, 'm', 'Shoji Meguro'],
@@ -80,10 +80,10 @@ window.GT_CREDITOS = {
 "gears of war":{"s":["Cliff Bleszinski"]},
 "gears of war 2":{"s":["Cliff Bleszinski"]},
 "gen atlas":{"d":["Fumito Ueda"]},
-"god of war ii":{"d":["Cory Barlog","David Jaffe"],"s":["Cory Barlog"],"w":["Cory Barlog"]},
+"god of war ii":{"d":["Cory Barlog"],"r":["David Jaffe"],"s":["Cory Barlog"],"w":["Cory Barlog"]},
 "god of war iii":{"d":["Stig Asmussen"],"w":["Stig Asmussen"]},
-"god of war laufey":{"m":["Bear McCreary"]},
-"god of war ragnarok":{"m":["Bear McCreary"]},
+"god of war laufey":{"r":["Cory Barlog"],"m":["Bear McCreary"]},
+"god of war ragnarok":{"r":["Cory Barlog"],"m":["Bear McCreary"]},
 "god of war sons of sparta":{"m":["Bear McCreary"]},
 "grand theft auto v":{"w":["Dan Houser"]},
 "gravity rush":{"d":["Keiichiro Toyama"],"w":["Keiichiro Toyama"]},

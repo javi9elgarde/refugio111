@@ -1,6 +1,6 @@
 /* ============================================================
    REFUGIO 111 — El Archivo 111: fotos de los creadores (creadores/{id}.webp, 400 × 400, la cara centrada)
-   id de la pieza: [autor de la foto, licencia, de dónde sale]. Casi todas piden citar al autor: el crédito sale en su ficha y en su sala.
+   id de la pieza: [autor de la foto, licencia, de dónde sale]; vacío si la foto la habéis pasado vosotros. Casi todas piden citar al autor: el crédito sale en su ficha y en su sala.
    Quien no está aquí sale con sus iniciales.
    ============================================================ */
 window.WIKI_FOTOS = {
@@ -25,7 +25,7 @@ window.WIKI_FOTOS = {
   'igarashi': ["Luigi Novi", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:10.5.17KojiIgarashiPortraitByLuigiNovi1.jpg"],
   'iwata': ["", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Satoru_Iwata_GDC_2011_(cropped).jpg"],
   'iwatani': ["", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Toru_Iwatani,_creator_of_Pac-Man,_at_GDC_2011.jpg"],
-  'jaffe': ["Wmjurg", "CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:David_Jaffe.jpg"],
+  'jaffe': ["", "", ""], // la pasasteis vosotros
   'kojima': ["", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Hideo_Kojima_20100702_Japan_Expo_1_(cropped).jpg"],
   'kutaragi': ["", "CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Ken_Kutaragi_-_Game_Developers_Choice_Awards_2014_(cropped).jpg"],
   'lake': ["Michael Förtsch", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Sam_Lake-MichaelF%C3%B6rtsch.jpg"],
