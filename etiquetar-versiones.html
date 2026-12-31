@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Refugio 111 — Remakes y remasters</title>
+  <link rel="icon" type="image/png" href="logonavegador.png">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { max-width: 860px; margin: 0 auto; padding: 1.5rem 1rem 7rem; font: 1rem/1.5 Inter, 'Segoe UI', system-ui, sans-serif; background: #08121d; color: #eaf2fb; }
+    a { color: #8fdcff; } h1 { margin: 0.8rem 0 0.5rem; font-size: 1.5rem; line-height: 1.25; color: #ffd000; } h2 { margin: 2rem 0 0.6rem; font-size: 1.05rem; color: #ffd000; }
+    p { max-width: 68ch; color: #b9cbe0; } h2 + p { margin-bottom: 0.7rem; font-size: 0.92rem; }
+    ul { display: grid; gap: 8px; list-style: none; }
+    li { display: grid; grid-template-columns: 1fr auto auto; gap: 0.5rem 0.9rem; align-items: center; padding: 0.6rem 0.9rem; border: 1px solid #28425c; border-radius: 8px; background: #0e1c2b; }
+    li.is-fuera { border-color: #ffd000; } li b { display: block; line-height: 1.3; } li small { font-size: 0.88rem; color: #a9bdd4; } li small em { font-style: normal; color: #ffd000; }
+    select, input[type="search"] { min-height: 44px; padding: 0 0.7rem; border: 1px solid #35506b; border-radius: 6px; background: #0a1420; color: inherit; font: inherit; } input[type="search"] { width: 100%; margin-bottom: 0.7rem; }
+    label { display: flex; align-items: center; gap: 0.55rem; min-height: 44px; font-weight: 600; cursor: pointer; } label input { width: 24px; height: 24px; accent-color: #ffd000; }
+    .bar { position: fixed; inset: auto 0 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: center; padding: 0.8rem 1rem calc(0.8rem + env(safe-area-inset-bottom)); border-top: 1px solid #28425c; background: #0a1826; }
+    .bar button { min-height: 48px; padding: 0 1.5rem; border: 0; border-radius: 8px; background: #ffd000; color: #081521; font: 700 1rem inherit; font-family: inherit; cursor: pointer; } .bar button:disabled { opacity: 0.4; cursor: not-allowed; }
+    :focus-visible { outline: 2px solid #ffd000; outline-offset: 2px; }
+    @media (max-width: 640px) { li { grid-template-columns: 1fr auto; } li > span { grid-column: 1 / -1; } select { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <a href="biblioteca.html">Volver a la Biblioteca</a>
+  <h1>Remakes y remasters</h1>
+  <p>Marca los que no deban contar para VAULTY ni para los rankings. No se guarda nada hasta que pulses Guardar. Las notas, las horas y las partidas no se tocan.</p>
+  <main id="lista"><p style="margin-top:1.5rem">Cargando la Biblioteca…</p></main>
+  <div class="bar"><span id="estado" role="status"></span><button type="button" id="guardar" disabled>Guardar</button></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"       defer></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"      defer></script>
+<script src="firebase-config.js?v=20261229e" defer></script>
+<script src="js/obras.js?v=20261229e" defer></script>
+<script src="js/sync-manager.js?v=20261231o" defer></script>
+<script src="main.js?v=20261231o"            defer></script>
+<script src="js/estudios.js?v=20261231o" defer></script>
+<script src="js/versiones.js?v=20261231o" defer></script>
+<script src="js/ficha.js?v=20261231o" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+  var GT = window.GT, esc = GT.Utils.escapeHtml, $ = function (id) { return document.getElementById(id); };
+  var TIPOS = { remake: 'Remake', remaster: 'Remaster', relanzamiento: 'Relanzamiento' };
+  var cambios = {}, extra = {}, q = ''; // id: { fuera, tipo }
+
+  function anio(g) { return (g.fechaLanzamiento || '').slice(0, 4); }
+  function version(g) { var v = GT.Versiones.de(g); return v && v.t !== 'no' ? v : null; }
+  function original(g) { // lo que hay guardado, con el tipo propuesto si aún no tiene
+    var v = version(g); return { fuera: !!g.tipoLanzamiento && !g.cuentaVaulty, tipo: g.tipoLanzamiento || (!v ? 'remaster' : v.t === 'coleccion' ? 'relanzamiento' : v.t) };
+  }
+  function ahora(g) { return cambios[g.id] || original(g); }
+  function fila(g) {
+    var a = ahora(g), v = version(g), n = GT.Registro.getNotaMedia(g.id), y = anio(g), r = y && n !== null ? GT.Registro.getRanking(y) : [];
+    var de = v ? (v.t === 'coleccion' ? 'colección de ' + v.de.length + ' juegos' : (v.t === 'remake' ? 'remake de ' : 'edición de ') + v.de[0].t) : '';
+    return '<li data-id="' + esc(g.id) + '"' + (a.fuera ? ' class="is-fuera"' : '') + '><span><b>' + esc(g.titulo) + '</b><small>' + [y || 'Sin fecha', n !== null ? 'nota ' + GT.Utils.formatScore(n) : 'sin nota', esc(de)].filter(Boolean).join(', ') +
+      (r[0] && r[0].juegoId === g.id ? '. <em>Es el número 1 de ' + y + (r[1] ? '; si no cuenta, pasa a serlo ' + esc((GT.Biblioteca.getById(r[1].juegoId) || {}).titulo || '') : '') + '</em>' : '') + '</small></span>' +
+      '<select aria-label="Qué es ' + esc(g.titulo) + '">' + Object.keys(TIPOS).map(function (t) { return '<option value="' + t + '"' + (t === a.tipo ? ' selected' : '') + '>' + TIPOS[t] + '</option>'; }).join('') + '</select>' +
+      '<label><input type="checkbox"' + (a.fuera ? ' checked' : '') + '>No cuenta</label></li>';
+  }
+  function lista(l) { return '<ul>' + l.sort(function (a, b) { return anio(a).localeCompare(anio(b)) || a.titulo.localeCompare(b.titulo); }).map(fila).join('') + '</ul>'; }
+  function busca() {
+    var N = GT.Versiones.norm, b = N(q);
+    return GT.Biblioteca.getAll().filter(function (g) { return !g.tipoLanzamiento && !version(g) && (extra[g.id] || (b.length > 1 && N(g.titulo).indexOf(b) >= 0)); }).slice(0, 30);
+  }
+  function pinta() {
+    var B = GT.Biblioteca.getAll(), nuevos = B.filter(function (g) { return !g.tipoLanzamiento && version(g); }), ya = B.filter(function (g) { return g.tipoLanzamiento; });
+    $('lista').innerHTML = '<h2>Cuentan ahora: ' + nuevos.length + '</h2><p>Parecen versiones de otro juego, pero están puestos como juego nuevo. Los que dejes sin marcar siguen igual.</p>' + lista(nuevos) +
+      '<h2>Ya etiquetados: ' + ya.length + '</h2><p>Si le quitas la marca a uno, vuelve a contar y conserva su etiqueta.</p>' + lista(ya) +
+      '<h2>¿Falta alguno?</h2><p>Busca cualquier otro juego de la Biblioteca y márcalo.</p><input type="search" id="q" placeholder="Título del juego" aria-label="Buscar un juego" autocomplete="off"><div id="otros"></div>';
+    $('q').value = q; $('otros').innerHTML = lista(busca()); barra();
+  }
+  function barra(msg) {
+    var n = Object.keys(cambios).length; $('guardar').disabled = !n;
+    $('guardar').textContent = n ? 'Guardar ' + n + (n === 1 ? ' cambio' : ' cambios') : 'Guardar'; $('estado').textContent = msg || (n ? '' : 'Sin cambios');
+  }
+  $('lista').addEventListener('input', function (e) { if (e.target.id === 'q') { q = e.target.value; $('otros').innerHTML = lista(busca()); } });
+  $('lista').addEventListener('change', function (e) {
+    var li = e.target.closest('li'), g = li && GT.Biblioteca.getById(li.dataset.id); if (!g) return;
+    var o = original(g), c = { fuera: li.querySelector('input').checked, tipo: li.querySelector('select').value };
+    // cambiar solo el tipo de uno que está como juego nuevo no guarda nada: sigue siendo juego nuevo hasta que se marca
+    if (c.fuera === o.fuera && (c.tipo === o.tipo || !g.tipoLanzamiento)) delete cambios[g.id]; else cambios[g.id] = c;
+    extra[g.id] = c.fuera; li.classList.toggle('is-fuera', c.fuera); barra();
+  });
+  $('guardar').addEventListener('click', function () {
+    var ids = Object.keys(cambios);
+    ids.forEach(function (id) { var c = cambios[id]; GT.Biblioteca.update(id, { tipoLanzamiento: c.tipo, cuentaVaulty: !c.fuera }); });
+    cambios = {}; extra = {}; q = ''; GT.Versiones.cambia(); pinta(); barra(ids.length + (ids.length === 1 ? ' juego guardado.' : ' juegos guardados.')); // si algo falla, avisa sync-manager
+  });
+  GT.onDataReady(pinta);
+});
+</script>
+</body>
+</html>
