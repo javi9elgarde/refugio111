@@ -206,6 +206,7 @@
     d.plataformas.forEach(function(x) { addUnique(selectedPlataformas, x); });
     renderGeneroChips();
     renderPlataformaChips();
+    verVersion();
   }
 
   function pickHit(i) {
@@ -256,6 +257,19 @@
 
   /* ── RENDER CARD ────────────────────────────────────────── */
   var POCOS = 50; // hasta cuántos juegos filtrados salen seguidos, por fecha
+  /* el mismo juego en varias ediciones (original y remasters) es una sola carátula: la que hayáis jugado o, si no, la más nueva. Los remakes van aparte */
+  var _rep = {};
+  function agrupa(games) {
+    _rep = {}; var V = window.GT.Versiones, hay = {}, esta = {};
+    Registro.getAll().forEach(function (r) { hay[r.juegoId] = 1; }); games.forEach(function (g) { esta[g.id] = 1; });
+    games.forEach(function (g) {
+      if (_rep[g.id]) return;
+      var l = V.mismos(g).filter(function (x) { return esta[x.id]; }); if (l.length < 2) return;
+      l.sort(function (a, b) { return (hay[b.id] || 0) - (hay[a.id] || 0) || (b.fechaLanzamiento || '').localeCompare(a.fechaLanzamiento || ''); }).forEach(function (x) { _rep[x.id] = { id: l[0].id, n: l.length }; });
+    });
+    return games.filter(function (g) { return !_rep[g.id] || _rep[g.id].id === g.id; });
+  }
+
   function renderCard(game, conAnio) {
     var notaMedia = Registro.getNotaMedia(game.id);
     var sc = Utils.scoreColor(notaMedia);
@@ -313,7 +327,7 @@
 
     return '<div class="game-card' + (off ? ' is-off' : '') + (isReleasedNoDur ? ' game-card--nodur' : '') + '" data-id="' + game.id + '">' +
       '<div class="game-card__cover">' +
-        coverContent + pendDots + proxRibbon + eaBadge +
+        coverContent + pendDots + proxRibbon + eaBadge + (_rep[game.id] ? '<div class="game-card__vers">' + _rep[game.id].n + ' versiones</div>' : '') +
         '<div class="game-card__overlay"></div>' +
         (game.saga
           ? '<div class="game-card__saga-overlay">' +
@@ -427,7 +441,7 @@
     }
     // Wait one frame for the DOM to update before scrolling
     requestAnimationFrame(function() {
-      var card = document.querySelector('.game-card[data-id="' + id + '"]');
+      var card = document.querySelector('.game-card[data-id="' + (_rep[id] ? _rep[id].id : id) + '"]');
       if (card) {
         card.scrollIntoView({ behavior: 'smooth', block: 'center' });
         card.classList.add('game-card--highlight');
@@ -458,7 +472,7 @@
   /* ── RENDER GRID ────────────────────────────────────────── */
   function renderGrid() {
     var animate = !_skipAnim;
-    var games = Filtros.apply(baseGames());
+    var games = agrupa(Filtros.apply(baseGames()));
 
     var grid    = document.getElementById('gameGrid');
     var empty   = document.getElementById('emptyState');
@@ -968,6 +982,7 @@
     document.getElementById('fEarlyAccess').checked = false;
     document.getElementById('fFechaEA').value = '';
     ponCierre({ cierre: '' });
+    ponVersion({});
     document.getElementById('fSaga').value = '';
     setHypeSelector(0);
     updateHypeFormVisibility();
@@ -979,6 +994,27 @@
     renderPlataformaChips();
     document.getElementById('gameModal').classList.add('open');
     document.getElementById('fTitulo').focus();
+  }
+
+  /* ── ¿ES UNA VERSIÓN DE OTRO JUEGO? Se propone lo que detecte js/versiones.js y se puede cambiar a mano ── */
+  function el(id) { return document.getElementById(id); }
+  function ponVersion(g) {
+    var m = g.versionDe || {}; el('fVer').value = m.t || '';
+    el('fVerDe').value = (m.de || []).map(function (s) { return s.replace(/\|(\d+)$/, ' ($1)'); }).join('\n'); verVersion();
+  }
+  function verVersion() {
+    var k = el('fVer').value, v = window.GT.Versiones.detecta(el('fTitulo').value.trim(), el('fTipoLanzamiento').value), l = v && !v.mismo ? v.de.map(function (w) { return w.t + (w.y ? ' (' + w.y + ')' : ''); }) : [];
+    el('fVerInfo').textContent = k === '' ? (l.length ? (v.t === 'coleccion' ? 'Detectado: colección con ' : v.t === 'remake' ? 'Detectado: remake de ' : 'Detectado: el mismo juego que ') + l.join(', ') + '.' : 'No parece una versión de otro juego.')
+      : k === 'coleccion' ? 'Si habéis jugado solo a alguno, lo mejor es apuntar cada juego por separado, con su nota. Si la apuntáis entera, en su ficha se marca a cuáles jugó cada uno.'
+      : k === 'remaster' ? 'Haberlo jugado cuenta también para el original.' : k === 'remake' ? 'Lleva su propia nota. El original sale como jugado en su remake.' : 'No se enlaza con ningún otro.';
+    var pide = k !== '' && k !== 'no'; el('fVerDeF').hidden = !pide;
+    if (pide && !el('fVerDe').value.trim() && l.length) el('fVerDe').value = l.join('\n');
+    el('fVerDeL').textContent = k === 'coleccion' ? 'Qué juegos trae, uno por línea' : 'De qué juego'; el('fVerDe').rows = k === 'coleccion' ? 4 : 1;
+  }
+  function versionDelForm() { // null: que se detecte sola
+    var k = el('fVer').value; if (!k) return null; if (k === 'no') return { t: 'no', de: [] };
+    var l = el('fVerDe').value.split('\n').map(function (s) { return s.trim().replace(/\s*\((\d{4})\)$/, '|$1'); }).filter(Boolean);
+    return l.length ? { t: k, de: k === 'coleccion' ? l : l.slice(0, 1) } : null;
   }
 
   // la excepción de VAULTY solo aparece si el juego es remake, remaster o relanzamiento
@@ -1015,6 +1051,7 @@
     document.getElementById('fEarlyAccess').checked   = !!game.earlyAccess;
     document.getElementById('fFechaEA').value          = game.fechaEarlyAccess || '';
     ponCierre(game);
+    ponVersion(game);
     document.getElementById('fSaga').value = game.saga || '';
     setHypeSelector(parseInt(game.hype) || 0);
     updateHypeFormVisibility();
@@ -1189,6 +1226,7 @@
     };
 
     var _cr = creditosDelForm(); if (_cr) data.creditos = _cr;
+    var _ve = versionDelForm(); if (_ve || (state.editId && (Biblioteca.getById(state.editId) || {}).versionDe)) data.versionDe = _ve;
     if (state.editId) {
       Biblioteca.update(state.editId, data, state.editVersion);
       Toast.show('Juego actualizado ✓');
@@ -1197,6 +1235,7 @@
       Toast.show('Juego añadido ✓');
     }
 
+    window.GT.Versiones.cambia();
     closeModal();
     if (state.editId) { Filtros.datos(); renderGrid(); }
   }
@@ -1219,6 +1258,7 @@
 
     safe(initAlphaBar, 'initAlphaBar');
     safe(populateDateSelects, 'populateDateSelects');
+    ['fVer', 'fTipoLanzamiento', 'fTitulo'].forEach(function (id) { el(id).addEventListener(id === 'fTitulo' ? 'input' : 'change', verVersion); });
     safe(initHypeSelector, 'initHypeSelector');
     coverPreview = initCoverPreview();
     initExtrasPreview();

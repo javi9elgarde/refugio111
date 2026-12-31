@@ -176,6 +176,8 @@ a.wk-n:hover .wk-n__d { transform: scale(1.12); }
 .wk-who { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.3rem; padding: 0; flex: 1 0 100%; }
 .wk-who li { display: flex; align-items: center; gap: 0.45rem; }
 .wk-who .wk-face { width: 34px; height: 34px; }
+.wk-who .wk-face { flex: none; } .wk-who small { font-size: 0.86rem; line-height: 1.35; color: var(--ink2); }
+@media (max-width: 640px) { .wk-who li:has(small) { flex-wrap: wrap; } .wk-who small { flex: 1 0 100%; } }
 .wk-note { font-size: 0.86rem; color: var(--ink2); }
 .wk-next { display: grid; margin-top: auto; padding: 0.9rem 1.1rem; border-radius: 10px; color: #fff !important; line-height: 1.4; background: linear-gradient(color-mix(in srgb, var(--ac) 86%, #fff), var(--ac) 50%, color-mix(in srgb, var(--ac) 88%, #000) 51%, var(--ac)); }
 .wk-next small, .wk-next span { font-size: 0.86rem; }

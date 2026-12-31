@@ -18,7 +18,7 @@
     titulo: 'Título', portadaUrl: 'Portada', descripcion: 'Descripción', duracion: 'Duración', fechaLanzamiento: 'Lanzamiento',
     desarrollador: 'Desarrollador', creditos: 'Creadores', generos: 'Géneros', plataformas: 'Plataformas', pendiente: 'Pendiente', pendientePor: 'Pendiente de',
     tipoLanzamiento: 'Tipo', earlyAccess: 'Early Access', cierre: 'Cierre', fechaCierre: 'Fecha de cierre', saga: 'Saga', hype: 'Hype', trailer: 'Tráiler',
-    jugador: 'Jugador', estado: 'Estado', nota: 'Nota', horas: 'Horas', mes: 'Mes', 'año': 'Año',
+    versionDe: 'Versión de', jugados: 'Juegos de la colección', jugador: 'Jugador', estado: 'Estado', nota: 'Nota', horas: 'Horas', mes: 'Mes', 'año': 'Año',
     plataformaJugada: 'Plataforma', comentario: 'Comentario', juegoId: 'Juego'
   };
 

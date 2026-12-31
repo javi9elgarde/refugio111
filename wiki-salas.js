@@ -176,7 +176,7 @@ window.GT.WikiSalas = (function () {
   function apagada(x) {
     var o = window.WIKI.piezas[x.p], f = (window.WIKI.portadas[x.p] || [])[1], m = maquina(x.p);
     return '<div class="wm-c__w"><a href="#/pieza/' + x.p + '" aria-label="' + esc(o.t) + ', ver en el Archivo"><span class="wm-c__m"><i>' + esc(o.t) + '</i>' + (f ? '<img loading="lazy" src="https://images.igdb.com/igdb/image/upload/t_screenshot_med/' + esc(f) + '.jpg" alt="" onerror="this.remove()">' : '') + '</span>' +
-      '<span class="wm-c__t"><b>' + esc(o.t) + '</b><small>' + o.y + (m ? ' · ' + esc(m) : '') + '</small></span></a><button type="button" class="wm-c__add" data-act="anadir" data-p="' + x.p + '" aria-label="Añadir ' + esc(o.t) + ' a la Biblioteca">+<span> Añadir</span></button></div>';
+      '<span class="wm-c__t"><b>' + esc(o.t) + '</b><small>' + o.y + (m ? ' · ' + esc(m) : '') + (GT.Versiones.deObra(o).some(function (e) { return e.v === 'remake' && GT.Versiones.registros(e).length; }) ? '. Jugado en su remake' : '') + '</small></span></a><button type="button" class="wm-c__add" data-act="anadir" data-p="' + x.p + '" aria-label="Añadir ' + esc(o.t) + ' a la Biblioteca">+<span> Añadir</span></button></div>';
   }
   function cronologia(o) {
     var otros = fuera(o).length, elige = o.js.length + otros >= 5; // con cuatro juegos no hay nada que agrupar

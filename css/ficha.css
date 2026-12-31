@@ -234,3 +234,14 @@ button.fx-chip { font-family: inherit; cursor: pointer; } button.fx-chip:hover, 
 @keyframes fxBarre { 0%, 65% { translate: -100% 0; } 100% { translate: 100% 0; } }
 @media (max-width: 1000px) { .fx-med.is-oro { top: auto; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 0.55rem; min-height: 48px; padding: 0 0.5rem 0 0.8rem; border: 0; border-top: 1px solid #ffe9a3; border-radius: 0; background: linear-gradient(#ffe27a, #ffc91f 45%, #d99a12); color: #1c1300; font: 800 1rem var(--mono); cursor: pointer; } .fx-med.is-oro .fx-i { width: 23px; height: 23px; stroke: #4a2e00; } .fx-med.is-oro b { margin-left: auto; padding: 0.5rem 0.7rem; border-radius: 3px; background: #14202e; color: #ffd84a; font-size: 0.8rem; text-transform: uppercase; } }
 @media (prefers-reduced-motion: reduce) { .fx-vit button::after { animation: none; } }
+
+/* versiones del juego y juegos de una colección: panel sobre la portada */
+.fx-chip.is-falta { border-color: #b99a1e; color: #ffd000; }
+.fx-ver { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; } .fx-ver__p { margin: 0 0 0.7rem; font-size: 0.86rem; line-height: 1.45; color: #b9cbe0; }
+.fx-ver li, .fx-ver li > button[data-ver] { display: flex; align-items: center; gap: 0.6rem; } .fx-ver li { min-height: 48px; padding: 0 0.8rem; border: 1px solid #28425c; border-radius: 6px; background: #0e1c2b; }
+.fx-ver li.is-esta, .fx-ver li.is-no { padding-block: 0.35rem; } .fx-ver li:has(> button[data-ver]) { padding: 0; } .fx-ver li > button[data-ver] { width: 100%; min-height: 48px; padding: 0.3rem 0.8rem; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .fx-ver li > button[data-ver]:hover { background: #17304a; }
+.fx-ver span { flex: 1; min-width: 0; } .fx-ver b { display: block; font-size: 0.92rem; line-height: 1.25; } .fx-ver small { font-size: 0.8rem; color: #a9bdd4; } .fx-ver em { font: 700 1.05rem var(--mono); color: #8fdcff; } .fx-ver .is-esta { border-color: #ffd000; } .fx-ver .is-no { border-style: dashed; }
+.fx-ver__c { flex: none; width: 44px; height: 44px; margin: 2px 0; padding: 2px; border: 2px solid #35506b; border-radius: 50%; background: #0a1420; cursor: pointer; } .fx-cover .fx-ver__c img { position: static; display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; opacity: 0.35; filter: grayscale(1); } .fx-ver__c[aria-pressed="true"] { border-color: #ffd000; } .fx-cover .fx-ver__c[aria-pressed="true"] img { opacity: 1; filter: none; } .fx-ver button:focus-visible { outline: 2px solid #ffd000; outline-offset: 1px; }
+/* «Ver en Biblioteca» se salía de su tecla */
+.fx .modal__footer .btn-primary { flex-grow: 1.35; white-space: nowrap; }
+@media (min-width: 1001px) { .fx .modal__footer .btn { padding-inline: 0.4rem; letter-spacing: -0.02em; } }

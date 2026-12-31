@@ -48,9 +48,10 @@
 
   /* ── VUESTRA BIBLIOTECA ─────────────────────────────────── */
   var _lib = {};
-  function lib(id) { // { game, otra }: el vuestro, o una reedición suya
-    return id in _lib ? _lib[id] : (_lib[id] = P[id].casa ? { game: GT.Biblioteca.getById(P[id].casa) } : GT.Archivo.busca(P[id]));
+  function lib(id) { // { game, v, otra, l }: el vuestro, o una versión suya (js/archivo.js)
+    return id in _lib ? _lib[id] : (_lib[id] = P[id].casa ? deCasa(GT.Biblioteca.getById(P[id].casa)) : GT.Archivo.busca(P[id]));
   }
+  function deCasa(g) { return g ? { game: g, v: 'original', l: [{ g: g, v: 'original' }] } : null; }
   /* ── LO INVESTIGADO (js/saber-data.js): cómo nació, curiosidades y conexiones con su porqué ── */
   var SABER = window.GT_SABER || {}, _tit = null, _mus = {};
   function saber(id) { // x: [{ id: pieza si lo tenéis, t, y, por }]
@@ -71,11 +72,11 @@
   }
   function plays(id) {
     var l = lib(id); if (!l) return [];
+    // cada uno con la versión que jugó: el original antes que un remaster, y el remake solo si no hay otra
     return PLAYERS.map(function (p) {
-      var rs = GT.Registro.getAll().filter(function (r) { return r.jugador === p && r.juegoId === l.game.id; });
-      if (!rs.length) return null;
-      var f = GT.Registro.firstNota(p, l.game.id);
-      return { p: p, nota: f ? parseFloat(f.nota) : null };
+      var e = l.l.filter(function (e) { return GT.Versiones.registros(e, p).length; })[0]; if (!e) return null;
+      var f = GT.Registro.firstNota(p, e.g.id);
+      return { p: p, nota: f ? parseFloat(f.nota) : null, e: e };
     }).filter(Boolean);
   }
   function face(p, extra) { return '<img class="wk-face" src="cara_' + p.toLowerCase() + '.png" alt="' + p + '" title="' + p + (extra || '') + '">'; }
@@ -231,10 +232,15 @@
     var o = P[id], me = GT.getActivePlayer();
     if (o.tipo === 'juego') {
       var l = lib(id), who = plays(id), h = '';
-      if (who.length) h = '<ul class="wk-who">' + who.map(function (w) { return '<li>' + face(w.p) + '<span>' + w.p + '</span><b>' + (w.nota == null ? 'Sin nota' : U.formatScore(w.nota)) + '</b></li>'; }).join('') + '</ul>';
+      if (who.length) h = '<ul class="wk-who">' + who.map(function (w) { return '<li>' + face(w.p) + '<span>' + w.p + '</span><b>' + (w.nota == null ? 'Sin nota' : U.formatScore(w.nota)) + '</b>' + (w.e.v === 'original' ? '' : '<small>' + (w.e.v === 'remake' ? 'en su remake, ' : 'en ') + esc(w.e.g.titulo) + '</small>') + '</li>'; }).join('') + '</ul>';
       else h = '<p>' + (l ? 'Está en vuestra Biblioteca, pero nadie lo ha jugado todavía.' : 'Nadie del Refugio lo ha apuntado todavía.') + '</p>';
-      if (l && l.otra) h += '<p class="wk-note">Lo que tenéis es otra versión: ' + esc(l.game.titulo) + '.</p>';
-      if (!l || l.otra) h += '<button type="button" class="wk-btn wk-btn--on" data-act="anadir" data-p="' + id + '">' + (l ? 'Añadir también el original' : 'Añadir a la Biblioteca') + '</button>';
+      var usadas = who.map(function (w) { return w.e.g.id; });
+      if (l) l.l.forEach(function (e) {
+        var falta = GT.Versiones.sinMarcar(e);
+        if (falta.length) h += '<p class="wk-note">' + esc(falta.join(' y ')) + (falta.length > 1 ? ' tienen' : ' tiene') + ' apuntada la colección «' + esc(e.g.titulo) + '», pero falta marcar a qué juegos. Se hace en su ficha.</p>';
+        else if (e.v !== 'original' && usadas.indexOf(e.g.id) < 0) h += '<p class="wk-note">' + (e.v === 'remaster' ? 'Lo tenéis en «' + esc(e.g.titulo) + '», que es el mismo juego.' : e.v === 'remake' ? 'Tenéis su remake, «' + esc(e.g.titulo) + '», que lleva su propia nota.' : 'Viene en «' + esc(e.g.titulo) + '».') + '</p>';
+      });
+      if (!l || l.v !== 'original') h += '<button type="button" class="wk-btn' + (l ? '' : ' wk-btn--on') + '" data-act="anadir" data-p="' + id + '">' + (l ? 'Añadir también el original' : 'Añadir a la Biblioteca') + '</button>';
       if (l) {
         h += '<button type="button" class="wk-btn" data-act="ficha" data-g="' + esc(l.game.id) + '">Ver nuestra ficha</button>';
         var por = l.game.pendientePor || [];
@@ -440,7 +446,7 @@
   function llegado() { // en cuanto el juego nuevo aparece en la Biblioteca, la ficha lo refleja
     if (!esperando) return;
     _lib = {}; var l = lib(esperando), box = document.getElementById('wkRef');
-    if (!l || l.otra) return;
+    if (!l || l.v !== 'original') return;
     GT.WikiSalas.cambia(); GT.ArchivoCasa.cambia(); GT.WikiSalas.refresca();
     if (box && box.dataset.p === esperando) box.innerHTML = '<h2>En el Refugio</h2>' + refugioHtml(esperando);
     GT.Toast.show('"' + l.game.titulo + '" ya está en la Biblioteca'); esperando = '';

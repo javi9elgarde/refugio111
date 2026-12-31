@@ -8,17 +8,17 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261103">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Refugio 111 — Biblioteca</title>
-  <link rel="stylesheet" href="styles.css?v=20261231m">
+  <link rel="stylesheet" href="styles.css?v=20261231n">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap">
-  <link rel="stylesheet" href="css/ficha.css?v=20261231m">
+  <link rel="stylesheet" href="css/ficha.css?v=20261231n">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#071019">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="stylesheet" href="css/mobile-native.css?v=20261231m">
-  <link rel="stylesheet" href="css/bib-filtros.css?v=20261231m">
-  <link rel="stylesheet" href="css/pip.css?v=20261231m">
+  <link rel="stylesheet" href="css/mobile-native.css?v=20261231n">
+  <link rel="stylesheet" href="css/bib-filtros.css?v=20261231n">
+  <link rel="stylesheet" href="css/pip.css?v=20261231n">
 </head>
 <body>
 
@@ -264,6 +264,18 @@
           <small style="color:var(--txt3);font-size:0.75rem;margin-top:0.3rem;display:block">Remakes, remasters y relanzamientos no cuentan en VAULTY ni en los rankings, salvo que actives la excepción (p. ej. un remake hecho desde cero)</small>
         </div>
         <div class="form-group">
+          <label class="form-label" for="fVer">¿Es una versión de otro juego?</label>
+          <select class="form-select" id="fVer">
+            <option value="">Detectar sola</option>
+            <option value="no">No, es un juego aparte</option>
+            <option value="remaster">Sí, el mismo juego (remaster, port, reedición)</option>
+            <option value="remake">Sí, un remake</option>
+            <option value="coleccion">Sí, una colección de varios</option>
+          </select>
+          <small id="fVerInfo" style="color:var(--txt3);font-size:0.8rem;margin-top:0.3rem;display:block"></small>
+          <div id="fVerDeF" hidden style="margin-top:0.55rem"><label class="form-label" for="fVerDe" id="fVerDeL">De qué juego</label><textarea class="form-input" id="fVerDe" rows="1" placeholder="Beyond Good &amp; Evil (2003)"></textarea></div>
+        </div>
+        <div class="form-group">
           <label class="form-label">Early Access</label>
           <label class="ea-toggle">
             <input type="checkbox" id="fEarlyAccess">
@@ -442,18 +454,19 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"      defer></script>
 <script src="firebase-config.js?v=20261229e" defer></script>
 <script src="js/obras.js?v=20261229e" defer></script>
-<script src="js/sync-manager.js?v=20261231m" defer></script>
-<script src="main.js?v=20261231m"            defer></script>
-<script src="js/estudios.js?v=20261231m" defer></script>
-<script src="js/ficha.js?v=20261231m" defer></script>
+<script src="js/sync-manager.js?v=20261231n" defer></script>
+<script src="main.js?v=20261231n"            defer></script>
+<script src="js/estudios.js?v=20261231n" defer></script>
+<script src="js/versiones.js?v=20261231n" defer></script>
+<script src="js/ficha.js?v=20261231n" defer></script>
 <script src="rawg.js?v=20261022a"            defer></script>
-<script src="igdb.js?v=20261231m"            defer></script>
-<script src="js/logos.js?v=20261231m" defer></script>
-<script src="js/coop-match.js?v=20261231m" defer></script>
-<script src="js/creditos.js?v=20261231m" defer></script>
-<script src="js/creditos-data.js?v=20261231m" defer></script>
-<script src="js/bib-filtros.js?v=20261231m" defer></script>
-<script src="biblioteca.js?v=20261231m" defer></script>
+<script src="igdb.js?v=20261231n"            defer></script>
+<script src="js/logos.js?v=20261231n" defer></script>
+<script src="js/coop-match.js?v=20261231n" defer></script>
+<script src="js/creditos.js?v=20261231n" defer></script>
+<script src="js/creditos-data.js?v=20261231n" defer></script>
+<script src="js/bib-filtros.js?v=20261231n" defer></script>
+<script src="biblioteca.js?v=20261231n" defer></script>
 <script src="js/mobile-ui.js?v=20261030m" defer></script>
 <script src="js/push-manager.js?v=20261030n" defer></script>
 <script src="app.js?v=20261023a" defer></script>

@@ -24,7 +24,7 @@
     return c ? 'https://images.igdb.com/igdb/image/upload/' + (ancha ? 't_screenshot_med/' + c[1] : 't_cover_big/' + c[0]) + '.jpg' : '';
   }
   function azar(id) { var h = 7; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return h; }
-  function lib(id) { return id in cache ? cache[id] : (cache[id] = GT.Archivo.todas(pieza(id), D.versiones[id], D.tocayos[id])); }
+  function lib(id) { return id in cache ? cache[id] : (cache[id] = GT.Versiones.deObra(pieza(id))); }
 
   /* ── SELLOS ─────────────────────────────────────────────── */
   // los del jugador: { id: { nota, platino } }
@@ -34,9 +34,10 @@
     GRUPOS.forEach(function (g) {
       g.l.forEach(function (id) {
         if (out[id]) return;
-        var js = lib(id).filter(function (g) { return mios[g.id]; }); if (!js.length) return;
-        var rs = [].concat.apply([], js.map(function (g) { return mios[g.id]; })), n = GT.Registro.firstNota(quien, js[0].id);
-        out[id] = { g: js[0].id, cuando: Math.max.apply(null, rs.map(function (r) { return (parseInt(r['año'], 10) || 0) * 12 + (parseInt(r.mes, 10) || 0); })), nota: n ? parseFloat(n.nota) : null, platino: rs.some(function (r) { return r.estado === 'Platinado'; }) };
+        // en una colección solo cuentan los juegos que haya marcado
+        var js = lib(id).map(function (e) { return { g: e.g, rs: (mios[e.g.id] || []).filter(function (r) { return GT.Versiones.cuenta(e, r); }) }; }).filter(function (x) { return x.rs.length; }); if (!js.length) return;
+        var rs = [].concat.apply([], js.map(function (x) { return x.rs; })), n = GT.Registro.firstNota(quien, js[0].g.id);
+        out[id] = { g: js[0].g.id, cuando: Math.max.apply(null, rs.map(function (r) { return (parseInt(r['año'], 10) || 0) * 12 + (parseInt(r.mes, 10) || 0); })), nota: n ? parseFloat(n.nota) : null, platino: rs.some(function (r) { return r.estado === 'Platinado'; }) };
       });
     });
     return out;
@@ -252,7 +253,7 @@
   function abre(id) {
     var l = lib(id), o = pieza(id);
     var mio = sellosDe(dueno)[id];
-    if (l.length) return GT.GameDetailModal.open(mio ? mio.g : l[0].id);
+    if (l.length) return GT.GameDetailModal.open(mio ? mio.g : l[0].g.id);
     window.GT_JG.modal(o.t, '<div class="ps-falta"><img src="' + esc(img(id)) + '" alt=""><div><p><b>' + o.y + '.</b> No está en vuestra Biblioteca. Cuando lo juegues, añádelo y apúntalo en el Registro, y se pondrá el sello. Vale cualquier versión.</p>' +
       '<button type="button" class="btn btn-primary" data-ps-mete="' + id + '">Añadir a la Biblioteca</button>' + (W.piezas[id] ? '<a class="btn btn-secondary" href="wiki.html#/pieza/' + id + '">Ver en el Archivo</a>' : '') + '</div></div>');
   }

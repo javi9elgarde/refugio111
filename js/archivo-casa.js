@@ -20,8 +20,11 @@
     Object.keys(P).forEach(function (k) {
       if (P[k].tipo !== 'juego') return;
       var l = GT.Archivo.busca(P[k]); if (!l) return;
-      var s = suyas[l.game.id] = suyas[l.game.id] || { viene: [] };
-      if (l.otra) s.viene.push(k); else { s.es = s.es || k; mias[k] = l.game; }
+      if (!l.otra) mias[k] = l.game;
+      l.l.forEach(function (e) { // el remaster va a la pieza del original; el remake y las colecciones tienen la suya
+        var s = suyas[e.g.id] = suyas[e.g.id] || { viene: [] };
+        if (e.v === 'original' || e.v === 'remaster') s.es = s.es || k; else s.viene.push(k);
+      });
     });
     return suyas;
   }

@@ -33,25 +33,7 @@ window.PASAPORTE = {
   // Premio de cada categoría completada: ruta de la imagen (cuadrada, sin fondo). Mientras esté vacío sale un sello provisional.
   premios: { historia: '', 1958: '', 1978: '', 1985: '', 1990: '', 1995: '', 2000: '', 2005: '', 2013: '', 2020: '' },
 
-  // Vale cualquier versión. Los remakes y remasters con el mismo nombre se encuentran solos; aquí, las que se llaman de otra manera
-  versiones: {
-    uncharted: ['Uncharted: The Nathan Drake Collection'], uncharted2: ['Uncharted: The Nathan Drake Collection'], uncharted4: ['Uncharted: Legacy of Thieves Collection'],
-    'mass-effect': ['Mass Effect Legendary Edition'], 'mass-effect2': ['Mass Effect Legendary Edition'],
-    halo: ['Halo: The Master Chief Collection', 'Halo: Campaign Evolved'], halo2: ['Halo: The Master Chief Collection'],
-    mgs: ['Metal Gear Solid: Master Collection Vol. 1', 'Metal Gear Solid: The Twin Snakes'], mgs2: ['Metal Gear Solid: Master Collection Vol. 1', 'Metal Gear Solid HD Collection'], mgs3: ['Metal Gear Solid Delta: Snake Eater', 'Metal Gear Solid: Master Collection Vol. 1', 'Metal Gear Solid HD Collection'],
-    gta3: ['Grand Theft Auto: The Trilogy - The Definitive Edition'], 'vice-city': ['Grand Theft Auto: The Trilogy - The Definitive Edition'], 'san-andreas': ['Grand Theft Auto: The Trilogy - The Definitive Edition'],
-    crash: ['Crash Bandicoot N. Sane Trilogy'], ff7: ['Final Fantasy VII Remake', 'Final Fantasy VII Rebirth'], bioshock: ['BioShock: The Collection'], 'tomb-raider': ['Tomb Raider I-III Remastered', 'Tomb Raider: Anniversary'],
-    'mario-galaxy': ['Super Mario Galaxy + Super Mario Galaxy 2', 'Super Mario 3D All-Stars'], mario64: ['Super Mario 64 DS', 'Super Mario 3D All-Stars'], smb: ['Super Mario Bros. Deluxe', 'Super Mario All-Stars'], smb3: ['Super Mario All-Stars'],
-    galaxy2: ['Super Mario Galaxy + Super Mario Galaxy 2'], 'tony-hawk3': ['Tony Hawk’s Pro Skater 3 + 4'], 'tony-hawk4': ['Tony Hawk’s Pro Skater 3 + 4'], halo3: ['Halo: The Master Chief Collection'], 'perfect-dark': ['Rare Replay'],
-    'ninja-gaiden-xbox': ['Ninja Gaiden: Master Collection'], 'arkham-city': ['Batman: Return to Arkham'], gow: ['God of War Collection'], gow2: ['God of War Collection'], sotc: ['The Ico & Shadow of the Colossus Collection'], ico: ['The Ico & Shadow of the Colossus Collection'],
-    portal: ['The Orange Box', 'Portal: Companion Collection'], portal2: ['Portal: Companion Collection'], hl2: ['The Orange Box'], persona5: ['Persona 5 Royal'], mk8: ['Mario Kart 8 Deluxe'], persona4: ['Persona 4 Revival'], 'last-of-us': ['The Last of Us Part I', 'The Last of Us Parte I'],
-    'zelda-oot': ['The Legend of Zelda: Ocarina of Time 3D'], majora: ['The Legend of Zelda: Majora’s Mask 3D'], 'zelda-lttp': ['The Legend of Zelda: A Link to the Past / Four Swords'], dmc: ['Devil May Cry HD Collection'], 'chrono-cross': ['Chrono Cross: The Radical Dreamers Edition'],
-    'final-fantasy': ['Final Fantasy Pixel Remaster', 'Final Fantasy I'], ff6: ['Final Fantasy VI Pixel Remaster'], 'dragon-quest': ['Dragon Quest I & II HD-2D Remake'], diablo2: ['Diablo II: Resurrected'], sonic: ['Sonic Origins'], sonic2: ['Sonic Origins'],
-    pokemon: ['Pokémon Rojo Fuego', 'Pokémon Let’s Go, Pikachu!', 'Pokémon Let’s Go, Eevee!', 'Pokémon FireRed', 'Pokémon LeafGreen'], arkham: ['Batman: Return to Arkham'], metroid: ['Metroid: Zero Mission'], 'metal-gear': ['Metal Gear Solid: Master Collection Vol. 1'], castlevania: ['Castlevania Anniversary Collection']
-  },
-
-  // Juegos que se llaman igual pero son otro: el año del que no vale
-  tocayos: { gow: [2018], gow2018: [2005], doom: [2016], mw2: [2022], ssx: [2012], 'tomb-raider': [2013], 'mortal-kombat': [2011], simcity: [2013], sonic: [2006], prince: [2008], 'alone-dark': [2008], 'ninja-gaiden': [2004], 'ninja-gaiden-xbox': [1988] },
+  // Vale cualquier versión de cada juego: las reglas y los nombres, en js/versiones.js
 
   // Los que no están en el Archivo. t: título · a: otros nombres · y: año · img: [carátula, imagen ancha] en IGDB
   extra: {

@@ -6,7 +6,7 @@
 window.GT = window.GT || {};
 
 window.GT.Ficha = (function () {
-  var V = '20261231m', PLAYERS = ['David', 'Javi', 'Mery'];
+  var V = '20261231n', PLAYERS = ['David', 'Javi', 'Mery'];
   var E = window.GT.Estudios;
   function U() { return window.GT.Utils; }
   function esc(t) { return U().escapeHtml(t == null ? '' : String(t)); }
@@ -33,14 +33,17 @@ window.GT.Ficha = (function () {
 
   /* ── LA PANTALLA: nota del Refugio, o lo que falta para que salga ── */
   function palabra(n) { return n >= 9.5 ? 'Leyenda del yermo' : n >= 9 ? 'Obra maestra' : n >= 8 ? 'Muy bueno' : n >= 7 ? 'Bueno' : n >= 6 ? 'Se deja jugar' : n >= 5 ? 'Justito' : 'Radiactivo'; }
-  function pantalla(g) {
+  // sin partidas en esta versión pero sí en otra que es el mismo juego (el remaster, por ejemplo): vale su nota
+  function jugada(g) { var R = window.GT.Registro, hay = function (x) { return R.filter({ juegoId: x.id }).length; }; return hay(g) ? g : window.GT.Versiones.mismos(g).filter(hay)[0] || g; }
+  function pantalla(o) {
+    var g = jugada(o), otra = g !== o;
     var R = window.GT.Registro, media = R.getNotaMedia(g.id), hay = false, out;
     var quien = PLAYERS.map(function (p) {
       var rs = R.filter({ juegoId: g.id }).filter(function (r) { return r.jugador === p; }), f = R.firstNota(p, g.id);
       if (rs.length) hay = true;
       return '<li' + (rs.length ? '' : ' class="is-falta"') + '><img src="cara_' + p.toLowerCase() + '.png" alt=""><span>' + p + '</span><b>' + (f ? U().formatScore(f.nota) : '—') + '</b></li>';
     }).join('');
-    if (media !== null) out = '<small>Nota Refugio</small><strong>' + U().formatScore(media) + '</strong><em>' + palabra(media) + '</em>';
+    if (media !== null) out = '<small>Nota Refugio</small><strong>' + U().formatScore(media) + '</strong><em>' + (otra ? 'En la edición de ' + (g.fechaLanzamiento || '').slice(0, 4) : palabra(media)) + '</em>';
     else if (g.fechaLanzamiento && g.fechaLanzamiento > hoy() && !U().inEarlyAccess(g)) {
       var d = Math.ceil((new Date(g.fechaLanzamiento) - new Date(hoy())) / 864e5);
       out = '<small>Sale en</small><strong>' + d + '</strong><em>' + (d === 1 ? 'día' : 'días') + '</em>';
@@ -57,14 +60,34 @@ window.GT.Ficha = (function () {
     return null;
   }
 
+  /* ── VERSIONES (js/versiones.js): las demás ediciones del juego y, si es una colección, a cuáles jugó cada uno ── */
+  function versiones(g) { // { chip, hoja } o null
+    var V = window.GT.Versiones, v = V.de(g), R = window.GT.Registro;
+    if (v && v.t === 'coleccion') {
+      var rs = R.filter({ juegoId: g.id }), quien = PLAYERS.filter(function (p) { return rs.some(function (r) { return r.jugador === p; }); }), falta = V.sinMarcar({ g: g, v: 'coleccion' }).length;
+      return { chip: falta ? '¿A cuáles jugasteis?' : 'Trae ' + v.de.length + ' juegos', falta: falta, hoja: '<h3>Los juegos de la colección</h3><p class="fx-ver__p">' + (quien.length ? 'Marca a cuáles ha jugado cada uno. Solo esos cuentan en el Archivo y en el pasaporte.' : 'Cuando alguien la apunte en el Registro, aquí se marca a cuáles jugó.') + '</p><ul class="fx-ver">' +
+        v.de.map(function (w) { return '<li><span><b>' + esc(w.t) + '</b>' + (w.y ? '<small>' + w.y + '</small>' : '') + '</span>' + quien.map(function (p) {
+          var on = rs.some(function (r) { return r.jugador === p && V.cuenta({ v: 'coleccion', w: w }, r); });
+          return '<button type="button" class="fx-ver__c" data-col="' + esc(w.t) + '" data-p="' + p + '" aria-pressed="' + on + '" title="' + p + (on ? ' lo ha jugado' : ' no lo ha jugado') + '"><img src="cara_' + p.toLowerCase() + '.png" alt="' + p + '"></button>';
+        }).join('') + '</li>'; }).join('') + '</ul>' };
+    }
+    var l = V.familia(g); if (!l.length) return null;
+    return { chip: l.length + ' versiones', hoja: '<h3>Versiones de este juego</h3><ul class="fx-ver">' + l.map(function (e) {
+      if (!e.g) return '<li class="is-no"><span><b>' + esc(e.w.t) + '</b><small>' + (e.w.y ? e.w.y + ', o' : 'O') + 'riginal. No está en la Biblioteca</small></span></li>';
+      var n = R.getNotaMedia(e.g.id), t = '<span><b>' + esc(e.g.titulo) + '</b><small>' + (e.y ? e.y + ', ' : '') + V.NOMBRE[e.v].toLowerCase() + (e.g.id === g.id ? '. Es esta' : '') + '</small></span>' + (n !== null ? '<em>' + U().formatScore(n) + '</em>' : '');
+      return '<li' + (e.g.id === g.id ? ' class="is-esta">' + t : '><button type="button" data-ver="' + esc(e.g.id) + '">' + t + '</button>') + '</li>';
+    }).join('') + '</ul>' };
+  }
+  function abre(caja, id) { if (caja.closest('#detailModal') && window.GT_Bib) window.GT_Bib.openDetail(id); else window.GT.GameDetailModal.open(id); }
+
   function html(g) {
     var R = window.GT.Registro, ut = U(), ea = ut.inEarlyAccess(g), dur = parseFloat(g.duracion) > 0, t = hoy(), ci = ut.cierre(g), off = ut.apagado(g), salir = !off && !dur && !ea && (!g.fechaLanzamiento || g.fechaLanzamiento > t);
-    var m = medalla(g.id), h = '', ests = E.de(g), plas = g.plataformas || [], entries = R.filter({ juegoId: g.id });
+    var vs = versiones(g), m = medalla(g.id), h = '', ests = E.de(g), plas = g.plataformas || [], entries = R.filter({ juegoId: g.id });
     h += '<div class="fx-g"><div class="fx-cover">' +
       (g.portadaUrl ? '<img src="' + esc(ut.thumb(g.portadaUrl, 1280)) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') +
       '<span class="fx-cover__t">' + esc(g.titulo.charAt(0)) + '</span>' + (off ? '<div class="fx-corte"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO.corte + '</svg><b>SIN SEÑAL</b><small>Juego cerrado' + (ci.fecha ? ' el ' + fecha(ci.fecha) : '') + '</small></div>' : ea ? '<span class="fx-banda fx-banda--ea">Early Access</span>' : salir ? '<span class="fx-banda">Próximamente</span>' : '') +
       (m ? (m.pos === 1 ? '<button type="button" data-camara class="fx-med is-oro">' + ico('copa') + 'VAULTY ' + m.year + '<b>Ver trofeo</b></button>' : '<span class="fx-med">' + ['🥇', '🥈', '🥉'][m.pos - 1] + ' ' + m.pos + 'º en VAULTY ' + m.year + '</span>') : '') +
-      (g.descripcion ? '<div class="fx-hoja" data-h="sin" hidden><h3>Sinopsis</h3><p class="detail-desc">' + esc(g.descripcion) + '</p></div>' : '') + (g.fechaEarlyAccess ? '<div class="fx-hoja" data-h="ea" hidden>' + ut.eaTimeline(g, fecha) + '</div>' : '') + '</div>';
+      (g.descripcion ? '<div class="fx-hoja" data-h="sin" hidden><h3>Sinopsis</h3><p class="detail-desc">' + esc(g.descripcion) + '</p></div>' : '') + (g.fechaEarlyAccess ? '<div class="fx-hoja" data-h="ea" hidden>' + ut.eaTimeline(g, fecha) + '</div>' : '') + (vs ? '<div class="fx-hoja" data-h="ver" hidden>' + vs.hoja + '</div>' : '') + '</div>';
     var lado = '<div class="fx-ests">' +
         ests.slice(0, 2).map(function (e) { return '<a class="fx-est" href="wiki.html#/estudio/' + E.slug(e) + '" title="Todos sus juegos, en su sala del Archivo"><span class="fx-est__n"><small>Estudio</small><b' + (/[^\s-]{14}/.test(e) ? ' class="is-largo"' : '') + '>' + esc(e) + '</b></span><span class="fx-logo" data-est="' + esc(e) + '"></span></a>'; }).join('') + '</div>' +
         (plas.length ? '<div class="fx-plas' + (plas.length > 6 ? ' is-mini' : plas.length > 4 ? ' is-seis' : '') + '" style="--n:' + plas.length + '">' + plas.map(function (p) { return '<a class="fx-pla" href="' + esc(filtro('pla', p)) + '" title="Ver los de ' + esc(p) + '"><span class="fx-logo" data-pla="' + esc(p) + '"></span><b>' + esc(p.replace('Nintendo Switch', 'Switch').replace('Xbox Series X', 'Series X').replace(/^Xbox (?=One|360)/, '')) + '</b></a>'; }).join('') + '</div>' : '') +
@@ -81,6 +104,7 @@ window.GT.Ficha = (function () {
     if (g.saga) ch += chip('saga', 'Saga ' + g.saga, filtro('sag', g.saga.trim()));
     var tipo = { remake: 'Remake', remaster: 'Remaster', relanzamiento: 'Relanzamiento' }[g.tipoLanzamiento];
     if (tipo) ch += chip('caja', tipo + (g.cuentaVaulty ? ', cuenta para VAULTY' : ', no cuenta en rankings'));
+    if (vs) ch += hoja('caja', vs.chip, 'ver').replace('"fx-chip"', '"fx-chip' + (vs.falta ? ' is-falta' : '') + '"');
     if (g.fechaEarlyAccess) ch += hoja('rayo', ea ? 'Early Access' : 'Pasó por Early Access', 'ea'); else if (ea) ch += chip('rayo', 'Early Access', '', 'is-ea');
     if (g.descripcion) ch += hoja('saga', 'Sinopsis', 'sin');
     var hype = parseInt(g.hype, 10) || 0;
@@ -162,6 +186,17 @@ window.GT.Ficha = (function () {
       });
     });
     caja.querySelector('.modal__body').onclick = function (e) {
+      var ver = e.target.closest('[data-ver]'), col = e.target.closest('[data-col]');
+      if (ver) return abre(caja, ver.dataset.ver);
+      if (col) { // un juego de la colección, jugado o no por esa persona: se guarda en su primera partida
+        var R = window.GT.Registro, on = col.getAttribute('aria-pressed') !== 'true', N = window.GT.Versiones.norm;
+        R.filter({ juegoId: g.id, jugador: col.dataset.p }).forEach(function (r, i) {
+          var l = (r.jugados || []).filter(function (t) { return N(t) !== N(col.dataset.col); }); if (on && !i) l.push(col.dataset.col);
+          if (l.join('|') !== (r.jugados || []).join('|')) R.update(r.id, { jugados: l }, r.version || 0);
+        });
+        col.setAttribute('aria-pressed', String(on)); col.title = col.dataset.p + (on ? ' lo ha jugado' : ' no lo ha jugado');
+        var c = caja.querySelector('[data-hoja="ver"]'), vs = versiones(g); c.lastChild.nodeValue = vs.chip; c.classList.toggle('is-falta', !!vs.falta); return;
+      }
       var b = e.target.closest('[data-hoja]'); if (!b) return;
       var on = b.getAttribute('aria-expanded') !== 'true';
       caja.querySelectorAll('[data-hoja]').forEach(function (x) { x.setAttribute('aria-expanded', String(on && x === b)); });
