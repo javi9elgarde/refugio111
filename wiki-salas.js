@@ -19,8 +19,10 @@ window.GT.WikiSalas = (function () {
     M = { est: {}, per: {} };
     var jug = {}; GT.Registro.getAll().forEach(function (r) { var j = jug[r.juegoId] = jug[r.juegoId] || []; if (j.indexOf(r.jugador) < 0) j.push(r.jugador); });
     (window.GT_CREADORES || []).forEach(function (n) { var s = E.slug(n); M.per[s] = { id: s, n: n, d: D.creadores[s], js: [], est: {} }; });
+    // sin jugar en esta edición pero sí en otra del mismo juego: se enciende con esas caras y esa nota, sin contarlo dos veces en los totales
+    function enOtra(g) { var o = !jug[g.id] && GT.Versiones.mismos(g).filter(function (x) { return jug[x.id]; })[0]; return o ? { quien: jug[o.id], nota: GT.Registro.getNotaMedia(o.id), y: anio(o) } : null; }
     GT.Biblioteca.getAll().forEach(function (g) {
-      var it = { g: g, y: anio(g), nota: GT.Registro.getNotaMedia(g.id), quien: jug[g.id] || [] }, c = C.de(g), ests = E.de(g);
+      var it = { otra: enOtra(g),  g: g, y: anio(g), nota: GT.Registro.getNotaMedia(g.id), quien: jug[g.id] || [] }, c = C.de(g), ests = E.de(g);
       ests.forEach(function (n) {
         var s = E.slug(n); if (!s) return;
         var o = M.est[s] = M.est[s] || { id: s, n: n, d: D.estudios[s], js: [], per: {} };
@@ -96,7 +98,7 @@ window.GT.WikiSalas = (function () {
 
   /* ── LA SALA ────────────────────────────────────────────── */
   function cuadro(x, i, mejor) {
-    var g = x.g;
+    var g = x.g; if (x.otra) x = Object.assign({}, x, { quien: x.otra.quien, nota: x.otra.nota });
     return '<li class="ws-cu' + (mejor ? ' is-top' : '') + (x.quien.length ? '' : ' is-no') + '"><button type="button" data-act="ficha" data-g="' + esc(g.id) + '" aria-label="' + esc(g.titulo) + ', abrir ficha">' +
       '<span class="ws-cu__m"><span class="ws-cu__i">' + esc(g.titulo) + '</span>' + (g.portadaUrl ? '<img loading="lazy" src="' + esc(U.thumb(g.portadaUrl, mejor ? 1280 : 640)) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') +
       (x.nota !== null ? '<b class="ws-cu__n">' + U.formatScore(x.nota) + '</b>' : '') + '</span>' +
@@ -191,11 +193,12 @@ window.GT.WikiSalas = (function () {
     });
     function carta(x, tag, gordo) {
       if (x.p) return '<li class="wm-c is-fuera">' + (tag !== null ? '<h3' + (tag ? '' : ' aria-hidden="true"') + '>' + tag + '</h3>' : '') + apagada(x) + '</li>';
+      var quien = x.otra ? x.otra.quien : x.quien, nota = x.otra ? x.otra.nota : x.nota;
       var g = x.g, pl = [].concat(g.plataformas || g.plataforma || []), vistos = [], ic = pl.map(E.plataforma).filter(function (s) { return s && vistos.indexOf(s) < 0 && vistos.push(s); });
-      return '<li class="wm-c' + (gordo ? ' is-top' : '') + (x.quien.length ? '' : ' is-no') + (U.apagado(g) ? ' is-off' : '') + '">' + (tag !== null ? '<h3' + (tag ? '' : ' aria-hidden="true"') + '>' + tag + '</h3>' : '') +
+      return '<li class="wm-c' + (gordo ? ' is-top' : '') + (quien.length ? '' : ' is-no') + (U.apagado(g) ? ' is-off' : '') + '">' + (tag !== null ? '<h3' + (tag ? '' : ' aria-hidden="true"') + '>' + tag + '</h3>' : '') +
         '<button type="button" data-act="ficha" data-g="' + esc(g.id) + '" aria-label="' + esc(g.titulo) + ', abrir ficha"><span class="wm-c__m"><i>' + esc(g.titulo) + '</i>' + (g.portadaUrl ? '<img loading="lazy" src="' + esc(U.thumb(g.portadaUrl, gordo ? 1280 : 640)) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') +
-        (x.quien.length ? '<span class="wm-c__q">' + PLAYERS.filter(function (p) { return x.quien.indexOf(p) >= 0; }).map(cara).join('') + '</span>' : '') + (x.nota !== null ? '<b>' + U.formatScore(x.nota) + '</b>' : '') + '</span>' +
-        '<span class="wm-c__t"><b>' + esc(g.titulo) + '</b><small>' + (x.y || 'Sin fecha') + '</small><span class="wm-c__p" title="' + esc(pl.join(', ')) + '">' + ic.join('') + '</span></span></button></li>';
+        (quien.length ? '<span class="wm-c__q">' + PLAYERS.filter(function (p) { return quien.indexOf(p) >= 0; }).map(cara).join('') + '</span>' : '') + (nota !== null ? '<b>' + U.formatScore(nota) + '</b>' : '') + '</span>' +
+        '<span class="wm-c__t"><b>' + esc(g.titulo) + '</b><small>' + (x.y || 'Sin fecha') + (x.otra ? '. Jugado en la edición de ' + x.otra.y : '') + '</small><span class="wm-c__p" title="' + esc(pl.join(', ')) + '">' + ic.join('') + '</span></span></button></li>';
     }
     // por año casi todos van de uno en uno: una sola línea de tiempo seguida, con el año encima
     if (n === 1) return '<ul class="wm-g wm-g--anio">' + gs.map(function (g) { return g.l.map(function (x, i) { return carta(x, i ? '' : g.t, false); }).join(''); }).join('') + '</ul>';

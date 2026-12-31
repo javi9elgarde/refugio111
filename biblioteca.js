@@ -257,18 +257,8 @@
 
   /* ── RENDER CARD ────────────────────────────────────────── */
   var POCOS = 50; // hasta cuántos juegos filtrados salen seguidos, por fecha
-  /* el mismo juego en varias ediciones (original y remasters) es una sola carátula: la que hayáis jugado o, si no, la más nueva. Los remakes van aparte */
-  var _rep = {};
-  function agrupa(games) {
-    _rep = {}; var V = window.GT.Versiones, hay = {}, esta = {};
-    Registro.getAll().forEach(function (r) { hay[r.juegoId] = 1; }); games.forEach(function (g) { esta[g.id] = 1; });
-    games.forEach(function (g) {
-      if (_rep[g.id]) return;
-      var l = V.mismos(g).filter(function (x) { return esta[x.id]; }); if (l.length < 2) return;
-      l.sort(function (a, b) { return (hay[b.id] || 0) - (hay[a.id] || 0) || (b.fechaLanzamiento || '').localeCompare(a.fechaLanzamiento || ''); }).forEach(function (x) { _rep[x.id] = { id: l[0].id, n: l.length }; });
-    });
-    return games.filter(function (g) { return !_rep[g.id] || _rep[g.id].id === g.id; });
-  }
+  /* el mismo juego en varias ediciones (original y remasters): cada una con su carátula, y una etiqueta que dice cuántas hay */
+  function cuantas(g) { var n = window.GT.Versiones.mismos(g).length; return n > 1 ? '<div class="game-card__vers">' + n + ' versiones</div>' : ''; }
 
   function renderCard(game, conAnio) {
     var notaMedia = Registro.getNotaMedia(game.id);
@@ -327,7 +317,7 @@
 
     return '<div class="game-card' + (off ? ' is-off' : '') + (isReleasedNoDur ? ' game-card--nodur' : '') + '" data-id="' + game.id + '">' +
       '<div class="game-card__cover">' +
-        coverContent + pendDots + proxRibbon + eaBadge + (_rep[game.id] ? '<div class="game-card__vers">' + _rep[game.id].n + ' versiones</div>' : '') +
+        coverContent + pendDots + proxRibbon + eaBadge + cuantas(game) +
         '<div class="game-card__overlay"></div>' +
         (game.saga
           ? '<div class="game-card__saga-overlay">' +
@@ -441,7 +431,7 @@
     }
     // Wait one frame for the DOM to update before scrolling
     requestAnimationFrame(function() {
-      var card = document.querySelector('.game-card[data-id="' + (_rep[id] ? _rep[id].id : id) + '"]');
+      var card = document.querySelector('.game-card[data-id="' + id + '"]');
       if (card) {
         card.scrollIntoView({ behavior: 'smooth', block: 'center' });
         card.classList.add('game-card--highlight');
@@ -472,7 +462,7 @@
   /* ── RENDER GRID ────────────────────────────────────────── */
   function renderGrid() {
     var animate = !_skipAnim;
-    var games = agrupa(Filtros.apply(baseGames()));
+    var games = Filtros.apply(baseGames());
 
     var grid    = document.getElementById('gameGrid');
     var empty   = document.getElementById('emptyState');

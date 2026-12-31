@@ -245,3 +245,4 @@ button.fx-chip { font-family: inherit; cursor: pointer; } button.fx-chip:hover, 
 /* «Ver en Biblioteca» se salía de su tecla */
 .fx .modal__footer .btn-primary { flex-grow: 1.35; white-space: nowrap; }
 @media (min-width: 1001px) { .fx .modal__footer .btn { padding-inline: 0.4rem; letter-spacing: -0.02em; } }
+.fx-estado.is-ed { padding: 0; border: 0; background: none; color: #ffd000; font-family: inherit; text-shadow: none; cursor: pointer; } .detail-entry[data-ver] { cursor: pointer; } .detail-entry[data-ver]:hover .is-ed { text-decoration: underline; text-underline-offset: 3px; } .fx-estado.is-ed:focus-visible { outline: 2px solid #ffd000; outline-offset: 3px; }
