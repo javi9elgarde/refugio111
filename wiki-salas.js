@@ -56,8 +56,11 @@ window.GT.WikiSalas = (function () {
   }
   function vars(o) { var c = color(o); return '--pared:' + c[0] + ';--luz:' + c[1]; }
   function muro(o) { return (o.d && o.d.m) || ['metal', 'madera', 'piedra', 'papel'][o.id.length % 4]; }
-  function foto(o) { // id de la pieza del museo con el mismo nombre, si tiene foto
-    if (!FO) { FO = {}; Object.keys(window.WIKI_FOTOS).forEach(function (k) { FO[E.slug(window.WIKI.piezas[k].t)] = k; }); }
+  function foto(o) { // la de la pieza del museo con el mismo nombre o, si no tiene pieza, la de GT_CARAS
+    if (!FO) {
+      FO = {}; Object.keys(window.GT_CARAS).forEach(function (n) { FO[E.slug(n)] = window.GT_CARAS[n]; });
+      Object.keys(window.WIKI_FOTOS).forEach(function (k) { var p = window.WIKI.piezas[k]; if (p) FO[E.slug(p.t)] = k; });
+    }
     return FO[o.id];
   }
   function med(o) { var f = foto(o); return '<span class="ws-med">' + (f ? '<img src="creadores/' + f + '.webp" alt="" loading="lazy">' : esc(GT.Ficha.iniciales(o.n))) + '</span>'; }
