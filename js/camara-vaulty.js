@@ -117,7 +117,7 @@
     paso(30, 'p-cierra'); paso(560, 'p-golpe'); paso(1250, 'p-gira'); paso(2150, 'p-abre'); en(2950, abierta);
   }
 
-  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'css/camara-vaulty.css?v=20261231h';
+  var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'css/camara-vaulty.css?v=20261231i';
   var lista = new Promise(function (ok) { css.onload = css.onerror = ok; }); document.head.appendChild(css);
   var imgs = ['img/camara-puerta.webp?v=1', 'img/camara-sala.webp?v=1', 'vaulty-trofeo.webp'].map(function (u) { var i = new Image(); i.src = u; return i.decode ? i.decode().catch(function () {}) : null; });
   GT.CamaraVaulty = { SON: SON, abre: function (o) { return Promise.all([lista, Promise.race([Promise.all(imgs), new Promise(function (ok) { setTimeout(ok, 2500); })])]).then(function () { abre(o); }); } };

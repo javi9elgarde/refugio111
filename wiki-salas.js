@@ -68,7 +68,7 @@ window.GT.WikiSalas = (function () {
   }
   function ruta(o, tipo) { return '#/' + (tipo === 'est' ? 'estudio' : 'creador') + '/' + o.id; }
   function placa(o, tipo, nota) {
-    return '<a class="ws-placa ws-placa--' + tipo + (/\S{13}/.test(o.n) ? ' is-larga' : '') + '" style="' + vars(o) + '" href="' + ruta(o, tipo) + '">' + sena(o, tipo) + '<span class="ws-placa__t"><b>' + esc(o.n) + '</b><small>' + esc(nota) + '</small></span></a>';
+    return '<a class="ws-placa ws-placa--' + tipo + (/\S{14}|[A-Z]{12}/.test(o.n) ? ' is-larga' : '') + '" style="' + vars(o) + '" href="' + ruta(o, tipo) + '">' + sena(o, tipo) + '<span class="ws-placa__t"><b>' + esc(o.n) + '</b><small>' + esc(nota) + '</small></span></a>';
   }
   function cuantos(n) { return n === 1 ? '1 juego' : n + ' juegos'; }
 
