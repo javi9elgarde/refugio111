@@ -76,7 +76,7 @@
 .ps-ap .ps-mt { position: absolute; left: 0; top: 0; width: 104px; rotate: -14deg; opacity: 0.62; }
 .ps-prs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.7rem 0.3rem; } .ps-prs button { display: grid; justify-items: center; align-content: start; gap: 0.35rem; padding: 0.35rem 0; border: 0; border-radius: 6px; background: none; color: var(--tinta2); font: 500 0.74rem/1.25 Inter, sans-serif; cursor: pointer; } .ps-prs button:hover { background: rgba(160,120,50,0.13); } .ps-prs small { font-size: inherit; }
 .ps-prs .ps-pr { width: 68px; height: 68px; font: 700 0.86rem 'JetBrains Mono', monospace; }
-.ps-ix--d { flex: 1; grid-auto-rows: minmax(0, 1fr); } .ps-ix--d button { grid-template-columns: 58px 1fr auto; align-content: center; } .ps-ix u { grid-row: 1 / 3; display: grid; place-items: center; } .ps-ix u svg { width: 50px; filter: drop-shadow(0 2px 1px rgba(60,40,10,0.35)); } .ps-ix--d i { grid-column: 2 / -1; }
+.ps-ix--d { flex: 1; grid-auto-rows: minmax(0, 1fr); } .ps-ix--d button { grid-template-columns: 58px 1fr auto; align-content: center; } .ps-ix u { grid-row: 1 / 3; display: grid; place-items: center; } .ps-ix u :is(svg, img) { width: 50px; filter: drop-shadow(0 2px 1px rgba(60,40,10,0.35)); } .ps-ix--d i { grid-column: 2 / -1; }
 
 /* portada de cada era: un sello de correos pegado en la hoja, con su matasellos; debajo, cuánto llevas y el sitio del premio */
 .ps-co { position: relative; flex: 1; min-height: 0; display: flex; margin: 0.2rem 0.4rem; rotate: -1.2deg; filter: drop-shadow(0 1px 1px rgba(70,45,10,0.4)) drop-shadow(0 5px 7px rgba(70,45,10,0.28)); }
@@ -86,7 +86,7 @@
 .ps-pt__in { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; color: #fff; }
 .ps-p--pt { padding-top: 1.6rem; }
 .ps-pt__in::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 42%, rgba(5,7,12,0.88) 78%); }
-.ps-pt__f { position: absolute; inset: 6% 0 34%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; } .ps-pt__f svg { width: auto; height: 48%; filter: drop-shadow(0 12px 9px rgba(0,0,0,0.45)); }
+.ps-pt__f { position: absolute; inset: 6% 0 34%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; } .ps-pt__f :is(svg, img) { width: auto; height: 48%; filter: drop-shadow(0 12px 9px rgba(0,0,0,0.45)); }
 .ps-pt__t { position: relative; z-index: 1; padding: 1.3rem 1.4rem; } .ps-pt__t p { margin: 0; font: 700 1rem 'JetBrains Mono', monospace; color: #ffd66b; } .ps-pt__t h3 { margin: 0.2rem 0 0.35rem; font: 800 2rem/1.1 'JetBrains Mono', monospace; letter-spacing: -0.03em; } .ps-pt__t span { font-size: 0.95rem; line-height: 1.45; color: #e2e7f0; }
 .ps-pt--1958 { background: radial-gradient(circle at 50% 34%, rgba(90,255,160,0.35), transparent 40%), repeating-linear-gradient(0deg, rgba(90,255,160,0.12) 0 1px, transparent 1px 22px), repeating-linear-gradient(90deg, rgba(90,255,160,0.12) 0 1px, transparent 1px 22px), #04140c; }
 .ps-pt--1978 { background: linear-gradient(#ff2e88 0 0) 50% 6% / 62% 8px no-repeat, linear-gradient(#ff2e88 0 0) 50% 9% / 80% 8px no-repeat, linear-gradient(#22d3ee 0 0) 50% 62% / 80% 8px no-repeat, linear-gradient(#22d3ee 0 0) 50% 65% / 62% 8px no-repeat, #0a0310; }

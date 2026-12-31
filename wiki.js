@@ -98,13 +98,13 @@
   var DIBUJO = window.WIKI_DIBUJOS; // wiki-consolas.js
 
   /* ── PIEZAS ─────────────────────────────────────────────── */
-  var POSTER = window.WIKI_POSTERS, FOTOS = window.WIKI_FOTOS;
+  var FOTOS = window.WIKI_FOTOS;
   var ART = { // lo que se ve de cada pieza (sin enlace)
     juego: function (id) {
       var o = P[id], con = (o.c || [])[0] || 'pc';
       return '<span class="wk-box" data-con="' + con + '" style="--h:' + hue(id) + '"><span class="wk-box__f"><span class="wk-box__t">' + esc(o.t) + '</span><img data-cover="' + id + '" alt=""></span></span>';
     },
-    consola: function (id) { return '<span class="wk-con">' + (POSTER[id] ? '<img src="' + POSTER[id].sola + '" alt="" draggable="false">' : DIBUJO[id]) + '</span>'; },
+    consola: function (id) { return '<span class="wk-con">' + DIBUJO[id] + '</span>'; },
     estudio: function (id) {
       var l = GT.Estudios.logo(P[id].t);
       return l ? '<span class="wk-plaque wk-plaque--l"><i>' + l + '</i><b>' + esc(P[id].t) + '</b></span>' : '<span class="wk-plaque"><small>Estudio</small><b>' + esc(P[id].t) + '</b></span>';
@@ -124,15 +124,21 @@
   }
 
   /* ── VESTÍBULO ──────────────────────────────────────────── */
+  var ICO = {
+    atomo: '<circle cx="12" cy="12" r="1.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/>',
+    sigue: '<path d="M12 3l9 9-9 9-9-9z"/><path d="M9 12h6M12.5 9.5L15 12l-2.5 2.5"/>', dado: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>', lupa: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>'
+  };
+  function ico(k) { return '<svg class="wk-ico" viewBox="0 0 24 24" aria-hidden="true">' + ICO[k] + '</svg>'; }
   function vestibulo() {
-    return '<header class="wk-v__h"><p>La historia del videojuego, contada por el Refugio</p><h1 tabindex="-1">El Archivo 111</h1>' +
+    var ult = trail[trail.length - 1];
+    return '<header class="wk-v__h"><p class="wk-v__k"><span>La historia del videojuego, contada por el Refugio</span></p><i class="wk-v__at" aria-hidden="true">' + ico('atomo') + '</i><h1 tabindex="-1">El Archivo 111</h1>' +
       '<p class="wk-v__s">De 1958 a hoy en nueve salas, una por época. Y otra más para cada estudio y cada gran creador.</p>' +
-      '<div class="wk-v__b">' + (trail.length ? '<a class="wk-btn wk-btn--on" href="#/pieza/' + trail[trail.length - 1] + '">Seguir por ' + esc(P[trail[trail.length - 1]].t) + '</a>' : '') +
-      '<button type="button" class="wk-btn" data-act="azar">Sorpréndeme</button><a class="wk-btn" href="#/fondo">Buscar en el Archivo</a></div></header>' +
-      '<div class="wk-doors">' + W.salas.map(function (s) {
-        var per = s.de + (s.a > 2090 ? '–hoy' : '–' + s.a);
-        var inn = '<span class="wk-door__p">' + per + '</span><span class="wk-door__n">' + esc(s.n) + '</span><span class="wk-door__s">' + esc(s.s) + '</span>';
-        return '<a class="wk-door wk-door--' + s.id + '" href="#/sala/' + s.id + '"><i class="wk-door__art" aria-hidden="true"></i><i class="wk-door__c" aria-hidden="true">' + s.i.map(function (c) { return DIBUJO[c]; }).join('') + '</i>' + inn + '</a>';
+      '<div class="wk-v__b">' + (ult ? '<a class="wk-btn wk-btn--on" href="#/pieza/' + ult + '">' + ico('sigue') + 'Seguir por ' + esc(P[ult].t) + '</a>' : '') +
+      '<button type="button" class="wk-btn wk-btn--on" data-act="azar">' + ico('dado') + 'Sorpréndeme</button><a class="wk-btn" href="#/fondo">' + ico('lupa') + 'Buscar en el Archivo</a></div></header>' +
+      '<div class="wk-doors">' + W.salas.map(function (s, i) {
+        return '<a class="wk-door" data-ep="' + s.id + '" href="#/sala/' + s.id + '"><span class="wk-door__k">Sala 0' + (i + 1) + '</span><span class="wk-door__p">' + per(s) + '</span>' +
+          '<span class="wk-door__v" aria-hidden="true"><i class="wk-door__art"></i><i class="wk-door__c">' + s.i.map(function (c) { return '<u>' + DIBUJO[c] + '</u>'; }).join('') + '</i></span>' +
+          '<span class="wk-door__n">' + esc(s.n) + '</span><span class="wk-door__s">' + esc(s.s) + '</span></a>';
       }).join('') + '</div>' + GT.WikiSalas.puertas();
   }
 
@@ -247,15 +253,6 @@
       (o.tipo === 'anio' ? '<span class="wk-yr">' + o.t + '</span>' : FOTOS[l.id] ? '<span class="wk-mono wk-mono--persona"><img src="creadores/' + l.id + '.webp" alt="" loading="lazy"></span>' : o.tipo === 'estudio' && GT.Estudios.logo(o.t) ? '<span class="wk-mono wk-mono--logo">' + GT.Estudios.logo(o.t) + '</span>' : o.tipo === 'persona' || o.tipo === 'estudio' ? '<span class="wk-mono wk-mono--' + o.tipo + '">' + esc(o.t.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2)) + '</span>' : art(l.id)) +
       '</span><span class="wk-link__t"><b>' + esc(o.t) + '</b><small>' + esc(l.why) + '</small></span></a>';
   }
-  // consola con ilustración: en vez de la cabecera normal, un póster con los colores de su sala
-  function poster(id) {
-    var o = P[id], c = POSTER[id], s = salaDe(id), todas = ids('consola').sort(function (a, b) { return P[a].y - P[b].y; });
-    return '<header class="wk-post"><p class="wk-post__a">El Archivo 111 <span>Sala ' + (W.salas.indexOf(s) + 1) + ', ' + per(s) + '</span></p>' +
-      '<div class="wk-post__h"><a href="#/sala/' + s.id + '">' + esc(s.n) + '</a><h1 tabindex="-1">' + esc(o.t) + '</h1><p>' + esc(c.de) + ', ' + esc(o.f) + '. Consola ' + (todas.indexOf(id) + 1) + ' de ' + todas.length + '</p></div>' +
-      '<span class="wk-f__art"><img src="' + c.img + '" alt="' + esc(o.t) + ' con su mando y accesorios"></span>' +
-      '<p class="wk-post__l"><b>' + esc(c.lema) + '</b>' + (o.dato ? '<span>' + esc(o.dato[0]) + ' ' + esc(o.dato[1]) + '</span>' : '') + '</p>' +
-      '<ul class="wk-post__f">' + c.ficha.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></header>';
-  }
   function ficha(id) {
     var o = P[id], ls = links(id), s = salaDe(id), groups = [['persona', 'Quién está detrás'], ['juego', o.tipo === 'juego' ? 'Juegos por los que seguir' : 'Sus juegos en el Archivo'], ['estudio', 'Estudios'], ['consola', o.tipo === 'consola' ? 'Otras consolas' : 'Dónde se jugó'], ['anio', 'Su momento']];
     if (o.tipo === 'estudio') groups.unshift(groups.splice(1, 1)[0]);
@@ -269,10 +266,10 @@
         trail.slice(-6).map(function (t) { return t === id ? '<b aria-current="page">' + esc(P[t].t) + '</b>' : '<a href="' + href(t) + '">' + esc(P[t].t) + '</a>'; }).join('') + '</nav>' +
       '<div class="wk-tri">' + epocas(s, o.y) +
       '<article class="wk-f__m">' +
-        (POSTER[id] ? poster(id) + '<div class="wk-f__t">' : '<div class="wk-f__a">' + (o.tipo === 'juego' ? '<img class="wk-f__bg" data-cover="' + id + '" data-wide="1" alt="">' : '') + '<span class="wk-f__art">' + art(id) + '</span>' + (FOTOS[id] ? '<small class="wk-f__cr">' + GT.WikiSalas.credito(id) + '</small>' : '') + '</div>' +
-          '<div class="wk-f__t"><h1 tabindex="-1">' + esc(o.t) + '</h1><p class="wk-f__k">' + TIPOS[o.tipo][0] + ' · ' + esc(o.f) + '</p>') +
+        '<div class="wk-f__a" data-ep="' + s.id + '">' + (o.tipo === 'juego' ? '<img class="wk-f__bg" data-cover="' + id + '" data-wide="1" alt="">' : '') + '<span class="wk-f__art">' + art(id) + '</span>' + (FOTOS[id] ? '<small class="wk-f__cr">' + GT.WikiSalas.credito(id) + '</small>' : '') + '</div>' +
+          '<div class="wk-f__t"><h1 tabindex="-1">' + esc(o.t) + '</h1><p class="wk-f__k">' + TIPOS[o.tipo][0] + ' · ' + esc(o.f) + '</p>' +
           '<p class="wk-f__x">' + esc(o.txt) + '</p>' +
-          (o.dato && !POSTER[id] ? '<p class="wk-dato"><b>' + esc(o.dato[0]) + '</b> ' + esc(o.dato[1]) + '</p>' : '') +
+          (o.dato ? '<p class="wk-dato"><b>' + esc(o.dato[0]) + '</b> ' + esc(o.dato[1]) + '</p>' : '') +
           (sb.o ? '<h2>Cómo nació</h2><p>' + esc(sb.o) + '</p>' : '') +
           '<h2>' + (o.casa ? 'Qué lo une al resto' : 'Por qué está en el Archivo') + '</h2><p>' + esc(o.leg) + '</p>' +
           '<ul class="wk-chips">' + chips.map(function (c) { return '<li><a href="' + href(c[1]) + '">' + c[0] + ': <b>' + esc(P[c[1]].t) + '</b></a></li>'; }).join('') + '</ul>' +
@@ -292,7 +289,7 @@
   function epocas(s, anio) {
     return '<aside class="wk-ep"><h2>Épocas del Archivo</h2><ol class="wk-ep__l">' + W.salas.map(function (x) {
       var on = x === s, years = '';
-      var inn = '<i class="wk-ep__i wk-door--' + x.id + '" aria-hidden="true"><i class="wk-door__art">' + '</i>' + DIBUJO[x.i[0]] + '</i><span><small>' + per(x) + '</small><b>' + esc(x.n) + '</b></span>';
+      var inn = '<i class="wk-ep__i" data-ep="' + x.id + '" aria-hidden="true"><i class="wk-door__art">' + '</i>' + DIBUJO[x.i[0]] + '</i><span><small>' + per(x) + '</small><b>' + esc(x.n) + '</b></span>';
       if (on) aniosDe(x).forEach(function (y) { years += '<a href="' + href('a' + y) + '" class="y' + y + '"' + (y === anio ? ' aria-current="true"' : '') + ' aria-label="Año ' + y + '">’' + String(y).slice(2) + '</a>'; });
       return '<li class="' + (on ? 'is-on' : '') + '">' + '<a class="wk-ep__e" href="#/sala/' + x.id + '">' + inn + '</a>' + (years ? '<div class="wk-ep__y">' + years + '</div>' : '') + '</li>';
     }).join('') + '</ol><h2>Lo que llevas visto</h2><ul class="wk-ep__v">' + ['juego', 'consola', 'estudio', 'persona'].map(function (t) {
@@ -476,9 +473,9 @@
     else if (h[0] === 'estudios' || h[0] === 'creadores') { view = 'x'; html = GT.WikiSalas.indice(h[0] === 'estudios' ? 'est' : 'per'); title = h[0] === 'estudios' ? 'Estudios' : 'Creadores'; }
     else if ((h[0] === 'estudio' || h[0] === 'creador') && (s = GT.WikiSalas.sala(h[0] === 'estudio' ? 'est' : 'per', h[1] || ''))) { view = 'w'; html = s.html; title = s.titulo; }
     else html = vestibulo();
-    var noche = view === 's' && NOCHE.indexOf(era) >= 0, clara = 'sfo'.indexOf(view) >= 0 && !noche; // las salas de autor y el vestíbulo son oscuros
+    var noche = view === 's' && NOCHE.indexOf(era) >= 0, clara = view === 's' && !noche; // solo las nueve salas llevan la luz de su época; lo demás va de azul marino (css/wiki-pip.css)
     function put() {
-      root.className = 'wk wk--' + view + ('sfo'.indexOf(view) >= 0 ? ' era-luz era-' + era + (noche ? ' wk-noche' : '') : '');
+      root.className = 'wk wk--' + view + (view === 's' ? ' era-luz era-' + era + (noche ? ' wk-noche' : '') : view === 'w' ? '' : ' wk-azul');
       root.innerHTML = html;
       document.documentElement.classList.toggle('wk-light', clara);
       document.title = 'Refugio 111 — ' + title;

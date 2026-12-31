@@ -24,31 +24,6 @@ html.wk-light .footer { display: none; }
 
 /* ── VESTÍBULO ── */
 .wk--v { min-height: calc(100dvh - var(--wk-top, 64px)); display: flex; flex-direction: column; gap: 1.6rem; padding: 2rem clamp(1rem, 4vw, 3.5rem) 2.5rem; color: #eef1f7; }
-.wk-v__h > p:first-child { font-size: 0.9rem; color: #aab4c8; }
-.wk-v__h h1 { margin: 0.3rem 0 0.7rem; font: 400 clamp(1.7rem, 4.6vw, 3.7rem)/1.12 var(--disp); letter-spacing: -0.02em; color: #fff; text-wrap: balance; }
-.wk-v__s { max-width: 52ch; font-size: 1.02rem; line-height: 1.55; color: #c3cbdb; }
-.wk-v__b { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
-.wk-doors { flex: 1; display: flex; gap: 0.6rem; min-height: 400px; }
-.wk-door { position: relative; flex: 1; min-width: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.35rem; padding: 1rem 0.9rem; border-radius: 6px 6px 0 0; border-bottom: 5px solid rgba(255,255,255,0.12); transition: flex-grow 0.45s cubic-bezier(.2,.8,.2,1); }
-.wk-door:hover { flex-grow: 1.9; }
-.wk-door > span { position: relative; }
-.wk-door__art { position: absolute; inset: 0; }
-.wk-door .wk-door__art { opacity: 0.62; transition: opacity 0.3s; }
-.wk-door::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgba(5,7,12,0.9) 80%); }
-.wk-door:hover .wk-door__art { opacity: 1; }
-.wk-door > span { z-index: 1; }
-.wk-door__p { font-size: 0.78rem; color: #c3cbdb; white-space: nowrap; }
-.wk-door__n { font-weight: 700; font-size: 1rem; line-height: 1.2; color: #fff; overflow-wrap: break-word; hyphens: auto; }
-.wk-door__s { font-size: 0.8rem; line-height: 1.4; min-height: 4.2em; color: #dbe2ee; }
-/* cada puerta, con el dibujo de su época */
-.wk-door--1958 .wk-door__art { background: radial-gradient(circle at 50% 34%, rgba(90,255,160,0.35), transparent 34%), repeating-linear-gradient(0deg, rgba(90,255,160,0.12) 0 1px, transparent 1px 22px), repeating-linear-gradient(90deg, rgba(90,255,160,0.12) 0 1px, transparent 1px 22px), #04140c; }
-.wk-door--1958 .wk-door__art::after { content: ''; position: absolute; left: 0; right: 0; top: 34%; height: 2px; background: #5affa0; box-shadow: 0 0 12px #5affa0; }
-.wk-door--1978 .wk-door__art { background: linear-gradient(90deg, transparent 47%, #ffe14d 47% 53%, transparent 53%) 50% 58% / 100% 14px no-repeat, linear-gradient(#ff2e88 0 0) 50% 20% / 56% 10px no-repeat, linear-gradient(#ff2e88 0 0) 50% 24% / 76% 10px no-repeat, linear-gradient(#22d3ee 0 0) 50% 31% / 56% 10px no-repeat, linear-gradient(#22d3ee 0 0) 50% 35% / 76% 10px no-repeat, #0a0310; }
-.wk-door--1985 .wk-door__art { background: linear-gradient(#fff 0 0) 24% 16% / 42px 12px no-repeat, linear-gradient(#fff 0 0) 30% 13.500% / 24px 12px no-repeat, linear-gradient(#fff 0 0) 90% 28% / 36px 12px no-repeat, repeating-linear-gradient(90deg, #b3491a 0 26px, #7a2d0c 26px 29px) 0 100% / 100% 34% no-repeat, linear-gradient(#5fd13b 0 0) 0 66% / 100% 14px no-repeat, #5c94fc; }
-.wk-door--1990 .wk-door__art { background: linear-gradient(#2b1055 0 14%, #5b1a7a 14% 26%, #a02a7e 26% 37%, #e0486a 37% 47%, #ff8a4c 47% 56%, #ffd166 56% 63%, #1a3a5f 63% 74%, #10253f 74%); }
-.wk-door--1995 .wk-door__art { background: conic-gradient(from 20deg at 45% 40%, #8791a8 0 45deg, #5c667e 45deg 100deg, #3c4459 100deg 165deg, #a8b1c4 165deg 220deg, #6f7a93 220deg 290deg, #4b5470 290deg 335deg, #98a2b8 335deg); }
-.wk-door--2005 .wk-door__art { background: radial-gradient(circle at 60% 22%, #fff3d0, transparent 30%), linear-gradient(#a08a62, #57503d 55%, #26251f); }
-.wk-door--2013 .wk-door__art { background: linear-gradient(170deg, #ffb37a, #f2788f 32%, #6a5acd 66%, #14305c); }
 /* ── SALA 2000–2004 ── */
 .era-luz { color: var(--ink); background: linear-gradient(180deg, #f3f5f9, #d9dfe9 60%, #c6cedb); }
 .wk-s__h { display: flex; align-items: center; gap: 0.6rem 1.4rem; min-height: 62px; padding: 0.4rem clamp(1rem, 3vw, 2.4rem); border-bottom: 1px solid #aeb8c9; background: linear-gradient(#fff, #e3e8f0 50%, #d3dae5 51%, #eef1f6); }
@@ -259,9 +234,6 @@ a.wk-link:hover { border-color: var(--ac); box-shadow: 0 8px 16px -8px rgba(20,2
 
 @media (max-width: 900px) {
   .wk--v { padding: 1.4rem 1rem 6.5rem; }
-  .wk-doors { flex-direction: column; min-height: 0; }
-  .wk-door, .wk-door:hover { flex: none; min-height: 92px; padding: 0.8rem 1rem; border-radius: 8px; border-bottom-width: 1px; gap: 0.15rem; }
-  .wk-door::after { background: linear-gradient(90deg, rgba(5,7,12,0.92), rgba(5,7,12,0.15)); }
   /* la sala se recorre hacia abajo, con los años siempre a mano */
   .wk-s__h { position: sticky; z-index: 5; top: max(var(--wk-nav, 0px), env(safe-area-inset-top, 0px)); flex-wrap: wrap; gap: 0 0.9rem; padding: 0.3rem 1rem 0; }
   .wk-s__h h1 { flex: 1; font-size: 0.82rem; white-space: normal; }
@@ -308,15 +280,6 @@ a.wk-link:hover { border-color: var(--ac); box-shadow: 0 8px 16px -8px rgba(20,2
 @media (prefers-reduced-motion: reduce) { .wk *, .wk *::before, .wk *::after { transition: none !important; } }
 
 /* ══ SALAS: cada época con su letra, su luz y sus materiales ══ */
-/* puertas del vestíbulo */
-.wk-door { min-height: 400px; }
-.wk-door:hover, .wk-door:focus-visible { flex-grow: 2.1; border-bottom-color: #ff6a13; }
-.wk-door--2000 .wk-door__art { background: linear-gradient(105deg, #fbfcfe, #b9c3d4 38%, #f4f6fa 52%, #8e9ab0 78%, #dfe5ee); }
-.wk-door--2013 .wk-door__art { background: linear-gradient(170deg, #ffb37a, #f2788f 40%, #6a4a8a 75%, #2a2350); }
-.wk-door--2020 .wk-door__art { background: radial-gradient(circle at 25% 20%, #5a6bff, transparent 45%), radial-gradient(circle at 80% 42%, #ff4fa3, transparent 42%), radial-gradient(circle at 40% 62%, #1fd1c4, transparent 40%), #0c0e1c; }
-.wk-door__c { position: absolute; left: 0; right: 0; top: 7%; display: grid; justify-items: center; gap: 0.8rem; }
-.wk-door__c svg { width: min(82%, 190px); filter: drop-shadow(0 12px 9px rgba(0,0,0,0.45)); transition: transform 0.5s cubic-bezier(.2,.8,.2,1); }
-.wk-door:hover .wk-door__c svg { transform: translateY(-6px) scale(1.04); }
 .wk-ep__i > svg { position: absolute; inset: 0; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.4)); }
 .wk-ep__y { flex-wrap: wrap; } .wk-ep__y a { flex: 1 0 34px; }
 
@@ -374,9 +337,6 @@ a.wk-link:hover { border-color: var(--ac); box-shadow: 0 8px 16px -8px rgba(20,2
 .wk-bay--end { max-width: 460px; }
 @media (max-width: 1240px) { .wk-s__h .wk-count { display: none; } }
 @media (max-width: 900px) {
-  .wk-door, .wk-door:hover { min-height: 96px; padding-right: 128px; }
-  .wk-door .wk-door__s { min-height: 0; }
-  .wk-door__c { left: auto; right: 10px; top: 0; bottom: 0; width: 108px; align-content: center; } .wk-door__c svg { width: 104px; } .wk-door__c svg + svg { display: none; }
   .era-luz .wk-year h2 { font-size: calc(var(--yz, 6.1rem) * 0.92); }
   .wk-rail { justify-content: flex-start !important; } .wk-rail button { flex: 1 0 auto; padding: 0 0.7rem !important; }
   .wk-noche .wk-bay { border-top-color: var(--line); box-shadow: none; background: linear-gradient(color-mix(in srgb, var(--ac) 16%, transparent), transparent 420px); }
@@ -390,20 +350,8 @@ a.wk-link:hover { border-color: var(--ac); box-shadow: 0 8px 16px -8px rgba(20,2
   .wk-strip.is-drag, .wk-strip.is-drag * { cursor: grabbing !important; }
 }
 
-/* ══ PÓSTER DE CONSOLA (wiki-posters.js) ══ noche, una franja de luz con el color del año y la consola delante */
+/* consolas con ilustración: suelen ser más altas que anchas */
 .wk-con img { display: block; width: 100%; } .wk-pz .wk-con:has(img) { width: clamp(118px, 19vh, 190px); } .wk-link .wk-con:has(img) { width: 58px; }
-.wk-post { --l: color-mix(in srgb, var(--ac) 45%, #8a4bff); position: relative; isolation: isolate; display: grid; justify-items: center; text-align: center; color: #fff; overflow: hidden;
-  background: radial-gradient(ellipse 34% 40% at 78% 52%, rgba(255,170,50,0.2), transparent), radial-gradient(ellipse 34% 40% at 20% 56%, rgba(255,170,50,0.13), transparent), #0b0f1a; }
-.wk-post::before { content: ''; position: absolute; z-index: -1; inset: 0; left: 50%; width: min(56%, 460px); translate: -50% 0; background: radial-gradient(ellipse 75% 42% at 50% 50%, color-mix(in srgb, var(--l) 82%, #fff 6%), color-mix(in srgb, var(--l) 34%, #0b0f1a) 78%, color-mix(in srgb, var(--l) 22%, #0b0f1a)); }
-.wk-post::after { content: ''; position: absolute; z-index: -1; inset: 0; --e: #fff 0 1px, transparent 2px;
-  background: radial-gradient(circle at 34% 27%, var(--e)), radial-gradient(circle at 63% 31%, var(--e)), radial-gradient(circle at 71% 42%, #ffd9a0 0 1.5px, transparent 2.5px), radial-gradient(circle at 57% 38%, #cfc0ff 0 2px, transparent 3px), radial-gradient(circle at 27% 45%, var(--e)), radial-gradient(circle at 76% 24%, var(--e)), radial-gradient(circle at 44% 24%, #cfc0ff 0 1.5px, transparent 2.5px), radial-gradient(circle at 82% 60%, var(--e)); }
-.wk-post__a { width: 100%; padding: 0.7rem 1rem; border-bottom: 1px solid rgba(160,180,220,0.28); background: rgba(16,23,38,0.86); font-weight: 600; font-size: 0.92rem; } .wk-post__a span { margin-left: 0.8rem; font-weight: 400; color: #b7c1d6; }
-.wk-post__h { display: grid; justify-items: center; gap: 0.75rem; padding: 1.7rem 1rem 0; }
-.wk-post__h a { padding: 0.3rem 0.8rem; border: 1px solid rgba(170,190,230,0.4); border-radius: 6px; background: rgba(12,17,30,0.6); color: #fff; font-size: 0.9rem; font-weight: 600; } .wk-post__h a:hover { border-color: #fff; }
-.wk-post__h h1 { margin: 0; font: 400 clamp(1.7rem, 4vw, 3.3rem)/1.1 var(--disp); color: #fff; overflow-wrap: anywhere; outline-offset: 6px; } .wk-post__h p { font-size: 0.95rem; color: #cbd3e4; }
-.wk-post .wk-f__art { display: block; width: min(84%, 560px); padding: 1.6rem 0 1.5rem; } .wk-post .wk-f__art img { display: block; width: 100%; filter: drop-shadow(0 20px 14px rgba(0,0,0,0.5)); }
-.wk-post .wk-post__l { display: grid; gap: 0.2rem; margin: 0 1rem 1.6rem; padding: 0.85rem 1.5rem; border: 1px solid rgba(170,190,230,0.4); border-radius: 10px; background: rgba(12,17,30,0.78); } .wk-post__l b { font-size: 1.15rem; } .wk-post__l span { color: #b7c1d6; font-size: 0.95rem; }
-.wk-post__f { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 1.7rem; width: 100%; padding: 0.8rem 1rem; border-top: 1px solid rgba(160,180,220,0.28); background: rgba(16,23,38,0.86); list-style: none; font-size: 0.86rem; color: #b7c1d6; }
 
 /* ══ LOGOS Y FOTOS ══ los logos van claros, así que su placa es siempre oscura */
 .wk-plaque--l { gap: 0.6rem; background: linear-gradient(125deg, #252d3f, #121723) !important; border-color: #4a556c; } .wk-plaque--l i { display: grid; place-items: center; height: 54px; color: #fff; } .wk-plaque--l :is(img, svg) { display: block; max-width: 100%; height: 54px; object-fit: contain; } .wk-plaque--l b { color: #dbe2ee; text-align: center; font: 600 0.8rem/1.3 Inter, system-ui, sans-serif !important; }

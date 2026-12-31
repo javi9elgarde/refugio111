@@ -242,11 +242,12 @@ window.GT.WikiSalas = (function () {
   }
 
   /* ── EN EL RESTO DEL MUSEO ──────────────────────────────── */
+  var ALA = { est: '<svg class="wk-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h10v17M14 9h6v12M2 21h20M7 8h1M10 8h1M7 12h1M10 12h1M7 16h1M10 16h1M17 13h.5M17 17h.5"/></svg>', per: '<svg class="wk-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6.5 6.5-6.5s6.5 2.5 6.5 6.5M15.5 4.800a3.5 3.5 0 0 1 0 6.400M18 14.200c2.200.9 3.5 3 3.5 5.800"/></svg>' };
   function puertas() { // en el vestíbulo
     var e = lista('est').filter(function (o) { return o.js.length; }), p = lista('per').filter(function (o) { return o.js.length; });
-    return '<div class="ws-alas"><a class="ws-ala" href="#/estudios"><span><b>Los estudios</b><small>' + e.length + ' salas, una por estudio</small></span><i aria-hidden="true">' +
-      e.filter(function (o) { return E.logo(o.n); }).slice(0, 7).map(function (o) { return '<span class="ws-logo">' + E.logo(o.n) + '</span>'; }).join('') + '</i></a>' +
-      '<a class="ws-ala" href="#/creadores"><span><b>Los creadores</b><small>' + p.length + ' salas, de Kojima a Miyamoto</small></span><i aria-hidden="true">' + p.slice(0, 7).map(function (o) { return med(o).replace('<span', '<span style="' + vars(o) + '"'); }).join('') + '</i></a></div>';
+    return '<div class="ws-alas"><a class="ws-ala" href="#/estudios"><span><b>' + ALA.est + 'Los estudios</b><small>' + e.length + ' salas, una por estudio</small></span><i aria-hidden="true">' +
+      e.filter(function (o) { return E.logo(o.n); }).slice(0, 7).map(function (o) { return '<span class="ws-logo" style="' + vars(o) + '">' + E.logo(o.n) + '</span>'; }).join('') + '</i></a>' +
+      '<a class="ws-ala" href="#/creadores"><span><b>' + ALA.per + 'Los creadores</b><small>' + p.length + ' salas, de Kojima a Miyamoto</small></span><i aria-hidden="true">' + p.slice(0, 7).map(function (o) { return med(o).replace('<span', '<span style="' + vars(o) + '"'); }).join('') + '</i></a></div>';
   }
   function de(nombre, tipo) { var o = salas()[tipo === 'estudio' ? 'est' : 'per'][E.slug(nombre)]; return o ? ruta(o, tipo === 'estudio' ? 'est' : 'per') : ''; } // sala de una pieza del museo, si la tiene
   function busca(q) { // para el buscador del museo
