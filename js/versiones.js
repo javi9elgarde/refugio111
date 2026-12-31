@@ -137,7 +137,25 @@ window.GT.Versiones = (function () {
     var l = familia(g).filter(function (e) { return e.g && (e.v === 'original' || e.v === 'remaster'); }).map(function (e) { return e.g; });
     return l.length > 1 && l.indexOf(g) >= 0 ? l : [g];
   }
+  /* EL ORIGINAL REÚNE A TODOS: en su ficha sale cada uno en la versión que jugó. Un remaster o un remake solo enseña lo suyo y enlaza al original. */
+  function otras(g) { // desde el original, sus demás versiones: [{ g, v, w, y }], por orden de salida
+    var l = familia(g).filter(function (e) { return e.g; }), yo = l.filter(function (e) { return e.g.id === g.id; })[0];
+    return yo && yo.v === 'original' ? l.filter(function (e) { return e !== yo && e.v !== 'original'; }) : [];
+  }
+  function original(g) { // desde un remaster o un remake, el original, si está en la Biblioteca
+    var v = de(g); if (!v || v.t === 'coleccion') return null;
+    var o = familia(g).filter(function (e) { return e.g && e.v === 'original' && e.g.id !== g.id; })[0]; return o ? o.g : null;
+  }
+  function prestadas(g) { // quien no ha jugado al original pero sí a otra versión: sus partidas en la más parecida → [{ r, e }]
+    var l = otras(g).sort(function (a, b) { return ORDEN[a.v] - ORDEN[b.v] || a.y - b.y; }), out = [];
+    if (l.length) ['David', 'Javi', 'Mery'].forEach(function (p) {
+      if (GT.Registro.filter({ juegoId: g.id, jugador: p }).length) return;
+      l.some(function (e) { var rs = registros(e, p); rs.forEach(function (r) { out.push({ r: r, e: e }); }); return rs.length; });
+    });
+    return out;
+  }
+  function rotulo(e) { return (e.v === 'remake' ? 'Remake' : e.v === 'coleccion' ? 'Colección' : 'Edición') + (e.y ? ' de ' + e.y : ''); }
   if (GT.onDataChange) GT.onDataChange(function () { I = null; });
 
-  return { NOMBRE: { original: 'Original', remaster: 'Remaster', coleccion: 'Colección', remake: 'Remake' }, detecta: detecta, de: de, deObra: deObra, registros: registros, cuenta: cuenta, sinMarcar: sinMarcar, familia: familia, mismos: mismos, norm: norm, cambia: function () { I = null; } };
+  return { NOMBRE: { original: 'Original', remaster: 'Remaster', coleccion: 'Colección', remake: 'Remake' }, detecta: detecta, de: de, deObra: deObra, registros: registros, cuenta: cuenta, sinMarcar: sinMarcar, familia: familia, mismos: mismos, otras: otras, original: original, prestadas: prestadas, rotulo: rotulo, norm: norm, cambia: function () { I = null; } };
 })();

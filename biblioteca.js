@@ -257,8 +257,45 @@
 
   /* ── RENDER CARD ────────────────────────────────────────── */
   var POCOS = 50; // hasta cuántos juegos filtrados salen seguidos, por fecha
-  /* el mismo juego en varias ediciones (original y remasters): cada una con su carátula, y una etiqueta que dice cuántas hay */
-  function cuantas(g) { var n = window.GT.Versiones.mismos(g).length; return n > 1 ? '<div class="game-card__vers">' + n + ' versiones</div>' : ''; }
+  /* ── VERSIONES EN LAS CARÁTULAS ──
+     El original lleva un «+» con las demás (al pasar el ratón o al tocarlo). Los remasters y remakes dicen qué son y llevan al original. */
+  function marcaVersion(g) {
+    var V = window.GT.Versiones, n = V.otras(g).length, e = Utils.escapeHtml;
+    if (n) return '<button type="button" class="game-card__mas" data-mas="' + e(g.id) + '" aria-expanded="false" aria-label="' + (n === 1 ? 'Tiene otra versión' : 'Tiene otras ' + n + ' versiones') + '">+' + n + '</button>';
+    var o = V.original(g); if (!o) return '';
+    return '<button type="button" class="game-card__ori" data-ori="' + e(o.id) + '" title="Ir al original, ' + e(o.titulo) + '">' + V.NOMBRE[V.de(g).t] + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>';
+  }
+  var verPop = null, verT = 0;
+  function cierraVer() { clearTimeout(verT); if (!verPop) return; verPop.de.setAttribute('aria-expanded', 'false'); verPop.el.remove(); verPop = null; }
+  function abreVer(b) {
+    if (verPop && verPop.de === b) { clearTimeout(verT); return; } cierraVer();
+    var V = window.GT.Versiones, e = Utils.escapeHtml, g = Biblioteca.getById(b.dataset.mas), d = document.createElement('div'), r = b.getBoundingClientRect();
+    d.className = 'ver-pop'; d.innerHTML = '<b>También salió como</b>' + V.otras(g).map(function (x) {
+      var n = Registro.getNotaMedia(x.g.id), q = ['David', 'Javi', 'Mery'].filter(function (p) { return V.registros(x, p).length; });
+      return '<button type="button" data-id="' + e(x.g.id) + '">' + (x.g.portadaUrl ? '<img src="' + e(Utils.thumb(x.g.portadaUrl)) + '" alt="" onerror="this.style.visibility=\'hidden\'">' : '<i></i>') +
+        '<span><strong>' + e(x.g.titulo) + '</strong><small>' + V.NOMBRE[x.v] + (x.y ? ', ' + x.y : '') + '</small></span><span class="ver-pop__q">' + q.map(function (p) { return '<img src="cara_' + p.toLowerCase() + '.png" alt="' + p + '" title="' + p + '">'; }).join('') + (n !== null ? '<em>' + Utils.formatScore(n) + '</em>' : '') + '</span></button>';
+    }).join('');
+    b.closest('.game-card').insertAdjacentElement('afterend', d); // junto a su carátula, para que el tabulador siga por aquí
+    d.style.left = Math.max(10, Math.min(innerWidth - d.offsetWidth - 10, r.right - d.offsetWidth + 6)) + 'px';
+    d.style.top = (r.bottom + 6 + d.offsetHeight > innerHeight - 80 ? Math.max(10, r.top - d.offsetHeight - 6) : r.bottom + 6) + 'px';
+    b.setAttribute('aria-expanded', 'true'); verPop = { el: d, de: b };
+    d.onclick = function (ev) { var x = ev.target.closest('[data-id]'); if (!x) return; ev.stopPropagation(); cierraVer(); openDetail(x.dataset.id); };
+    d.onpointerenter = function () { clearTimeout(verT); };
+    d.onpointerleave = function (ev) { if (ev.pointerType === 'mouse') verT = setTimeout(cierraVer, 250); };
+  }
+  function escuchaVer() {
+    var gr = document.getElementById('gameGrid'); if (!gr) return;
+    gr.addEventListener('click', function (ev) { // antes que el clic de la carátula, que abriría su ficha
+      var b = ev.target.closest('[data-mas],[data-ori]'); if (!b) return; ev.stopPropagation();
+      if (b.dataset.ori) return openDetail(b.dataset.ori);
+      if (verPop && verPop.de === b && verPop.fijo) cierraVer(); else { abreVer(b); verPop.fijo = true; }
+    }, true);
+    gr.addEventListener('pointerover', function (ev) { var b = ev.pointerType === 'mouse' && ev.target.closest('[data-mas]'); if (b) abreVer(b); });
+    gr.addEventListener('pointerout', function (ev) { if (ev.pointerType === 'mouse' && ev.target.closest('[data-mas]')) { clearTimeout(verT); verT = setTimeout(cierraVer, 250); } });
+    document.addEventListener('click', function (ev) { if (verPop && !ev.target.closest('.ver-pop,[data-mas]')) cierraVer(); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && verPop) { var b = verPop.de; cierraVer(); b.focus(); } });
+    window.addEventListener('scroll', cierraVer, { passive: true });
+  }
 
   function renderCard(game, conAnio) {
     var notaMedia = Registro.getNotaMedia(game.id);
@@ -317,7 +354,7 @@
 
     return '<div class="game-card' + (off ? ' is-off' : '') + (isReleasedNoDur ? ' game-card--nodur' : '') + '" data-id="' + game.id + '">' +
       '<div class="game-card__cover">' +
-        coverContent + pendDots + proxRibbon + eaBadge + cuantas(game) +
+        coverContent + pendDots + proxRibbon + eaBadge + marcaVersion(game) +
         '<div class="game-card__overlay"></div>' +
         (game.saga
           ? '<div class="game-card__saga-overlay">' +
@@ -1248,6 +1285,7 @@
 
     safe(initAlphaBar, 'initAlphaBar');
     safe(populateDateSelects, 'populateDateSelects');
+    escuchaVer();
     ['fVer', 'fTipoLanzamiento', 'fTitulo'].forEach(function (id) { el(id).addEventListener(id === 'fTitulo' ? 'input' : 'change', verVersion); });
     safe(initHypeSelector, 'initHypeSelector');
     coverPreview = initCoverPreview();

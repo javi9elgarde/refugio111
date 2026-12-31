@@ -2397,7 +2397,15 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; }
 }
 
 /* juego cerrado: portada apagada y rótulo de «sin señal» */
-.game-card__vers { position: absolute; z-index: 3; left: 8px; bottom: 8px; padding: 0.15rem 0.5rem; border: 1px solid #ffd000; border-radius: 5px; background: rgba(8, 18, 29, 0.9); color: #ffd000; font-size: 0.78rem; font-weight: 700; }
+/* versiones: «+2» en el original; «Remaster ↗» en las demás, que lleva a él */
+.game-card__mas, .game-card__ori { position: absolute; z-index: 5; top: 7px; right: 7px; display: flex; align-items: center; justify-content: center; border: 1px solid #ffd000; background: rgba(8, 18, 29, 0.92); color: #ffd000; font: 800 0.86rem/1 'JetBrains Mono', monospace; cursor: pointer; }
+.game-card__mas { min-width: 32px; height: 32px; padding: 0 0.35rem; border-radius: 16px; } .game-card__ori { gap: 0.25rem; height: 28px; padding: 0 0.5rem; border-radius: 5px; border-color: #4d6d8d; color: #e3edf8; font: 700 0.78rem/1 Inter, sans-serif; } .game-card__ori svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.game-card__mas::after, .game-card__ori::after { content: ''; position: absolute; inset: -7px; } /* más sitio para el dedo */
+.game-card__mas:is(:hover, :focus-visible, [aria-expanded="true"]), .game-card__ori:is(:hover, :focus-visible) { background: #ffd000; border-color: #ffd000; color: #081521; } :is(.game-card__mas, .game-card__ori, .ver-pop button):focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.ver-pop { position: fixed; z-index: 60; display: grid; gap: 4px; width: min(400px, calc(100vw - 20px)); padding: 0.6rem; border: 1px solid #ffd000; border-radius: 9px; background: #0b1826; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65); } .ver-pop > b { padding: 0.1rem 0.4rem 0.3rem; font-size: 0.86rem; color: #ffd000; }
+.ver-pop button { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 0.65rem; align-items: center; min-height: 52px; padding: 0.3rem 0.4rem; border: 0; border-radius: 6px; background: none; color: #eaf2fb; font: inherit; text-align: left; cursor: pointer; } .ver-pop button:hover { background: #17304a; }
+.ver-pop button > img { width: 72px; height: 41px; border-radius: 4px; object-fit: cover; } .ver-pop strong { display: block; font-size: 0.88rem; line-height: 1.25; } .ver-pop small { font-size: 0.8rem; color: #a9bdd4; }
+.ver-pop__q { display: flex; align-items: center; } .ver-pop__q img { width: 24px; height: 24px; margin-left: -7px; border-radius: 50%; } .ver-pop em { min-width: 2.9rem; margin-left: 0.4rem; text-align: right; font: 700 0.95rem 'JetBrains Mono', monospace; color: #8fdcff; }
 .game-card__off { background: repeating-linear-gradient(#06180e 0 2px, #0a2416 2px 4px); color: #a9f5c0; border-bottom: 0; box-shadow: none; text-shadow: 0 0 8px rgba(109,255,156,0.7); }
 .game-card.is-off .game-card__cover img { filter: grayscale(1) brightness(0.6) contrast(1.15); }
 /* Badge EA en ficha de detalle */

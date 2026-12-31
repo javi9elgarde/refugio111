@@ -19,8 +19,9 @@ window.GT.WikiSalas = (function () {
     M = { est: {}, per: {} };
     var jug = {}; GT.Registro.getAll().forEach(function (r) { var j = jug[r.juegoId] = jug[r.juegoId] || []; if (j.indexOf(r.jugador) < 0) j.push(r.jugador); });
     (window.GT_CREADORES || []).forEach(function (n) { var s = E.slug(n); M.per[s] = { id: s, n: n, d: D.creadores[s], js: [], est: {} }; });
-    // sin jugar en esta edición pero sí en otra del mismo juego: se enciende con esas caras y esa nota, sin contarlo dos veces en los totales
-    function enOtra(g) { var o = !jug[g.id] && GT.Versiones.mismos(g).filter(function (x) { return jug[x.id]; })[0]; return o ? { quien: jug[o.id], nota: GT.Registro.getNotaMedia(o.id), y: anio(o) } : null; }
+    // el original, si alguien lo jugó en otra versión, se enciende con su cara; la nota solo si es un remaster. No cuenta dos veces en los totales
+    function enOtra(g) { var l = GT.Versiones.prestadas(g); if (!l.length) return null; var e = l[0].e, mio = jug[g.id];
+      return { quien: (mio || []).concat(l.map(function (x) { return x.r.jugador; })), nota: mio ? GT.Registro.getNotaMedia(g.id) : e.v === 'remaster' ? GT.Registro.getNotaMedia(e.g.id) : null, txt: mio ? '' : (e.v === 'remake' ? 'en el remake' : e.v === 'coleccion' ? 'en la colección' : 'en la edición') + ' de ' + e.y }; }
     GT.Biblioteca.getAll().forEach(function (g) {
       var it = { otra: enOtra(g),  g: g, y: anio(g), nota: GT.Registro.getNotaMedia(g.id), quien: jug[g.id] || [] }, c = C.de(g), ests = E.de(g);
       ests.forEach(function (n) {
@@ -215,7 +216,7 @@ window.GT.WikiSalas = (function () {
       return '<li class="wm-c' + (gordo ? ' is-top' : '') + (quien.length ? '' : ' is-no') + (U.apagado(g) ? ' is-off' : '') + '">' + (tag !== null ? '<h3' + (tag ? '' : ' aria-hidden="true"') + '>' + tag + '</h3>' : '') +
         '<button type="button" data-act="ficha" data-g="' + esc(g.id) + '" aria-label="' + esc(g.titulo) + ', abrir ficha"><span class="wm-c__m"><i>' + esc(g.titulo) + '</i>' + (g.portadaUrl ? '<img loading="lazy" src="' + esc(U.thumb(g.portadaUrl, gordo ? 1280 : 640)) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') +
         (quien.length ? '<span class="wm-c__q">' + PLAYERS.filter(function (p) { return quien.indexOf(p) >= 0; }).map(cara).join('') + '</span>' : '') + (nota !== null ? '<b>' + U.formatScore(nota) + '</b>' : '') + '</span>' +
-        '<span class="wm-c__t"><b>' + esc(g.titulo) + '</b><small>' + (x.y || 'Sin fecha') + (x.otra ? '. Jugado en la edición de ' + x.otra.y : '') + '</small><span class="wm-c__p" title="' + esc(pl.join(', ')) + '">' + ic.join('') + '</span></span></button></li>';
+        '<span class="wm-c__t"><b>' + esc(g.titulo) + '</b><small>' + (x.y || 'Sin fecha') + (x.otra && x.otra.txt ? '. Jugado ' + x.otra.txt : '') + '</small><span class="wm-c__p" title="' + esc(pl.join(', ')) + '">' + ic.join('') + '</span></span></button></li>';
     }
     // por año casi todos van de uno en uno: una sola línea de tiempo seguida, con el año encima
     if (n === 1) return '<ul class="wm-g wm-g--anio">' + gs.map(function (g) { return g.l.map(function (x, i) { return carta(x, i ? '' : g.t, false); }).join(''); }).join('') + '</ul>';

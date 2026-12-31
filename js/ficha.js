@@ -6,7 +6,7 @@
 window.GT = window.GT || {};
 
 window.GT.Ficha = (function () {
-  var V = '20261231q', PLAYERS = ['David', 'Javi', 'Mery'];
+  var V = '20261231r', PLAYERS = ['David', 'Javi', 'Mery'];
   var E = window.GT.Estudios;
   function U() { return window.GT.Utils; }
   function esc(t) { return U().escapeHtml(t == null ? '' : String(t)); }
@@ -38,8 +38,8 @@ window.GT.Ficha = (function () {
 
   /* ── LA PANTALLA: nota del Refugio, o lo que falta para que salga ── */
   function palabra(n) { return n >= 9.5 ? 'Leyenda del yermo' : n >= 9 ? 'Obra maestra' : n >= 8 ? 'Muy bueno' : n >= 7 ? 'Bueno' : n >= 6 ? 'Se deja jugar' : n >= 5 ? 'Justito' : 'Radiactivo'; }
-  // sin partidas en esta versión pero sí en otra que es el mismo juego (el remaster, por ejemplo): vale su nota
-  function jugada(g) { var R = window.GT.Registro, hay = function (x) { return R.filter({ juegoId: x.id }).length; }; return hay(g) ? g : window.GT.Versiones.mismos(g).filter(hay)[0] || g; }
+  // el original sin partidas propias pero jugado en un remaster: vale esa nota
+  function jugada(g) { var R = window.GT.Registro, hay = function (x) { return R.filter({ juegoId: x.id }).length; }; return hay(g) || !window.GT.Versiones.otras(g).length ? g : window.GT.Versiones.mismos(g).filter(hay)[0] || g; }
   function pantalla(o) {
     var g = jugada(o), otra = g !== o;
     var R = window.GT.Registro, media = R.getNotaMedia(g.id), hay = false, out;
@@ -53,7 +53,7 @@ window.GT.Ficha = (function () {
       var d = Math.ceil((new Date(g.fechaLanzamiento) - new Date(hoy())) / 864e5);
       out = '<small>Sale en</small><strong>' + d + '</strong><em>' + (d === 1 ? 'día' : 'días') + '</em>';
     } else if (!g.fechaLanzamiento && !hay) out = '<small>Lanzamiento</small><strong class="is-txt">Sin fecha</strong><em>Esperando señal</em>';
-    else out = '<small>Nota Refugio</small><strong class="is-txt">Sin nota</strong><em>' + (hay ? 'Jugado, sin puntuar' : 'Nadie lo ha jugado') + '</em>';
+    else out = '<small>Nota Refugio</small><strong class="is-txt">Sin nota</strong><em>' + (hay ? 'Jugado, sin puntuar' : window.GT.Versiones.prestadas(g).length ? 'Jugado en otra versión' : 'Nadie lo ha jugado') + '</em>';
     return '<div class="fx-crt"><div class="fx-crt__s"><div class="fx-crt__n">' + out + '</div>' + '<ul>' + quien + '</ul>' + '</div></div>';
   }
 
@@ -77,7 +77,7 @@ window.GT.Ficha = (function () {
         }).join('') + '</li>'; }).join('') + '</ul>' };
     }
     var l = V.familia(g); if (!l.length) return null;
-    return { chip: l.length + ' versiones', hoja: '<h3>Versiones de este juego</h3><ul class="fx-ver">' + l.map(function (e) {
+    return { chip: V.otras(g).length ? (l.length === 2 ? '+1 versión' : '+' + (l.length - 1) + ' versiones') : l.length + ' versiones', hoja: '<h3>Versiones de este juego</h3><ul class="fx-ver">' + l.map(function (e) {
       if (!e.g) return '<li class="is-no"><span><b>' + esc(e.w.t) + '</b><small>' + (e.w.y ? e.w.y + ', o' : 'O') + 'riginal. No está en la Biblioteca</small></span></li>';
       var n = R.getNotaMedia(e.g.id), t = '<span><b>' + esc(e.g.titulo) + '</b><small>' + (e.y ? e.y + ', ' : '') + V.NOMBRE[e.v].toLowerCase() + (e.g.id === g.id ? '. Es esta' : '') + '</small></span>' + (n !== null ? '<em>' + U().formatScore(n) + '</em>' : '');
       return '<li' + (e.g.id === g.id ? ' class="is-esta">' + t : '><button type="button" data-ver="' + esc(e.g.id) + '">' + t + '</button>') + '</li>';
@@ -88,8 +88,8 @@ window.GT.Ficha = (function () {
   function html(g) {
     var R = window.GT.Registro, ut = U(), ea = ut.inEarlyAccess(g), dur = parseFloat(g.duracion) > 0, t = hoy(), ci = ut.cierre(g), off = ut.apagado(g), salir = !off && !dur && !ea && (!g.fechaLanzamiento || g.fechaLanzamiento > t);
     var vs = versiones(g), m = medalla(g.id), h = '', ests = E.de(g), plas = g.plataformas || [], entries = R.filter({ juegoId: g.id });
-    // las partidas a otra edición del mismo juego también son vuestra historia con él: van detrás, diciendo en cuál fue
-    var ajenas = {}; window.GT.Versiones.mismos(g).forEach(function (x) { if (x.id !== g.id) R.filter({ juegoId: x.id }).forEach(function (r) { ajenas[r.id] = x; entries = entries.concat(r); }); });
+    // en el original salen también los que lo jugaron en un remaster o en el remake, diciendo en cuál
+    var ajenas = {}; window.GT.Versiones.prestadas(g).forEach(function (x) { ajenas[x.r.id] = x.e; entries = entries.concat(x.r); });
     h += '<div class="fx-g"><div class="fx-cover">' +
       (g.portadaUrl ? '<img src="' + esc(ut.thumb(g.portadaUrl, 1280)) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') +
       '<span class="fx-cover__t">' + esc(g.titulo.charAt(0)) + '</span>' + (off ? '<div class="fx-corte"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO.corte + '</svg><b>SIN SEÑAL</b><small>Juego cerrado' + (ci.fecha ? ' el ' + fecha(ci.fecha) : '') + '</small></div>' : ea ? '<span class="fx-banda fx-banda--ea">Early Access</span>' : salir ? '<span class="fx-banda">Próximamente</span>' : '') +
@@ -107,7 +107,9 @@ window.GT.Ficha = (function () {
       ch += chip('corte', (ci.tipo === 'online' ? 'Online ' : '') + (ci.ya ? (ci.tipo === 'online' ? 'cerrado' : 'Cerrado') : (ci.tipo === 'online' ? 'cierra' : 'Cierra')) + (ci.fecha ? ' el ' + fecha(ci.fecha) : '') + (ci.ya && vivio ? ', duró ' + vivio : ''), '', 'is-cierre');
     }
     if (dur) ch += chip('reloj', ut.formatDuracion(g.duracion, false));
-    if (vs) ch += hoja('caja', vs.chip, 'ver').replace('"fx-chip"', '"fx-chip' + (vs.falta ? ' is-falta' : '') + '"'); // antes que los géneros, que si son muchos llenan las dos filas
+    var ori = window.GT.Versiones.original(g); // un remaster o un remake: enlace directo al original
+    if (ori) ch += '<li><button type="button" class="fx-chip" data-ver="' + esc(ori.id) + '" title="Abrir ' + esc(ori.titulo) + '">' + ico('caja') + 'Ver el original' + (ori.fechaLanzamiento ? ', ' + ori.fechaLanzamiento.slice(0, 4) : '') + '</button></li>';
+    else if (vs) ch += hoja('caja', vs.chip, 'ver').replace('"fx-chip"', '"fx-chip' + (vs.falta ? ' is-falta' : '') + '"'); // antes que los géneros, que si son muchos llenan las dos filas
     (g.generos || []).forEach(function (x) { ch += chip('tag', x, filtro('gen', x)); });
     if (g.saga) ch += chip('saga', 'Saga ' + g.saga, filtro('sag', g.saga.trim()));
     var tipo = { remake: 'Remake', remaster: 'Remaster', relanzamiento: 'Relanzamiento' }[g.tipoLanzamiento];
@@ -119,11 +121,11 @@ window.GT.Ficha = (function () {
     h += '<ul class="fx-chips">' + ch + '</ul>' + lado + '<div class="fx-gente"></div>';
     h += '<section class="fx-hist"><div class="fx-hist__s"><h3>Vuestra historia en el Refugio' + (entries.length > 1 ? '<small>' + entries.length + ' partidas</small>' : '') + '</h3><div class="fx-hist__l" tabindex="0" role="group" aria-label="Partidas">' + entries.map(function (r) {
       var con = r.nota !== null && r.nota !== '' && r.nota !== undefined, cara = PLAYERS.indexOf(r.jugador) >= 0;
-      return '<div class="detail-entry" data-rid="' + esc(r.id) + '"' + (ajenas[r.id] ? ' data-ver="' + esc(ajenas[r.id].id) + '"' : '') + '>' + (cara ? '<img src="cara_' + r.jugador.toLowerCase() + '.png" alt="">' : '<i></i>') +
+      return '<div class="detail-entry" data-rid="' + esc(r.id) + '"' + (ajenas[r.id] ? ' data-ver="' + esc(ajenas[r.id].g.id) + '"' : '') + '>' + (cara ? '<img src="cara_' + r.jugador.toLowerCase() + '.png" alt="">' : '<i></i>') +
         '<span class="fx-quien"><b>' + esc(r.jugador) + '</b><small>' + fecha(r.año + '-' + r.mes) + (r.horas ? ', ' + U().formatScore(r.horas).replace(/,00$/, '').replace(/(,\d)0$/, '$1') + '&nbsp;h' : '') + '</small></span>' +
         '<span class="fx-estado' + (r.estado === 'Platinado' ? ' is-pla' : r.estado === 'Abandonado' ? ' is-no' : '') + '">' + esc(r.estado) + '</span>' +
-        (ajenas[r.id] ? '<button type="button" class="fx-estado is-ed" title="Abrir ' + esc(ajenas[r.id].titulo) + '">' + (ajenas[r.id].fechaLanzamiento ? 'Edición de ' + ajenas[r.id].fechaLanzamiento.slice(0, 4) : 'Otra edición') + '</button>' : '') +
-        (ut.playedInEarlyAccess(r, ajenas[r.id] || g) ? '<span class="fx-estado is-ea">Early Access</span>' : '') +
+        (ajenas[r.id] ? '<button type="button" class="fx-estado is-ed" title="Abrir ' + esc(ajenas[r.id].g.titulo) + '">' + window.GT.Versiones.rotulo(ajenas[r.id]) + '</button>' : '') +
+        (ut.playedInEarlyAccess(r, ajenas[r.id] ? ajenas[r.id].g : g) ? '<span class="fx-estado is-ea">Early Access</span>' : '') +
         '<span class="fx-puntos"></span><span class="fx-nota">' + (con ? ut.formatScore(r.nota) : '<small>Sin nota</small>') + '</span>' + window.GT.EntryEditor.button() + '</div>';
     }).join('') + [1, 2, 3].slice(entries.length).map(function () { return '<div class="detail-entry is-falta"><span>Sin señal</span></div>'; }).join('') + '</div></div></section>';
     return h + '</div>';
