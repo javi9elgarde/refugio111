@@ -133,6 +133,14 @@ window.GT.WikiSalas = (function () {
     var src = /^<img/.test(logo) ? logo.match(/src="([^"]+)"/)[1] : 'data:image/svg+xml,' + encodeURIComponent(logo.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')).replace(/'/g, '%27');
     return '<span class="wm-halo"></span><span class="wm-logo ws-logo" aria-hidden="true">' + logo + '<i style="-webkit-mask-image:url(\'' + src + '\');mask-image:url(\'' + src + '\')"></i></span>';
   }
+  // los VAULTY de la casa: una estatuilla por cada juego del año, en una balda iluminada
+  function expositor(o) {
+    var l = o.js.map(function (x) { return { g: x.g, m: GT.Ficha.medalla(x.g.id) }; }).filter(function (x) { return x.m && x.m.pos === 1; }).sort(function (a, b) { return a.m.year - b.m.year; });
+    return '<section class="wm-exp' + (l.length ? l.length > 4 ? ' is-muchos' : '' : ' is-vacio') + '" aria-labelledby="wmExp"><h2 id="wmExp">' + (l.length ? '<b>' + l.length + '</b> VAULTY' : 'Todavía sin VAULTY') + '</h2>' +
+      (l.length ? '<ul>' + l.map(function (x) {
+        return '<li><button type="button" data-act="trofeo" data-g="' + esc(x.g.id) + '" data-y="' + x.m.year + '" title="' + esc(x.g.titulo) + '" aria-label="VAULTY ' + x.m.year + ', ' + esc(x.g.titulo) + ', ver el trofeo"><img src="vaulty-trofeo.webp" alt="" width="360" height="640"><b>' + x.m.year + '</b><span>' + esc(x.g.titulo) + '</span></button></li>';
+      }).join('') + '</ul>' : '') + '</section>';
+  }
   function cabeza(o, m) {
     var d = o.d || {}, logo = E.logo(o.n), con = o.js.filter(function (x) { return x.g.portadaUrl; });
     // los dos mejores, si puede ser de sagas distintas; si no hay dos con nota, cualquiera suyo
@@ -147,7 +155,7 @@ window.GT.WikiSalas = (function () {
     return '<header class="wm-h"><div class="wm-sala"><span class="wm-luz"></span>' + cu.map(cuelga).join('') + letrero(o, logo) + '</div>' +
       '<div class="wm-sign"><p class="wm-sala__n">Sala de estudio</p><h1 tabindex="-1" style="--let:' + Math.max.apply(null, o.n.split(/[\s-]/).map(function (w) { return w.length; })) + '">' + esc(o.n) + '</h1>' + (d.f ? '<p>Desde ' + d.f + ', ' + esc(d.l) + '</p>' : '<p>' + cuantos(o.js.length) + ' en la Biblioteca</p>') +
         '<ul>' + (d.e ? '<li class="is-e">' + esc(d.e) + '</li>' : '') + (d.q ? '<li>' + (/ y |^Los |^Las |,/.test(d.q) ? 'Fundadores: ' : 'Fundador: ') + esc(d.q) + '</li>' : '') + '</ul>' + sello(o.js, m) + '</div>' +
-      (!d.x ? '' : '<section class="wm-cro" aria-labelledby="wmCro"><h2 id="wmCro">Crónica de la sala</h2><ol>' + [[d.f, 'Se funda en ' + d.l]].concat(d.h || []).map(hito).join('') + '</ol><p>' + esc(d.x) + '</p></section>') + '</header>';
+      '<div class="wm-lado">' + expositor(o) + (!d.x ? '' : '<section class="wm-cro" aria-labelledby="wmCro"><h2 id="wmCro">Crónica de la sala</h2><ol>' + [[d.f, 'Se funda en ' + d.l]].concat(d.h || []).map(hito).join('') + '</ol><p>' + esc(d.x) + '</p></section>') + '</div></header>';
   }
   function marcador(js, hechos) {
     function n(v, t) { return '<li><b>[' + v + ']</b> ' + t + '</li>'; }

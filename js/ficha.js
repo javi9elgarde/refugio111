@@ -6,7 +6,7 @@
 window.GT = window.GT || {};
 
 window.GT.Ficha = (function () {
-  var V = '20261231o', PLAYERS = ['David', 'Javi', 'Mery'];
+  var V = '20261231p', PLAYERS = ['David', 'Javi', 'Mery'];
   var E = window.GT.Estudios;
   function U() { return window.GT.Utils; }
   function esc(t) { return U().escapeHtml(t == null ? '' : String(t)); }
@@ -164,16 +164,17 @@ window.GT.Ficha = (function () {
     return cam || (cam = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'js/camara-vaulty.js?v=' + V; s.onload = ok; s.onerror = no; document.head.appendChild(s); }).catch(function (e) { cam = null; throw e; }));
   }
   var cam = null;
+  function trofeo(b, g, year) { // la cámara de VAULTY con el trofeo de ese año
+    b.classList.add('is-on');
+    camara().then(function () { return window.GT.CamaraVaulty.abre({ g: g, year: year, nota: window.GT.Registro.getNotaMedia(g.id) }); }).catch(function () { location.href = 'halloffame.html?ano=' + year; }).then(function () { setTimeout(function () { b.classList.remove('is-on'); }, 600); });
+  }
   function vitrina(caja, m, g) {
     caja.querySelectorAll('.fx-vit, .fx-oro').forEach(function (x) { x.remove(); });
     caja.classList.toggle('is-vaulty', !!m && m.pos === 1); if (!m || m.pos !== 1) return;
     caja.insertAdjacentHTML('beforeend', '<div class="fx-vit"><button type="button" data-camara aria-label="Ganador de VAULTY ' + m.year + ', ver el trofeo">' + ico('copa') + '<b>VAULTY ' + m.year + '</b><span>Juego del año</span><em>Ver trofeo</em></button></div><i class="fx-oro"></i><i class="fx-oro"></i><i class="fx-oro"></i><i class="fx-oro"></i>');
     caja.querySelectorAll('[data-camara]').forEach(function (b) {
       b.onpointerenter = b.onfocus = function () { camara().catch(function () {}); }; // que al pulsar ya esté lista
-      b.onclick = function () {
-        b.classList.add('is-on');
-        camara().then(function () { return window.GT.CamaraVaulty.abre({ g: g, year: m.year, nota: window.GT.Registro.getNotaMedia(g.id) }); }).catch(function () { location.href = 'halloffame.html?ano=' + m.year; }).then(function () { setTimeout(function () { b.classList.remove('is-on'); }, 600); });
-      };
+      b.onclick = function () { trofeo(b, g, m.year); };
     });
   }
   function lista(caja, g) { // caja: el .modal entero
@@ -228,5 +229,5 @@ window.GT.Ficha = (function () {
     };
     if (!b.hidden) pinta();
   }
-  return { html: html, lista: lista, fecha: fecha, extras: extras, iniciales: iniciales };
+  return { medalla: medalla, trofeo: trofeo, html: html, lista: lista, fecha: fecha, extras: extras, iniciales: iniciales };
 })();

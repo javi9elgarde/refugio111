@@ -509,6 +509,7 @@
       var nd = e.target.closest('a.wk-n'); if (nd) { var c0 = root.querySelector('.wk-n--0 .wk-n__d'); c0.style.viewTransitionName = 'none'; nd.firstChild.style.viewTransitionName = 'wk-centro'; }
       var b = e.target.closest('[data-act],[data-tipo]'); if (!b) return;
       var a = b.dataset.act;
+      if (a === 'trofeo') return window.GT.Ficha.trofeo(b, window.GT.Biblioteca.getById(b.dataset.g), b.dataset.y);
       if (b.dataset.tipo != null) { ft = b.dataset.tipo; root.querySelectorAll('[data-tipo]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); fondoList(); }
       else if (a === 'azar') { location.hash = '#/pieza/' + azar(); }
       else if (a === 'anadir') anadir(b.dataset.p);

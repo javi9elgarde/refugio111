@@ -127,14 +127,14 @@
 .wm-logo--t { display: grid; place-items: center; text-align: center; font: 400 clamp(1rem, 1.7vw, 1.8rem)/1.2 var(--disp); } .wm-logo--t b { font: inherit; background: linear-gradient(105deg, transparent 42%, #fff 50%, transparent 58%) 160% 0 / 260% 100% no-repeat, linear-gradient(currentColor, currentColor); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: wm-brillo-t 6s ease-in-out infinite; } @keyframes wm-brillo-t { 0%, 45% { background-position: 160% 0, 0 0; } 80%, 100% { background-position: -60% 0, 0 0; } }
 .wm-cu { pointer-events: auto; position: absolute; top: 25.070%; width: 9.450%; height: 40.300%; padding: 0; border: 0; background: none; cursor: pointer; } .wm-cu--0 { left: 23.580%; } .wm-cu--1 { left: 66.990%; }
 .wm-cu img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.92); transition: filter 0.25s; -webkit-mask: linear-gradient(#000 40%, rgba(0,0,0,0.82)); mask: linear-gradient(#000 40%, rgba(0,0,0,0.82)); } .wm-cu:hover img, .wm-cu:focus-visible img { filter: brightness(1.1); }
-.wm-sign, .wm-cro { position: relative; z-index: 1; }
+.wm-sign, .wm-lado { position: relative; z-index: 1; } .wm-lado { grid-column: 2; display: grid; gap: 0.8rem; min-width: 0; }
 .wm-sign { max-width: 23vw; text-shadow: 0 1px 10px #05080e; }
 .wm-sala__n { font-weight: 600; color: var(--oro); }
 .wm-sign h1 { --k: 27vw; --anc: calc(var(--k) / var(--let)); margin: 0.4rem 0 0.7rem; font: 400 min(clamp(1.7rem, 2.9vw, 3rem), var(--anc))/1.08 var(--disp); letter-spacing: -0.03em; color: #fff; overflow-wrap: break-word; }
 .wm-sign > p { font-size: 1rem; line-height: 1.5; color: #d5ddeb; } .wm-sign > .wm-sala__n { color: var(--oro); }
 .wm-sign ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0; padding: 0; list-style: none; text-shadow: none; }
 .wm-sign li { padding: 0.36rem 0.75rem; border: 1px solid var(--linea); border-radius: 6px; background: rgba(12,18,30,0.82); font-size: 0.88rem; line-height: 1.4; color: #dfe6f2; } .wm-sign .is-e { border-color: color-mix(in srgb, var(--oro) 55%, transparent); color: #ffd36b; }
-.wm-cro { grid-column: 2; padding: 1.1rem 1.3rem; border: 1px solid color-mix(in srgb, var(--luz) 26%, transparent); border-radius: 12px; background: rgba(13,20,33,0.8); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.wm-cro { padding: 1.1rem 1.3rem; border: 1px solid color-mix(in srgb, var(--luz) 26%, transparent); border-radius: 12px; background: rgba(13,20,33,0.8); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .wm-cro h2 { padding-bottom: 0.65rem; border-bottom: 1px solid var(--linea); font: 700 1rem Inter, sans-serif; color: var(--oro); }
 .wm-cro ol { position: relative; margin: 0.4rem 0; padding: 0 0 0 1.3rem; list-style: none; } .wm-cro ol::before { content: ''; position: absolute; left: 4px; top: 1.3rem; bottom: 1.6rem; width: 1px; background: var(--linea); }
 .wm-cro li { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 0.7rem; align-items: center; padding: 0.42rem 0; font-size: 0.9rem; line-height: 1.35; color: #ccd5e4; }
@@ -170,13 +170,27 @@
 @media (max-width: 1100px) { .wm-sign { max-width: 30vw; } .wm-sign h1 { --k: 35vw; } }
 @media (max-width: 860px) {
   .wm-h { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; min-height: 0; margin-top: 0; padding-top: min(53vw, 300px); padding-bottom: 1.4rem; } .wm-sala { width: auto; height: min(56vw, 320px); -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); } .wm-sala::after { background: none; }
-  .wm-sign { max-width: none; } .wm-sign h1 { --k: 105vw; } .wm-cro { grid-column: 1; } .wm-cro li button { width: 84px; height: 48px; }
+  .wm-sign { max-width: none; } .wm-sign h1 { --k: 105vw; } .wm-lado { grid-column: 1; } .wm-cro li button { width: 84px; height: 48px; }
   .wm-dat ul { gap: 0.4rem 1.2rem; font-size: 0.9rem; } .wm-dat b { font-size: 1.1rem; }
   .wm-seg { width: 100%; } .wm-seg button { flex: 1; min-height: 44px; padding: 0 0.3rem; }
 }
 @media (max-width: 480px) { .wm-g { grid-template-columns: 1fr 1fr; gap: 0.6rem; } .wm-g--anio h3 { margin-right: -0.6rem; } .wm-c.is-top { grid-column: span 2; } .wm-c__t b { font-size: 0.86rem; } .wm-dat__p li { font-size: 0.86rem; } }
 @media (prefers-reduced-motion: reduce) { .wm-c > button, .wm-cu img { transition: none; } .wm-halo, .wm-logo i, .wm-logo--t b { animation: none; } }
 .ws-med { overflow: hidden; } .ws-med img { width: 100%; height: 100%; object-fit: cover; } .ws-cred { display: block; margin-top: 0.5rem; font-size: 0.78rem; } .ws-cred a { color: #c6cede; } .ws-cred a:hover { text-decoration: underline; }
+
+/* expositor con los VAULTY de la casa: cada estatuilla bajo su foco, sobre una balda de latón */
+.wm-exp { border: 1px solid color-mix(in srgb, var(--oro) 45%, transparent); border-radius: 12px; overflow: hidden; background: #0b1420; }
+.wm-exp h2 { padding: 0.6rem 1.3rem; font: 700 1rem Inter, sans-serif; color: var(--oro); } .wm-exp h2 b { font: 800 1.35rem/1 'JetBrains Mono', monospace; vertical-align: -1px; }
+.wm-exp.is-vacio { border-color: var(--linea); background: rgba(13,20,33,0.8); } .wm-exp.is-vacio h2 { font-size: 0.92rem; font-weight: 600; color: #b9c3d5; }
+.wm-exp ul { display: flex; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; list-style: none; } .wm-exp li { flex: 1 1 5.6rem; min-width: 0; }
+.wm-exp ul { background: radial-gradient(120% 90% at 50% 0, rgba(255,201,60,0.13), transparent 70%); }
+.wm-exp button { display: grid; justify-items: center; align-content: start; width: 100%; height: 100%; padding: 0.4rem 0.3rem 0.7rem; border: 0; color: inherit; font: inherit; cursor: pointer;
+  background: linear-gradient(#e6b93f, #8a6414) 0 7.9rem / 100% 6px no-repeat, linear-gradient(rgba(0,0,0,0.55), transparent) 0 calc(7.9rem + 6px) / 100% 14px no-repeat, radial-gradient(3.6rem 7.6rem at 50% 0, rgba(255,226,150,0.34), transparent) no-repeat; }
+.wm-exp img { width: auto; height: 7.5rem; margin-bottom: 0.75rem; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.55)); transition: scale 0.2s; transform-origin: 50% 100%; } .wm-exp button:hover img, .wm-exp button:focus-visible img { scale: 1.06; } .wm-exp button:focus-visible { outline: 2px solid var(--oro); outline-offset: -3px; }
+.wm-exp button b { font: 700 0.95rem/1.3 'JetBrains Mono', monospace; color: var(--oro); } .wm-exp button span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 0.8rem; line-height: 1.3; text-align: center; color: #d5ddeb; }
+.wm-exp.is-muchos button { background-position: 0 5.4rem, 0 calc(5.4rem + 6px), 0 0; } .wm-exp.is-muchos img { height: 5rem; } .wm-exp.is-muchos li { flex-basis: 4.8rem; }
+@media (min-width: 861px) { .wm-sign { align-self: start; margin-top: 3.8vw; } }
+@media (prefers-reduced-motion: reduce) { .wm-exp img { transition: none; } }
 
 /* el sello con la nota media del estudio: tinta un poco gastada, y el color dice si la casa es buena */
 .wm-sello { display: inline-flex; align-items: stretch; margin: 1.3rem 0 0 0.2rem; border: 3px solid var(--t); border-radius: 9px; outline: 1px solid var(--t); outline-offset: 3px; color: var(--t); rotate: -3deg; text-shadow: none; background: rgba(8,12,20,0.55);
