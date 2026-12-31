@@ -1,0 +1,290 @@
+[
+ {
+  "titulo": "God of War Ragnarök",
+  "anio": 2022,
+  "origen": "Cierre de la era nórdica de la saga: Santa Monica reunió a Kratos y Atreus en los nueve reinos frente al Ragnarök anunciado, con Eric Williams dirigiendo y Cory Barlog como productor creativo.",
+  "curiosidades": [
+   {
+    "texto": "La era nórdica iba a ser una trilogía, pero cada juego tardaba unos cinco años: Santa Monica la cerró en dos para no estirar una sola historia hasta casi quince.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/God_of_War_Ragnar%C3%B6k"
+   },
+   {
+    "texto": "Christopher Judge contó que el retraso fue por una operación suya en agosto de 2019: Santa Monica le dio tiempo para recuperarse y rehabilitarse antes de seguir.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/God_of_War_Ragnar%C3%B6k"
+   },
+   {
+    "texto": "El retraso pilló a Sunny Suljic, Atreus, en plena pubertad: el equipo tuvo que igualar su voz para que sonara como si todo ocurriera en un periodo corto.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/God_of_War_Ragnar%C3%B6k"
+   },
+   {
+    "texto": "Bear McCreary no solo compuso la música: también interpreta a Ræb, un enano músico que aparece en el juego.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/God_of_War_Ragnar%C3%B6k"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "God of War",
+    "anio": 2018,
+    "en_lista": true,
+    "tipo": "misma saga",
+    "por_que": "Es su secuela directa y el cierre de la era nórdica que aquel juego había abierto con Kratos y Atreus.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/God_of_War_Ragnar%C3%B6k"
+   },
+   {
+    "juego": "God of War III",
+    "anio": 2010,
+    "en_lista": true,
+    "tipo": "misma persona",
+    "por_que": "Eric Williams, director aquí, ya había trabajado en todas las entregas anteriores de la saga, incluida God of War III.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/God_of_War_Ragnar%C3%B6k"
+   },
+   {
+    "juego": "Astro Bot",
+    "anio": 2024,
+    "en_lista": true,
+    "tipo": "guiño",
+    "por_que": "Astro Bot le dedica un nivel con bots de Kratos y Atreus y un remix de temas de God of War y de Ragnarök.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Astro_Bot"
+   }
+  ],
+  "creditos": {
+   "direccion": [
+    "Eric Williams"
+   ],
+   "guion": [
+    "Matt Sophos",
+    "Richard Zangrande Gaubert"
+   ],
+   "musica": [
+    "Bear McCreary"
+   ],
+   "creador_saga": []
+  }
+ },
+ {
+  "anio": 2020,
+  "conexiones": [
+   {
+    "anio": 2025,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Ghost_of_Tsushima",
+    "juego": "Ghost of Yotei",
+    "por_que": "La sucesora: Sucker Punch repite la fórmula de mundo abierto samurái con otra protagonista, otra isla y otra época.",
+    "seguro": "media",
+    "tipo": "misma saga"
+   },
+   {
+    "anio": 2014,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Ghost_of_Tsushima",
+    "juego": "inFamous Second Son",
+    "por_que": "Al cerrar su etapa inFamous en 2014, Sucker Punch empezó Ghost of Tsushima desde cero: adiós superhéroes, hola katanas.",
+    "seguro": "media",
+    "tipo": "mismo estudio o heredero"
+   },
+   {
+    "anio": 2004,
+    "en_lista": true,
+    "fuente": "https://www.gamespot.com/articles/ghost-of-tsushimas-unexpected-inspiration-long-jou/1100-6477530/",
+    "juego": "Sly 2: Band of Thieves",
+    "por_que": "Nate Fox, director de Tsushima, escribía diálogos en la saga Sly de Sucker Punch mucho antes de empuñar una katana.",
+    "seguro": "media",
+    "tipo": "misma persona"
+   },
+   {
+    "anio": 2006,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Ghost_of_Tsushima",
+    "juego": "Shadow of the Colossus",
+    "por_que": "El equipo contó que el paisaje y el estilo minimalista de Tsushima se inspiran en Shadow of the Colossus.",
+    "seguro": "media",
+    "tipo": "inspirado por"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [],
+   "direccion": [
+    "Nate Fox",
+    "Jason Connell"
+   ],
+   "guion": [
+    "Ian Ryan",
+    "Liz Albl",
+    "Patrick Downs"
+   ],
+   "musica": [
+    "Ilan Eshkeri",
+    "Shigeru Umebayashi"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://vfxvoice.com/creating-the-way-of-the-warrior-for-ghost-of-tsushima/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Dos grupos del equipo viajaron a la isla real: grabaron pájaros y sonidos de la naturaleza y fotoescanearon el propio suelo de Tsushima para usar ese material en el juego."
+   },
+   {
+    "fuente": "https://vfxvoice.com/creating-the-way-of-the-warrior-for-ghost-of-tsushima/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Sus colegas de Sony en Japón les hicieron una crítica inesperada al ver el juego: no era lo bastante verde."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Ghost_of_Tsushima",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Incluye el modo Kurosawa: un filtro en blanco y negro con grano de película y el audio ajustado, pensado como homenaje a las películas de samuráis de Akira Kurosawa."
+   },
+   {
+    "fuente": "https://gamesradar.com/ghost-of-tsushima-interview-nate-fox",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Nate Fox leía el cómic Usagi Yojimbo, el del conejo samurái, mientras escribía diálogos para Sly Cooper, muchos años antes de dirigir su propio juego de samuráis."
+   }
+  ],
+  "origen": "Tras una década de superhéroes con inFamous, Sucker Punch cambió de siglo y de continente: recreó la invasión mongola de la isla de Tsushima de 1274 en su proyecto más largo, seis años de desarrollo.",
+  "titulo": "Ghost of Tsushima"
+ },
+ {
+  "titulo": "Astro Bot",
+  "anio": 2024,
+  "origen": "Primer juego de Team Asobi tras separarse de Japan Studio, hecho en celebración del 30.º aniversario de PlayStation y con unos 60 desarrolladores durante unos tres años.",
+  "curiosidades": [
+   {
+    "texto": "Va sin subtítulo a propósito: Nicolas Doucet explicó que era para marcar un nuevo comienzo de la serie tras Rescue Mission y Playroom.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Astro_Bot"
+   },
+   {
+    "texto": "Se planteó como mundo abierto y se descartó por niveles: Doucet dijo que era «la que nos daba más control sobre la variedad del juego».",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Astro_Bot"
+   },
+   {
+    "texto": "El equipo tenía una demo muy lograda de una motosierra cortando madera, pero la descartó: no era lo bastante simpática para el mundo de Astro.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://en.wikipedia.org/wiki/Astro_Bot"
+   },
+   {
+    "texto": "No a todo el mundo le gustaron los cameos: John Garvin, director creativo de Days Gone, criticó que Deacon, su protagonista, apareciera convertido en bot.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://en.wikipedia.org/wiki/Astro_Bot"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "Astro's Playroom",
+    "anio": 2020,
+    "en_lista": true,
+    "tipo": "misma saga",
+    "por_que": "Su antecesor directo: cuatro bots nuevos rescatados en Playroom podían transferirse al plantel de Astro Bot.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Astro_Bot"
+   },
+   {
+    "juego": "God of War Ragnarök",
+    "anio": 2022,
+    "en_lista": true,
+    "tipo": "guiño",
+    "por_que": "Tiene bots de Kratos y Atreus, un nivel temático y un remix de temas de God of War y de Ragnarök.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Astro_Bot"
+   },
+   {
+    "juego": "Bloodborne",
+    "anio": 2015,
+    "en_lista": true,
+    "tipo": "guiño",
+    "por_que": "Lady Maria es uno de los bots transferibles desde Playroom y la edición deluxe incluía un traje del cazador de Yharnam.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Astro_Bot"
+   },
+   {
+    "juego": "Returnal",
+    "anio": 2021,
+    "en_lista": true,
+    "tipo": "guiño",
+    "por_que": "Selene es uno de los cuatro bots nuevos de Playroom que podían transferirse a Astro Bot.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Astro_Bot"
+   },
+   {
+    "juego": "Stellar Blade",
+    "anio": 2024,
+    "en_lista": true,
+    "tipo": "guiño",
+    "por_que": "Eve llegó como bot rescatable en los niveles contrarreloj añadidos tras el lanzamiento.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Astro_Bot"
+   }
+  ],
+  "creditos": {
+   "direccion": [
+    "Nicolas Doucet"
+   ],
+   "guion": [],
+   "musica": [
+    "Kenneth C. M. Young"
+   ],
+   "creador_saga": []
+  }
+ },
+ {
+  "titulo": "Pepper Grinder",
+  "anio": 2024,
+  "origen": "Obra de Riv Hester, casi en solitario: una pirata con un taladro enorme que nada bajo tierra. La idea de partida era mezclar la excavación de Dig Dug con los saltos de Ecco the Dolphin.",
+  "curiosidades": [
+   {
+    "texto": "La idea le vino viendo a alguien pasarse Ecco the Dolphin a toda velocidad. Años después, el juego final funciona casi igual que aquel primer prototipo.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.nintendolife.com/features/pepper-grinders-solo-dev-digs-into-scope-smash-bros-and-crunchy-feedback"
+   },
+   {
+    "texto": "Entre lo que inspiró el juego, Riv Hester cita plataformas de Super Nintendo y Mega Drive, como Donkey Kong Country 2 y Yoshi’s Island, y también la película Los héroes del tiempo.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://gonintendo.com/contents/33795-pepper-grinder-creator-details-the-game-s-many-inspirations"
+   },
+   {
+    "texto": "Todo el mundo lo compara con Drill Dozer, de Game Boy Advance. Riv Hester lo reconoce como influencia, pero solo pudo jugarlo cuando ya había empezado Pepper Grinder.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.nintendolife.com/features/pepper-grinders-solo-dev-digs-into-scope-smash-bros-and-crunchy-feedback"
+   },
+   {
+    "texto": "Devolver publicó un manual digital de 16 páginas que imita los de Super Nintendo, con su sello de calidad y todo. Buena parte de la historia se cuenta ahí.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://nintendolife.com/news/2024/02/random-check-out-this-cool-snes-style-digital-game-manual-for-pepper-grinder"
+   }
+  ],
+  "conexiones": [],
+  "creditos": {
+   "direccion": [
+    "Riv Hester"
+   ],
+   "guion": [],
+   "musica": [
+    "Xeecee"
+   ],
+   "creador_saga": []
+  }
+ }
+]

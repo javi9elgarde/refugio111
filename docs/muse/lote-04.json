@@ -1,0 +1,797 @@
+[
+ {
+  "titulo": "Horizon Zero Dawn",
+  "anio": 2017,
+  "origen": "Nació entre unos 40 proyectos presentados en Guerrilla tras Killzone 3; lo propuso Jan-Bart van Beek y era, para su director, el concepto más arriesgado. Fue la primera saga nueva del estudio desde Killzone, en 2004.",
+  "curiosidades": [
+   {
+    "texto": "Aloy iba a llevar un rifle en los diseños iniciales, pero lo cambiaron por un arco tribal porque el disparo de alta tecnología chocaba con el entorno natural del juego.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Aloy"
+   },
+   {
+    "texto": "Los balbuceos de Aloy bebé son de un bebé de verdad: Laura, la hija de Lucas van Tol, supervisor musical del juego.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.soundonsound.com/techniques/scoring-horizon-zero-dawn"
+   },
+   {
+    "texto": "Su motor no tenía nombre hasta que Kojima lo eligió para Death Stranding. Lo llamaron Decima por Dejima, la isla japonesa donde comerciaban los holandeses.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://en.wikipedia.org/wiki/Decima_(game_engine)"
+   },
+   {
+    "texto": "El desarrollo se pausó un tiempo al salir Enslaved: Odyssey to the West, porque también tenía un escenario posapocalíptico y una protagonista pelirroja.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Horizon:_Zero_Dawn"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "Horizon Forbidden West",
+    "anio": 2022,
+    "en_lista": true,
+    "tipo": "misma saga",
+    "por_que": "Es su secuela, publicada en 2022, y continúa la saga Horizon iniciada por Zero Dawn.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Horizon:_Zero_Dawn"
+   },
+   {
+    "juego": "Death Stranding",
+    "anio": 2019,
+    "en_lista": true,
+    "tipo": "misma tecnología",
+    "por_que": "Usa Decima, el motor propio de Guerrilla, que Kojima Productions y Guerrilla pasaron a desarrollar juntos.",
+    "seguro": "alta",
+    "fuente": "http://blog.playstation.com/archive/2017/02/23/the-hideo-kojima-death-stranding-interview-strands-decima-and-guerrilla-games"
+   },
+   {
+    "juego": "Death Stranding 2",
+    "anio": 2025,
+    "en_lista": true,
+    "tipo": "misma tecnología",
+    "por_que": "Volvió a usar Decima, en una versión mejorada del motor creado por Guerrilla.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Decima_(game_engine)"
+   },
+   {
+    "juego": "Killzone 2",
+    "anio": 2009,
+    "en_lista": true,
+    "tipo": "misma persona",
+    "por_que": "Mathijs de Jonge fue director de juego en ambos títulos, según contó el productor Mark Norris.",
+    "seguro": "alta",
+    "fuente": "http://www.dualshockers.com/ps4-exclusive-horizon-zero-dawn-interview-guerrilla-talks-story-aloy-size-of-the-machines-and-more/"
+   }
+  ],
+  "creditos": {
+   "direccion": [
+    "Mathijs de Jonge"
+   ],
+   "guion": [
+    "Ben McCaw",
+    "Ben Schroder",
+    "Anne Toole"
+   ],
+   "musica": [
+    "Joris de Man",
+    "The Flight",
+    "Niels van der Leest"
+   ],
+   "creador_saga": [
+    "Jan-Bart van Beek"
+   ]
+  }
+ },
+ {
+  "anio": 2025,
+  "conexiones": [
+   {
+    "anio": 2021,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Split_Fiction",
+    "juego": "It Takes Two",
+    "por_que": "El juego anterior de Hazelight: su éxito fijó la fórmula de cooperativo obligatorio que Split Fiction lleva más lejos.",
+    "seguro": "media",
+    "tipo": "mismo estudio o heredero"
+   },
+   {
+    "anio": 2018,
+    "en_lista": true,
+    "fuente": "https://www.guinnessworldrecords.com/news/2025/3/split-fiction-quickly-cements-its-place-in-gaming-history-with-trio-of-world-records.html",
+    "juego": "A Way Out",
+    "por_que": "Josef Fares dirigió A Way Out, el primer juego de Hazelight, y repite en el sillón de director en Split Fiction.",
+    "seguro": "media",
+    "tipo": "misma persona"
+   },
+   {
+    "anio": 2013,
+    "en_lista": false,
+    "fuente": "https://gamesbeat.com/hazelight-unveils-josef-fares-split-fiction-co-op-buddy-adventure-that-blends-sci-fi-and-fantasy/",
+    "juego": "Brothers: A Tale of Two Sons",
+    "por_que": "El debut de Fares en los videojuegos, aún en Starbreeze: un cuento para un solo jugador que ya controlaba a dos hermanos a la vez.",
+    "seguro": "media",
+    "tipo": "misma persona"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [],
+   "direccion": [
+    "Josef Fares"
+   ],
+   "guion": [
+    "Sebastian Antonios Johansson",
+    "Josef Fares"
+   ],
+   "musica": [
+    "Gustaf Grefberg",
+    "Jonatan Järpehag"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://www.ea.com/games/split-fiction/split-fiction/news/who-are-mio-and-zoe",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Las protagonistas se llaman como las dos hijas de Josef Fares, Mio y Zoe."
+   },
+   {
+    "fuente": "https://www.ea.com/games/split-fiction/split-fiction/news/who-are-mio-and-zoe",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Con una sola copia juegan dos personas: vuelve el Friend's Pass de Hazelight y, por primera vez en el estudio, con juego cruzado entre plataformas."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Split_Fiction",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Lo construyó un equipo de unas 80 personas con Unreal Engine 5, y su desarrollo empezó justo después de terminar It Takes Two, en 2021."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Split_Fiction",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Sus historias secundarias nacen de relatos que Mio y Zoe dejaron inacabados de jóvenes, y cada una estrena una mecánica de juego distinta."
+   }
+  ],
+  "origen": "Josef Fares fundó Hazelight en 2014 para hacer solo juegos cooperativos; aquí, dos escritoras atrapadas en una máquina saltan entre la ciencia ficción de una y la fantasía de la otra.",
+  "titulo": "Split Fiction"
+ },
+ {
+  "titulo": "Marvel's Spider-Man 2",
+  "anio": 2023,
+  "origen": "Es la tercera entrega de la serie de Insomniac. Las conversaciones sobre una secuela en condiciones empezaron durante el desarrollo del primer juego, dejando hilos abiertos en él y en Miles Morales para continuarla.",
+  "curiosidades": [
+   {
+    "texto": "Abrir el juego a lo grande con Sandman fue una de las primeras cosas que decidió el equipo, según su director creativo, Bryan Intihar.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://gameranx.com/updates/id/513926/article/the-opening-battle-in-marvels-spider-man-2-was-decided-upon-early/"
+   },
+   {
+    "texto": "La misión de Hailey, la grafitera sorda, no estaba en el plan original: la propuso gente del propio equipo y fue de las últimas en entrar en el juego.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://opencritic.com/news/7787/spider-man-2s-hailey-side-quest-was-one-of-the-last-missions-added-to-the-game"
+   },
+   {
+    "texto": "Bryan Intihar contó que enfocaron el simbionte como una metáfora de la adicción, no solo por lo que le hace a Peter, sino también por su efecto en sus amigos y su familia.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.esquireme.com/brief/spider-man-2-isnt-your-average-video-game-sequel"
+   },
+   {
+    "texto": "Dar con los tentáculos de Venom costó ocho meses de dibujos: si quedaban demasiado finos, daban más grima de la que buscaba Insomniac.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.theloadout.com/marvels-spiderman-2/venom-creator-to-creator-interview"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "Marvel's Spider-Man",
+    "anio": 2018,
+    "en_lista": true,
+    "tipo": "misma saga",
+    "por_que": "Es su secuela: Bryan Intihar y Ryan Smith repiten como director creativo y director de juego.",
+    "seguro": "alta",
+    "fuente": "https://blog.playstation.com/2021/09/09/marvels-spider-man-2-and-marvels-wolverine-revealed"
+   },
+   {
+    "juego": "Marvel's Spider-Man: Miles Morales",
+    "anio": 2020,
+    "en_lista": true,
+    "tipo": "mismo universo",
+    "por_que": "Comparte continuidad con él: la historia se sitúa diez meses después de lo ocurrido en Miles Morales.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Marvel%27s_Spider-Man_2"
+   },
+   {
+    "juego": "Ratchet & Clank: Una Dimensión Aparte",
+    "anio": 2021,
+    "en_lista": true,
+    "tipo": "mismo estudio o heredero",
+    "por_que": "También es de Insomniac, que lo publicó para PlayStation 5 dos años antes de esta secuela.",
+    "seguro": "media",
+    "fuente": "https://primagames.com/featured/spider-man-2-gameplay-element-from-ratchet-clank-rift-apart"
+   }
+  ],
+  "creditos": {
+   "direccion": [
+    "Bryan Intihar",
+    "Ryan Smith"
+   ],
+   "guion": [
+    "Jon Paquette",
+    "Walt Williams",
+    "Benjamin Arfmann"
+   ],
+   "musica": [
+    "John Paesano"
+   ],
+   "creador_saga": []
+  }
+ },
+ {
+  "titulo": "Death Stranding",
+  "anio": 2019,
+  "origen": "Fue el primer juego de Kojima Productions como estudio independiente, tras la salida de Hideo Kojima de Konami en 2015, y nació como su nuevo proyecto junto a Sony.",
+  "curiosidades": [
+   {
+    "texto": "En su primera reunión, Guerrilla le regaló a Kojima una caja con el código fuente de su motor, antes de que nadie firmara un contrato.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.polygon.com/2016/12/3/13830054/death-stranding-horizon-zero-dawn-engine/"
+   },
+   {
+    "texto": "La idea del palo y la cuerda viene del escritor Kōbō Abe: el palo sirve para alejar lo malo y la cuerda, para atar a ti lo que te importa.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://gameinformer.com/b/features/archive/2016/06/15/an-interview-with-hideo-kojima"
+   },
+   {
+    "texto": "Sony pidió a Low Roar la canción del primer tráiler sin decirles para qué era. Aceptaron porque pasaban una mala racha, y resultó ser Death Stranding.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://gamingbolt.com/?p=426716"
+   },
+   {
+    "texto": "La sala de reuniones de Kojima Productions se recreó dentro de Decima como referencia de exactitud y para probar la iluminación física.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Death_Stranding"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "Death Stranding 2",
+    "anio": 2025,
+    "en_lista": true,
+    "tipo": "misma saga",
+    "por_que": "Es su secuela directa, publicada como Death Stranding 2: On the Beach.",
+    "seguro": "alta",
+    "fuente": "https://en.wikipedia.org/wiki/Death_Stranding"
+   },
+   {
+    "juego": "Horizon Zero Dawn",
+    "anio": 2017,
+    "en_lista": true,
+    "tipo": "misma tecnología",
+    "por_que": "Ambos usan Decima, el motor propio de Guerrilla que esta cedió a Kojima Productions.",
+    "seguro": "alta",
+    "fuente": "https://www.polygon.com/2016/12/3/13830054/death-stranding-horizon-zero-dawn-engine/"
+   },
+   {
+    "juego": "Horizon Forbidden West",
+    "anio": 2022,
+    "en_lista": true,
+    "tipo": "misma tecnología",
+    "por_que": "Guerrilla usó en él una versión actualizada de Decima, el mismo motor de Death Stranding.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Decima_(game_engine)"
+   },
+   {
+    "juego": "Metal Gear Solid",
+    "anio": 1998,
+    "en_lista": true,
+    "tipo": "misma persona",
+    "por_que": "Hideo Kojima dirigió, produjo y escribió ambos juegos.",
+    "seguro": "alta",
+    "fuente": "https://en.wikipedia.org/wiki/Metal_Gear_Solid:_VR_Missions"
+   }
+  ],
+  "creditos": {
+   "direccion": [
+    "Hideo Kojima"
+   ],
+   "guion": [
+    "Hideo Kojima",
+    "Kenji Yano",
+    "Shuyo Murata"
+   ],
+   "musica": [
+    "Ludvig Forssell"
+   ],
+   "creador_saga": [
+    "Hideo Kojima"
+   ]
+  }
+ },
+ {
+  "anio": 2024,
+  "conexiones": [
+   {
+    "anio": 2025,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Silent_Hill_2_(2024_video_game)",
+    "juego": "Silent Hill f",
+    "por_que": "Se anunciaron en el mismo evento, el Silent Hill Transmission de octubre de 2022, con el que Konami relanzó la saga.",
+    "seguro": "media",
+    "tipo": "misma saga"
+   },
+   {
+    "anio": 2001,
+    "en_lista": false,
+    "fuente": "https://en.wikipedia.org/wiki/Silent_Hill_2_(2024_video_game)",
+    "juego": "Silent Hill 2",
+    "por_que": "Masahiro Ito y Akira Yamaoka, diseñador de criaturas y compositor del original de 2001, volvieron a trabajar en este remake.",
+    "seguro": "media",
+    "tipo": "misma persona"
+   },
+   {
+    "anio": 2024,
+    "en_lista": true,
+    "fuente": "https://www.siliconera.com/silent-hill-the-short-message-producer-explained-why-its-free/",
+    "juego": "Silent Hill: The Short Message",
+    "por_que": "Motoi Okamoto, productor del remake, dirigió también este experimento gratuito que Konami publicó por sorpresa en enero de 2024.",
+    "seguro": "media",
+    "tipo": "misma persona"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [
+    "Keiichiro Toyama"
+   ],
+   "direccion": [
+    "Mateusz Lenart"
+   ],
+   "guion": [
+    "Andrzej Mądrzak"
+   ],
+   "musica": [
+    "Akira Yamaoka"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Silent_Hill_2_(2024_video_game)",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Un mes antes del anuncio se filtraron imágenes que, según el filtrador, eran de la demo con la que Bloober convenció a Konami. Konami hizo que las retiraran."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Silent_Hill_2_(2024_video_game)",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Konami y Bloober chocaban en qué modernizar y qué dejar intacto; el productor Okamoto contó que el remake salió tan fiel porque los polacos son fans del original."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Silent_Hill_2_(2024_video_game)",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "El remake conserva el cartel «Silent Hill Ranch» escrito en Comic Sans, el desliz de la HD Collection que se había convertido en meme entre los fans."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Silent_Hill_2_(2024_video_game)",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "El combate es torpe a propósito: Bloober rehízo el sistema por completo, pero quiso que James se siguiera sintiendo vulnerable."
+   }
+  ],
+  "origen": "Konami llevaba desde 2012 sin un Silent Hill mayor y con Silent Hills cancelado por el camino; este remake, encargado al estudio polaco Bloober Team, fue la primera pieza de su plan para revivir la saga.",
+  "titulo": "Silent Hill 2 Remake"
+ },
+ {
+  "titulo": "Baldur's Gate III",
+  "anio": 2023,
+  "origen": "Larian lo pidió tras Divinity: Original Sin y Wizards of the Coast dijo que no, por falta de experiencia. Al ver lo que preparaban con Original Sin 2, fue Wizards quien les pidió una propuesta.",
+  "curiosidades": [
+   {
+    "texto": "El primer documento de diseño se escribió en un fin de semana de hotel, con Original Sin 2 a punto de salir. Vincke admite que era muy malo, pero tenía las ideas que gustaron a Wizards.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.gamesradar.com/games/rpg/the-making-of-baldurs-gate-3-we-really-wanted-to-make-it-so-that-even-if-you-dont-know-d-and-d-or-baldurs-gate-you-would-still-have-exciting-choices-as-a-player"
+   },
+   {
+    "texto": "Las Torres de Moonrise iban a ser dos. Las ruinas de la segunda estuvieron mucho tiempo en el juego, hasta que Larian las quitó porque todo estaba creciendo demasiado.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://gamesradar.com/games/baldur-s-gate/baldurs-gate-3s-iconic-moonrise-towers-was-almost-twice-its-final-size-but-director-swen-vincke-says-the-game-was-getting-too-big-so-we-had-to-cut-that"
+   },
+   {
+    "texto": "Halsin no se podía reclutar en el acceso anticipado; la acogida tan positiva de los jugadores hizo que Larian le diera papel de compañero.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Baldur%27s_Gate_3"
+   },
+   {
+    "texto": "El corazón infernal de Karlach fue una incorporación tardía, y Larian suavizó la hostilidad inicial de varios compañeros durante el desarrollo.",
+    "spoiler": false,
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Baldur%27s_Gate_3"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "Divinity Original Sin 2",
+    "anio": 2017,
+    "en_lista": true,
+    "tipo": "mismo estudio o heredero",
+    "por_que": "Es el RPG anterior de Larian; Vincke ya pedía Baldur's Gate tras el primer Original Sin.",
+    "seguro": "alta",
+    "fuente": "https://www.gamespot.com/articles/how-larian-hopes-to-transcend-baldurs-gate-3s-lega/1100-6474167/"
+   },
+   {
+    "juego": "Baldur's Gate II: Shadows of Amn",
+    "anio": 2000,
+    "en_lista": false,
+    "tipo": "misma saga",
+    "por_que": "Es la entrega anterior de BioWare; Baldur's Gate III ocurre más de 100 años después.",
+    "seguro": "media",
+    "fuente": "https://en.wikipedia.org/wiki/Baldur%27s_Gate_3"
+   },
+   {
+    "juego": "Dragon Age Origins",
+    "anio": 2009,
+    "en_lista": true,
+    "tipo": "inspiró a",
+    "por_que": "BioWare, creadora de los Baldur's Gate originales, lo presentó como su sucesor espiritual.",
+    "seguro": "alta",
+    "fuente": "https://www.gamespot.com/articles/dragon-age-origins-updated-qanda-baldurs-gate-neverwinter-nights-and-now/1100-6201727/"
+   }
+  ],
+  "creditos": {
+   "direccion": [
+    "Swen Vincke"
+   ],
+   "guion": [
+    "Adam Smith",
+    "Chrystal Ding",
+    "Sarah Baylus"
+   ],
+   "musica": [
+    "Borislav Slavov"
+   ],
+   "creador_saga": [
+    "James Ohlen"
+   ]
+  }
+ },
+ {
+  "titulo": "Uncharted 4: A Thief's End",
+  "anio": 2016,
+  "origen": "Fue el primer juego de Naughty Dog desarrollado específicamente para PlayStation 4; el equipo lo aprovechó para crear niveles más grandes que fomentaran la exploración y el combate más libres.",
+  "curiosidades": [
+   {
+    "texto": "Al asumir el proyecto, Druckmann y Straley descartaron unos ocho meses de la historia que había preparado Amy Hennig.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://en.wikipedia.org/wiki/Uncharted_4:_A_Thief%27s_End"
+   },
+   {
+    "texto": "Sam no estaba fijado desde el principio: Druckmann contó que un hermano surgía en las tormentas de ideas desde el primer Uncharted, pero nada se concretó hasta Uncharted 4.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://gamesbeat.com/the-comprehensive-interview-with-uncharted-4-creators-neil-druckmann-and-bruce-straley/2/"
+   },
+   {
+    "texto": "Druckmann, fan de Monkey Island, quiso colar a escondidas un retrato de Guybrush Threepwood. Se corrió la voz dentro del estudio y acabó saliendo con permiso de Disney.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://gamesbeat.com/how-uncharted-4s-easter-egg-for-monkey-island-almost-didnt-happen/"
+   },
+   {
+    "texto": "Jugar a Crash Bandicoot dentro del juego costó: al principio los abogados dijeron que no y empezaron a preparar otro juego antiguo, hasta que se negoció el permiso.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://gamesbeat.com/how-uncharted-4s-easter-egg-for-monkey-island-almost-didnt-happen/"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "Uncharted: El Legado Perdido",
+    "anio": 2017,
+    "en_lista": true,
+    "tipo": "misma saga",
+    "por_que": "Es una expansión independiente de Uncharted 4, protagonizada por Chloe Frazer con la ayuda de Nadine Ross.",
+    "seguro": "alta",
+    "fuente": "https://en.wikipedia.org/wiki/Uncharted:_The_Lost_Legacy"
+   },
+   {
+    "juego": "The Last of Us Parte 1",
+    "anio": 2022,
+    "en_lista": true,
+    "tipo": "misma persona",
+    "por_que": "Straley y Druckmann, codirectores de Uncharted 4, fueron también co-creadores de The Last of Us en Naughty Dog.",
+    "seguro": "alta",
+    "fuente": "https://gamesbeat.com/the-comprehensive-interview-with-uncharted-4-creators-neil-druckmann-and-bruce-straley/"
+   },
+   {
+    "juego": "Jak and Daxter: El Legado de los Precursores",
+    "anio": 2017,
+    "en_lista": true,
+    "tipo": "mismo estudio o heredero",
+    "por_que": "Ambos son de Naughty Dog; Jak and Daxter fue su plataformas de 2001 para PlayStation 2.",
+    "seguro": "alta",
+    "fuente": "https://en.wikipedia.org/wiki/Jak_and_Daxter:_The_Precursor_Legacy"
+   },
+   {
+    "juego": "Crash Bandicoot",
+    "anio": 1996,
+    "en_lista": false,
+    "tipo": "guiño",
+    "por_que": "En el capítulo 4, Nate y Elena juegan a Crash Bandicoot, el juego de Naughty Dog de 1996, en la PlayStation original.",
+    "seguro": "alta",
+    "fuente": "https://gamesbeat.com/how-uncharted-4s-easter-egg-for-monkey-island-almost-didnt-happen/"
+   }
+  ],
+  "creditos": {
+   "direccion": [
+    "Bruce Straley",
+    "Neil Druckmann"
+   ],
+   "guion": [
+    "Neil Druckmann",
+    "Josh Scherr"
+   ],
+   "musica": [
+    "Henry Jackman"
+   ],
+   "creador_saga": [
+    "Amy Hennig"
+   ]
+  }
+ },
+ {
+  "anio": 2023,
+  "conexiones": [
+   {
+    "anio": 2019,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Alan_Wake_2",
+    "juego": "Control",
+    "por_que": "Comparten el Remedy Connected Universe: Jesse Faden, el conserje Ahti y el doctor Darling tienen cameos en Alan Wake II.",
+    "seguro": "media",
+    "tipo": "mismo universo"
+   },
+   {
+    "anio": 2010,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Alan_Wake_2",
+    "juego": "Alan Wake Remastered",
+    "por_que": "Es la secuela del Alan Wake de 2010, que regresó remasterizado en 2021, dos años antes de esta segunda parte.",
+    "seguro": "media",
+    "tipo": "misma saga"
+   },
+   {
+    "anio": 2003,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/Max_Payne_3",
+    "juego": "Max Payne 2",
+    "por_que": "Sam Lake escribió Max Payne 2 en la Remedy de 2003; veinte años después firma la dirección y el guion de Alan Wake II.",
+    "seguro": "media",
+    "tipo": "misma persona"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [
+    "Sam Lake"
+   ],
+   "direccion": [
+    "Sam Lake",
+    "Kyle Rowley"
+   ],
+   "guion": [
+    "Sam Lake",
+    "Clay Murphy",
+    "Tyler Burton Smith"
+   ],
+   "musica": [
+    "Petri Alanko"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://www.gamespot.com/articles/alan-wake-2s-best-scene-was-nearly-cut-from-the-game-sam-lake-reveals/1100-6518924/",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "El capítulo musical «We Sing» estuvo a punto de caerse: en muchas reuniones se propuso cortarlo por lo difícil que era de hacer, y Sam Lake se negó."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Alan_Wake_2",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "La idea del musical nació de dos escenas con música de Poets of the Fall: el concierto del primer Alan Wake y el Laberinto de Ceniceros de Control."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Alan_Wake_2",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "El detective Alex Casey tiene la cara del propio Sam Lake y la voz de James McCaffrey, la voz histórica de Max Payne."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/Alan_Wake_2",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Su presupuesto, unos 70 millones de euros entre desarrollo y marketing, lo convirtió en uno de los productos culturales más caros de la historia de Finlandia."
+   }
+  ],
+  "origen": "La secuela que Remedy tardó trece años en poder hacer: llegó con Epic Games Publishing como editora y convirtió la serie en survival horror, con Wake y la agente Saga Anderson como protagonistas.",
+  "titulo": "Alan Wake II"
+ },
+ {
+  "titulo": "Clair Obscur: Expedition 33",
+  "anio": 2025,
+  "origen": "Nació en 2019 como proyecto personal de Guillaume Broche, entonces empleado de Ubisoft; en 2020 dejó la empresa y formó Sandfall Interactive con amigos y contactos para hacerlo realidad.",
+  "curiosidades": [
+   {
+    "texto": "Guillaume Broche no es programador: abrió Unreal Engine a principios de 2019 para aprender a usarlo, porque echaba de menos los juegos de rol por turnos.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.rpgsite.net/interview/17041-clair-obscur-expedition-33-interview-celebrating-turn-based-games-classic-rpg-influences-in-making-something-new"
+   },
+   {
+    "texto": "«Clair Obscur» es, según Meurisse, el nombre de la IP mayor y una referencia al chiaroscuro italiano, la técnica de pintar con contraste entre luz y oscuridad.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.rpgsite.net/interview/17041-clair-obscur-expedition-33-interview-celebrating-turn-based-games-classic-rpg-influences-in-making-something-new"
+   },
+   {
+    "texto": "Jennifer Svedberg-Yen respondió a un post de Reddit de Broche pidiendo voces para una demo, fue elegida para un papel importante y, tras reescrituras y cambios, acabó como guionista principal.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.pcgamer.com/games/rpg/hes-very-good-at-finding-really-cool-people-clair-obscur-expedition-33s-director-found-its-composer-on-soundcloud-and-lead-writer-on-reddit/"
+   },
+   {
+    "texto": "Sandfall trabaja en una casa señorial de Montpellier que es casi igual que la mansión del juego. Según el estudio, fue pura coincidencia.",
+    "spoiler": false,
+    "seguro": "alta",
+    "fuente": "https://www.gamesradar.com/games/rpg/clair-obscur-expedition-33s-studio-is-a-manor-that-looks-just-like-the-one-in-the-rpg-but-it-was-a-pure-coincidence-it-shouldnt-feel-like-coming-to-an-office/"
+   }
+  ],
+  "conexiones": [
+   {
+    "juego": "Final Fantasy IX",
+    "anio": 2000,
+    "en_lista": true,
+    "tipo": "inspirado por",
+    "por_que": "Meurisse dijo que el juego se concibió por turnos influido por Final Fantasy VIII, IX y X en particular.",
+    "seguro": "alta",
+    "fuente": "https://www.rpgsite.net/interview/17041-clair-obscur-expedition-33-interview-celebrating-turn-based-games-classic-rpg-influences-in-making-something-new"
+   },
+   {
+    "juego": "Persona 5 Royal",
+    "anio": 2020,
+    "en_lista": true,
+    "tipo": "inspirado por",
+    "por_que": "Meurisse dijo que Persona 5 es una gran inspiración para la interfaz y lo dinámicas que son las batallas.",
+    "seguro": "alta",
+    "fuente": "https://www.rpgsite.net/interview/17041-clair-obscur-expedition-33-interview-celebrating-turn-based-games-classic-rpg-influences-in-making-something-new"
+   },
+   {
+    "juego": "Sekiro: Shadows Die Twice",
+    "anio": 2019,
+    "en_lista": true,
+    "tipo": "inspirado por",
+    "por_que": "Broche jugaba a Sekiro en la primera iteración y su gusto por esquivas y parries llevó al sistema reactivo por turnos.",
+    "seguro": "alta",
+    "fuente": "https://www.rpgsite.net/interview/17041-clair-obscur-expedition-33-interview-celebrating-turn-based-games-classic-rpg-influences-in-making-something-new"
+   },
+   {
+    "juego": "Lost Odyssey",
+    "anio": 2008,
+    "en_lista": false,
+    "tipo": "inspirado por",
+    "por_que": "Broche lo citó entre las obras de Sakaguchi que le influyeron y como el último gran juego realista por turnos que echaba en falta.",
+    "seguro": "alta",
+    "fuente": "https://automaton-media.com/en/interviews/clair-obscur-expedition-33-director-eliminating-limitations-is-a-big-mistake-we-talk-to-sandfall-interactive-about-staying-small-japanese-influences/"
+   }
+  ],
+  "creditos": {
+   "direccion": [
+    "Guillaume Broche"
+   ],
+   "guion": [
+    "Jennifer Svedberg-Yen",
+    "Guillaume Broche",
+    "Victor Deleard"
+   ],
+   "musica": [
+    "Lorien Testard",
+    "Alice Duport-Percier"
+   ],
+   "creador_saga": [
+    "Guillaume Broche"
+   ]
+  }
+ },
+ {
+  "anio": 2018,
+  "conexiones": [
+   {
+    "anio": 2022,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/God_of_War_(2018_video_game)",
+    "juego": "God of War Ragnarök",
+    "por_que": "Su secuela directa, lanzada en 2022: continúa el viaje de Kratos y Atreus por los reinos nórdicos.",
+    "seguro": "media",
+    "tipo": "misma saga"
+   },
+   {
+    "anio": 2007,
+    "en_lista": true,
+    "fuente": "https://gamearchiveproject.org/article/god-of-war-2005",
+    "juego": "God of War II",
+    "por_que": "Cory Barlog ya había dirigido God of War II en 2007; once años después volvió para reinventar la saga.",
+    "seguro": "media",
+    "tipo": "misma persona"
+   },
+   {
+    "anio": 2005,
+    "en_lista": true,
+    "fuente": "https://en.wikipedia.org/wiki/God_of_War_(2018_video_game)",
+    "juego": "God of War",
+    "por_que": "El Kratos de 2018 es el mismo que arrasó el Olimpo en el juego de 2005 que abrió la saga, ya en otra tierra y otra época.",
+    "seguro": "media",
+    "tipo": "mismo universo"
+   }
+  ],
+  "creditos": {
+   "creador_saga": [
+    "David Jaffe"
+   ],
+   "direccion": [
+    "Cory Barlog"
+   ],
+   "guion": [
+    "Matt Sophos",
+    "Richard Zangrande Gaubert",
+    "Cory Barlog"
+   ],
+   "musica": [
+    "Bear McCreary"
+   ]
+  },
+  "curiosidades": [
+   {
+    "fuente": "https://en.wikipedia.org/wiki/God_of_War_(2018_video_game)",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "La ambientación nórdica ganó por poco: la mitad del equipo prefería la mitología egipcia, pero Barlog la descartó por ser un mundo menos aislado y desolado."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/God_of_War_(2018_video_game)",
+    "seguro": "alta",
+    "spoiler": false,
+    "texto": "Barlog tuvo que defender a Atreus: sin el niño, decía, el juego sería como la película All Is Lost, con un hombre solo y casi siempre en silencio."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/God_of_War_(2018_video_game)",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "La voz de Kratos cambió por centímetros: el nuevo trabajo de cámara pedía un actor de captura cercano a su tamaño para rodar junto a un niño, y Terrence C. Carson era demasiado bajo."
+   },
+   {
+    "fuente": "https://en.wikipedia.org/wiki/God_of_War_(2018_video_game)",
+    "seguro": "media",
+    "spoiler": false,
+    "texto": "Antes de salir el juego, Atreus protagonizó A Call from the Wilds, una aventura de texto gratuita que se jugaba a través de Facebook Messenger."
+   }
+  ],
+  "origen": "Cory Barlog volvió a Santa Monica para reinventar la saga: Kratos dejó Grecia por la mitología nórdica, cambió las espadas por un hacha, se convirtió en padre y todo se cuenta en un solo plano secuencia.",
+  "titulo": "God of War"
+ }
+]
