@@ -248,12 +248,12 @@ button.fx-chip { font-family: inherit; cursor: pointer; } button.fx-chip:hover, 
 .fx-estado.is-ed { padding: 0; border: 0; background: none; color: #ffd000; font-family: inherit; text-shadow: none; cursor: pointer; } .detail-entry[data-ver] { cursor: pointer; } .detail-entry[data-ver]:hover .is-ed { text-decoration: underline; text-underline-offset: 3px; } .fx-estado.is-ed:focus-visible { outline: 2px solid #ffd000; outline-offset: 3px; }
 
 /* cartel con la fecha de salida, abajo a la izquierda de la portada */
-.fx-estreno { position: absolute; z-index: 3; left: 0; bottom: 14px; display: flex; align-items: center; gap: 0.55rem; min-height: 46px; padding: 0 1rem 0 0.8rem; border: 2px solid #ffd000; border-left: 0; border-radius: 0 7px 7px 0; background: rgba(8,18,29,0.93); box-shadow: 0 4px 14px rgba(0,0,0,0.55); color: #fff; font-family: var(--mono); text-decoration: none; transition: background 0.15s, color 0.15s; }
-.fx-estreno .fx-i { width: 20px; height: 20px; stroke: #ffd000; } .fx-estreno span { font-size: 1rem; font-weight: 700; text-transform: uppercase; } .fx-estreno b { font-size: 1.55rem; line-height: 1; color: #ffd000; }
-.fx-estreno:is(:hover, :focus-visible), .fx-estreno:is(:hover, :focus-visible) b { background: #ffd000; color: #081521; } .fx-estreno:is(:hover, :focus-visible) .fx-i { stroke: #081521; } .fx-estreno:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.fx-estreno { position: absolute; z-index: 3; left: 0; bottom: 12px; display: flex; align-items: center; gap: 0.45rem; min-height: 35px; padding: 0 0.7rem 0 0.6rem; border: 2px solid #ffd000; border-left: 0; border-radius: 0 7px 7px 0; background: rgba(8,18,29,0.93); box-shadow: 0 4px 14px rgba(0,0,0,0.55); color: #fff; font-family: var(--mono); text-decoration: none; transition: background 0.15s, color 0.15s; }
+.fx-estreno .fx-i { width: 16px; height: 16px; stroke: #ffd000; } .fx-estreno span { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; } .fx-estreno b { font-size: 1.15rem; line-height: 1; color: #ffd000; }
+.fx-estreno:is(:hover, :focus-visible), .fx-estreno:is(:hover, :focus-visible) :is(b, span) { background: #ffd000; color: #081521; } .fx-estreno:is(:hover, :focus-visible) .fx-i { stroke: #081521; } .fx-estreno:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 /* si abajo hay una banda (próximamente, Early Access o, en el móvil, la de VAULTY), el cartel va encima de ella */
-.fx-cover:has(.fx-banda) .fx-estreno { bottom: 50px; }
+.fx-cover:has(.fx-banda) .fx-estreno { bottom: 46px; }
 @media (max-width: 1000px) {
-  .fx-estreno { bottom: 10px; min-height: 44px; gap: 0.45rem; padding: 0 0.8rem 0 0.65rem; } .fx-estreno span { font-size: 0.9rem; } .fx-estreno b { font-size: 1.3rem; } .fx-cover:has(.fx-med.is-oro) .fx-estreno { bottom: 58px; }
+  .fx-estreno { bottom: 10px; } .fx-estreno::after { content: ''; position: absolute; inset: -5px 0; } .fx-cover:has(.fx-med.is-oro) .fx-estreno { bottom: 58px; }
   .fx-cover:has(.fx-estreno) .fx-corte { padding-bottom: 3.4rem; } .fx-cover:has(.fx-estreno) .fx-corte svg { height: 2.4rem; }
 }

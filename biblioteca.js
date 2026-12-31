@@ -258,12 +258,10 @@
   /* ── RENDER CARD ────────────────────────────────────────── */
   var POCOS = 50; // hasta cuántos juegos filtrados salen seguidos, por fecha
   /* ── VERSIONES EN LAS CARÁTULAS ──
-     El original lleva un «+» con las demás (al pasar el ratón o al tocarlo). Los remasters y remakes dicen qué son y llevan al original. */
+     El original lleva un «+» con las demás (al pasar el ratón o al tocarlo). Los remasters y remakes no llevan nada: el enlace al original está en su ficha. */
   function marcaVersion(g) {
     var V = window.GT.Versiones, n = V.otras(g).length, e = Utils.escapeHtml;
-    if (n) return '<button type="button" class="game-card__mas" data-mas="' + e(g.id) + '" aria-expanded="false" aria-label="' + (n === 1 ? 'Tiene otra versión' : 'Tiene otras ' + n + ' versiones') + '">+' + n + '</button>';
-    var o = V.original(g); if (!o) return '';
-    return '<button type="button" class="game-card__ori" data-ori="' + e(o.id) + '" title="Ir al original, ' + e(o.titulo) + '">' + V.NOMBRE[V.de(g).t] + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>';
+    return n ? '<button type="button" class="game-card__mas" data-mas="' + e(g.id) + '" aria-expanded="false" aria-label="' + (n === 1 ? 'Tiene otra versión' : 'Tiene otras ' + n + ' versiones') + '">+' + n + '</button>' : '';
   }
   var verPop = null, verT = 0;
   function cierraVer() { clearTimeout(verT); if (!verPop) return; verPop.de.setAttribute('aria-expanded', 'false'); verPop.el.remove(); verPop = null; }
@@ -286,8 +284,7 @@
   function escuchaVer() {
     var gr = document.getElementById('gameGrid'); if (!gr) return;
     gr.addEventListener('click', function (ev) { // antes que el clic de la carátula, que abriría su ficha
-      var b = ev.target.closest('[data-mas],[data-ori]'); if (!b) return; ev.stopPropagation();
-      if (b.dataset.ori) return openDetail(b.dataset.ori);
+      var b = ev.target.closest('[data-mas]'); if (!b) return; ev.stopPropagation();
       if (verPop && verPop.de === b && verPop.fijo) cierraVer(); else { abreVer(b); verPop.fijo = true; }
     }, true);
     gr.addEventListener('pointerover', function (ev) { var b = ev.pointerType === 'mouse' && ev.target.closest('[data-mas]'); if (b) abreVer(b); });
