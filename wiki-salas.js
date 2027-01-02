@@ -76,8 +76,8 @@ window.GT.WikiSalas = (function () {
   // juegos del año de la casa, de años ya cerrados y con el mismo ranking que VAULTY → [{ g, y }]
   function vaultys(o) {
     if (!M.gan) {
-      M.gan = {}; var hoy = new Date().getFullYear(), ys = {}; GT.Registro.getAll().forEach(function (r) { if (r.año && r.año < hoy) ys[r.año] = 1; });
-      Object.keys(ys).forEach(function (y) { var t = GT.Registro.getRanking(Number(y))[0]; if (t) M.gan[t.juegoId] = y; });
+      M.gan = {}; var hoy = new Date().getFullYear(), ys = GT.Registro.anosVaulty().filter(function (y) { return y < hoy; });
+      ys.forEach(function (y) { var t = GT.Registro.getRanking(Number(y))[0]; if (t) M.gan[t.juegoId] = y; });
     }
     return o.js.filter(function (x) { return M.gan[x.g.id]; }).map(function (x) { return { g: x.g, y: M.gan[x.g.id] }; }).sort(function (a, b) { return a.y - b.y; });
   }
@@ -204,7 +204,7 @@ window.GT.WikiSalas = (function () {
   }
   function colgados(o, k) {
     var hoy = new Date().toISOString().slice(0, 10), n = Number(k), gs = [], best = o.js.filter(function (x) { return x.nota !== null; }).sort(function (a, b) { return b.nota - a.nota; })[0];
-    function porSalir(x) { if (x.p) return x.y > Number(hoy.slice(0, 4)); var f = x.g.fechaLanzamiento; return !f || (f > hoy && !U.inEarlyAccess(x.g)); }
+    function porSalir(x) { if (x.p) return x.y > Number(hoy.slice(0, 4)); var f = x.g.fechaLanzamiento; return !f || (U.sinSalir(x.g, hoy) && !U.inEarlyAccess(x.g)); }
     o.js.concat(fuera(o)).sort(function (a, b) { return porSalir(a) - porSalir(b) || (a.y || 9999) - (b.y || 9999); }).forEach(function (x) {
       var sin = porSalir(x), d = Math.floor(x.y / n) * n, t = sin ? 'Por salir' : n === 1 ? String(x.y) : n === 5 ? d + '–' + (d + 4) : 'Años ' + d, u = gs[gs.length - 1];
       if (!u || u.t !== t) gs.push(u = { t: t, l: [] }); u.l.push(x);
@@ -241,7 +241,7 @@ window.GT.WikiSalas = (function () {
     // colgados por épocas: por salir aparte
     var hoy = new Date().toISOString().slice(0, 10), grupos = [];
     js.forEach(function (x) {
-      var f = x.g.fechaLanzamiento, k = !f || (f > hoy && !U.inEarlyAccess(x.g)) ? 'Por salir' : Math.floor(x.y / 10) * 10, u = grupos[grupos.length - 1];
+      var f = x.g.fechaLanzamiento, k = !f || (U.sinSalir(x.g, hoy) && !U.inEarlyAccess(x.g)) ? 'Por salir' : Math.floor(x.y / 10) * 10, u = grupos[grupos.length - 1];
       if (!u || u.k !== k) grupos.push(u = { k: k, l: [] }); u.l.push(x);
     });
     var museo = est && js.length;

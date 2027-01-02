@@ -516,14 +516,11 @@
   function buildYearOptions() {
     var sel = document.getElementById('rankingYear');
     if (!sel) return;
-    // Use only years with actual registro entries
-    var yearSet = {};
-    Registro.getAll().forEach(function(r) { if (r.año) yearSet[r.año] = true; });
-    var years = Object.keys(yearSet).map(Number).sort(function(a, b) { return b - a; });
+    var years = Registro.anosVaulty(), lleno = function(y) { return Registro.getRanking(y).length > 0; };
     if (!years.length) years = [new Date().getFullYear()];
     var currentYear = new Date().getFullYear();
     var pide = Number(new URLSearchParams(location.search).get('ano')); // halloffame.html?ano=2016
-    var defaultYear = years.indexOf(pide) !== -1 ? pide : years.indexOf(currentYear) !== -1 ? currentYear : years[0];
+    var defaultYear = years.indexOf(pide) !== -1 ? pide : years.filter(function(y) { return y <= currentYear && lleno(y); })[0] || years[0]; // en enero, el año pasado hasta que haya algo puntuado de este
     sel.innerHTML = years.map(function(y) {
       return '<option value="' + y + '"' + (y === defaultYear ? ' selected' : '') + '>' + y + '</option>';
     }).join('');
@@ -971,9 +968,8 @@
   var champ = { fotos: {} }, champDraft = null;
 
   function campeonesList() {
-    var yearSet = {}, now = new Date().getFullYear();
-    Registro.getAll().forEach(function(r) { if (r.año && r.año < now) yearSet[r.año] = true; });
-    return Object.keys(yearSet).map(Number).sort(function(a, b) { return b - a; }).map(function(y) {
+    var now = new Date().getFullYear();
+    return Registro.anosVaulty().filter(function(y) { return y < now; }).map(function(y) {
       var top = Registro.getRanking(y)[0];
       var game = top && Biblioteca.getById(top.juegoId);
       return game ? { year: y, game: game, nota: top.notaMedia } : null;

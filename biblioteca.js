@@ -314,8 +314,8 @@
 
     var today = new Date().toISOString().slice(0, 10);
     var hasDur = game.duracion !== null && game.duracion !== undefined && game.duracion !== '' && parseFloat(game.duracion) > 0;
-    var isFuture = game.fechaLanzamiento && game.fechaLanzamiento > today;
-    var isReleasedNoDur = !hasDur && game.fechaLanzamiento && game.fechaLanzamiento <= today;
+    var isFuture = Utils.sinSalir(game, today);
+    var isReleasedNoDur = !hasDur && game.fechaLanzamiento && !isFuture;
     var off = Utils.apagado(game), inEA = !off && Utils.inEarlyAccess(game, today);
     // Próximamente automático: cualquier juego sin duración con fecha futura O sin fecha (en Early Access ya se juega)
     var showProx = !off && !hasDur && !inEA && (isFuture || !game.fechaLanzamiento);
@@ -381,7 +381,7 @@
 
     var noDur = all.filter(function(g) {
       var hasDur = g.duracion !== null && g.duracion !== undefined && g.duracion !== '' && parseFloat(g.duracion) > 0;
-      return !hasDur && g.fechaLanzamiento && g.fechaLanzamiento <= today;
+      return !hasDur && g.fechaLanzamiento && !Utils.sinSalir(g, today);
     });
     var noCover = all.filter(function(g) {
       return !g.portadaUrl || g.portadaUrl.trim() === '';
@@ -487,7 +487,7 @@
       var hoy = new Date().toISOString().slice(0, 10);
       games = games.filter(function(g) {
         var hasDur = g.duracion !== null && g.duracion !== undefined && g.duracion !== '' && parseFloat(g.duracion) > 0;
-        return !hasDur && (!g.fechaLanzamiento || g.fechaLanzamiento > hoy);
+        return !hasDur && (!g.fechaLanzamiento || Utils.sinSalir(g, hoy));
       });
     }
     return games;
@@ -1268,7 +1268,7 @@
     if (!state.editId) return;
     var game = Biblioteca.getById(state.editId);
     if (!confirm('¿Eliminar "' + (game ? game.titulo : '') + '"? Esto también eliminará sus entradas de registro.')) return;
-    Registro.filter({ juegoId: state.editId }).forEach(function(r){ Registro.remove(r.id); });
+    Registro.filter({ juegoId: state.editId }).forEach(function(r){ Registro.remove(r.id, true); });
     Biblioteca.remove(state.editId);
     Toast.show('Juego eliminado');
     closeModal();

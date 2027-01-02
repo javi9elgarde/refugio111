@@ -112,10 +112,15 @@ window.GT.Utils = (function () {
   // ¿Está ahora en acceso anticipado? Con fecha de Early Access va solo: desde ese día hasta la salida oficial (1.0).
   // Sin esa fecha manda la casilla «Early Access» de siempre. La fecha oficial (fechaLanzamiento) es la de la 1.0
   // y es la que cuenta para el VAULTY, el calendario de estrenos y los filtros por año.
+  // Una fecha sin día («2027», «2027-03») no ha llegado hasta que acaba ese año o ese mes
+  function finFecha(f) { f = String(f || ''); return f.length === 4 ? f + '-12-31' : f.length === 7 ? f + '-31' : f; }
+  function sinSalir(game, today) { return !!game.fechaLanzamiento && finFecha(game.fechaLanzamiento) > (today || new Date().toISOString().slice(0, 10)); }
+  console.assert(sinSalir({ fechaLanzamiento: '2027' }, '2027-01-02') && sinSalir({ fechaLanzamiento: '2027-01' }, '2027-01-02') && !sinSalir({ fechaLanzamiento: '2026' }, '2027-01-02') &&
+    !sinSalir({ fechaLanzamiento: '2027-01-02' }, '2027-01-02') && !sinSalir({}, '2027-01-02'), 'sinSalir');
   function inEarlyAccess(game, today) {
     if (!game) return false;
     var t = today || new Date().toISOString().slice(0, 10);
-    if (game.fechaEarlyAccess) return game.fechaEarlyAccess <= t && !(game.fechaLanzamiento && game.fechaLanzamiento <= t);
+    if (game.fechaEarlyAccess) return game.fechaEarlyAccess <= t && (!game.fechaLanzamiento || sinSalir(game, t));
     return !!game.earlyAccess;
   }
   /* Juegos que han cerrado. Campos: cierre ('juego' = ya no se puede jugar, 'online' = solo cerró el online, '' = sigue abierto) y fechaCierre.
@@ -168,7 +173,8 @@ window.GT.Utils = (function () {
   function playedInEarlyAccess(r, game) {
     if (!r || !game || !(game.fechaEarlyAccess || game.earlyAccess)) return false;
     var f = String(game.fechaLanzamiento || ''), y = parseInt(f.slice(0, 4), 10), m = parseInt(f.slice(5, 7), 10);
-    if (isNaN(y) || isNaN(m) || !r.año || !r.mes) return false;
+    if (isNaN(y) || !r.año || !r.mes) return false;
+    if (isNaN(m)) return r.año < y; // de la 1.0 solo se sabe el año
     return r.año * 100 + (+r.mes) < y * 100 + m;
   }
   console.assert(playedInEarlyAccess({ año: 2022, mes: 9 }, { fechaEarlyAccess: '2022-09-06', fechaLanzamiento: '2023-12-05' }) &&
@@ -180,7 +186,7 @@ window.GT.Utils = (function () {
   // 14213 → 14.213, también dentro de textos como «5957h» (no usar con años)
   function miles(v) { return String(v == null ? '' : v).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   console.assert(miles(14213) === '14.213' && miles(5957) === '5.957' && miles('5957h') === '5.957h' && miles('8,35') === '8,35', 'miles');
-  return { uuid, cierre, apagado, spanText, inEarlyAccess, playedInEarlyAccess, eaTimeline, trailerUrl, thumb, quietSide, miles, scoreColor, scoreWidth, formatScore, formatDuracion, monthName, platformClass,
+  return { uuid, finFecha, sinSalir, cierre, apagado, spanText, inEarlyAccess, playedInEarlyAccess, eaTimeline, trailerUrl, thumb, quietSide, miles, scoreColor, scoreWidth, formatScore, formatDuracion, monthName, platformClass,
            playerBadge, statusBadge, escapeHtml, platformBadgesHtml, genreBadgesHtml, MONTHS };
 })();
 
@@ -341,6 +347,47 @@ window.GT.Registro = (function () {
   function getAll()    { return (window.GT._cache.registro || []).slice(); }
   function getById(id) { return getAll().find(function(r){ return r.id === id; }) || null; }
 
+  /* PARTIDAS QUE PASAN DE UN AÑO A OTRO: una entrada por año, cada una con sus horas, enlazadas con `sigue` (id de la anterior).
+     La anterior queda en estado «Continuó» (en estadoAntes se guarda el que tenía). La nota es una sola y vive en la primera.
+     Al verlas juntas (ficha, todos los años) juntas() las convierte en una. */
+  function siguiente(r) { return getAll().find(function(x){ return x.sigue === r.id; }) || null; }
+  function cadena(r) { // de la primera a la última
+    var out = [r], ids = {}, p = r; ids[r.id] = 1;
+    while (p.sigue && !ids[p.sigue] && (p = getById(p.sigue))) { ids[p.id] = 1; out.unshift(p); }
+    p = r;
+    while ((p = siguiente(p)) && !ids[p.id]) { ids[p.id] = 1; out.push(p); }
+    return out;
+  }
+  function notaDe(r) { var c = cadena(r).filter(hasNota)[0]; return c ? c.nota : null; }
+  function juntas(list) {
+    var dentro = {}, hecho = {}, out = [];
+    list.forEach(function(r){ dentro[r.id] = 1; });
+    list.forEach(function(r){
+      if (hecho[r.id]) return;
+      var c = r.sigue || r.estado === 'Continuó' ? cadena(r).filter(function(x){ return dentro[x.id]; }) : [r];
+      c.forEach(function(x){ hecho[x.id] = 1; });
+      if (c.length < 2) { out.push(r); return; }
+      var h = c.reduce(function(s,x){ return s + (parseFloat(x.horas) || 0); }, 0);
+      out.push(Object.assign({}, c[c.length - 1], { horas: h || null, nota: notaDe(r), desde: { mes: c[0].mes, año: c[0].año }, tramos: c }));
+    });
+    return out;
+  }
+  // partida de un año anterior con la que se puede enlazar la que se está escribiendo
+  function candidata(jugador, juegoId, año, exceptId) {
+    return getAll().filter(function(r){ return r.jugador === jugador && r.juegoId === juegoId && r.id !== exceptId && r.año < año && r.estado !== 'Continuó'; }).sort(regOrder).pop() || null;
+  }
+  function puedeSeguir(r) { return (r.estado === 'Jugando' || r.estado === 'Retomar') && r.año < new Date().getFullYear() && !siguiente(r); }
+  // abre la entrada de este año y deja la otra como está, con sus horas; previo: cambios que guardar a la vez en la anterior
+  function seguir(id, previo, otros, baseVersion) {
+    var r = getById(id), hoy = new Date();
+    if (!r || siguiente(r)) return;
+    previo = previo || {};
+    update(id, Object.assign({}, previo, { estado: 'Continuó', estadoAntes: previo.estado || r.estado }), baseVersion, otros);
+    var n = add({ juegoId: r.juegoId, jugador: r.jugador, estado: 'Jugando', nota: null, mes: hoy.getMonth() + 1, año: hoy.getFullYear(), plataformaJugada: previo.plataformaJugada || r.plataformaJugada || '', sigue: id });
+    if (!getById(n.id)) window.GT._cache.registro.push(n); // que se vea ya, sin esperar a Firestore
+    return n;
+  }
+
   // primera partida puntuada de ese jugador en ese juego (sin contar la entrada exceptId)
   function firstNota(jugador, juegoId, exceptId) {
     return getAll().filter(function(r){ return r.jugador === jugador && r.juegoId === juegoId && r.id !== exceptId && hasNota(r); })
@@ -360,23 +407,54 @@ window.GT.Registro = (function () {
       { horas:null, comentario:'', plataformaJugada:'', fechaRegistro:new Date().toISOString() },
       data, { id:id }
     );
-    dropRepeatNota(entry, entry);
+    var otros = {};
+    enCadena(null, entry, otros);
     window.GT.db.collection('registro').doc(id).set(entry)
       .catch(function(e){ console.error('Registro.add:', e); });
+    Object.keys(otros).forEach(function(k){ escribe(k, otros[k]); });
     return entry;
   }
 
-  function update(id, data, baseVersion) {
+  // al guardar `data`: lo que hay que cambiar en las otras entradas de la misma partida. Un solo guardado por entrada, para no chocar consigo mismo
+  function enCadena(prev, data, otros) {
+    var e = Object.assign({}, prev, data), era = prev && prev.sigue || null, nueva = !!e.sigue && e.sigue !== era;
+    function pon(id, c) { if (getById(id)) otros[id] = Object.assign(otros[id] || {}, c); }
+    if (e.sigue && 'nota' in data) {
+      var raiz = cadena(getById(e.sigue) || e)[0];
+      if (raiz.id !== e.id) {
+        if (data.nota !== null || (!nueva && hasNota({ nota: notaDe(raiz) }))) pon(raiz.id, { nota: nueva && hasNota({ nota: notaDe(raiz) }) ? notaDe(raiz) : data.nota });
+        data.nota = null;
+      }
+    } else if (!e.sigue) dropRepeatNota(e, data);
+    if ('sigue' in data && (data.sigue || null) !== era) {
+      if (era) pon(era, vuelve(era));
+      var p = nueva && getById(e.sigue);
+      if (p && p.estado !== 'Continuó') pon(p.id, { estado: 'Continuó', estadoAntes: p.estado });
+    }
+  }
+  function vuelve(id) { var p = getById(id); return p && p.estado === 'Continuó' ? { estado: p.estadoAntes || 'Jugando', estadoAntes: null } : {}; }
+
+  // otros: { id: cambios } en más entradas de la misma partida (las horas de años anteriores)
+  function update(id, data, baseVersion, otros) {
+    otros = Object.assign({}, otros);
+    var prev = getById(id);
+    if (prev) enCadena(prev, data, otros);
+    Object.keys(otros).forEach(function(k){ if (Object.keys(otros[k]).length) escribe(k, otros[k]); });
+    return escribe(id, data, baseVersion);
+  }
+  function escribe(id, data, baseVersion) {
     var cache = window.GT._cache.registro;
     var idx   = cache.findIndex(function(r){ return r.id === id; });
     var prev  = idx !== -1 ? cache[idx] : null;
-    if (idx !== -1) dropRepeatNota(Object.assign({}, cache[idx], data), data);
     if (idx !== -1) cache[idx] = Object.assign({}, cache[idx], data);
     saveDoc('registro', id, data, prev, baseVersion, 'Registro.update');
     return idx !== -1 ? cache[idx] : null;
   }
 
-  function remove(id) {
+  function remove(id, sola) { // sola: se borra el juego entero, sin arreglar las demás
+    var r = !sola && getById(id), sig = r && siguiente(r);
+    if (sig) escribe(sig.id, Object.assign({ sigue: r.sigue || null }, hasNota(r) && !r.sigue ? { nota: r.nota } : {}));
+    else if (r && r.sigue) { var v = vuelve(r.sigue); if (v.estado) escribe(r.sigue, v); }
     window.GT._cache.registro = window.GT._cache.registro.filter(function(r){ return r.id !== id; });
     window.GT.db.collection('registro').doc(id).delete()
       .catch(function(e){ console.error('Registro.remove:', e); });
@@ -409,6 +487,8 @@ window.GT.Registro = (function () {
     var bib = window.GT.Biblioteca ? window.GT.Biblioteca.getAll() : [];
     var gameIdsThisYear = {};
     bib.forEach(function(g) {
+      // lo que no ha salido aún no compite, aunque se haya jugado en Early Access; con la fecha sin día, tampoco hasta que tenga duración
+      if (Utils.sinSalir(g) && (String(g.fechaLanzamiento).length > 7 || Utils.inEarlyAccess(g) || !(parseFloat(g.duracion) > 0))) return;
       if (g.tipoLanzamiento && !g.cuentaVaulty) return; // remakes, remasters y relanzamientos fuera, salvo excepción marcada en la ficha
       if (g.fechaLanzamiento && g.fechaLanzamiento.startsWith(yearStr)) {
         gameIdsThisYear[g.id] = true;
@@ -432,6 +512,14 @@ window.GT.Registro = (function () {
         numVotos:  notas.length
       };
     }).sort(function(a,b){ return b.notaMedia - a.notaMedia; });
+  }
+
+  // años con VAULTY: los de las partidas y los de salida de los juegos puntuados (un juego de 2007 jugado en 2015 compite en 2007)
+  function anosVaulty() {
+    var ys = {}, con = {};
+    getAll().forEach(function(r){ if (r.año) ys[r.año] = 1; if (hasNota(r)) con[r.juegoId] = 1; });
+    window.GT.Biblioteca.getAll().forEach(function(g){ var y = parseInt(g.fechaLanzamiento, 10); if (con[g.id] && y && !(g.tipoLanzamiento && !g.cuentaVaulty) && !Utils.sinSalir(g)) ys[y] = 1; });
+    return Object.keys(ys).map(Number).sort(function(a,b){ return b - a; });
   }
 
   function getStats(año) {
@@ -483,7 +571,7 @@ window.GT.Registro = (function () {
                               .sort(function(a,b){ return b.count - a.count; });
   }
 
-  return { getAll, getById, add, update, remove, filter, firstNota, getNotaMedia, getRanking, getStats, getGenreStats, getPlatformStats };
+  return { siguiente, cadena, notaDe, juntas, candidata, puedeSeguir, seguir, anosVaulty, getAll, getById, add, update, remove, filter, firstNota, getNotaMedia, getRanking, getStats, getGenreStats, getPlatformStats };
 })();
 
 /* ── TOAST ──────────────────────────────────────────────────── */
@@ -528,8 +616,27 @@ window.GT.EntryEditor = (function () {
   // el botón que va al final de cada entrada
   function button() { return '<button type="button" class="detail-entry__ed" data-entry-edit title="Editar esta partida" aria-label="Editar esta partida">✏️</button>'; }
 
+  function mes(r) { return window.GT.Utils.monthName(r.mes).slice(0, 3).toLowerCase() + ' ' + r.año; }
+  // «misma partida»: la casilla que enlaza con la de otro año. on: cómo sale marcada
+  function casilla(p, on) {
+    return p ? '<label class="entry-ed__sigue"><input type="checkbox" name="sigue" value="' + esc(p.id) + '"' + (on ? ' checked' : '') + '><span>Es la misma partida que la de ' + mes(p) + ', no una nueva</span></label>' : '';
+  }
+  function previas(r, cls) { // las horas de los años anteriores de esta partida
+    return window.GT.Registro.cadena(r).filter(function (x) { return x.id !== r.id && x.año <= r.año; }).map(function (x) {
+      return '<label>Horas en ' + x.año + '<input type="number" min="0" step="0.5"' + (cls ? ' class="' + cls + '"' : '') + ' data-tramo="' + esc(x.id) + '" value="' + esc(x.horas || '') + '"></label>'; }).join('');
+  }
+  function leePrevias(caja) {
+    var o = {};
+    caja.querySelectorAll('[data-tramo]').forEach(function (i) {
+      var x = window.GT.Registro.getById(i.dataset.tramo), h = parseFloat(i.value) || null;
+      if (x && (parseFloat(x.horas) || null) !== h) o[x.id] = { horas: h };
+    });
+    return o;
+  }
+
   function form(r) {
-    var nota = r.nota != null && r.nota !== '' ? r.nota : '';
+    var R = window.GT.Registro, nota = R.notaDe(r), prev = r.sigue ? R.getById(r.sigue) : null, varias = R.cadena(r).length > 1, hoy = new Date().getFullYear();
+    if (nota === null || nota === undefined) nota = '';
     var plats = PLATS.indexOf(r.plataformaJugada) === -1 && r.plataformaJugada ? PLATS.concat(r.plataformaJugada) : PLATS;
     return '<form class="entry-ed" data-rid="' + esc(r.id) + '">' +
       '<div class="entry-ed__top"><span class="badge ' + window.GT.Utils.playerBadge(r.jugador) + '">' + esc(r.jugador) + '</span><b>Editar partida</b></div>' +
@@ -537,13 +644,16 @@ window.GT.EntryEditor = (function () {
         '<label>Estado<select name="estado">' + opts(ESTADOS, r.estado) + '</select></label>' +
         '<label>Nota (0–10)<input name="nota" type="number" min="0" max="10" step="0.05" value="' + esc(nota) + '"' +
           (r.notaRepetida != null ? ' placeholder="No cuenta: ya lo puntuó antes"' : ' placeholder="Sin nota"') + '></label>' +
-        '<label>Horas<input name="horas" type="number" min="0" step="0.5" value="' + esc(r.horas || '') + '"></label>' +
+        previas(r) + '<label>Horas' + (varias || R.puedeSeguir(r) ? ' en ' + r.año : '') + '<input name="horas" type="number" min="0" step="0.5" value="' + esc(r.horas || '') + '"></label>' +
         '<label>Mes<select name="mes">' + opts(window.GT.Utils.MONTHS, r.mes, window.GT.Utils.MONTHS) + '</select></label>' +
         '<label>Año<input name="año" type="number" min="2000" max="2099" value="' + esc(r.año) + '"></label>' +
         '<label>Plataforma<select name="plataformaJugada"><option value="">—</option>' + opts(plats, r.plataformaJugada) + '</select></label>' +
         '<label class="entry-ed__wide">Comentario<textarea name="comentario" rows="2">' + esc(r.comentario) + '</textarea></label>' +
+        casilla(prev || R.candidata(r.jugador, r.juegoId, r.año, r.id), !!prev) +
       '</div>' +
+      (R.puedeSeguir(r) ? '<p class="entry-ed__nota">¿Sigues con ella en ' + hoy + '? Lo jugado en ' + r.año + ' se queda en ese año y las horas nuevas cuentan en ' + hoy + '.</p>' : '') +
       '<div class="entry-ed__btns"><button type="button" class="btn btn-secondary btn-sm" data-entry-cancel>Cancelar</button>' +
+        (R.puedeSeguir(r) ? '<button type="submit" class="btn btn-secondary btn-sm" data-seguir>▶ Seguir en ' + hoy + '</button>' : '') +
         '<button type="submit" class="btn btn-primary btn-sm">💾 Guardar</button></div>' +
     '</form>';
   }
@@ -574,7 +684,7 @@ window.GT.EntryEditor = (function () {
       if (nota !== null && (isNaN(nota) || nota < 0 || nota > 10)) { window.GT.Toast.show('La nota debe estar entre 0 y 10', 'error'); return; }
       var año = parseInt(el['año'].value, 10);
       if (!año || año < 2000 || año > 2099) { window.GT.Toast.show('Pon un año válido', 'error'); return; }
-      window.GT.Registro.update(r.id, {
+      var data = {
         estado: el.estado.value,
         nota: nota,
         horas: parseFloat(el.horas.value) || null,
@@ -582,12 +692,19 @@ window.GT.EntryEditor = (function () {
         año: año,
         plataformaJugada: el.plataformaJugada.value,
         comentario: el.comentario.value.trim()
-      }, r.version || 0);
-      window.GT.Toast.show('Partida actualizada ✓');
+      };
+      if (el.sigue) data.sigue = el.sigue.checked ? el.sigue.value : null;
+      if (e.submitter && e.submitter.hasAttribute('data-seguir')) {
+        window.GT.Registro.seguir(r.id, data, leePrevias(f), r.version || 0);
+        window.GT.Toast.show('La partida sigue en ' + new Date().getFullYear());
+      } else {
+        window.GT.Registro.update(r.id, data, r.version || 0, leePrevias(f));
+        window.GT.Toast.show('Partida actualizada ✓');
+      }
       again();
     });
   }
-  return { button: button, attach: attach };
+  return { button: button, attach: attach, casilla: casilla, previas: previas, leePrevias: leePrevias };
 })();
 
 /* ── GAME DETAIL MODAL (universal, any page) ───────────────── */

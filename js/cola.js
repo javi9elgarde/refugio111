@@ -56,7 +56,8 @@
     var mias = GT.Registro.getAll().filter(function (r) { return r.jugador === jugador && r.juegoId === id; });
     var retomar = mias.filter(function (r) { return r.estado === 'Retomar'; })[0], hoy = new Date();
     if (!mias.some(function (r) { return r.estado === 'Jugando'; })) {
-      if (retomar) GT.Registro.update(retomar.id, { estado: 'Jugando' });
+      if (retomar && GT.Registro.puedeSeguir(retomar)) GT.Registro.seguir(retomar.id);
+      else if (retomar) GT.Registro.update(retomar.id, { estado: 'Jugando' });
       else GT.Registro.add({ juegoId: id, jugador: jugador, estado: 'Jugando', nota: null, mes: hoy.getMonth() + 1, 'año': hoy.getFullYear(),
         plataformaJugada: (g.plataformas || []).length === 1 ? g.plataformas[0] : '' });
     }

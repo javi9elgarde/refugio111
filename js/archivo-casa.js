@@ -55,7 +55,7 @@
       e: ests.map(function (e) { return autor('estudio', e); }),
       p: ps.map(function (p) { var k = autor('persona', p.n); rol[k] = p.r; return k; }), rol: rol,
       c: (g.plataformas || []).map(function (x) { return x === 'PC' ? pc() : PLA[x]; }).filter(function (x) { return P[x]; }),
-      txt: g.descripcion || ((g.generos || []).join(', ').replace(/, ([^,]*)$/, ' y $1') || 'Juego') + (ests.length ? ' de ' + ests.join(' y ') : '') + (y ? ', ' + (g.fechaLanzamiento > new Date().toISOString().slice(0, 10) ? 'previsto para ' : 'de ') + y : '') + '.'
+      txt: g.descripcion || ((g.generos || []).join(', ').replace(/, ([^,]*)$/, ' y $1') || 'Juego') + (ests.length ? ' de ' + ests.join(' y ') : '') + (y ? ', ' + (GT.Utils.sinSalir(g) ? 'previsto para ' : 'de ') + y : '') + '.'
     };
     Object.defineProperty(o, 'leg', { get: function () { // qué lo une al resto de vuestra Biblioteca
       var l = [], n = ests[0] ? de(ests[0]).length - 1 : 0, sg = hermanos().length;

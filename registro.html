@@ -7,17 +7,17 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261103">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Refugio 111 — Registro</title>
-  <link rel="stylesheet" href="styles.css?v=20261231t">
+  <link rel="stylesheet" href="styles.css?v=20270102a">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap">
-  <link rel="stylesheet" href="css/ficha.css?v=20261231t">
-  <link rel="stylesheet" href="registro.css?v=20261231t">
+  <link rel="stylesheet" href="css/ficha.css?v=20270102a">
+  <link rel="stylesheet" href="registro.css?v=20270102a">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#071019">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="stylesheet" href="css/mobile-native.css?v=20261231t">
-  <link rel="stylesheet" href="css/pip.css?v=20261231t">
+  <link rel="stylesheet" href="css/mobile-native.css?v=20270102a">
+  <link rel="stylesheet" href="css/pip.css?v=20270102a">
 </head>
 <body>
 
@@ -110,6 +110,7 @@
         </div>
       </div>
 
+      <section class="rg-sigue" id="regSigue" hidden></section>
       <div id="regContainer"></div>
       <div id="regEmpty" class="empty-state hidden">
         <div class="empty-state__icon">📋</div>
@@ -145,7 +146,7 @@
         <div class="form-group"><label class="form-label">Estado *</label>
           <select class="form-select" id="fEstado"><option value="Terminado">Terminado</option><option value="Jugando">Jugando</option><option value="Rejugado">Rejugado</option><option value="Platinado">Platinado</option><option value="Retomar">Retomar</option><option value="Abandonado">Abandonado</option><option value="Jugado">Jugado</option></select></div>
         <div class="form-group"><label class="form-label">Nota (0–10)</label><input type="number" class="form-input" id="fNota" placeholder="Ej: 9.5" min="0" max="10" step="0.05"></div>
-        <div class="form-group"><label class="form-label">Horas jugadas</label><input type="number" class="form-input" id="fHoras" placeholder="Ej: 20" min="0" step="0.5"></div>
+        <div class="form-group"><label class="form-label" id="fHorasL" for="fHoras">Horas jugadas</label><input type="number" class="form-input" id="fHoras" placeholder="Ej: 20" min="0" step="0.5"></div>
         <div class="form-group"><label class="form-label">Mes</label>
           <select class="form-select" id="fMes"><option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option><option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option><option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option></select></div>
         <div class="form-group"><label class="form-label">Año</label><input type="number" class="form-input" id="fAño" min="2000" max="2099" placeholder="2026"></div>
@@ -154,6 +155,7 @@
             <option value="">— Seleccionar —</option><option value="PC">PC</option><option value="PS5">PS5</option><option value="PS4">PS4</option><option value="PS3">PS3</option><option value="Xbox Series X">Xbox Series X</option><option value="Xbox One">Xbox One</option><option value="Xbox 360">Xbox 360</option><option value="Nintendo Switch 2">Nintendo Switch 2</option><option value="Nintendo Switch">Nintendo Switch</option>
           </select></div>
         <div class="form-group" style="grid-column:1/-1"><label class="form-label">Comentario</label><textarea class="form-textarea" id="fComentario" placeholder="Notas personales..."></textarea></div>
+        <div id="fSigue" style="grid-column:1/-1"></div>
       </div>
     </div>
     <div class="modal__footer">
@@ -169,12 +171,12 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"      defer></script>
 <script src="firebase-config.js?v=20261229e" defer></script>
 <script src="js/obras.js?v=20261229e" defer></script>
-<script src="js/sync-manager.js?v=20261231t" defer></script>
-<script src="main.js?v=20261231t"            defer></script>
-<script src="js/estudios.js?v=20261231t" defer></script>
-<script src="js/versiones.js?v=20261231t" defer></script>
-<script src="js/ficha.js?v=20261231t" defer></script>
-<script src="registro.js?v=20261231t"        defer></script>
+<script src="js/sync-manager.js?v=20270102a" defer></script>
+<script src="main.js?v=20270102a"            defer></script>
+<script src="js/estudios.js?v=20270102a" defer></script>
+<script src="js/versiones.js?v=20270102a" defer></script>
+<script src="js/ficha.js?v=20270102a" defer></script>
+<script src="registro.js?v=20270102a"        defer></script>
 <script src="js/mobile-ui.js?v=20261030m" defer></script>
 <script src="js/push-manager.js?v=20261030n" defer></script>
 <script src="app.js?v=20261023a" defer></script>

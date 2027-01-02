@@ -46,13 +46,13 @@
   // partidas detrás de un trozo de gráfica (un género, una plataforma, un año)
   JG.showGames = function (title, entries) {
     var seen = {}, B = window.GT.Biblioteca, U = window.GT.Utils;
-    var list = entries.filter(function (r) { if (seen[r.juegoId]) return false; return (seen[r.juegoId] = true); });
+    var list = window.GT.Registro.juntas(entries).filter(function (r) { if (seen[r.juegoId]) return false; return (seen[r.juegoId] = true); });
     modal(title + ' · ' + list.length + ' juego' + (list.length !== 1 ? 's' : ''), list.length ? '<div class="jg-gl">' + list.map(function (r) {
       var g = B.getById(r.juegoId);
       return '<button type="button" class="jg-gl__i" data-game="' + esc(r.juegoId) + '">' +
         (g && g.portadaUrl ? '<img src="' + esc(U.thumb(g.portadaUrl, 420)) + '" alt="" loading="lazy">' : '<span></span>') +
         '<b>' + esc(g ? g.titulo : '(Juego eliminado)') + '</b>' +
-        '<small>' + esc(r.estado) + (r.nota != null && r.nota !== '' ? ' · ' + U.formatScore(r.nota) : '') + (r.horas ? ' · ' + r.horas + 'h' : '') + '</small></button>';
+        '<small>' + esc(r.estado === 'Continuó' ? 'Siguió al año siguiente' : r.estado) + (r.nota != null && r.nota !== '' ? ' · ' + U.formatScore(r.nota) : '') + (r.horas ? ' · ' + r.horas + 'h' : '') + '</small></button>';
     }).join('') + '</div>' : '<p style="color:var(--txt3)">Sin juegos</p>');
   };
 

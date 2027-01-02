@@ -23,7 +23,7 @@
     var logros = [];
 
     /* 1 — Rey del Maratón: registro individual con más horas */
-    var conHoras = entries.filter(function(r){ return parseFloat(r.horas) > 0; })
+    var conHoras = Registro.juntas(entries).filter(function(r){ return parseFloat(r.horas) > 0; })
                           .sort(function(a,b){ return (parseFloat(b.horas)||0) - (parseFloat(a.horas)||0); });
     if (conHoras.length) {
       var top1 = conHoras[0];

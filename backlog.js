@@ -97,8 +97,8 @@
   function gameYear(g) { return String(g.fechaLanzamiento || '').slice(0, 4); }
   function horas(g) { return g.duracion === 999 ? Infinity : parseFloat(g.duracion) || 0; }
   function tramo(g) { // en qué pestaña va; los que ya han salido y no tienen horas solo están en «Todos»
-    var h = horas(g), f = g.fechaLanzamiento;
-    if ((!f || f > new Date().toISOString().slice(0, 10)) && !h && !Utils.inEarlyAccess(g)) return 'salir';
+    var h = horas(g);
+    if ((!g.fechaLanzamiento || Utils.sinSalir(g)) && !h && !Utils.inEarlyAccess(g)) return 'salir';
     return !h ? '' : h <= 10 ? 'corto' : h <= 30 ? 'medio' : 'largo';
   }
   function pendientes(quien) { return Biblioteca.getAll().filter(function(g) { return (g.pendientePor || []).indexOf(quien) !== -1; }); }

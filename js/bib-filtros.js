@@ -41,7 +41,7 @@ window.GT.Filtros = (function () {
     function uno(t) { var k = C.norm(t) || t; return iguales[k] || (iguales[k] = t); }
     GT.Biblioteca.getAll().forEach(function (g) {
       var inEA = U.inEarlyAccess(g, hoy), f = g.fechaLanzamiento || '', nota = GT.Registro.getNotaMedia(g.id), dur = parseFloat(g.duracion), quien = Object.keys(jug[g.id] || {});
-      var fuera = f ? f <= hoy : dur > 0;
+      var fuera = f ? !U.sinSalir(g, hoy) || (f.length < 10 && dur > 0) : dur > 0; // con solo el año, si tiene duración es que ya salió
       F[g.id] = {
         est: estudios(g).map(uno), per: personas(g).map(uno), ano: /^\d{4}/.test(f) ? [f.slice(0, 4)] : [], gen: g.generos || [], pla: g.plataformas || [], sag: g.saga ? [uno(g.saga.trim())] : [],
         edi: [EDI[g.tipoLanzamiento] ? g.tipoLanzamiento : 'original'],

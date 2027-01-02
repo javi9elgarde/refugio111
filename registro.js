@@ -44,11 +44,13 @@
             '<label class="reg-quick-label">Nota (0–10)</label>' +
             '<input type="number" class="form-input" id="regQuickNota" min="0" max="10" step="0.5" placeholder="Ej: 8.5">' +
           '</div>' +
+          '<div class="reg-quick-prev" id="regQuickPrev"></div>' +
           '<div class="reg-quick-field">' +
-            '<label class="reg-quick-label">Horas jugadas</label>' +
+            '<label class="reg-quick-label" id="regQuickHorasL" for="regQuickHoras">Horas jugadas</label>' +
             '<input type="number" class="form-input" id="regQuickHoras" min="0" step="0.5" placeholder="Ej: 25">' +
           '</div>' +
         '</div>' +
+        '<button type="button" class="reg-quick-seguir" id="regQuickSeguir" hidden></button>' +
         '<div class="reg-quick-footer">' +
           '<button class="pend-done-cancel" id="regQuickCancel">✕ Cancelar</button>' +
           '<button class="reg-quick-save" id="regQuickSave">✓ Guardar</button>' +
@@ -57,17 +59,23 @@
     document.body.appendChild(el);
     el.addEventListener('click', function(e) { if (e.target === el) closeQuickModal(); });
     document.getElementById('regQuickCancel').addEventListener('click', closeQuickModal);
-    document.getElementById('regQuickSave').addEventListener('click', saveQuickEntry);
+    document.getElementById('regQuickSave').addEventListener('click', function() { saveQuickEntry(false); });
+    document.getElementById('regQuickSeguir').addEventListener('click', function() { saveQuickEntry(true); });
   }
 
   function openQuickModal(entryId) {
     var r = Registro.getById(entryId);
     if (!r) return;
-    var game = Biblioteca.getById(r.juegoId);
+    var todas = Registro.cadena(r); r = todas[todas.length - 1]; entryId = r.id; // siempre se escribe en el último año
+    var game = Biblioteca.getById(r.juegoId), sigue = Registro.puedeSeguir(r), hoy = new Date().getFullYear();
+    document.getElementById('regQuickPrev').innerHTML = window.GT.EntryEditor.previas(r, 'form-input');
+    document.getElementById('regQuickHorasL').textContent = todas.length > 1 || sigue ? 'Horas en ' + r.año : 'Horas jugadas';
+    document.getElementById('regQuickSeguir').hidden = !sigue;
+    document.getElementById('regQuickSeguir').textContent = '▶ Guardar y seguir en ' + hoy;
     _quickModal.entryId = entryId;
     document.getElementById('regQuickTitle').textContent = game ? game.titulo : 'Sin título';
     document.getElementById('regQuickEstado').value = r.estado || 'Terminado';
-    document.getElementById('regQuickNota').value   = (r.nota !== null && r.nota !== undefined && r.nota !== '') ? r.nota : '';
+    var nq = Registro.notaDe(r); document.getElementById('regQuickNota').value = nq !== null ? nq : '';
     document.getElementById('regQuickHoras').value  = r.horas || '';
     lockNota(document.getElementById('regQuickNota'), r.jugador, r.juegoId, r.año, r.mes, r.id);
     document.getElementById('regQuickOverlay').classList.add('open');
@@ -78,7 +86,7 @@
     if (overlay) overlay.classList.remove('open');
   }
 
-  function saveQuickEntry() {
+  function saveQuickEntry(sigue) {
     var entryId = _quickModal.entryId;
     if (!entryId) return;
     var r = Registro.getById(entryId);
@@ -92,10 +100,13 @@
     var horas  = parseFloat(document.getElementById('regQuickHoras').value) || null;
     var estado = document.getElementById('regQuickEstado').value;
 
-    Registro.update(entryId, { estado: estado, nota: nota, horas: horas });
-    Toast.show('Entrada actualizada ✓');
+    var data = { estado: estado, nota: nota, horas: horas }, previas = window.GT.EntryEditor.leePrevias(document.getElementById('regQuickPrev'));
+    if (sigue) Registro.seguir(entryId, data, previas);
+    else Registro.update(entryId, data, undefined, previas);
+    Toast.show(sigue ? 'La partida sigue en ' + new Date().getFullYear() : 'Entrada actualizada ✓');
     closeQuickModal();
     renderTable();
+    if (sigue) return;
 
     if (estado === 'Terminado' || estado === 'Platinado') {
       var game = Biblioteca.getById(r.juegoId);
@@ -194,7 +205,7 @@
 
   /* ── RENDER ROW ─────────────────────────────────────────── */
   /* ── VISTA: pestañas Todos / En curso / Retomar / Completados / Abandonados ── */
-  var JUGANDO = { Jugando: 1 }, RETOMAR = { Retomar: 1 }, OTROS = { Abandonado: 1 }; // el resto cuenta como completado
+  var JUGANDO = { Jugando: 1, 'Continuó': 1 }, RETOMAR = { Retomar: 1 }, OTROS = { Abandonado: 1 }; // el resto cuenta como completado
   var PCOLOR = { David: '#3b82f6', Javi: '#dc2626', Mery: '#a855f7' };
   var esc = function (s) { return Utils.escapeHtml(s == null ? '' : String(s)); };
 
@@ -225,7 +236,7 @@
       var plats = rs.map(function (r) { return r.plataformaJugada; }).filter(function (p, i, a) { return p && a.indexOf(p) === i; });
       return '<div class="rg-row">' +
         '<button type="button" class="rg-row__cover" onclick="window.GT.GameDetailModal.open(\'' + esc(id) + '\')" title="Ver ficha">' + cover(game, 420) + '</button>' +
-        '<div class="rg-row__t"><b>' + esc(game ? game.titulo : '(Juego eliminado)') + '</b><small><span class="rg-live"></span>Jugando · desde ' + when(r0) +
+        '<div class="rg-row__t"><b>' + esc(game ? game.titulo : '(Juego eliminado)') + '</b><small>' + (rs.every(function (r) { return r.estado === 'Continuó'; }) ? 'A medias al acabar ' + r0.año + ', siguió en ' + (Registro.siguiente(r0) || r0).año : '<span class="rg-live"></span>Jugando · desde ' + when(r0.desde || r0)) +
           (Utils.inEarlyAccess(game) ? ' · <span class="rg-ea">⚡ en Early Access</span>' : '') + '</small></div>' +
         '<div class="rg-row__p">' + plats.map(plat).join('') + '</div>' +
         '<div class="rg-row__who">' + (state.player === 'All'
@@ -247,7 +258,7 @@
       '<div class="rg-card__b">' +
         '<b title="' + esc(titulo) + '">' + esc(titulo) + '</b>' +
         (Utils.playedInEarlyAccess(r, game) ? '<small class="rg-ea rg-ea--tag">⚡ Jugado en Early Access</small>' : '') +
-        '<div class="rg-card__f">' + av(r.jugador) + (ret ? '<small class="rg-card__d">desde ' + when(r) + '</small>' : nota(r)) +
+        '<div class="rg-card__f">' + av(r.jugador) + (ret ? '<small class="rg-card__d">desde ' + when(r.desde || r) + '</small>' : nota(r)) +
           '<button type="button" class="rg-card__ed" onclick="window.GT_Reg.openEdit(\'' + r.id + '\')" title="Editar">✏️</button>' +
           (ret ? '<button type="button" class="rg-card__go" onclick="window.GT_Reg.openQuickModal(\'' + r.id + '\')" title="Actualizar rápido">›</button>' : '') + '</div>' +
       '</div></div>';
@@ -285,6 +296,37 @@
   // «Zelda» encuentra «The Legend of Zelda»; sin tildes ni mayúsculas
   function norm(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 
+  /* ── DE UN AÑO A OTRO: lo que quedó a medias el año pasado, para seguirlo este (o unirlo, si ya se apuntó aparte) ── */
+  var NO_SEGUIR = 'GT_noSigue';
+  function descartadas() { try { return JSON.parse(localStorage.getItem(NO_SEGUIR)) || []; } catch (e) { return []; } }
+  function porSeguir() {
+    var hoy = new Date().getFullYear(), no = descartadas(), todas = Registro.getAll();
+    return todas.filter(function (r) { return r.año === hoy - 1 && (state.player === 'All' || r.jugador === state.player) && no.indexOf(r.id) === -1 && /^(Jugando|Retomar|Jugado)$/.test(r.estado) && !Registro.siguiente(r); }).map(function (r) {
+      var otra = todas.filter(function (x) { return x.jugador === r.jugador && x.juegoId === r.juegoId && x.año === hoy && !x.sigue; })[0];
+      return otra ? { r: r, otra: otra } : r.estado === 'Jugando' ? { r: r } : null;
+    }).filter(function (x) { return x && Biblioteca.getById(x.r.juegoId); });
+  }
+  function renderSigue() {
+    var box = document.getElementById('regSigue'), l = porSeguir(), hoy = new Date().getFullYear();
+    box.hidden = !l.length;
+    box.innerHTML = l.length ? '<h2>De ' + (hoy - 1) + ' a ' + hoy + '</h2><p>Quedaron a medias. Lo jugado en ' + (hoy - 1) + ' se queda en ese año y las horas nuevas cuentan en ' + hoy + '.</p><ul>' + l.map(function (x) {
+      var g = Biblioteca.getById(x.r.juegoId);
+      return '<li>' + av(x.r.jugador) + '<span><b>' + esc(g.titulo) + '</b><small>' + (x.r.horas ? String(x.r.horas).replace('.', ',') + ' h en ' + x.r.año : 'Sin horas en ' + x.r.año) + (x.otra ? ', y otra partida en ' + hoy : '') + '</small></span>' +
+        '<button type="button" class="rg-sg" data-sigue="' + esc(x.r.id) + '"' + (x.otra ? ' data-otra="' + esc(x.otra.id) + '"' : '') + '>' + (x.otra ? 'Unir las dos' : 'Seguir en ' + hoy) + '</button>' +
+        '<button type="button" class="rg-sg-no" data-nosigue="' + esc(x.r.id) + '" aria-label="No preguntar más por ' + esc(g.titulo) + '" title="No preguntar más">✕</button></li>';
+    }).join('') + '</ul>' : '';
+  }
+  function initSigue() {
+    document.getElementById('regSigue').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-sigue]'), n = e.target.closest('[data-nosigue]');
+      if (n) { try { localStorage.setItem(NO_SEGUIR, JSON.stringify(descartadas().concat(n.dataset.nosigue))); } catch (err) { /* sin almacenamiento solo dura esta visita */ } renderTable(); return; }
+      if (!b) return;
+      if (b.dataset.otra) { Registro.update(b.dataset.otra, { sigue: b.dataset.sigue }); Toast.show('Ya son la misma partida'); }
+      else { Registro.seguir(b.dataset.sigue); Toast.show('La partida sigue en ' + new Date().getFullYear()); }
+      renderTable();
+    });
+  }
+
   function renderTable() {
     var opts = {};
     // buscando un juego se mira en todos los años y meses (para encontrar partidas antiguas sin cambiar filtros)
@@ -294,6 +336,9 @@
     document.querySelector('.rg-filters').classList.toggle('is-searching', !!q);
     var base = Registro.filter(Object.assign({ jugador: 'All' }, opts));
     if (q) base = base.filter(function (r) { var g = Biblioteca.getById(r.juegoId); return g && norm(g.titulo).indexOf(q) !== -1; });
+    // la misma partida en varios años: una sola al ver todos; en un año concreto, su parte con la nota de la partida
+    base = Registro.juntas(base).map(function (r) { if (r.tramos || !r.sigue) return r; var c = Registro.cadena(r)[0]; return Object.assign({}, r, { nota: Registro.notaDe(r), desde: { mes: c.mes, año: c.año } }); });
+    renderSigue();
     renderSide(base);
     var mine = function (r) { return state.player === 'All' || r.jugador === state.player; };
     var activo = function (r) { return JUGANDO[r.estado] || RETOMAR[r.estado]; };
@@ -421,13 +466,14 @@
     document.getElementById('fComentario').value = '';
     document.getElementById('entryBtnDelete').style.display = 'none';
     document.getElementById('entryModal').classList.add('open');
-    syncNotaLock();
+    syncNotaLock(); pintaSigue(null);
     document.getElementById('fJuego').focus();
   }
 
   function openEdit(id) {
     var r = Registro.getById(id);
     if (!r) return;
+    r = Registro.cadena(r).pop(); id = r.id; // la ficha de la partida es la de su último año
     state.editId = id;
     state.editVersion = r.version || 0; // para detectar si otro lo cambia mientras editas
     document.getElementById('entryModalTitle').textContent = 'Editar Entrada';
@@ -435,7 +481,7 @@
     populateGameSelect(r.juegoId);
     document.getElementById('fJugador').value = r.jugador;
     document.getElementById('fEstado').value = r.estado;
-    document.getElementById('fNota').value = (r.nota !== null && r.nota !== undefined) ? r.nota : '';
+    var ne = Registro.notaDe(r); document.getElementById('fNota').value = ne !== null ? ne : '';
     document.getElementById('fHoras').value = r.horas || '';
     document.getElementById('fMes').value = r.mes;
     document.getElementById('fAño').value = r.año;
@@ -443,6 +489,18 @@
     document.getElementById('fComentario').value = r.comentario || '';
     document.getElementById('entryBtnDelete').style.display = 'inline-flex';
     document.getElementById('entryModal').classList.add('open');
+    syncNotaLock(); pintaSigue(r);
+  }
+
+  // horas de los años anteriores y la casilla «es la misma partida»; al cambiar juego, jugador o año se vuelve a mirar
+  function pintaSigue(r) {
+    var box = document.getElementById('fSigue'), E = window.GT.EntryEditor, año = parseInt(document.getElementById('fAño').value, 10) || 0;
+    var jug = document.getElementById('fJugador').value, jue = document.getElementById('fJuego').value;
+    var prev = r && r.sigue && r.jugador === jug && r.juegoId === jue ? Registro.getById(r.sigue) : null, p = prev || (jue ? Registro.candidata(jug, jue, año, r && r.id) : null);
+    var antes = box.querySelector('[name="sigue"]');
+    if (antes && p && antes.value === p.id) return; // no desmarcar lo que se acaba de tocar
+    box.innerHTML = (prev ? '<div class="entry-ed__grid">' + E.previas(r, 'form-input') + '</div>' : '') + E.casilla(p, !!prev || (!r && !!p && /^(Jugando|Retomar)$/.test(p.estado)));
+    document.getElementById('fHorasL').textContent = p ? 'Horas en ' + año : 'Horas jugadas';
     syncNotaLock();
   }
 
@@ -450,10 +508,16 @@
     document.getElementById('entryModal').classList.remove('open');
   }
 
+  // la nota que hay es la de esta misma partida, empezada otro año: se puede cambiar
+  function unida(input, f, exceptId) {
+    if (input.id !== 'fNota') return !!exceptId && Registro.cadena(f).some(function (x) { return x.id === exceptId; });
+    var c = document.querySelector('#fSigue [name="sigue"]');
+    return !!c && c.checked && Registro.cadena(f).some(function (x) { return x.id === c.value; });
+  }
   // si ya puntuó este juego en una partida anterior, la nota queda bloqueada (solo cuenta la primera)
   function lockNota(input, jugador, juegoId, año, mes, exceptId) {
     var f = juegoId && Registro.firstNota(jugador, juegoId, exceptId);
-    var locked = !!f && (f.año * 12 + f.mes) <= (año * 12 + mes);
+    var locked = !!f && !unida(input, f, exceptId) && (f.año * 12 + f.mes) <= (año * 12 + mes);
     input.disabled = locked;
     if (locked) input.value = '';
     input.placeholder = locked ? 'Ya puntuado: ' + Utils.formatScore(f.nota) + ' (' + when(f) + ')' : 'Ej: 9.5';
@@ -487,8 +551,10 @@
       comentario:       document.getElementById('fComentario').value.trim()
     };
 
+    var caja = document.getElementById('fSigue'), misma = caja.querySelector('[name="sigue"]');
+    data.sigue = misma && misma.checked ? misma.value : null;
     if (state.editId) {
-      Registro.update(state.editId, data, state.editVersion);
+      Registro.update(state.editId, data, state.editVersion, window.GT.EntryEditor.leePrevias(caja));
       Toast.show('Entrada actualizada ✓');
     } else {
       Registro.add(data);
@@ -502,7 +568,8 @@
 
   function deleteEntry() {
     if (!state.editId) return;
-    if (!confirm('¿Eliminar esta entrada del registro?')) return;
+    var bor = Registro.getById(state.editId), ant = bor && bor.sigue && Registro.getById(bor.sigue);
+    if (!confirm(ant ? '¿Eliminar lo jugado en ' + bor.año + '? Lo de ' + ant.año + ' se queda como estaba.' : '¿Eliminar esta entrada del registro?')) return;
     Registro.remove(state.editId);
     Toast.show('Entrada eliminada');
     closeModal();
@@ -541,6 +608,7 @@
     var search = document.getElementById('regSearch');
     if (search) search.addEventListener('input', function () { state.q = this.value; renderTable(); });
     initTabs();
+    initSigue();
 
 
     injectQuickModal();
@@ -549,7 +617,9 @@
     ['fJugador', 'fJuego', 'fJuegoSearch', 'fAño', 'fMes'].forEach(function (id) {
       document.getElementById(id).addEventListener('change', syncNotaLock);
       document.getElementById(id).addEventListener('input', syncNotaLock);
+      document.getElementById(id).addEventListener('change', function () { pintaSigue(state.editId ? Registro.getById(state.editId) : null); });
     });
+    document.getElementById('fSigue').addEventListener('change', syncNotaLock);
 
     var _btnAddEntry = document.getElementById('btnAddEntry');
     if (_btnAddEntry) _btnAddEntry.addEventListener('click', openAdd);

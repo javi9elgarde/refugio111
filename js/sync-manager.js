@@ -19,7 +19,7 @@
     desarrollador: 'Desarrollador', creditos: 'Creadores', generos: 'Géneros', plataformas: 'Plataformas', pendiente: 'Pendiente', pendientePor: 'Pendiente de',
     tipoLanzamiento: 'Tipo', earlyAccess: 'Early Access', cierre: 'Cierre', fechaCierre: 'Fecha de cierre', saga: 'Saga', hype: 'Hype', trailer: 'Tráiler',
     versionDe: 'Versión de', jugados: 'Juegos de la colección', jugador: 'Jugador', estado: 'Estado', nota: 'Nota', horas: 'Horas', mes: 'Mes', 'año': 'Año',
-    plataformaJugada: 'Plataforma', comentario: 'Comentario', juegoId: 'Juego'
+    plataformaJugada: 'Plataforma', comentario: 'Comentario', juegoId: 'Juego', sigue: 'Partida de la que sigue', estadoAntes: 'Estado anterior'
   };
 
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }

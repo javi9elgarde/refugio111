@@ -264,7 +264,7 @@
     var avgScore = scored.length ? scored.reduce(function(a, r) { return a + parseFloat(r.nota); }, 0) / scored.length : null;
     var years = entries.map(function(r) { return r.año; }).filter(Boolean);
     var yearsActive = years.length ? (Math.max.apply(null, years) - Math.min.apply(null, years) + 1) : null;
-    var conHoras = entries.filter(function(r) { return parseFloat(r.horas) > 0; })
+    var conHoras = window.GT.Registro.juntas(entries).filter(function(r) { return parseFloat(r.horas) > 0; })
       .sort(function(a, b) { return (parseFloat(b.horas)||0) - (parseFloat(a.horas)||0); });
 
     var all = [];

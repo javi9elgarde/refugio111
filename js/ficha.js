@@ -6,7 +6,7 @@
 window.GT = window.GT || {};
 
 window.GT.Ficha = (function () {
-  var V = '20261231t', PLAYERS = ['David', 'Javi', 'Mery'];
+  var V = '20270102a', PLAYERS = ['David', 'Javi', 'Mery'];
   var E = window.GT.Estudios;
   function U() { return window.GT.Utils; }
   function esc(t) { return U().escapeHtml(t == null ? '' : String(t)); }
@@ -49,7 +49,8 @@ window.GT.Ficha = (function () {
       return '<li' + (rs.length ? '' : ' class="is-falta"') + '><img src="cara_' + p.toLowerCase() + '.png" alt=""><span>' + p + '</span><b>' + (f ? U().formatScore(f.nota) : '—') + '</b></li>';
     }).join('');
     if (media !== null) out = '<small>Nota Refugio</small><strong>' + U().formatScore(media) + '</strong><em>' + (otra ? 'En la edición de ' + (g.fechaLanzamiento || '').slice(0, 4) : palabra(media)) + '</em>';
-    else if (g.fechaLanzamiento && g.fechaLanzamiento > hoy() && !U().inEarlyAccess(g)) {
+    else if (U().sinSalir(g) && !U().inEarlyAccess(g) && g.fechaLanzamiento.length < 10) out = '<small>Sale en</small><strong' + (g.fechaLanzamiento.length > 4 ? ' class="is-txt"' : '') + '>' + fecha(g.fechaLanzamiento) + '</strong><em>Sin día todavía</em>';
+    else if (U().sinSalir(g) && !U().inEarlyAccess(g)) {
       var d = Math.ceil((new Date(g.fechaLanzamiento) - new Date(hoy())) / 864e5);
       out = '<small>Sale en</small><strong>' + d + '</strong><em>' + (d === 1 ? 'día' : 'días') + '</em>';
     } else if (!g.fechaLanzamiento && !hay) out = '<small>Lanzamiento</small><strong class="is-txt">Sin fecha</strong><em>Esperando señal</em>';
@@ -59,9 +60,8 @@ window.GT.Ficha = (function () {
 
   /* ── VAULTY: si fue de los tres mejores de un año ya cerrado ── */
   function medalla(id) {
-    var R = window.GT.Registro, actual = new Date().getFullYear(), years = {};
-    R.getAll().forEach(function (r) { if (r.año && r.año < actual) years[r.año] = 1; });
-    for (var y in years) { var top = R.getRanking(Number(y)).slice(0, 3); for (var i = 0; i < top.length; i++) if (top[i].juegoId === id) return { pos: i + 1, year: y, tier: ['gold', 'silver', 'bronze'][i] }; }
+    var R = window.GT.Registro, actual = new Date().getFullYear(), years = R.anosVaulty().filter(function (y) { return y < actual; });
+    for (var k = 0; k < years.length; k++) { var y = years[k], top = R.getRanking(y).slice(0, 3); for (var i = 0; i < top.length; i++) if (top[i].juegoId === id) return { pos: i + 1, year: y, tier: ['gold', 'silver', 'bronze'][i] }; }
     return null;
   }
 
@@ -86,10 +86,11 @@ window.GT.Ficha = (function () {
   function abre(caja, id) { if (caja.closest('#detailModal') && window.GT_Bib) window.GT_Bib.openDetail(id); else window.GT.GameDetailModal.open(id); }
 
   function html(g) {
-    var R = window.GT.Registro, ut = U(), ea = ut.inEarlyAccess(g), dur = parseFloat(g.duracion) > 0, t = hoy(), ci = ut.cierre(g), off = ut.apagado(g), salir = !off && !dur && !ea && (!g.fechaLanzamiento || g.fechaLanzamiento > t);
+    var R = window.GT.Registro, ut = U(), ea = ut.inEarlyAccess(g), dur = parseFloat(g.duracion) > 0, t = hoy(), ci = ut.cierre(g), off = ut.apagado(g), salir = !off && !dur && !ea && (!g.fechaLanzamiento || ut.sinSalir(g, t));
     var vs = versiones(g), m = medalla(g.id), h = '', ests = E.de(g), plas = g.plataformas || [], entries = R.filter({ juegoId: g.id });
     // en el original salen también los que lo jugaron en un remaster o en el remake, diciendo en cuál
     var ajenas = {}; window.GT.Versiones.prestadas(g).forEach(function (x) { ajenas[x.r.id] = x.e; entries = entries.concat(x.r); });
+    entries = R.juntas(entries); // la que pasó de un año a otro, en una sola línea
     h += '<div class="fx-g"><div class="fx-cover">' +
       (g.portadaUrl ? '<img src="' + esc(ut.thumb(g.portadaUrl, 1280)) + '" alt="" style="object-position:' + esc(g.portadaPos || 'center top') + '" onerror="this.remove()">' : '') +
       '<span class="fx-cover__t">' + esc(g.titulo.charAt(0)) + '</span>' + (off ? '<div class="fx-corte"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO.corte + '</svg><b>SIN SEÑAL</b><small>Juego cerrado' + (ci.fecha ? ' el ' + fecha(ci.fecha) : '') + '</small></div>' : ea ? '<span class="fx-banda fx-banda--ea">Early Access</span>' : salir ? '<span class="fx-banda">Próximamente</span>' : '') +
@@ -122,8 +123,8 @@ window.GT.Ficha = (function () {
     h += '<section class="fx-hist"><div class="fx-hist__s"><h3>Vuestra historia en el Refugio' + (entries.length > 1 ? '<small>' + entries.length + ' partidas</small>' : '') + '</h3><div class="fx-hist__l" tabindex="0" role="group" aria-label="Partidas">' + entries.map(function (r) {
       var con = r.nota !== null && r.nota !== '' && r.nota !== undefined, cara = PLAYERS.indexOf(r.jugador) >= 0;
       return '<div class="detail-entry" data-rid="' + esc(r.id) + '"' + (ajenas[r.id] ? ' data-ver="' + esc(ajenas[r.id].g.id) + '"' : '') + '>' + (cara ? '<img src="cara_' + r.jugador.toLowerCase() + '.png" alt="">' : '<i></i>') +
-        '<span class="fx-quien"><b>' + esc(r.jugador) + '</b><small>' + fecha(r.año + '-' + r.mes) + (r.horas ? ', ' + U().formatScore(r.horas).replace(/,00$/, '').replace(/(,\d)0$/, '$1') + '&nbsp;h' : '') + '</small></span>' +
-        '<span class="fx-estado' + (r.estado === 'Platinado' ? ' is-pla' : r.estado === 'Abandonado' ? ' is-no' : '') + '">' + esc(r.estado) + '</span>' +
+        '<span class="fx-quien"><b>' + esc(r.jugador) + '</b><small>' + (r.desde ? 'desde ' + fecha(r.desde.año + '-' + r.desde.mes) : fecha(r.año + '-' + r.mes)) + (r.horas ? ', ' + U().formatScore(r.horas).replace(/,00$/, '').replace(/(,\d)0$/, '$1') + '&nbsp;h' : '') + '</small></span>' +
+        '<span class="fx-estado' + (r.estado === 'Platinado' ? ' is-pla' : r.estado === 'Abandonado' ? ' is-no' : '') + '">' + esc(r.estado) + '</span>' + (r.tramos ? '<span class="fx-estado is-tramos">' + r.tramos.map(function (x) { return x.año + ': ' + (parseFloat(x.horas) ? String(x.horas).replace('.', ',') + ' h' : '—'); }).join(', ') + '</span>' : '') +
         (ajenas[r.id] ? '<button type="button" class="fx-estado is-ed" title="Abrir ' + esc(ajenas[r.id].g.titulo) + '">' + window.GT.Versiones.rotulo(ajenas[r.id]) + '</button>' : '') +
         (ut.playedInEarlyAccess(r, ajenas[r.id] ? ajenas[r.id].g : g) ? '<span class="fx-estado is-ea">Early Access</span>' : '') +
         '<span class="fx-puntos"></span><span class="fx-nota">' + (con ? ut.formatScore(r.nota) : '<small>Sin nota</small>') + '</span>' + window.GT.EntryEditor.button() + '</div>';
